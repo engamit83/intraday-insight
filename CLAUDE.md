@@ -196,6 +196,11 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Owner 13:27: ALL-DAY ENTRY includes the SAME direction too: e.g. TCS meets all rules at 10:15 and is entered; SBI has not, but gains momentum at 11:15 and meets
 > every entry rule -> enter SBI (same direction). So: ALL stocks monitored ALL the time, enter each one the moment it meets all rules, either direction as the
 > market says, until the last entry time 13:00.
+> Owner 13:31: "Make this rules" -> ALL-DAY ALL-STOCK ENTRY (both directions, last entry 13:00) is the agreed ENTRY RULE. Live from 30 Nov = the 09:20 picks
+> version (market direction + choppy + 13:00); the all-stock engine is built + checked on the tick days, installed outside market hours as soon as it runs
+> correctly (owner already decided), owner told the numbers. Rule list (any minute 09:20-13:00, all must hold): market >=60%/<=40%; not choppy; turnover >= 25 cr;
+> rvol >= 3 (09:20: first 5 min vs 10-day avg; later: last 5 min vs that stock's normal for that time); price above/below its open; gap <= 1% our way; top 10 by
+> rvol; break of the range (09:15-09:20, later the last 5 min) in the market's direction; trap 0.2% (09:20 entries); circuit 2%; re-entry volume burst + 3 of 5.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
