@@ -185,6 +185,11 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Engine: flipMode/flipMkt 60/flipNoFlip/flipNiftyCross 3/flipReSigns; backup sip-engine-before-mktchop.mjs; undo = flipMode: false.
 > Owner 12:42: "we will not call it flip" - his idea = ALL-DAY ENTRY: monitor every stock all the time and enter the moment the rules become true for it,
 > up to a LAST ENTRY TIME (cut-off, to be chosen by data). Claude builds + tests it (rules defined so they can be re-checked at any minute); live only with his "do it".
+> Owner 13:12-13:21: ALL-DAY, ALL-STOCK ENTRY = whenever the market direction turns, scan ALL stocks (not only the ones we traded/picked) and enter the clearest
+> ones that meet every rule in the new direction ("viseversa"), again and again. LAST ENTRY TIME = 13:00 for our rule ("after which we dont enter"; Claude
+> may test other times). Installed now on the current engine: flipLast 13:00 (picks only, same side; backup sip-engine-before-1300.mjs). The all-stock version
+> (rules re-checked any minute: 5-min rvol vs normal, turnover, stock side, last-5-min range break, market >=60/<=40, Nifty not choppy) is built + tested,
+> live with the owner's "do it".
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.

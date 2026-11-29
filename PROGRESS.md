@@ -2783,3 +2783,8 @@ Final check of the exact live version [TICK, 7 days, live picks]: 11 trades, 73%
 All-day entry on the 10 picks (to 15:00) with the same filters: +64 on 7 days (worse than to 10:15: +4,261) - NOT installed.
 Laptop: sip-engine.mjs md5 221644e2 (45,237 bytes); backup sip-engine-before-mktchop.mjs (md5 38da057a); undo = copy the backup back (or flipMode: false).
 Owner 12:42: next = ALL-DAY ENTRY (any stock, rules re-checked continuously, last entry time by data) -> build + test.
+
+## 29 Nov 13:25 - OWNER: LAST ENTRY TIME 13:00 (was 10:15) - installed, live paper from 30 Nov
+Laptop sip-engine.mjs md5 3e931f0b (flipLast 13:00); backup sip-engine-before-1300.mjs (md5 221644e2 = the 12:55 version); undo = copy it back.
+Evidence note to owner: on the 7 tick days the picks-only version with entries to 13:00 has not been run with the choppy filter (15:00 gave +64 vs 10:15 +4,455) - will run.
+Next: ALL-STOCK all-day entry (owner 13:17) - build + test.
