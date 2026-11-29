@@ -190,6 +190,12 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > may test other times). Installed now on the current engine: flipLast 13:00 (picks only, same side; backup sip-engine-before-1300.mjs). The all-stock version
 > (rules re-checked any minute: 5-min rvol vs normal, turnover, stock side, last-5-min range break, market >=60/<=40, Nifty not choppy) is built + tested,
 > live with the owner's "do it".
+> Owner 13:23: "We dnt enter when market is choppy - refine the definition of choppy ... make this as rule and keep refining choppy market definition on daily
+> test and monitoring" -> NO ENTRY IN A CHOPPY MARKET is a standing rule; Claude replays every live day after the close with the choppy candidates (Nifty crosses /
+> efficiency ratio / 30-min range / breadth crossing 50 ...), keeps a CHOPPY SCOREBOARD in PROGRESS.md and proposes a better definition with numbers (live change = owner).
+> Owner 13:27: ALL-DAY ENTRY includes the SAME direction too: e.g. TCS meets all rules at 10:15 and is entered; SBI has not, but gains momentum at 11:15 and meets
+> every entry rule -> enter SBI (same direction). So: ALL stocks monitored ALL the time, enter each one the moment it meets all rules, either direction as the
+> market says, until the last entry time 13:00.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
