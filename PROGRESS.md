@@ -2788,3 +2788,7 @@ Owner 12:42: next = ALL-DAY ENTRY (any stock, rules re-checked continuously, las
 Laptop sip-engine.mjs md5 3e931f0b (flipLast 13:00); backup sip-engine-before-1300.mjs (md5 221644e2 = the 12:55 version); undo = copy it back.
 Evidence note to owner: on the 7 tick days the picks-only version with entries to 13:00 has not been run with the choppy filter (15:00 gave +64 vs 10:15 +4,455) - will run.
 Next: ALL-STOCK all-day entry (owner 13:17) - build + test.
+
+## 29 Nov 13:58 - REFERENCE RULES named (owner): the entry rules live until 27 Nov (rule 0x) = REFERENCE RULES, kept as the head we started from.
+Engine copy: laptop sip-engine-before-mktchop.mjs (md5 38da057a). Replayed next to the live rules in every review. Their record: 13 live days 81 trades -5,884;
+7 tick days 38 trades -3,162; 5 years (old data) 6,758 trades -3,19,960.

@@ -201,6 +201,12 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > correctly (owner already decided), owner told the numbers. Rule list (any minute 09:20-13:00, all must hold): market >=60%/<=40%; not choppy; turnover >= 25 cr;
 > rvol >= 3 (09:20: first 5 min vs 10-day avg; later: last 5 min vs that stock's normal for that time); price above/below its open; gap <= 1% our way; top 10 by
 > rvol; break of the range (09:15-09:20, later the last 5 min) in the market's direction; trap 0.2% (09:20 entries); circuit 2%; re-entry volume burst + 3 of 5.
+> **REFERENCE RULES (owner 29 Nov 13:56: "old rules from which the new rules are derived ... keep them under name reference rules - they are the head from where we started"):**
+> the entry rules of rule 0x as they ran live until 27 Nov = "REFERENCE RULES" (never deleted): picking at 09:20 (all): rvol >= 3, turnover >= Rs 25 cr, side = 09:20
+> price vs official open, gap <= 1% our way, top 10 by rvol; entry = first break of the 09:15-09:20 range 09:20-10:15, trap 0.2%, circuit 2%; re-entry once (volume burst +
+> 3 of 5 signs, only if the first trade ended before +1R); size Rs 1,000 risk x1.5/x0.5, stop other side of the range 0.5-1.5%; same exits. Reference engine =
+> D:\intraday\live-feed\sip-engine-before-mktchop.mjs (md5 38da057a) = the repo engine with flipMode false + lastEntry 10:15. Every daily/weekly review also replays
+> the REFERENCE RULES next to the live rules, so we always see how far the new rules moved us from the head.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
