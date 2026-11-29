@@ -94,6 +94,8 @@ export class SipEngine {
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
     if (this.r.flipMode && sym === 'NIFTY' && sec >= this.r.orStart) { const no = this.or.get('NIFTY')?.open; if (this.lastNifty > 0 && no > 0 && (this.lastNifty - no) * (p - no) < 0) (this.niftyCrosses ??= []).push(ts); this.lastNifty = p; this.niftyHi = Math.max(this.niftyHi ?? p, p); this.niftyLo = Math.min(this.niftyLo ?? p, p) }
+    if (this.r.flipMode && sym === 'NIFTY' && sec >= this.r.orStart && (this.r.flipER || this.r.flipNRange30 || this.r.flipBrCross)) { // CHOPPY TESTS 29 Nov (off unless set): per-minute Nifty path + breadth side
+      const mi = Math.floor(ts / 60_000), nm = (this.nMin ??= []); if (!nm.length || nm.at(-1)[0] !== mi) { nm.push([mi, p]); if (nm.length > 90) nm.shift(); const br = this.breadth(); if (br != null) { const sd = br >= 50 ? 1 : -1; if (this.brSide && sd !== this.brSide) (this.brCrosses ??= []).push(ts); this.brSide = sd } } else nm.at(-1)[1] = p }
     if (this.r.officialOpen && sec >= 9 * 3600 + 8 * 60 && sec < this.r.orStart) (this.preOpenPx ??= new Map()).set(sym, p) // LIVE 10 Nov (owner 10:22 'go to basics and decide'): open = last pre-open price = NSE official open (99% equal on 9 Nov) - same open as history, so live = replay. Undo: officialOpen false
     if (sec >= this.r.orStart && sec < this.r.orEnd) {
       if (this.firstTickSec === null) this.firstTickSec = sec
@@ -342,7 +344,11 @@ export class SipEngine {
     if (side === 'BUY' ? br < m : br > 100 - m) return []
     if (this.r.flipNifty) { const n = this.or.get('NIFTY'), np = this.lastNifty; if (n?.open > 0 && np > 0 && (np - n.open) * (side === 'BUY' ? 1 : -1) <= 0) return [] }
     if (this.r.flipNiftyRange) { const nr = this.niftyHi > 0 ? (this.niftyHi - this.niftyLo) / this.niftyLo * 100 : 0; if (nr < this.r.flipNiftyRange) return [] }
-    if (this.r.flipNiftyCross && (this.niftyCrosses?.filter((x) => ts - x <= 30 * 60_000).length ?? 0) >= this.r.flipNiftyCross) return []
+    if (this.r.flipNiftyCross && (this.niftyCrosses?.filter((x) => ts - x <= (this.r.flipCrossWin ?? 30) * 60_000).length ?? 0) >= this.r.flipNiftyCross) return []
+    if (this.r.flipER || this.r.flipNRange30) { const W = this.r.flipERWin ?? 30, nm = (this.nMin ?? []).slice(-(W + 1)); if (nm.length >= Math.min(W + 1, 6)) {
+      if (this.r.flipER) { let path = 0; for (let k = 1; k < nm.length; k++) path += Math.abs(nm[k][1] - nm[k - 1][1]); const er = path > 0 ? Math.abs(nm.at(-1)[1] - nm[0][1]) / path : 1; if (er < this.r.flipER) return [] }
+      if (this.r.flipNRange30) { const ps = nm.map((x) => x[1]), hi = Math.max(...ps), lo = Math.min(...ps); if ((hi - lo) / lo * 100 < this.r.flipNRange30) return [] } } }
+    if (this.r.flipBrCross && (this.brCrosses?.filter((x) => ts - x <= 30 * 60_000).length ?? 0) >= this.r.flipBrCross) return []
     if (this.r.flipVol) { const f = this.sw.favourFor(sym, side, p, pk.book0, ts); if (!f || !f.signs.volume) return [] }
     const gapRaw = pk.gapWith == null ? null : pk.gapWith * (pk.dir === 'BUY' ? 1 : -1) // + = gap up
     const gapSide = gapRaw == null ? null : +(gapRaw * (side === 'BUY' ? 1 : -1)).toFixed(2)
