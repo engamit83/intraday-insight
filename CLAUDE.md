@@ -207,6 +207,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > 3 of 5 signs, only if the first trade ended before +1R); size Rs 1,000 risk x1.5/x0.5, stop other side of the range 0.5-1.5%; same exits. Reference engine =
 > D:\intraday\live-feed\sip-engine-before-mktchop.mjs (md5 38da057a) = the repo engine with flipMode false + lastEntry 10:15. Every daily/weekly review also replays
 > the REFERENCE RULES next to the live rules, so we always see how far the new rules moved us from the head.
+> **OWNER 29 Nov 16:11-16:16 - MONDAY = FIRST ENTRY ONLY ("we will not use multiple entry rules only first entry" / "Ok let's do it"):** live from 30 Nov:
+> market direction (>=60/<=40) + not choppy (Nifty crossed its open >=3x in 30 min) + the 09:20 picking rules + range break 09:20-10:15 (LAST ENTRY 10:15 again,
+> not 13:00) + trap 0.2% + circuit 2% + the re-entry rule (once, before 10:15, volume burst + 3 of 5). All-day / all-stock entry OFF (tested: -2,687 to -50,024 on
+> tick days) until a proven "direction right now" check exists. Laptop sip-engine.mjs md5 9062c7f6 (45,371 b); backup sip-engine-before-1015.mjs (= the 13:00 version).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.

@@ -2792,3 +2792,14 @@ Next: ALL-STOCK all-day entry (owner 13:17) - build + test.
 ## 29 Nov 13:58 - REFERENCE RULES named (owner): the entry rules live until 27 Nov (rule 0x) = REFERENCE RULES, kept as the head we started from.
 Engine copy: laptop sip-engine-before-mktchop.mjs (md5 38da057a). Replayed next to the live rules in every review. Their record: 13 live days 81 trades -5,884;
 7 tick days 38 trades -3,162; 5 years (old data) 6,758 trades -3,19,960.
+
+## 29 Nov 16:20 - INSTALLED (owner "Ok let's do it"): FIRST ENTRY ONLY for Monday - last entry back to 10:15 (from 13:00), re-entry rule kept
+Live from 30 Nov: market direction >=60/<=40 + Nifty-choppy (>=3 crosses of its open in 30 min) + 09:20 picks + range break 09:20-10:15 + trap 0.2% + circuit 2% +
+re-entry once (volume burst + 3 of 5). = the tested I1_X3_RE: [TICK 7 days] 11 trades, 73% win, +4,455, worst day -37 (REFERENCE RULES: 38 trades -3,162).
+Laptop sip-engine.mjs md5 9062c7f6 (45,371 b); backup sip-engine-before-1015.mjs (13:00 version, md5 3e931f0b); REFERENCE engine sip-engine-before-mktchop.mjs.
+[TICK] tests today: last entry 13:00 +2,059 (18 trades) | 15:00 +64 | ALL-STOCK all-day v1 -50,024 (342 trades; morning volume rule + no trap) | top-5 -19,723 |
+refined (time-of-day volume, trap, max 5 open) on 12/18/19 Nov: -2,550 to -21,003 vs live +363 -> all-day entry OFF. Diagnosis: our direction check
+(breadth since the open) is stale after ~10:00 -> next study = a "direction RIGHT NOW" check (breadth change / Nifty trend + VWAP / new highs vs lows /
+sector, last 15-30 min) that calls the next 30-60 min > 60-65%; only then re-test all-day entry.
+CHOPPY SCOREBOARD start [TICK 7 days, last entry 13:00]: X3 (live) +2,059 | X4 +2,747 | X3+ER0.2 +2,620 | X3+breadth-cross2 +2,220 (1 losing day) | ER0.2 +2,112 |
+X2 +635 | none -152 | X2/15min -802 | ER0.3 -1,017 | breadth-cross2 alone -1,438 -> no clear leader (differences < noise); X3 stays; scored daily.
