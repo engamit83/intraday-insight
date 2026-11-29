@@ -2759,3 +2759,20 @@ Rs after costs (before costs in brackets); losing days / market days; worst day;
   Evidence: breadth/Nifty filters on 5 years (old data decides 09:20-level filters, 0w) + flips and exits on the 7-8 .gz tick days [TICK].
 - IDEA 3 (half size first, add at +0.5/0.75/1R, stop to first entry) = what-if only, reported next to 1+2 ("is it worth it").
 - Report table: NOW vs 1 vs 1+2 (+ idea-3 what-if): trades, win %, net after costs, losing days, worst day. Live only with owner's "do it".
+
+## 29 Nov 02:00-06:40 - TEST OF THE AGREED PLAN (owner: "Test the rules now n all things we had to") - NOTHING CHANGED LIVE
+Engine (repo copy only, laptop untouched, all OFF by default): flipMode/flipEntry (idea 1 market filter flipMkt, idea 2 flip, flipMax, flipLast,
+flipNifty, flipNiftyRange, flipNiftyCross = "Nifty choppy", flipVol, flipFirstAny), forcePicks (replay with the live picks), scaleIn (idea 3 what-if).
+Check: NOW replay = live paper on ALL 7 tick days (12 -2,050; 17 0; 18 -2,166; 19 +3,045; 25 +699 (live 637); 26 -1,091; 27 -1,599).
+**[TICK] 7 days** (variant: trades / net / losing days): NOW 38 / -3,162 / 4 | I1 market >=60% (no flip, to 10:15) 20 / +922 / 2 | I1+2 flip to 10:15 same +922 |
+flip to 11:30 or 13:00 25 / -1,297 / 3 | flip all day no market check 71 / -8,154 / 4 | I1 + Nifty agrees 16 / -760 | I1 + volume at break 19 / -101 |
+day loss -2,000 = +922 | **I1 + Nifty crossed its open >=3x in 30 min -> no entry: 11 / +4,455 / 1 (-37)** | idea 3 half size, add at +0.5R 39 / -2,632 / 4 (+0.75R -1,109).
+**[OLD DATA 2022-26, 1,184 days; decides 09:20/market-level filters, 0w]** net (trades, per trade):
+NOW -3,19,960 (6,758, -47) | I1 -2,60,957 (3,483, -75) | I1 first side any -2,75,010 | I1+2 flip -2,86,488 | flip+first any -3,70,200 | +Nifty agree -3,49,852 |
++day loss -3,52,055 | I1+Nifty choppy X3 -1,30,681 (2,327, -56; 2022 -27k, 2023 -53k, 2024 -29k, 2025 -28k, 2026 +5.8k) | X3 alone -2,89,351 |
+I1+X2 (2024-26) -54,720 (-45/trade) | I1+Nifty range 0.3% -1,03,842 (-59) | idea 3 at +0.5R (2024-26) -2,37,891 vs NOW -1,96,921 (worse), +0.75R -1,94,091 |
+turnover (2025-26, LIQ 10): 25cr -1,54,236 (-59) / 15cr -1,24,130 (-46) / 10cr -1,12,103 (-41) - lower is less bad in both years, still a loss.
+**VERDICT:** no variant passes (0v/0k): every one still loses on 5 years and per-trade is NOT better than NOW (filters only trade less). Flip (idea 2)
+adds nothing; idea 3 worse. Best lead = Nifty-choppy filter (tick +4,455, 5y loss cut 59%) but it loses in 4 of 5 years -> shadow only.
+ESCAPE RULE (0j) applies: 3+ rounds of filters on the same base fail -> the base entry (09:20 range break of top-rvol stocks) has no edge on
+5 years (-47/trade after costs). Next: question the base itself (which stocks / which side / which trigger has a positive per-trade edge), not more filters.
