@@ -31,7 +31,7 @@ import { FadeShadow } from './fade-shadow.mjs'
 import { PreopenShadow } from './preopen-shadow.mjs'
 import { BreadthShadow } from './breadth-shadow.mjs'
 
-export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60,
+export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60, flipMode: true, flipMkt: 60, flipMax: 2, flipLast: 10 * 3600 + 15 * 60, flipNoFlip: true, flipNiftyCross: 3, flipReSigns: true, /* LIVE 30 Nov (owner 29 Nov 12:25 'make it a rule'): trade WITH the market (>=60% up for BUY, <=40% for SELL) + Nifty-choppy filter (no entry if Nifty crossed its open >=3x in 30 min); undo = flipMode: false */
   topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
   fastDropR: 0.5, fastSec: 60, stallMin: 10, stallBest: 0.5, // X3g FAST DROP + X3h STALL (owner 'do it' 27 Oct 16:43)
   protectAt: 0.8, protectFrac: 0.5, // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57)
@@ -347,6 +347,11 @@ export class SipEngine {
     const gapRaw = pk.gapWith == null ? null : pk.gapWith * (pk.dir === 'BUY' ? 1 : -1) // + = gap up
     const gapSide = gapRaw == null ? null : +(gapRaw * (side === 'BUY' ? 1 : -1)).toFixed(2)
     if (this.r.maxGapWithPct != null && gapSide != null && gapSide > this.r.maxGapWithPct) return []
+    if (this.r.flipReSigns && st.n > 0 && side === pk.dir) { // RE-ENTRY RULE kept (0x): same side again only if the last trade ended before +1R, with volume burst + reMinSigns of the other signs
+      const prev = this.trades.get(sym); if (prev && !(prev.best < 1)) return []
+      const f = this.sw.favourFor(sym, side, p, pk.book0, ts), others = f ? f.score - (f.signs.volume ? 1 : 0) : 0
+      if (!f || !(this.r.reNeedVolume ? f.signs.volume && others >= this.r.reMinSigns : f.score >= this.r.reMinSigns)) return []
+    }
     const saveTrap = this.r.trapPct; if (st.n > 0) this.r.trapPct = 0
     const e = this.tryEntry({ ...pk, dir: side, gapWith: gapSide, waited: 0 }, tick, ts, st.n > 0)
     this.r.trapPct = saveTrap

@@ -2776,3 +2776,10 @@ turnover (2025-26, LIQ 10): 25cr -1,54,236 (-59) / 15cr -1,24,130 (-46) / 10cr -
 adds nothing; idea 3 worse. Best lead = Nifty-choppy filter (tick +4,455, 5y loss cut 59%) but it loses in 4 of 5 years -> shadow only.
 ESCAPE RULE (0j) applies: 3+ rounds of filters on the same base fail -> the base entry (09:20 range break of top-rvol stocks) has no edge on
 5 years (-47/trade after costs). Next: question the base itself (which stocks / which side / which trigger has a positive per-trade edge), not more filters.
+
+## 29 Nov 12:55 - INSTALLED (owner's "make it a rule" 12:25): MARKET DIRECTION ONLY + NIFTY CHOPPY FILTER - live paper from Mon 30 Nov
+Final check of the exact live version [TICK, 7 days, live picks]: 11 trades, 73% winners, +4,455, 1 losing day (-37) vs current rules 38 trades -3,162, 4 losing days.
+[OLD DATA 2022-26] I1+X3 -1,30,681 vs NOW -3,19,960 (still losing in 4 of 5 years -> watch closely).
+All-day entry on the 10 picks (to 15:00) with the same filters: +64 on 7 days (worse than to 10:15: +4,261) - NOT installed.
+Laptop: sip-engine.mjs md5 221644e2 (45,237 bytes); backup sip-engine-before-mktchop.mjs (md5 38da057a); undo = copy the backup back (or flipMode: false).
+Owner 12:42: next = ALL-DAY ENTRY (any stock, rules re-checked continuously, last entry time by data) -> build + test.

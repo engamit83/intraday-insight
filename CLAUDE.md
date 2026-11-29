@@ -179,6 +179,12 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > -> numbers -> owner's "do it" for live. IDEA 3 (half size first, add the rest at +0.5-1R, stop to first entry) is SKIPPED as a rule ("our entry is
 > strong") but Claude computes it alongside as a what-if ("what would we gain or lose, is it worth it") and reports it.
 > Owner 01:27: the flip does NOT close the old trade - the EXIT rules do that (0n; exits still to be improved); the flip only opens the new opposite trade.
+> **OWNER 29 Nov 12:25 - TWO NEW ENTRY RULES LIVE (owner's "make it a rule", installed 29 Nov 12:5x, live paper from 30 Nov):** (6) MARKET DIRECTION ONLY:
+> BUY only when >= 60% of liquid stocks are above their 09:15 open, SELL only when <= 40%; (7) NIFTY CHOPPY: no new entry when Nifty crossed its open >= 3 times
+> in the last 30 min. Rest of rule 0x unchanged (5 picking rules, range break 09:20-10:15, trap 0.2%, circuit 2%, re-entry volume burst + 3 of 5, same side).
+> Engine: flipMode/flipMkt 60/flipNoFlip/flipNiftyCross 3/flipReSigns; backup sip-engine-before-mktchop.mjs; undo = flipMode: false.
+> Owner 12:42: "we will not call it flip" - his idea = ALL-DAY ENTRY: monitor every stock all the time and enter the moment the rules become true for it,
+> up to a LAST ENTRY TIME (cut-off, to be chosen by data). Claude builds + tests it (rules defined so they can be re-checked at any minute); live only with his "do it".
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
