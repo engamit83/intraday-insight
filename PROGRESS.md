@@ -2803,3 +2803,12 @@ refined (time-of-day volume, trap, max 5 open) on 12/18/19 Nov: -2,550 to -21,00
 sector, last 15-30 min) that calls the next 30-60 min > 60-65%; only then re-test all-day entry.
 CHOPPY SCOREBOARD start [TICK 7 days, last entry 13:00]: X3 (live) +2,059 | X4 +2,747 | X3+ER0.2 +2,620 | X3+breadth-cross2 +2,220 (1 losing day) | ER0.2 +2,112 |
 X2 +635 | none -152 | X2/15min -802 | ER0.3 -1,017 | breadth-cross2 alone -1,438 -> no clear leader (differences < noise); X3 stays; scored daily.
+
+## 30 Nov 21:35 - INSTALLED (owner "Remove 6 n 7"): back to the REFERENCE RULES for 1 Dec
+Laptop sip-engine.mjs = 38da057a (40,340 b, the REFERENCE engine); backup of the 30 Nov version (60/40 + choppy + 10:15) = sip-engine-before-ref.mjs (9062c7f6).
+30 Nov live: 9 picks, 0 trades (breadth 45-64% all morning -> 60/40 blocked everything), day Rs 0. [TICK] replay 30 Nov: REFERENCE 9 trades -2,084 |
+owner's rule (breadth trend 15 min + breakout same way) 4 trades +175 (5 min +128, 10 min -253, 30 min -259) | Nifty 15-min trend +175.
+Losers INDGN/ACMESOLAR: sells entered 10:00-10:01 at the market low (Nifty bottomed 10:05), best only 0.2-0.35R -> entry timing, not exits;
+INDGN sat flat +0.2% for 90 min then jumped 1% at 11:40 (exit idea: no progress 60 min -> exit near break-even; to test on tick days).
+Owner asks next: test with Nifty and Sensex separately (Sensex not recorded yet - offered to add) and which signs show a real fall (breadth trend,
+Nifty 15 min, Nifty Bank, India VIX, mid/small-cap indices, new lows vs new highs, size of the fall).

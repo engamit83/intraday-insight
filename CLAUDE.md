@@ -211,6 +211,9 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > market direction (>=60/<=40) + not choppy (Nifty crossed its open >=3x in 30 min) + the 09:20 picking rules + range break 09:20-10:15 (LAST ENTRY 10:15 again,
 > not 13:00) + trap 0.2% + circuit 2% + the re-entry rule (once, before 10:15, volume burst + 3 of 5). All-day / all-stock entry OFF (tested: -2,687 to -50,024 on
 > tick days) until a proven "direction right now" check exists. Laptop sip-engine.mjs md5 9062c7f6 (45,371 b); backup sip-engine-before-1015.mjs (= the 13:00 version).
+> **OWNER 30 Nov 21:27 - "Remove 6 n 7": market-direction (60/40) and Nifty-choppy rules REMOVED from live.** From 1 Dec the live engine = the REFERENCE RULES
+> engine again (laptop sip-engine.mjs md5 38da057a, 40,340 b = sip-engine-before-mktchop.mjs); backup of the removed version sip-engine-before-ref.mjs (md5 9062c7f6).
+> The owner's own direction idea (market % rising/falling + breakout in the same direction; Nifty / Sensex / fall signs) stays in TEST until he decides.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
