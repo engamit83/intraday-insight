@@ -2812,3 +2812,18 @@ Losers INDGN/ACMESOLAR: sells entered 10:00-10:01 at the market low (Nifty botto
 INDGN sat flat +0.2% for 90 min then jumped 1% at 11:40 (exit idea: no progress 60 min -> exit near break-even; to test on tick days).
 Owner asks next: test with Nifty and Sensex separately (Sensex not recorded yet - offered to add) and which signs show a real fall (breadth trend,
 Nifty 15 min, Nifty Bank, India VIX, mid/small-cap indices, new lows vs new highs, size of the fall).
+
+## 30 Nov 22:00-23:00 - CLAUDE'S EXPERT STRATEGY TEST (owner: "where is ur expert market advice" / "test this now ... 5 years walking method")
+Hypothesis (Claude): the 5-min opening range is noise; use the 15-min range, VWAP side, relative strength vs Nifty, fewer/stronger trades, 2R+ / trail exits.
+Tool: tools/research/orb.py (minute-bar backtester, conservative stop-first within a bar, cost 0.10628% + slip 0.02%, Rs 1,000 risk, stop = other side of range
+clamped 0.5-1.5%) + wf.py (walk-forward). 384 versions: range 5/15 min x VWAP 0/1 x RS 0/0.5% x top 1/3/10 x rvol 2/3 x exit T2/T2BE/TR/TR15 x last entry 10:15/11:00.
+[OLD DATA - hint] WALK-FORWARD best on 2022-24 = W15_V0_RS0.5_T10_RV2_TR15_LE660 (15-min range at 09:30, rvol>=2, stock >=0.5% stronger than Nifty our way,
+top 10, break of the 15-min range until 11:00, plain range stop + trail from 1.5R, no other exits): 2022 +1,12,945 | 2023 +1,05,661 | 2024 +54,693 |
+UNSEEN 2025 +49,909 (1,479 tr, 122/243 losing days) | UNSEEN 2026 +63,471 (1,270 tr, 92/205) | 20 recent live-feed candle days (22 Oct-30 Nov) +39,349 (134 tr, 6/20).
+REFERENCE-like entries (5-min range, top 10, rvol 3) with the same plain exits: 2022 +1,12,027 | 2023 +70,212 | 2024 -15,038 | 2025 +14,640 | 20 days +49,437
+vs the real engine (all exits) on old data -3,19,960 -> strong hint that our extra exits (fast-drop/stall/smart/P8) cut winners, e.g. 30 Nov engine REF
+-2,084 vs plain exits +5,959 (BEML cut at -0.47R at 09:32, then +4.6%). Top-1 per day: positive 2022-25 but ~flat on the 20 days.
+Cautions: minute-bar test (0w: entry timing + exits are decided on TICK days); no trap/circuit/quality sizing; ~50% losing days.
+[TICK] exit test 8 days: by mistake ran with the 30 Nov live entries (flipMode defaults in the repo engine): all exits +4,455 vs BARE +5,536 (11 trades) - re-run with
+flipMode false (REFERENCE entries) next.
+NEXT: build the strategy into the engine (option) -> exact tick replay on all recorded tick days -> owner "do it".
