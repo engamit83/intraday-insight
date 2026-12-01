@@ -2843,3 +2843,13 @@ Our exits helped only on 25 Nov (+699 vs -136) and 27 Nov fade (-1,599 vs -2,767
 1 Dec live (REFERENCE): 8 trades +663; same trades with plain stop + trail 1.5R at 11:10: +2,367 (6 still open).
 1 Dec VWAP 15-min strategy (tick, from 09:15, no future): -919 at 11:01 (top 3 -402) -> not recommended (also worse than REF entries on the 7 earlier tick days).
 Next: tonight full comparison incl. 1 Dec whole day + a catastrophe guard (exit at -1R within ~1 min) test; owner decides tonight.
+
+## 1 Dec 17:00 - 9-DAY TICK SCOREBOARD (REFERENCE entries, forcePicks = live picks; REF replay = live on every day incl. 1 Dec +663)
+| variant | 12 | 17 | 18 | 19 | 25 | 26 | 27 | 30 | 1 Dec | net | trades | win% | losing days | worst |
+| REF (live exits) | -2050 | 0 | -2166 | 3045 | 699 | -1091 | -1599 | -2084 | 663 | -4,583 | 55 | 38 | 5 | -2166 |
+| BARE (range stop + trail 1R) | -1434 | 0 | -656 | 7894 | -136 | 2735 | -2767 | 679 | 3292 | +9,607 | 43 | 51 | 4 | -2767 |
+| BARE_T15 (range stop + trail 1.5R) | -382 | 0 | -1056 | 7178 | -136 | 4601 | -2767 | 1450 | 3292 | +12,180 | 43 | 51 | 4 | -2767 |
+| H2 (protect only in loss, trail 1.5R) | -1257 | 0 | -679 | 6829 | 594 | 338 | -1599 | -2469 | 2834 | +4,591 | 52 | 35 | 4 | -2469 |
+| NIFTYDIR (only picks on Nifty's 09:20 side, live exits) | 0 | 0 | -1020 | 3150 | 339 | -2785 | -1599 | -1084 | 2075 | -924 | 29 | 38 | 4 | -2785 |
+| NIFTYDIR_T15 (Nifty side + range stop + trail 1.5R) | 0 | 0 | 249 | 8252 | 272 | 1434 | -2767 | 3199 | 3189 | +13,828 | 21 | 57 | 1 | -2767 |
+Totals recomputed from the per-day numbers (checked). Engine option niftyDir added (repo copy, test only). 5-year old-data runs (Y-REF/Y-BT15/Y-ND/Y-NDT15) started 16:55.

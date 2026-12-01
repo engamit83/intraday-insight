@@ -216,6 +216,7 @@ export class SipEngine {
     this.gapSkipped = gapSkipped.sort((a, b) => b.rvol - a.rvol)
     this.picks = cand.slice(0, this.r.topK).map((p) => ({ ...p, book0: this.bookNow.get(p.sym) ?? null })); this.status = 'picked'
     if (this.r.forcePicks) this.picks = this.r.forcePicks.map((p) => ({ ...p, book0: this.bookNow.get(p.sym) ?? null })) // REPLAY ONLY (29 Nov): use the live day's recorded 09:20 picks (baseline of that day not kept)
+    if (this.r.niftyDir) { const n = this.or.get('NIFTY'); const nd = n?.open > 0 && n.last > 0 ? (n.last > n.open ? 'BUY' : n.last < n.open ? 'SELL' : null) : null; this.picks = this.picks.filter((p) => p.dir === nd) } // TEST owner 30 Nov/1 Dec: only stocks whose 09:20 side = Nifty's 09:20 side (Nifty vs its open)
     this.save()
     if (this.fade) { try { this.fade.onPicks([...cand, ...gapSkipped].sort((a, b) => b.rvol - a.rvol).slice(0, this.r.topK).map((c) => { const o = this.or.get(c.sym); return { sym: c.sym, rvol: c.rvol, price: o?.last, high: o?.high, low: o?.low, rng5: o?.open > 0 ? +((o.high - o.low) / o.open * 100).toFixed(2) : null } }), ts) } catch { this.fade = null } } // SHADOW R3: same picks as replay S-RAW (before the gap filter)
     if (this.r.oneSidedHalf && this.picks.length >= 3) { const nb = this.picks.filter((p) => p.dir === 'BUY').length, share = Math.max(nb, this.picks.length - nb) / this.picks.length; this.oneSided = share >= this.r.oneSidedHalf ? (nb * 2 > this.picks.length ? 'BUY' : 'SELL') : null } // TEST 31 Oct
