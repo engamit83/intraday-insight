@@ -2853,3 +2853,12 @@ Next: tonight full comparison incl. 1 Dec whole day + a catastrophe guard (exit 
 | NIFTYDIR (only picks on Nifty's 09:20 side, live exits) | 0 | 0 | -1020 | 3150 | 339 | -2785 | -1599 | -1084 | 2075 | -924 | 29 | 38 | 4 | -2785 |
 | NIFTYDIR_T15 (Nifty side + range stop + trail 1.5R) | 0 | 0 | 249 | 8252 | 272 | 1434 | -2767 | 3199 | 3189 | +13,828 | 21 | 57 | 1 | -2767 |
 Totals recomputed from the per-day numbers (checked). Engine option niftyDir added (repo copy, test only). 5-year old-data runs (Y-REF/Y-BT15/Y-ND/Y-NDT15) started 16:55.
+5-YEAR OLD DATA (1,184 days 2022-26, same engine; Y-REF = Y-NOW exactly = check) [OLD DATA - decides 09:20 direction filters (0w), hint for exits]:
+| variant | 2022 | 2023 | 2024 | 2025 | 2026 | total | trades | per trade | losing days |
+| REF (live) | -13,584 | -1,09,455 | -68,235 | -84,308 | -44,378 | -3,19,960 | 6,758 | -47 | 684 |
+| BT15 plain exits | +29,207 | -23,883 | -36,361 | -38,654 | +17,563 | -52,128 | 5,916 | -9 | 625 |
+| ND Nifty side, live exits | -22,682 | -45,736 | -34,296 | -47,322 | -10,213 | -1,60,249 | 3,033 | -53 | 483 |
+| NDT15 Nifty side + plain exits | +17,098 | +24,262 | -19,328 | -7,402 | +842 | +15,472 | 2,653 | +6 | 432 |
+VERDICT (Claude): both changes help on their own and most together. NDT15 is the first REFERENCE-based version that is positive on 5 years AND on the 9 tick days
+(+13,828, 1 losing day of 9). Still thin per trade on old data (+6) and 2024/2025 negative -> proposal: install NDT15 as live paper (owner's "do it"), keep REF + BT15 + ND
+in the daily shadow scoreboard, review after 10 more live days.
