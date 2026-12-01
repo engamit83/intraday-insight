@@ -2827,3 +2827,19 @@ Cautions: minute-bar test (0w: entry timing + exits are decided on TICK days); n
 [TICK] exit test 8 days: by mistake ran with the 30 Nov live entries (flipMode defaults in the repo engine): all exits +4,455 vs BARE +5,536 (11 trades) - re-run with
 flipMode false (REFERENCE entries) next.
 NEXT: build the strategy into the engine (option) -> exact tick replay on all recorded tick days -> owner "do it".
+
+## 1 Dec 12:00 - EXIT TEST [TICK] (owner: "find where our exits helped and where the stop loss helped, make a rule with both"; decision deferred to tonight)
+Engine test options added (repo copy only, laptop untouched): warnLossOnly, noProfitTight, trailStart. Same REFERENCE entries (forcePicks = live picks), 8 tick days:
+| exits | 12 | 17 | 18 | 19 | 25 | 26 | 27 | 30 | net | losing days |
+| REF (live; replay = live every day) | -2050 | 0 | -2166 | 3045 | 699 | -1091 | -1599 | -2084 | -5,246 | 5 |
+| BARE (range stop + trail from 1R, no fast/stall/smart/P8) | -1434 | 0 | -656 | 7894 | -136 | 2735 | -2767 | 679 | +6,315 | 4 |
+| BARE_T15 (trail from 1.5R) | -382 | 0 | -1056 | 7178 | -136 | 4601 | -2767 | 1450 | +8,888 | 4 |
+| H1 warn only in loss + no tighten in profit + no P8 | -2309 | 0 | -389 | 7446 | 594 | -1528 | -1599 | -3240 | -1,025 | 5 |
+| H2 = H1 + trail 1.5R | -1257 | 0 | -679 | 6829 | 594 | 338 | -1599 | -2469 | +1,757 | 4 |
+| H3 no tighten in profit + no P8 | | | | | | | | | -2,198 | 5 |
+| H4 warn only in loss | | | | | | | | | -4,073 | 5 |
+| H5 keep fast+stall, no smart/P8 | | | | | | | | | -879 | 5 |
+Our exits helped only on 25 Nov (+699 vs -136) and 27 Nov fade (-1,599 vs -2,767); they hurt on 19/26/30 Nov (cut winners, then losing re-entries: 47 vs 36 trades).
+1 Dec live (REFERENCE): 8 trades +663; same trades with plain stop + trail 1.5R at 11:10: +2,367 (6 still open).
+1 Dec VWAP 15-min strategy (tick, from 09:15, no future): -919 at 11:01 (top 3 -402) -> not recommended (also worse than REF entries on the 7 earlier tick days).
+Next: tonight full comparison incl. 1 Dec whole day + a catastrophe guard (exit at -1R within ~1 min) test; owner decides tonight.

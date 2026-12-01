@@ -428,12 +428,12 @@ export class SipEngine {
     const w = this.sw.evaluate({ sym, dir: t.dir, entry: t.entry, risk: t.risk, inMin, bookAtEntry: t.bookAtEntry ?? null }, m)
     if (!w) return ev
     let tightened = false
-    if (t.best < 1 && this.r.lossTightR) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down)
+    if (t.best < 1 && this.r.lossTightR && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down); TEST warnLossOnly: only while the trade is in loss
       const sg = t.dir === 'BUY' ? 1 : -1
       const ns = +(w.price - sg * this.r.lossTightR * t.risk).toFixed(2)
       if ((ns - t.stop) * sg > 0) { t.stop = ns; tightened = true; this.save() }
     }
-    if (t.best >= 1) {
+    if (t.best >= 1 && !this.r.noProfitTight) { // TEST noProfitTight: a warning never tightens a trade that is already >= +1R
       const sg = t.dir === 'BUY' ? 1 : -1
       t.tight = true
       const ns = +(t.entry + sg * (t.best - this.r.warnTightR) * t.risk).toFixed(2)
@@ -473,7 +473,7 @@ export class SipEngine {
         const keep = Math.max(this.r.protectKeepR ?? 0, (this.r.protectFrac ?? 0) * t.best)
         const ns = +(t.entry + sg * keep * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.protected; t.stop = ns; t.protected = true; this.dirty = true; if (first) this.pendingNotes.push(`🔒 PROFIT PROTECT: ${t.dir} ${t.sym} reached +${this.r.protectAt}R - stop moved to ₹${ns} (keeps half the best profit) - stocks in play (paper)`) }
       }
-      if (t.best >= 1) {
+      if (t.best >= (this.r.trailStart ?? 1)) { // TEST trailStart: start trailing later (e.g. 1.5R)
         const ns = +(t.entry + sg * (t.best - (t.tight ? this.r.warnTightR : 1)) * t.risk).toFixed(2)
         if ((ns - t.stop) * sg > 0) { t.stop = ns; this.dirty = true }
       }
