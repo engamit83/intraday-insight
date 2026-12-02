@@ -2875,3 +2875,11 @@ picks APLAPOLLO S, CHOICEIN B, BIOCON S, GESHIP B, JSWINFRA S, ENGINERSIN B, WEL
 REF (our exits): ENGINERSIN B -707 stop, IPCALAB B +368 trail, GESHIP B -239 stop = -578 (3 trades, 1 win).
 Simple stop (range stop + trail 1.5R): -1,190 / +1,618 / -436 sq-off = -8.  Nifty-direction (ND, NDT15): only SELL allowed, no SELL pick broke its range -> 0 trades, 0.
 All 3 REF trades were BUYs on a falling-Nifty day.
+
+## 2 Dec 23:5x - LIVE CHANGE (owner "make this rule"): no re-entry against the market + Nifty
+Re-entry is skipped when, at the re-entry break, Nifty is on the wrong side of its 09:15 open AND breadth is on the wrong side of 50% (both against).
+Check on the 10 live re-entries (12 Nov-1 Dec; breadth from the live trade log, Nifty from 1-min closes):
+HINDCOPPER S 12 Nov -875 BLOCKED (Nifty up, breadth 75.6) | URBANCO B 19 Nov -415 BLOCKED (Nifty down, breadth 47.9) | kept: URBANCO B 18 Nov +1,073 (breadth 40 but Nifty just above open),
+SIGNATURE S -579, VOLTAS B +1,161, POLYCAB B +1,527, APLAPOLLO S -697 / ENRIN S -590 (Nifty with us, breadth 63 against), ACE B +609, JSWENERGY B -498 (Nifty against, breadth 58 with).
+Effect +1,290 on 10 trades (small sample). Alternatives: Nifty only +1,788 (blocks 3), breadth only +1,504 (blocks 5, incl. the URBANCO +1,073 winner).
+Engine reNoAgainstMkt (laptop md5 2bebbec9); unit test passed (blocks when against, allows when with / rule off); backup sip-engine-before-renomkt.mjs; undo = reNoAgainstMkt: false.

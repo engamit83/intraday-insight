@@ -217,6 +217,11 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > **OWNER 2 Dec 08:57 - COMPARE BOTH EXITS EVERY DAY (standing):** "Check exits with both simple stop loss and our exit rules and we need to compare both from now on" ->
 > every live day, on the same live trades: OUR EXIT RULES (live) vs SIMPLE STOP (range stop + trail from 1.5R, no fast-drop/stall/smart/P8), per trade + day + running total
 > (tick replay, REF replay must equal live). Reported each night in one message; live exits stay as they are until the owner decides.
+> **OWNER 2 Dec 23:43 - NO RE-ENTRY AGAINST THE MARKET (owner's "make this rule", installed 2 Dec 23:5x, live paper from 3 Dec):** "no reentry in same direction
+> when we are trading against the market n nifty (hope both will be same)". At the moment of a re-entry break: Nifty against (BUY with NIFTY below its 09:15 open /
+> SELL above it) AND market against (breadth < 50% of liquid stocks above their open for BUY / > 50% for SELL) -> no re-entry. One unknown -> the other decides.
+> Engine reNoAgainstMkt: true; laptop sip-engine.mjs md5 2bebbec9 (41,590 b); backup sip-engine-before-renomkt.mjs (38da057a); undo = reNoAgainstMkt: false.
+> Live re-entries 12 Nov-1 Dec (10): this rule blocks 2 (HINDCOPPER -875, URBANCO 19 Nov -415) = +1,290; Nifty and breadth disagreed in 4 of 10.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
