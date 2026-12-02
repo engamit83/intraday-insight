@@ -2870,3 +2870,8 @@ kite-login window (the owner had logged in on the Kite app/website). Owner at of
 message now verifies the token file's date first (prompt updated); 2 Dec 1-min candles to be pulled after the next login (kite-day.mjs 2026-12-02).
 22:28 owner logged in (token file dated 2 Dec 22:28 checked). 22:30-22:35 kite-day-1202.bat pulled 2 Dec 1-min candles: 510/510 saved -> data\kite\day\2026-12-02\
 (HFCL, ICICIPRULI not on Zerodha). Tick-by-tick data for 2 Dec cannot be recovered (Zerodha keeps no past ticks); 2 Dec = old-data day only (hint, rule 0k/0w).
+2 Dec MINUTE REPLAY [OLD DATA - hint only] (real engine on Zerodha 1-min candles, zmulti2 npz2026dec; baseline = last 10 recorded days, 20 Nov etc. missing):
+picks APLAPOLLO S, CHOICEIN B, BIOCON S, GESHIP B, JSWINFRA S, ENGINERSIN B, WELCORP B, SHREECEM S, IPCALAB B, SWIGGY S. Nifty 25,801 open -> 25,700 at 09:20 -> 25,670 close.
+REF (our exits): ENGINERSIN B -707 stop, IPCALAB B +368 trail, GESHIP B -239 stop = -578 (3 trades, 1 win).
+Simple stop (range stop + trail 1.5R): -1,190 / +1,618 / -436 sq-off = -8.  Nifty-direction (ND, NDT15): only SELL allowed, no SELL pick broke its range -> 0 trades, 0.
+All 3 REF trades were BUYs on a falling-Nifty day.
