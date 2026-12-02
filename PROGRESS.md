@@ -2868,3 +2868,5 @@ Owner wrote "zerodha connected" at 08:41. Claude checked the engine but NOT kite
 From 09:00 the feed logged "No Zerodha login for today" every 30 s; Claude only noticed at 09:18. Screen check 09:46: laptop on the Windows lock screen, no
 kite-login window (the owner had logged in on the Kite app/website). Owner at office -> no trades, no ticks for 2 Dec. Fix: every 08:50 check and every "connected"
 message now verifies the token file's date first (prompt updated); 2 Dec 1-min candles to be pulled after the next login (kite-day.mjs 2026-12-02).
+22:28 owner logged in (token file dated 2 Dec 22:28 checked). 22:30-22:35 kite-day-1202.bat pulled 2 Dec 1-min candles: 510/510 saved -> data\kite\day\2026-12-02\
+(HFCL, ICICIPRULI not on Zerodha). Tick-by-tick data for 2 Dec cannot be recovered (Zerodha keeps no past ticks); 2 Dec = old-data day only (hint, rule 0k/0w).
