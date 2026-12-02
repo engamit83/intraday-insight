@@ -32,7 +32,7 @@ import { PreopenShadow } from './preopen-shadow.mjs'
 import { BreadthShadow } from './breadth-shadow.mjs'
 
 export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60,
-  topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reNoAgainstMkt: true /* owner 2 Dec 23:43 'make this rule'; undo = false */, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
+  topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reNoAgainstMkt: true /* owner 2 Dec 23:43 'make this rule'; undo = false */, mktIndex: 'NIFTYMIDCAP150' /* MARKET = Nifty Midcap 150 + breadth (owner 3 Dec 00:04 'use that as market in all rules'); was NIFTY */, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
   fastDropR: 0.5, fastSec: 60, stallMin: 10, stallBest: 0.5, // X3g FAST DROP + X3h STALL (owner 'do it' 27 Oct 16:43)
   protectAt: 0.8, protectFrac: 0.5, // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57)
   trapPct: 0.2, trapMode: 'skip', trapSide: 'BOTH', qsBigRvol: 10, officialOpen: true } // ENTRY RULES FROZEN (OWNER 18 Nov 10:48 'this are the best rules for entry dnt change' + 10:49 trap 'Back to 0.2%' from 19 Nov). Was for 18 Nov only: TRAP 0.2 -> 2 (OWNER 18 Nov 08:04-08:06 'change the base rule for today': skip a side only if Nifty moved >= 2% our way 09:15-09:20; 1% our way = enter). Undo: trapPct 0.2 // BASE RULES LIVE (owner 10 Nov 00:40 'remove v9 that 2 filters I want trade all days for paper trade'): V9's 2 filters removed - minRvol 10->3 (stocks in play low bar), breadth 60/40 -> 0/100 (breadth still recorded, never blocks). Undo = V9: minRvol 10, breadthBuyMin 60, breadthSellMax 40 // V9 (Claude, rule 0e, 9 Nov 01:55 IST): minRvol 3->10 + breadth 45/55->60/40. Replay 2026 (209d): -41,566/90 losing days -> +11,315/16; 2025 unseen (247d): -24,230/111 -> +850/34. Undo: minRvol 3, breadthBuyMin 45, breadthSellMax 55 // DON'T CHASE + 1.5x ONLY AT >=10x VOLUME (owner 'Do it' 8 Nov 23:45): 2026 replay 209 days -61,706 -> -41,566, losing days 125 -> 90 // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57): at +0.8R stop locks half the best profit until +1R. Ticks 22-30 Oct: +10,165 vs +8,719, losing days 2 vs 5
@@ -93,7 +93,7 @@ export class SipEngine {
     if (!(p > 0)) return ev
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
-    if (sym === 'NIFTY' && p > 0) this.niftyPx = p // re-entry vs market rule (2 Dec): latest Nifty price, index ticks carry no volume
+    if (sym === (this.r.mktIndex ?? 'NIFTY') && p > 0) this.niftyPx = p // MARKET index latest price (3 Dec: Nifty Midcap 150), index ticks carry no volume
     if (this.r.officialOpen && sec >= 9 * 3600 + 8 * 60 && sec < this.r.orStart) (this.preOpenPx ??= new Map()).set(sym, p) // LIVE 10 Nov (owner 10:22 'go to basics and decide'): open = last pre-open price = NSE official open (99% equal on 9 Nov) - same open as history, so live = replay. Undo: officialOpen false
     if (sec >= this.r.orStart && sec < this.r.orEnd) {
       if (this.firstTickSec === null) this.firstTickSec = sec
@@ -123,12 +123,12 @@ export class SipEngine {
         if (!t.rearmed) { if (B ? tick.price <= lvl : tick.price >= lvl) { t.rearmed = true; this.save() } }
         else if (B ? tick.price > lvl : tick.price < lvl) {
           // RE-ENTRY vs MARKET (owner 2 Dec 23:43 'make this rule'): NO re-entry in the same direction while trading AGAINST the market AND Nifty,
-          // checked at the moment of the re-entry break. Nifty against = BUY with NIFTY below its 09:15 open / SELL above it. Market against = BUY with
+          // checked at the moment of the re-entry break. Index against = BUY with the MARKET index (mktIndex, 3 Dec: NIFTYMIDCAP150) below its 09:15 open / SELL above it. Market against = BUY with
           // breadth < 50% of liquid stocks above their open / SELL with breadth > 50%. Both must be against; if one is unknown the other decides.
-          const nO = this.or.get('NIFTY')?.open, nP = this.niftyPx, brR = this.breadth()
+          const mIx = this.r.mktIndex ?? 'NIFTY', nO = this.or.get(mIx)?.open, nP = this.niftyPx, brR = this.breadth()
           const nAg = nO > 0 && nP > 0 ? (B ? nP < nO : nP > nO) : null, mAg = brR != null ? (B ? brR < 50 : brR > 50) : null
           const against = !!(this.r.reNoAgainstMkt && (nAg ?? mAg) && (mAg ?? nAg))
-          if (against && !t.reAgainstNote) { t.reAgainstNote = true; this.save(); ev.push({ kind: 'note', text: `RE-ENTRY SKIPPED: ${pk.dir} ${sym} broke again but trading against the market (NIFTY ${nP ?? '?'} vs open ${nO ?? '?'}, breadth ${brR ?? '?'}% up) - paper` }) }
+          if (against && !t.reAgainstNote) { t.reAgainstNote = true; this.save(); ev.push({ kind: 'note', text: `RE-ENTRY SKIPPED: ${pk.dir} ${sym} broke again but trading against the market (${mIx} ${nP ?? '?'} vs open ${nO ?? '?'}, breadth ${brR ?? '?'}% up) - paper` }) }
           const f = against ? null : this.sw.favourFor(sym, pk.dir, tick.price, pk.book0, ts)
           // RE-ENTRY RULE (owner 26 Oct 18:05): sign 3 (volume burst, on time) is a MUST + at least reMinSigns of the other 5 signs
           const others = f ? f.score - (f.signs.volume ? 1 : 0) : 0

@@ -2883,3 +2883,13 @@ HINDCOPPER S 12 Nov -875 BLOCKED (Nifty up, breadth 75.6) | URBANCO B 19 Nov -41
 SIGNATURE S -579, VOLTAS B +1,161, POLYCAB B +1,527, APLAPOLLO S -697 / ENRIN S -590 (Nifty with us, breadth 63 against), ACE B +609, JSWENERGY B -498 (Nifty against, breadth 58 with).
 Effect +1,290 on 10 trades (small sample). Alternatives: Nifty only +1,788 (blocks 3), breadth only +1,504 (blocks 5, incl. the URBANCO +1,073 winner).
 Engine reNoAgainstMkt (laptop md5 2bebbec9); unit test passed (blocks when against, allows when with / rule off); backup sip-engine-before-renomkt.mjs; undo = reNoAgainstMkt: false.
+
+## 3 Dec 00:1x - MARKET = NIFTY MIDCAP 150 + BREADTH (owner 00:04) - engine ready, INSTALL PENDING (laptop not linked at 00:10)
+Test (which market measure fits our ~348 liquid stocks): same-time correlation of 5-min moves with the average of our stocks: Midcap150 0.96 / Nifty500 0.94 /
+Smallcap250 0.94 / Nifty 0.84 (single stock ~0.4). Direction at 09:20-10:15 predicting our stocks' average to the close: 2026 (206 d) Midcap150 54%, breadth 54%,
+Midcap+breadth 54% (+5.6 bps), Nifty 50%; 2025 (243 d) Midcap+breadth 57% (+11.3 bps), Nifty 54%. Next 30/60 min: ~50% for all (no short-term edge). 20 recent days:
+Midcap150 59%, Nifty 42% (Nifty-at-T was wrong more often). Small edge, but Midcap150 is the best and most stable fit.
+Re-entry rule with Midcap150+breadth on the 10 live re-entries: blocks HINDCOPPER -875, URBANCO 18 Nov +1,073 (winner), APLAPOLLO -697, ENRIN -590 = +1,089
+(Nifty version +1,290). Midcap and breadth disagreed 2/10 (Nifty and breadth 4/10).
+Engine new3 = new2 + mktIndex 'NIFTYMIDCAP150' (repo tools/live-feed/sip-engine-live.mjs); unit test passed. Install on the laptop at the next link, before 09:00
+(backup sip-engine-before-renomkt.mjs stays; undo = mktIndex 'NIFTY').

@@ -222,6 +222,11 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > SELL above it) AND market against (breadth < 50% of liquid stocks above their open for BUY / > 50% for SELL) -> no re-entry. One unknown -> the other decides.
 > Engine reNoAgainstMkt: true; laptop sip-engine.mjs md5 2bebbec9 (41,590 b); backup sip-engine-before-renomkt.mjs (38da057a); undo = reNoAgainstMkt: false.
 > Live re-entries 12 Nov-1 Dec (10): this rule blocks 2 (HINDCOPPER -875, URBANCO 19 Nov -415) = +1,290; Nifty and breadth disagreed in 4 of 10.
+> **OWNER 3 Dec 00:04 - MARKET DEFINITION ("we need a definition of market which can affect our stocks ... use that as market and in all rules where we use market"):**
+> MARKET = Nifty Midcap 150 vs its 09:15 open TOGETHER WITH breadth (% of our liquid stocks above their open, 50% line). Up = both up, down = both down, else mixed.
+> Evidence: same-time 5-min moves vs the average of our stocks: Midcap150 0.96, Nifty500 0.94, Smallcap250 0.94, Nifty 0.84 (12 days). Direction at 09:20-10:15 ->
+> our stocks to the close: Midcap150+breadth 54% (2026, 206 d), 57% (2025, 243 d), Nifty 50% / 54%; next 30-60 min ~50% for every measure (no short-term edge).
+> Every rule that uses "market" uses this (engine rule mktIndex: 'NIFTYMIDCAP150'); now: the re-entry rule. Future market rules use the same definition.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
