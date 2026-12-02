@@ -214,6 +214,9 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > **OWNER 30 Nov 21:27 - "Remove 6 n 7": market-direction (60/40) and Nifty-choppy rules REMOVED from live.** From 1 Dec the live engine = the REFERENCE RULES
 > engine again (laptop sip-engine.mjs md5 38da057a, 40,340 b = sip-engine-before-mktchop.mjs); backup of the removed version sip-engine-before-ref.mjs (md5 9062c7f6).
 > The owner's own direction idea (market % rising/falling + breakout in the same direction; Nifty / Sensex / fall signs) stays in TEST until he decides.
+> **OWNER 2 Dec 08:57 - COMPARE BOTH EXITS EVERY DAY (standing):** "Check exits with both simple stop loss and our exit rules and we need to compare both from now on" ->
+> every live day, on the same live trades: OUR EXIT RULES (live) vs SIMPLE STOP (range stop + trail from 1.5R, no fast-drop/stall/smart/P8), per trade + day + running total
+> (tick replay, REF replay must equal live). Reported each night in one message; live exits stay as they are until the owner decides.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
