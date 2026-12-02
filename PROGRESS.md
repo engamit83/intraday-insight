@@ -2862,3 +2862,9 @@ Totals recomputed from the per-day numbers (checked). Engine option niftyDir add
 VERDICT (Claude): both changes help on their own and most together. NDT15 is the first REFERENCE-based version that is positive on 5 years AND on the 9 tick days
 (+13,828, 1 losing day of 9). Still thin per trade on old data (+6) and 2024/2025 negative -> proposal: install NDT15 as live paper (owner's "do it"), keep REF + BT15 + ND
 in the daily shadow scoreboard, review after 10 more live days.
+
+## 2 Dec - DAY LOST (no Zerodha login) - Claude's mistake
+Owner wrote "zerodha connected" at 08:41. Claude checked the engine but NOT kite-token.json (it was still from 1 Dec 08:57), so the 08:50 check passed wrongly.
+From 09:00 the feed logged "No Zerodha login for today" every 30 s; Claude only noticed at 09:18. Screen check 09:46: laptop on the Windows lock screen, no
+kite-login window (the owner had logged in on the Kite app/website). Owner at office -> no trades, no ticks for 2 Dec. Fix: every 08:50 check and every "connected"
+message now verifies the token file's date first (prompt updated); 2 Dec 1-min candles to be pulled after the next login (kite-day.mjs 2026-12-02).
