@@ -2901,3 +2901,15 @@ undo = mktIndex 'NIFTY' or restore the backup. Live paper from 3 Dec.
 Picks: PGEL B, AEGISLOG B, TRENT S, FORTIS B, ZENTEC B, UPL S, IPCALAB B, FORCEMOT B, CHOICEIN B. Market at 09:20: Nifty flat (25,780 -> 25,778), Midcap150 -0.16%, breadth 45.7% (mildly down).
 Trades: FORCEMOT B -244 (smart exit), PGEL B -427 (fast drop + stall), FORTIS B +332 (P8 + trail), TRENT S +1,016 (trail, best +1.55R), IPCALAB B +119 (P8) = DAY +796 (5 trades, 3 wins).
 With the market: TRENT S +1,016. Against/flat: 4 buys = -220. No re-entries today. Exit comparison (simple stop) at the 16:00 review (tick replay).
+
+## 3 Dec 16:00 - DAILY REVIEW: exits comparison [TICK] (replay engine = live 2bebbec9 + forcePicks/niftyDir/trailStart test options; REF replay = live exactly +796)
+| trade | our exits (live) | simple stop (range + trail 1.5R) |
+| FORCEMOT B | -244 smart exit | -434 stop |
+| PGEL B | -427 fast drop + stall | -556 stop |
+| FORTIS B | +332 P8 + trail | +2,038 square-off |
+| TRENT S | +1,016 trail | +422 trail |
+| IPCALAB B | +119 P8 | -287 square-off |
+| DAY | +796 | +1,183 |
+Nifty-side variants (Nifty 09:20 just below open -> SELL only): NIFTYDIR +1,016 (TRENT only), NIFTYDIR_T15 +422.
+Running since 1 Dec: REF +1,459 | BARE_T15 +4,475 | NIFTYDIR +3,091 | NIFTYDIR_T15 +3,611. 10 tick days (12 Nov-3 Dec): REF -3,787 | BARE_T15 +13,363 | NIFTYDIR +92 | NIFTYDIR_T15 +14,250.
+Losing-day streak: 3 Dec profit (+796); live losing days since 12 Nov: 5 of 10 tick days. No re-entries today (new rule not triggered).
