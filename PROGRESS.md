@@ -2891,5 +2891,5 @@ Midcap+breadth 54% (+5.6 bps), Nifty 50%; 2025 (243 d) Midcap+breadth 57% (+11.3
 Midcap150 59%, Nifty 42% (Nifty-at-T was wrong more often). Small edge, but Midcap150 is the best and most stable fit.
 Re-entry rule with Midcap150+breadth on the 10 live re-entries: blocks HINDCOPPER -875, URBANCO 18 Nov +1,073 (winner), APLAPOLLO -697, ENRIN -590 = +1,089
 (Nifty version +1,290). Midcap and breadth disagreed 2/10 (Nifty and breadth 4/10).
-Engine new3 = new2 + mktIndex 'NIFTYMIDCAP150' (repo tools/live-feed/sip-engine-live.mjs); unit test passed. Install on the laptop at the next link, before 09:00
-(backup sip-engine-before-renomkt.mjs stays; undo = mktIndex 'NIFTY').
+Engine new3 = new2 + mktIndex 'NIFTYMIDCAP150' (repo tools/live-feed/sip-engine-live.mjs); unit test passed. INSTALLED 3 Dec 07:55 on the laptop: sip-engine.mjs md5 3c0ca5ff (41,822 b), backup sip-engine-before-mid150.mjs (2bebbec9 = Nifty+breadth version);
+undo = mktIndex 'NIFTY' or restore the backup. Live paper from 3 Dec.

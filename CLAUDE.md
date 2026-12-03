@@ -226,7 +226,7 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > MARKET = Nifty Midcap 150 vs its 09:15 open TOGETHER WITH breadth (% of our liquid stocks above their open, 50% line). Up = both up, down = both down, else mixed.
 > Evidence: same-time 5-min moves vs the average of our stocks: Midcap150 0.96, Nifty500 0.94, Smallcap250 0.94, Nifty 0.84 (12 days). Direction at 09:20-10:15 ->
 > our stocks to the close: Midcap150+breadth 54% (2026, 206 d), 57% (2025, 243 d), Nifty 50% / 54%; next 30-60 min ~50% for every measure (no short-term edge).
-> Every rule that uses "market" uses this (engine rule mktIndex: 'NIFTYMIDCAP150'); now: the re-entry rule. Future market rules use the same definition.
+> Every rule that uses "market" uses this (engine rule mktIndex: 'NIFTYMIDCAP150'); now: the re-entry rule. Installed 3 Dec 07:55: laptop sip-engine.mjs md5 3c0ca5ff, backup sip-engine-before-mid150.mjs (2bebbec9). Future market rules use the same definition.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
