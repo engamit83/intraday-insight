@@ -2896,3 +2896,8 @@ undo = mktIndex 'NIFTY' or restore the backup. Live paper from 3 Dec.
 
 ## 3 Dec 08:30 - Midcap150 market rule REVERTED (owner 08:29) - live = 2bebbec9 (re-entry blocked when against Nifty AND breadth). Midcap engine saved as sip-engine-mid150.mjs.
 08:51 check: Zerodha token dated today 08:30 (ok); feed log for today not yet created (feed starts ~09:00) - 09:17 check scheduled.
+
+## 3 Dec - LIVE DAY (REFERENCE + no re-entry against Nifty+breadth, engine 2bebbec9) - all trades closed by 10:54
+Picks: PGEL B, AEGISLOG B, TRENT S, FORTIS B, ZENTEC B, UPL S, IPCALAB B, FORCEMOT B, CHOICEIN B. Market at 09:20: Nifty flat (25,780 -> 25,778), Midcap150 -0.16%, breadth 45.7% (mildly down).
+Trades: FORCEMOT B -244 (smart exit), PGEL B -427 (fast drop + stall), FORTIS B +332 (P8 + trail), TRENT S +1,016 (trail, best +1.55R), IPCALAB B +119 (P8) = DAY +796 (5 trades, 3 wins).
+With the market: TRENT S +1,016. Against/flat: 4 buys = -220. No re-entries today. Exit comparison (simple stop) at the 16:00 review (tick replay).
