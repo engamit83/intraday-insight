@@ -2893,3 +2893,6 @@ Re-entry rule with Midcap150+breadth on the 10 live re-entries: blocks HINDCOPPE
 (Nifty version +1,290). Midcap and breadth disagreed 2/10 (Nifty and breadth 4/10).
 Engine new3 = new2 + mktIndex 'NIFTYMIDCAP150' (repo tools/live-feed/sip-engine-live.mjs); unit test passed. INSTALLED 3 Dec 07:55 on the laptop: sip-engine.mjs md5 3c0ca5ff (41,822 b), backup sip-engine-before-mid150.mjs (2bebbec9 = Nifty+breadth version);
 undo = mktIndex 'NIFTY' or restore the backup. Live paper from 3 Dec.
+
+## 3 Dec 08:30 - Midcap150 market rule REVERTED (owner 08:29) - live = 2bebbec9 (re-entry blocked when against Nifty AND breadth). Midcap engine saved as sip-engine-mid150.mjs.
+08:51 check: Zerodha token dated today 08:30 (ok); feed log for today not yet created (feed starts ~09:00) - 09:17 check scheduled.
