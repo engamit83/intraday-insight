@@ -2913,3 +2913,9 @@ With the market: TRENT S +1,016. Against/flat: 4 buys = -220. No re-entries toda
 Nifty-side variants (Nifty 09:20 just below open -> SELL only): NIFTYDIR +1,016 (TRENT only), NIFTYDIR_T15 +422.
 Running since 1 Dec: REF +1,459 | BARE_T15 +4,475 | NIFTYDIR +3,091 | NIFTYDIR_T15 +3,611. 10 tick days (12 Nov-3 Dec): REF -3,787 | BARE_T15 +13,363 | NIFTYDIR +92 | NIFTYDIR_T15 +14,250.
 Losing-day streak: 3 Dec profit (+796); live losing days since 12 Nov: 5 of 10 tick days. No re-entries today (new rule not triggered).
+
+## 4 Dec - LIVE DAY (engine 2bebbec9) - all trades closed by 09:51, LOSING DAY
+08:50 laptop not reachable (owner told); feed connected 09:00 anyway (login done), 514/514 stocks.
+Picks: MEDANTA B (rvol 16.7), ZENTEC S, KARURVYSYA S, INDIGO S, TATAELXSI B, MANAPPURAM B, IDFCFIRSTB S. Nifty -0.38% 09:15-09:20 (market down).
+TRAP FILTER blocked all 4 SELLS (INDIGO, KARURVYSYA, ZENTEC at 09:20-09:21, IDFCFIRSTB 09:47) - they were WITH the falling market. Check at the review what they did.
+Trades (both BUYS, against the market): TATAELXSI B -290 (stall + smart warning, 0.5x size), MEDANTA B -732 (smart exit, 1.5x size). DAY -1,022. MANAPPURAM B never broke.
