@@ -2919,3 +2919,14 @@ Losing-day streak: 3 Dec profit (+796); live losing days since 12 Nov: 5 of 10 t
 Picks: MEDANTA B (rvol 16.7), ZENTEC S, KARURVYSYA S, INDIGO S, TATAELXSI B, MANAPPURAM B, IDFCFIRSTB S. Nifty -0.38% 09:15-09:20 (market down).
 TRAP FILTER blocked all 4 SELLS (INDIGO, KARURVYSYA, ZENTEC at 09:20-09:21, IDFCFIRSTB 09:47) - they were WITH the falling market. Check at the review what they did.
 Trades (both BUYS, against the market): TATAELXSI B -290 (stall + smart warning, 0.5x size), MEDANTA B -732 (smart exit, 1.5x size). DAY -1,022. MANAPPURAM B never broke.
+
+## 4 Dec 16:00 - DAILY REVIEW: exits comparison [TICK] (REF replay = live exactly -1,022)
+| trade | our exits (live) | simple stop (range + trail 1.5R) |
+| TATAELXSI B (0.5x) | -290 stall/smart | -506 stop |
+| MEDANTA B (1.5x) | -732 smart exit | -1,629 stop |
+| DAY | -1,022 | -2,135 |
+Our exits saved 1,113 today (both trades failed quickly). NIFTYDIR / NIFTYDIR_T15: 0 (Nifty down -> sells only, all 4 sells blocked by the trap filter).
+TRAP FILTER CHECK (blocked sells, with the falling market): NOTRAP = -3,693 (sells IDFCFIRSTB -563/-1,110, KARURVYSYA -471, ZENTEC -141, INDIGO -386) -> the trap filter SAVED 2,671 today;
+NOTRAP_T15 -3,469. The sells broke at 09:20 after Nifty had already dropped 0.38% and then reversed - exactly what the trap filter is for.
+Running since 1 Dec: REF +437 | BARE_T15 +2,340 | NIFTYDIR +3,091 | NIFTYDIR_T15 +3,611. 11 tick days (12 Nov-4 Dec): REF -4,809 | BARE_T15 +11,228 | NIFTYDIR +92 | NIFTYDIR_T15 +14,250.
+Week 30 Nov-4 Dec (live): -2,084 / +663 / no feed / +796 / -1,022 = -1,647. Losing days: REF 6 of 11 tick days; NIFTYDIR_T15 1 of 11.
