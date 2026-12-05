@@ -493,3 +493,16 @@ PASS (all must hold, every test year): P1 NEW names capture >= 3x random (random
  >= 5 percentage points more target movers than the 09:15 top-20 alone; P3 report (no pass mark): Alpha #1 capture, NEW-names capture, overlap %, combined capture.
 FAIL: P1 or P2 fails in any test year -> H2-1A rejected, no Part B.
 Datasets: Zerodha 1-min 2022-26 (feature table feat-YEAR), NSE events 2022-26. Out of sample: 2023-26 by walk-forward. Hypothesis count +1 (total ~101).
+
+### R-011 PART A RESULT (computed after the pre-registration above) - PASS
+ NEW names per day 6.8-8.9. Capture of the day's top-5 remaining movers (09:30->15:15): 09:15 top-20 32.3/24.8/27.1/23.6% (2023/24/25/26); NEW names 8.3/10.2/10.3/9.2% vs random 2.1-2.2%
+ = 3.8x / 4.6x / 4.7x / 4.4x (P1 pass every year); combined 40.5/35.0/37.4/32.7% = +8.3/+10.2/+10.3/+9.2 pp (P2 pass every year). Avg remaining |move| of NEW names 2.0-2.4% vs all 1.2-1.4%.
+ Alpha #1 captures 2.5/2.6/4.5/3.9% of these movers; overlap Alpha #1 x NEW = 0 (disjoint by construction); Alpha #1 OR NEW = 10.8/12.8/14.7/13.1%.
+
+## R-011 PART B PRE-REGISTRATION (written 6 Dec 02:12, BEFORE any entry result on the NEW names)
+Universe: NEW names (09:30 engine top-20 minus 09:15 engine top-20), walk-forward 2023-26. Exits identical for all (no tuning): stop 0.5 x ATR20, trail 1R behind best after +1.5R, out 15:15; cost 0.195%.
+ E1 ORB15: first break of the 09:15-09:30 high/low, 09:30-13:00, either side.
+ E2 ORB60: first break of the 09:15-10:15 high/low, 10:15-13:00, either side.
+ E3 NEW-RANGE BREAK: first break of the 09:30-09:45 high/low (the range formed AFTER the stock was selected), 09:45-13:00, either side.
+PASS (per entry): mean R after cost > 0 in EACH of 2023, 2024, 2025, 2026 AND overall t >= 3.5 (Bonferroni for ~104 hypotheses). FAIL otherwise. Baseline to beat for context: R-005 'follow first 15 min' -0.076R.
+Report regardless: n, R by year, win %, t, share of trades >= +1.5R.
