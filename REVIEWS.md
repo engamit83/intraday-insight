@@ -514,3 +514,24 @@ Report regardless: n, R by year, win %, t, share of trades >= +1.5R.
  E3 new-range 09:30-09:45 -0.002/+0.024/-0.069/-0.052 = -0.026R, n 6,920, t -2.2, win 47%, 6%
  -> H2-1 entry hypotheses REJECTED as pre-registered. The 09:30 engine finds a real FRESH opportunity set (Part A) but breakouts cannot monetise it
     (big-win share 5-8% vs Alpha #1's 13%; consistent with R-003: strength already shown by 09:30 tends to mean-revert).
+
+### Copilot review of R-011 (6 Dec 02:14) - ACCEPT ("good science")
+- Part B rejection fully accepted: 09:30 breakout entries -> PROVEN FALSE (do not revisit without new evidence). 09:30 engine kept as a MARKET SCANNER / mapping, context, filter tool - not Alpha #2.
+- Theme confirmed: Alpha #1 works because the catalyst is known BEFORE the move and the market chooses direction; 09:30 strength = information already in price -> late breakout, mean reversion.
+- Next = option B FIRST: INTRADAY TIMESTAMPED ANNOUNCEMENTS (diversifies into 'known during trading'; day+1 continuation would be concentration risk).
+- R-012 (pre-registered, no optimisation/tuning): do market-hours announcements create exploitable opportunities; which categories; how fast is it priced; post-announcement continuation;
+  does Opportunity Engine ranking improve signal quality. Continue validating Alpha #1 in parallel.
+
+## R-012 PRE-REGISTRATION (written 6 Dec 02:17, BEFORE any R-012 result)
+Events: NSE corporate announcements with exchange timestamp 09:20:00-14:30:00 on liquid universe stocks (20-day avg turnover >= Rs25 cr), 2023-26; first MATERIAL announcement per stock-day.
+ MATERIAL categories (fixed list): results / outcome of board meeting; press release / investor presentation; orders / contracts; acquisition / merger / amalgamation / scheme;
+ management change (appointment, resignation, cessation, change in director/management); takeover (SAST). Excluded: routine filings (share certificates, trading window, newspaper,
+ SEBI certificates, shareholder meeting notices, record date, book closure, ESOP, allotment, analyst-meet schedules/updates, credit rating, price/volume clarifications).
+t0 = the first full minute after the timestamp (no look-ahead).
+REPORT (no pass mark): reaction speed = median |return| t0->t0+1/+5/+15/+60 min and t0->15:15, vs the same stocks' same-time median on non-event days; by category.
+ENTRIES (identical exits: stop 0.5 x ATR20, trail 1R behind best after +1.5R, out 15:15; cost 0.195%):
+ A1 CONTINUATION: at t0+5 close, side = sign(t0 -> t0+5 return) (skip if exactly 0).
+ A2 POST-ANNOUNCEMENT RANGE BREAK: range = high/low of minutes t0..t0+4; first break within the next 60 minutes, either side.
+ A3 = A2 restricted to stocks with 09:15 engine rank <= 50 that day (does engine ranking improve quality).
+PASS (per entry): mean R after cost > 0 in EACH of 2023, 2024, 2025, 2026 AND overall t >= 3.5. FAIL otherwise. Entries after 15:00 are skipped (no time left).
+Hypotheses +3 (total ~107). Datasets: Zerodha 1-min 2023-26, NSE announcements 2022-26 (exchange timestamps).
