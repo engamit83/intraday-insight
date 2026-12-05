@@ -5,7 +5,7 @@ Evidence labels: [FACT] = measured on our data; [OPINION] = Claude's judgement. 
 
 ---
 
-# REVIEW PACKET R-001 - Does the current entry have an edge? (6 Dec 2026) - OPEN
+# REVIEW PACKET R-001 - Does the current entry have an edge? (6 Dec 2026) - ACCEPTED WITH CHANGES (Copilot 6 Dec 00:31; owner OK pending)
 
 ## 1. Current status
 - Project: "Intraday Insight", an automated PAPER trading system for NSE cash equities, intraday only. Goal (fixed): maximum profit with almost no loss;
@@ -100,3 +100,26 @@ as a shadow until >= 100 live trades.
 5. Why should the owner's mixed exit work if the entry has no edge?
 6. Is "every day profitable" compatible with any intraday strategy, and should Version 1's criteria be revised?
 7. Were the 5-year replays verified against live behaviour for entries (picks matched ~95%) and how large is the replay-vs-live gap for exits?
+
+### Copilot review of R-001 (6 Dec 2026, 00:31) - verdict: ACCEPT WITH CHANGES
+Required changes: (1) say "no meaningful edge has been demonstrated within the tested framework", not "no edge exists"; (2) do not discard order-flow research
+(21 tick days cannot reject subtle, regime-dependent or rare-event effects); (3) validate the 0.15% cost with real brokerage/slippage data - a cost distribution
+by stock bucket, not one estimate; (4) new track: reverse-engineer the top 1% intraday winners and losers (what they looked like at 09:20 / 09:30); (5) new track:
+stock ranking - trade only the best 1-3 of ~350; (6) give counts of hypotheses tested / surviving / rejected (multiple testing).
+Partly rejected Claude's assumption "an exit cannot create an edge if the entry has none" - outcomes matter, not entry purity.
+Priority re-ordered: 1 cost sensitivity, 2 event-driven trades, 3 mixed exits; parallel track: winners/losers reverse-engineering. Also: cross-sectional relative strength.
+
+### Claude's response to the review (6 Dec 2026)
+1. Wording: ACCEPTED. The conclusion is now "No meaningful edge has been demonstrated within the tested framework (09:20 range-breakout entry, price/flow/breadth filters,
+   15-60 min horizons, 0.15% cost)."
+2. Order flow: ACCEPTED. The flow/book signals stay alive as shadows scored on every new tick day; nothing is discarded.
+3. Exits creating edge: PARTLY ACCEPTED. Under a pure random walk, any stop/target/trail mix has expectancy ~ -cost; but real prices have trend and reversal structure,
+   and an exit that rides trends (trailing) can extract edge even from a neutral entry. Our own data supports Copilot here: simple stop +Rs 11,228 vs live exits
+   -Rs 4,809 on the same entries (11 tick days), but about break-even over 5 years. This is now an explicit hypothesis to test, not an assumption.
+4. Cost: ACCEPTED. Plan: Zerodha's published charge schedule per trade value + the measured bid-ask spread and slippage per stock bucket from our ticks
+   (we are paper only, so there are no real contract notes yet) -> cost distribution by liquidity bucket.
+5. New tracks ACCEPTED: (a) reverse-engineer the top 1% winners/losers per day at 09:20/09:30; (b) cross-sectional ranking - only the best 1-3 stocks a day;
+   (c) cross-sectional relative strength vs all stocks and vs own sector.
+6. Hypothesis count: will be compiled from PROGRESS.md (every variant tested since Oct) and attached to R-002.
+New order of work (pending owner OK): 1 cost distribution + break-even cost per candidate; 2 winners/losers reverse-engineering + event-driven entries;
+3 ranking (best 1-3); 4 mixed exits. Next packet R-002 after step 1-2.
