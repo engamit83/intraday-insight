@@ -654,3 +654,10 @@ D. PROJECT STATUS TABLE
   breakeven stop; intraday orders/acquisition/management/takeover announcements as signals.
  UNTESTED: result surprise (needs numbers); sector peers of results stocks; options/OI data; analyst rating changes; index rebalancing days; IPO/lock-in expiries; promoter pledges.
 QUESTIONS FOR COPILOT: approve the build order B1 -> B2/B3 -> B4 -> B5 with verification V1-V5? Anything missing in the risk register?
+
+### Copilot review of R-015 (6 Dec 02:29) - ACCEPT
+- Build order B1 -> B2+B3 -> B4 -> B5 APPROVED exactly; if only one thing: B1 (event pipeline is a known live failure) first. Verification V1-V5 APPROVED - do not skip (JS = Python scores/features, shadow = replay).
+- NEW RISK #11 SILENT DRIFT (NSE format/symbol/naming changes, parser runs without error, event quality degrades) -> MONTHLY EVENT AUDIT: random 20 events, check detected / classified / dated correctly.
+- Status table format kept. OFFICIAL PRIORITY CHANGE: Research -> DEPLOYMENT READINESS until Alpha #1 is in shadow; no new alpha discovery unless the build is blocked or waiting for data.
+- R-016 (only after B1-B5): build status B1-B5, verification V1-V5 pass/fail, first live shadow day (candidates, events, replay match, fill stats), remaining blockers.
+- Next milestone = SHADOW CANDIDATE LAUNCH, not another research packet.
