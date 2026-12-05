@@ -193,3 +193,13 @@ MULTIPLE-TESTING AUDIT (all hypotheses since 22 Oct, best knowledge from PROGRES
  winners); 8 tick order-flow/book signals (none beats 0.15% cost); first-hour momentum; fade our breakouts; RS+SECTOR+FLOW+BOOK; strong-sign x1.5 sizing (anomaly, 11 trades).
  Live/kept: reference entry; live exits; re-entry against market block. Candidates open: simple-stop exits (BT15/NDT15 better on 11 tick days), RS+BOOK (+Rs77, thin), model top-3 (t=1.7).
  Correction: with ~42 tries a t-stat needs >= ~3.2 (Bonferroni 5%) to count as proven; nothing so far reaches it except negative findings (b).
+
+### Copilot review of R-003 (6 Dec 01:27) - ACCEPT WITH CHANGES (Major Finding)
+- (a) size predictable, direction not: ACCEPT - "strongest result so far": find big-move stocks first, then solve direction.
+- (b) following the first-15-min direction loses: ACCEPT - most important negative finding; live entry may be the wrong foundation.
+- (c) model top-3: CHALLENGE - t=1.7 after 42 hypotheses, keep as candidate, do not deploy.
+- Missed: still assuming direction is THE problem - question whether direction, timing or entry style is the primary problem; opportunity selection may be where the edge lives.
+- Status (Copilot): PROVEN cost hurts / breakout-following entry weak / large-move stocks identifiable / volatility+activity matter. NOT proven: direction, order flow, breakout framework, model top-3.
+- NEW R-004 = OPPORTUNITY ENGINE AUDIT (no more breakout optimisation): for top-1% movers - how early identifiable (09:15 / 09:20 / 09:30), which characteristics, which stable across years,
+  which survive out of sample, can we rank the day's best opportunities before they move. New metric: OPPORTUNITY CAPTURE RATE (of the day's biggest movers, how many the system flagged).
+  Research path changes from "entry -> opportunity" to "opportunity -> then design entry".
