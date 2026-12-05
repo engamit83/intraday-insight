@@ -2984,3 +2984,11 @@ Decision: run RS+BOOK and RS+SECTOR+FLOW+BOOK as SHADOWS every live day (0v: >=1
 ## 6 Dec 00:4x - BACKUP + Copilot plan adopted
 Research scripts of 2-6 Dec re-created in tools/research/dec2026 (cloud workspace was reset; results are in PROGRESS 5 Dec + REVIEWS R-001). Git tag backup-2026-12-06.
 Owner: 'obey Copilot' -> work order from R-001 review: 1 cost distribution, 2 winners/losers + events, 3 best 1-3 ranking, 4 mixed exits.
+
+## 6 Dec 00:45-01:35 - Copilot research loop (owner: keep working with Copilot until its daily limit; store everything)
+- R-002 cost: all-in 0.195%/trade = 0.14R (PROJECT FACT); paper engine costs realistic. x1.5 sizing anomaly (11 trades) = hypothesis only.
+- R-003: big moves predictable in SIZE (AUC 0.80 OOS), not direction; FOLLOWING the first-15-min direction on volatile stocks loses -0.48%/trade (t=-4.6) = our live entry logic.
+- R-004 OPPORTUNITY ENGINE: at 09:15 the engine's top-10 holds 16-22% of the day's top-5 movers (random 2.7%, live picks 10.5-13%), 4/4 walk-forward years. Copilot: "major breakthrough".
+- Next (Copilot): R-005 entry styles on the engine list (R after 0.14R cost, year by year) + R-005B events (results/announcements/rvol/gap).
+- Stored: REVIEWS.md (all packets + Copilot reviews), tools/research/dec2026 (scripts), laptop D:\intraday\intraday-insight\research-data (feature tables 2022-26, spreads, fills).
+- No live rule changed (entry frozen 0x).
