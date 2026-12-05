@@ -676,3 +676,10 @@ D BLOCKERS / FINDINGS: (1) owner's OK for laptop install + 3 scheduled tasks; (2
   (unverified against live NSE until it runs on the laptop); (3) research-data boundary artifact found while testing: on the LAST day of the research sample (6 Nov 2026) announcements after 09:15
   were mapped to the same day (no later trading day in the calendar) - affects only that single day's 1-2 Tier-1 trades; the live classifier maps them correctly to the next day.
 QUESTION FOR COPILOT: anything else to verify before the live shadow starts?
+
+### Copilot review of R-016 pre-report (6 Dec 02:39) - ACCEPT
+- B1-B5 accepted; V1, V2, V-events PASS; V3 PASS (provisional); V4 accepted; V5 = the only remaining critical check - must pass before counting any shadow trade.
+- NEW V6 DRY-RUN CERTIFICATION DAY (not counted): event list generated, engine ranks, shadow trades, replay runs; PASS = no crashes, no missing events, replay = live, dashboard generated, logs complete.
+- NEW RISK #12 OPERATIONAL DRIFT -> DAILY CONFIGURATION CHECK before the open: model md5, code md5, event schema version.
+- Do NOT: discover Alpha #2, optimise Alpha #1, change stops or rankings. Bottleneck = trustworthy live evidence.
+- Next stage Validated Candidate -> SHADOW CANDIDATE requires V5 pass + V6 pass + shadow started. R-017 = Shadow Candidate Launch Report (infrastructure, V5, V6, day-1 events/candidates/trades/replay match, PASS/FAIL).
