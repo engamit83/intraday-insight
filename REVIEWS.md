@@ -278,3 +278,32 @@ HYPOTHESES THIS ROUND: ~25 (7 entry styles x 3 stops, 8 event types, engine+even
 - Status: PROVEN FALSE current breakout framework, most directional models, pullbacks, fades. PROVEN USEFUL Opportunity Engine, results events, cost model.
 - R-006 priorities: 1 tick-level validation of Alpha #1 (realistic fills), 2 contribution analysis, 3 catalyst expansion (analyst meets, bulk/block deals, guidance,
   management announcements, major contracts, result surprises) - are results unique or do events generally work?, 4 shadow trading immediately.
+
+---
+## R-006 (6 Dec 2026 02:50) - CANDIDATE ALPHA #1: CONTRIBUTION, CATALYSTS, FILLS
+1 CURRENT STATUS: Candidate Alpha #1 = results event + engine top-10/20 + ORB15 (status: candidate, not proven). Live rules unchanged.
+2 CONCLUSIONS:
+ (a) CONTRIBUTION (ORB15, stop 0.5 ATR, R after cost, 2023-26): engine top-10 WITHOUT event -0.008 (n 6,728) | event with engine rank > 50 -0.064 (n 8,065, t -5.2) |
+   event rank 21-50 +0.043 | event + engine top-10 +0.167 (t 3.6) | event + engine top-20 +0.160 (n 1,386, t 4.6) | event, any rank -0.022.
+   => NEITHER part works alone; the edge exists only in the INTERACTION (a catalyst on a stock the engine already expects to move a lot).
+ (b) CATALYST EXPANSION (engine top-20 stock-days, ORB15): results +0.157 (n 1,399, t 4.5, every year) | press release / investor presentation +0.158 (t 4.8; mostly together with results;
+   WITHOUT results +0.065, t 1.4) | analyst/investor meet +0.077 (t 2.9; without results +0.020) | acquisition/merger +0.194 (n 138, t 1.8) | takeover (SAST) +0.156 (n 110, t 1.5) |
+   management change +0.063 (t 1.3) | orders/contracts -0.097 | volume-spurt clarification -0.029 | credit rating +0.035 | dividend/record date +0.020 | NO catalyst -0.016 (n 11,557).
+   Any non-results catalyst +0.070 (n 3,288, t 3.8, every year +0.05..+0.09). => events help in general, but RESULTS are the core; acquisitions/takeovers promising, small samples.
+   Combined 'any of 6 catalysts' (results, press, analyst, management, acquisition, takeover): n 3,264, +0.088R, t 4.4, trades on 780 of 869 days, Rs/yr at Rs1,000/R 59-94k, worst day -6.9R.
+   'Results or press release': n 1,853, +0.135R, t 4.7, 624 of 869 days, Rs 40-80k/yr.
+ (c) FILLS (4 Zerodha tick days, 1,318 ORB15 trades on all liquid stocks, fixed 1.2% stop): tick simulation with fills at ask/bid vs minute bars at the level = -0.050R per trade
+   (median -0.025R) = ~0.06% of price. Our cost model already charges 0.086% for spread + slippage inside the 0.195%, so Alpha #1 survives realistic fills at the modelled cost;
+   at its 0.5-ATR stops (~2.4%) the fill penalty is ~0.025R, well below the +0.16R edge.
+ (d) DIRECT TICK VALIDATION OF ALPHA #1 IS NOT POSSIBLE YET: our 12 tick days (12 Nov-4 Dec) fall after the Q2 results season (ended 14 Nov) and our board-meeting history stops 9 Nov.
+   Next results season: mid-Jan to mid-Feb 2027 (Q3). Until then the shadow will see few results trades; the wider 'any catalyst' version would trade most days.
+3 EVIDENCE: 17,420 engine top-20 stock-days 2023-26 (walk-forward scores), NSE announcements 2022-26 (783k), board meetings (87k); 4 tick days ~24M ticks.
+4 ASSUMPTIONS: categories by announcement subject text (keywords); announcement before 09:15 counts for that day; minute bars for the 5-year test, ticks for the fill check only.
+5 UNCERTAIN: ~20 more hypotheses this round (total ~90; Bonferroni bar ~3.5): results t 4.5 and 'any catalyst' t 4.4 pass, single small catalysts do not.
+6 UNTESTED: result surprise (results data has numbers for 2022-24 only); sector peers; per-day cap; capacity (Copilot: soon).
+7 ALTERNATIVE EXPLANATIONS: 'catalyst' may proxy for 'attention/volume' - check against rvol-only selection; press releases often = results day.
+8 RECOMMENDED NEXT: (1) SHADOW (needs owner OK for laptop code, no live change): daily pre-open list = NSE board meetings + overnight announcements, ranked by the engine,
+   virtual ORB15 trades on live ticks, versions: results-only and any-catalyst; (2) capacity study (turnover of the selected stocks vs our size); (3) per-day cap and stop 0.33 vs 0.5 ATR.
+9 WHY: Alpha #1 is robust to decomposition (interaction effect, monotonic), generalises partly to other catalysts, and survives the fill penalty; the next evidence must be live.
+10 SCEPTIC QUESTIONS: Is 'any catalyst' just data-mined categories? (results and 'any non-results' both pass every year; single categories don't). Is ORB15 itself the edge? (no: -0.008 without a catalyst).
+HYPOTHESES THIS ROUND: ~20. Survivors: results+engine (t 4.5-4.6), any-catalyst+engine (t 4.4). Running total ~90.
