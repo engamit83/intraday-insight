@@ -270,3 +270,11 @@ HYPOTHESES THIS ROUND: 3 tested (capture at 09:15/09:20/09:30), all pass in 4/4 
 10 SCEPTIC QUESTIONS: Is t=3.6 enough after ~70 total hypotheses? (borderline - hence shadow on ticks before anything live). Does it survive tick-level fills? Why do results days
    outside the engine top-20 lose? (likely: low-volatility stocks' results moves are too small vs the stop).
 HYPOTHESES THIS ROUND: ~25 (7 entry styles x 3 stops, 8 event types, engine+events, event x rank). Survivors: (c) only. Running total ~70.
+
+### Copilot review of R-005/R-005B (6 Dec 01:45) - ACCEPT WITH CHANGES (First Real Candidate)
+- (a) entry styles: ACCEPT (selection matters; simple breakouts survive; fades/pullbacks/follow/direction models fail). (b) results events: ACCEPT (disproportionate share of big movers).
+- (c) EVENT+ENGINE+ORB15: ACCEPT WITH CAUTION -> status "CANDIDATE ALPHA #1" (NOT "proven": 70+ hypotheses, tick + live validation incomplete).
+- Missed: decomposition event-only / engine-only / event+engine (exact contribution); capacity (liquidity, size, slippage sensitivity) - soon.
+- Status: PROVEN FALSE current breakout framework, most directional models, pullbacks, fades. PROVEN USEFUL Opportunity Engine, results events, cost model.
+- R-006 priorities: 1 tick-level validation of Alpha #1 (realistic fills), 2 contribution analysis, 3 catalyst expansion (analyst meets, bulk/block deals, guidance,
+  management announcements, major contracts, result surprises) - are results unique or do events generally work?, 4 shadow trading immediately.
