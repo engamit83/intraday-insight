@@ -661,3 +661,18 @@ QUESTIONS FOR COPILOT: approve the build order B1 -> B2/B3 -> B4 -> B5 with veri
 - Status table format kept. OFFICIAL PRIORITY CHANGE: Research -> DEPLOYMENT READINESS until Alpha #1 is in shadow; no new alpha discovery unless the build is blocked or waiting for data.
 - R-016 (only after B1-B5): build status B1-B5, verification V1-V5 pass/fail, first live shadow day (candidates, events, replay match, fill stats), remaining blockers.
 - Next milestone = SHADOW CANDIDATE LAUNCH, not another research packet.
+
+---
+## R-016 PRE-REPORT (6 Dec 2026 02:45) - SHADOW BUILD STATUS (cloud build done; laptop install waits for the owner's OK)
+A BUILD STATUS: B1 event list (events.mjs + classify.mjs) BUILT | B2 frozen engine (trained 2022-02-01..2026-11-06, 386,623 stock-days, 250 trees, JSON + md5) BUILT |
+  B3 09:15 features in JS BUILT | B4 shadow core + live runner (separate process tailing the feed's tick file - the feed and the live engine are not touched) BUILT | B5 replay BUILT, scorecard pending.
+B VERIFICATION: V1 JS score = Python on 1,000 rows: max diff 0 -> PASS. V2 JS features = Python on 46 days / 18,247 stock-days: 0 missing, 0 extra, max diff 9e-13 -> PASS
+  (ranking top-20 overlap 99.9%: float ties at tree thresholds). V-events: JS classifier vs research on 17,420 engine top-20 stock-days 2023-26: Tier 1 1,641/1,641 exact, 0 false;
+  Tier 2 2,130/2,136, 0 false. B1 fetch: offline test with a fake NSE PASS (day mapping incl. weekend and after-09:15 rule). V3 (one historical tick day, 6 Nov 2026): the JS shadow on real ticks
+  traded the same stocks/sides as the minute-bar research where both had them (GLENMARK +2.8R vs +2.6R, THERMAX +1.9 vs +2.3, CPPLUS -1.1 vs -1.1, BLUEJET -1.2 vs -0.7, KIRLOSENG -1.1 vs -1.1).
+  V4 harmless by design (separate process, read-only on the tick file). V5 needs one live day on the laptop.
+C FIRST LIVE SHADOW DAY: not yet (install needs the owner's OK; target Mon 7 Dec if he agrees tonight/tomorrow, else the next trading day after his OK).
+D BLOCKERS / FINDINGS: (1) owner's OK for laptop install + 3 scheduled tasks; (2) NSE board-meeting fetch failing since 16 Nov in the old job - new events.mjs uses the working news-live method
+  (unverified against live NSE until it runs on the laptop); (3) research-data boundary artifact found while testing: on the LAST day of the research sample (6 Nov 2026) announcements after 09:15
+  were mapped to the same day (no later trading day in the calendar) - affects only that single day's 1-2 Tier-1 trades; the live classifier maps them correctly to the next day.
+QUESTION FOR COPILOT: anything else to verify before the live shadow starts?
