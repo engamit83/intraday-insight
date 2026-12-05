@@ -159,3 +159,37 @@ HYPOTHESES THIS ROUND: tested 3 (engine cost realistic - ACCEPTED; strong-sign x
 - Wants a multiple-testing audit: full hypothesis list, survivors, failures, statistical corrections.
 - NEW INSTRUCTION R-003 "Opportunity Discovery Map": what did the biggest intraday winners / losers look like BEFORE moving, what is unique, what was tested, what is untested,
   can the top 1% be identified better than random? Use 5-year minute data, tick data, news/events. "Stop asking if the current entry works; ask what actually works."
+
+---
+## R-003 (6 Dec 2026 01:40) - OPPORTUNITY DISCOVERY MAP (Copilot instruction)
+1 CURRENT STATUS: cost = 0.195%/0.14R (project fact). Live entry = follow the opening direction (09:20 price vs open) + range break.
+2 CONCLUSION: (a) PROVEN FACT (out of sample): BIG intraday moves are predictable in SIZE, not much in DIRECTION. A model trained 2022-24 finds the
+  top-1% movers in 2025-26 with AUC 0.80; its top-1% scores hit 13.3% (base 1.4%, ~9x). The winners and the losers look the SAME before the move:
+  high volatility (ATR, yesterday's range, first-15-min range all ~82nd percentile), high rvol (~70th pct), far above the 20-day low.
+  (b) PROVEN FACT (out of sample, t=-4.6): on the most volatile candidates, FOLLOWING the first-15-minute direction to 15:15 LOSES -0.48%/trade after
+  costs (41-43% win, both 2025 and 2026). This is the logic of our live entry - likely the root of the live losses.
+  (c) CANDIDATE (not proven): model direction on the top-3 'big move' stocks per day = +0.19%/trade after costs, 2025 +0.19, 2026 +0.19, 56% win,
+  t=1.7 (n=1,254) - below significance after the ~9 variants tried in this packet.
+3 EVIDENCE: 5 years Zerodha 1-min (2022-26), 386,623 stock-days, 1,098 days, liquid stocks (20-day avg turnover >= Rs25cr). Top 1% = 09:30->15:15
+  move >= +5.43% (2,867 winners) / <= -4.61% (3,867 losers); winners on 85% of days, no clustering (top 10 days hold 8%). Features known at 09:30
+  only (gap, 5/15-min return, 15-min range, VWAP distance, rvol 5/15-min vs 10 days, prior 1/5/20-day returns, ATR20, 20-day high/low distance,
+  breadth, market, relative strength, Nifty/VIX/Midcap). Walk-forward: train 2022-24, test 2025-26. Rank corr with size of move: ATR +0.25,
+  15-min range +0.24, yesterday range +0.23, rvol15 +0.09; with signed move all |corr| < 0.04 (breadth +0.04, ATR -0.04).
+  Winner vs loser medians differ mainly in: first-15-min return +0.19% vs -0.14%, breadth 48% vs 42%, Nifty prior 5-day +0.08 vs -0.29.
+  Daily rank-IC of the direction model 0.045. Direction accuracy on top-3 big candidates: model 59%, follow-15-min 44%, breadth side 54%.
+4 ASSUMPTIONS: hold 09:30->15:15, no stop (stops tested later on minute/tick data); cost 0.195%; minute data = valid for 09:30 features (0w).
+5 UNCERTAIN: (c) could be luck; no news/events used (live news only since 25 Nov - too short); sector not used (map lost, rebuild).
+6 UNTESTED: event days (results calendar / NSE announcements history), sector moves, F&O OI/ban list, pre-open book (on tick days only),
+  breakout ENTRY on big-move candidates (direction decided by the break, not predicted) - next test on minute data; time-of-day after 09:30.
+7 ALTERNATIVE EXPLANATIONS: (b) = intraday mean reversion of volatile stocks in 2025-26 regime; may differ in trending regimes (check 2022-24 too).
+8 RECOMMENDED NEXT: (1) R-004: on the model's top-3 big-move candidates test entries on minute data: fade / break / model side, with our exits
+  (simple stop) - can the size edge be captured with a stop? (2) check (b) on 2022-24 and on the 12 tick days with the live entries;
+  (3) shadow the model's daily top-3 from Monday (no live change - entry frozen 0x).
+9 WHY: (b) explains why the live entry loses; (a) gives a new selection base (size) that is 9x better than random - the missing piece is direction.
+10 SCEPTIC QUESTIONS: is (b) just the bid-ask/close effect? (no: 0.48% >> spread). Does a stop destroy (c)? Is the size model just "pick high-ATR stocks"? (largely yes - ATR alone carries most of it).
+MULTIPLE-TESTING AUDIT (all hypotheses since 22 Oct, best knowledge from PROGRESS.md): ~42 tested, 0 promoted to proven edge.
+ Rejected: textbook pullback; late entries/spikes (10:15-14:30); fade shadow; S1/R3 scenarios; preopen picks; breadth filter (cost money); market-direction 60/40 + Nifty choppy
+ (removed by owner); all-day/all-stock entry (-2.7k to -50k); Midcap150 market def; breakeven stop; 12 entry filters (rvol, gap, risk, minute, range, breadth, side, re-entry - none separates
+ winners); 8 tick order-flow/book signals (none beats 0.15% cost); first-hour momentum; fade our breakouts; RS+SECTOR+FLOW+BOOK; strong-sign x1.5 sizing (anomaly, 11 trades).
+ Live/kept: reference entry; live exits; re-entry against market block. Candidates open: simple-stop exits (BT15/NDT15 better on 11 tick days), RS+BOOK (+Rs77, thin), model top-3 (t=1.7).
+ Correction: with ~42 tries a t-stat needs >= ~3.2 (Bonferroni 5%) to count as proven; nothing so far reaches it except negative findings (b).
