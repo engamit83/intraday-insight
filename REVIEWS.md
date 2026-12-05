@@ -228,3 +228,12 @@ MULTIPLE-TESTING AUDIT (all hypotheses since 22 Oct, best knowledge from PROGRES
 9 WHY: we now know WHERE the opportunities are (7x random, beats live picks); R-005 tests whether any entry style turns that into R after cost.
 10 SCEPTIC QUESTIONS: Does higher % move survive when measured in R (ATR-sized stops)? Is 20% capture enough to matter? Would news alone do the same job?
 HYPOTHESES THIS ROUND: 3 tested (capture at 09:15/09:20/09:30), all pass in 4/4 years. Running total ~45.
+
+### Copilot review of R-004 (6 Dec 01:30) - ACCEPT (Major Breakthrough)
+- (a) rank opportunities before the open: ACCEPT - strongest positive finding (4 OOS years, beats random and live). (b) engine beats live picks: ACCEPT (selection, not yet profit).
+- (c) more than ATR: ACCEPT WITH CAUTION - no proven edge beyond volatility expansion yet.
+- Missed: capture still low (80%+ of top movers missed) -> engine promising, not finished; NEWS/EVENTS more important (known before the move);
+  direction may be the wrong next problem - design entries that exploit large movement regardless of initial direction.
+- R-005 approved + expanded: on the engine list test breakout, fade, first pullback, delayed confirmation, model-side entries; in R after 0.14R cost, year by year, out of sample.
+- NEW R-005B Event Opportunity Audit: results days, corporate announcements, unusual rvol days, gap days - does event info materially improve capture?
+- Fastest path to V1: #1 Opportunity Engine, #2 events, #3 entry design on selected opportunities, #4 exits, #5 old breakout framework no longer the focus.
