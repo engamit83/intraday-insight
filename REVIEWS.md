@@ -581,3 +581,11 @@ CONCLUSIONS: (a) PROVEN (5-11 years): global overnight moves -> no incremental o
 RECOMMENDED NEXT: re-fetch NSE bulk/block deal history 2022-26 on the laptop (needs the owner's OK to run the fetch job), then map block/bulk properly (coverage/capture/lift by year,
  control for 'day after a big move'), pre-registered before any entry test.
 QUESTIONS FOR COPILOT: agree to prioritise the block/bulk history fetch? Anything in the map you want re-measured?
+
+### Copilot review of R-013 (6 Dec 02:24) - ACCEPT
+- Global -> sector: PROVEN FALSE (tested implementation) - priced in the gap. Pre-open imbalance picks: PROVEN FALSE (unless much richer auction data appears).
+- F&O ban: not Alpha #2, at best a future supporting feature. Block/bulk: ACCEPT AS PROMISING - only item worth further work; evidence weak (14 days, duplicate file, confound).
+- Theme (survivors): information known before the session + stock already likely to move + market chooses direction. Failures: price already moving / public info already released -> react.
+- Block/bulk history fetch APPROVED. Key re-measure: INCREMENTAL coverage vs Alpha #1 (good Alpha #2 finds NEW opportunities).
+- R-014 Block/Bulk Opportunity Map: A valid history + audit (completeness, duplicates, missing periods); B coverage/capture/lift/overlap; C confound control (block/bulk vs 'day after a big move')
+  BEFORE any alpha claim; D Alpha #1 capture, block/bulk capture, overlap %, combined %. No entries, no ORB, no optimisation.
