@@ -535,3 +535,15 @@ ENTRIES (identical exits: stop 0.5 x ATR20, trail 1R behind best after +1.5R, ou
  A3 = A2 restricted to stocks with 09:15 engine rank <= 50 that day (does engine ranking improve quality).
 PASS (per entry): mean R after cost > 0 in EACH of 2023, 2024, 2025, 2026 AND overall t >= 3.5. FAIL otherwise. Entries after 15:00 are skipped (no time left).
 Hypotheses +3 (total ~107). Datasets: Zerodha 1-min 2023-26, NSE announcements 2022-26 (exchange timestamps).
+
+### R-012 RESULT (after the pre-registration above) - all 3 entries FAIL
+ Events: 6,324 first material intraday announcements on liquid stocks 2023-26 (press 2,812, results 1,406, management 920, takeover 596, orders 384, acquisition 206).
+ REACTION SPEED (median |return| from t0 at +1/+5/+15/+60 min/close): results 0.28/0.53/0.75/0.98/1.27% vs control (same stock, same time, random day) 0.04/0.08/0.13/0.27/0.48%.
+  All other categories ~ control (press 0.06/0.12/0.17/0.33/0.57; orders 0.06/0.12/0.17/0.27/0.48; acquisition, management, takeover = control). => Only RESULTS move prices intraday,
+  and fast: ~22% of the close-to-close reaction in the first minute, ~42% in 5 min, ~77% in 60 min.
+ ENTRIES (R after cost, 2023/24/25/26 = all, n, t, win, >= +1.5R share):
+  A1 continuation at t0+5: -0.185/-0.109/-0.123/-0.131 = -0.134R, n 6,103, t -12.5, win 38%, 4%
+  A2 post-announcement range break: -0.151/-0.109/-0.111/-0.084 = -0.112R, n 6,156, t -10.8, win 39%, 3%
+  A3 = A2 with engine rank <= 50: -0.080/-0.099/-0.129/+0.036 = -0.073R, n 723, t -2.3
+  By category (A2): results -0.059 (least bad), acquisition -0.090, management -0.117, press -0.121, takeover -0.128, orders -0.211.
+ -> REJECTED as pre-registered. Intraday announcements (except results) carry no price information on average; results are priced within minutes, so a minute-bar follower is late.
