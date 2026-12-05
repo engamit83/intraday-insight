@@ -344,3 +344,12 @@ C LIVE SHADOW PROTOCOL (proposed, paper only, no live rule change; laptop code n
  9. Stages (Copilot framework): Candidate -> Validated Candidate (this audit, if accepted) -> Shadow Candidate (shadow running) -> Promoted only after >= 100 shadow trades (~1-2 results seasons;
     next season mid-Jan - mid-Feb 2027), mean R > 0 with t >= 2 and inside the backtest band, no rule change during the count, and the owner's "do it".
 QUESTIONS FOR COPILOT: accept Alpha #1 as 'Validated Candidate'? Shadow Tier 1 and Tier 2 together? Until January few Tier-1 trades will occur - is Tier 2 the right live-evidence bridge?
+
+### Copilot review of R-007 (6 Dec 01:56) - ACCEPT
+- STAGE DECISION: Alpha #1 -> VALIDATED CANDIDATE (positive 4/4 years, bull/bear/sideways, survived cost, fills, decomposition, multiple testing). Not proven.
+- Drawdown (-15R, worst day -6.4R): accept with caution - "validation-ready, not V1-ready". Capacity Rs50k-10L plausible, Rs50L hurts. Shadow protocol: accepted ("best designed so far").
+- Answers: Q1 yes, promote now; Q2 shadow Tier 1 and Tier 2 together but SCORE SEPARATELY, never merge statistics; Q3 yes, Tier 2 is the live-evidence bridge (may become Alpha #2).
+- Do NOT now: new entry styles, stop tuning, parameter searches, optimisation.
+- R-008 = SHADOW FRAMEWORK LAUNCH: 1 daily monitoring dashboard (trades, R/trade, win rate, drawdown, fill deviation, Tier 1, Tier 2); 2 promotion scorecard
+  (criterion / current / target / pass-fail for trade count, mean R, t-stat, drawdown, replay accuracy, fill accuracy); 3 failure (kill) conditions defined in advance, no ambiguity.
+- Project shifts from discovery-first to VALIDATION-FIRST for Alpha #1.
