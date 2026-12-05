@@ -2980,3 +2980,7 @@ FORTIS 3 Dec is caught at 09:40 with all four factors -> +1.73% with the simple 
 | RS+SECTOR+FLOW+BOOK | - | 32, +0.100% (16 +0.266 / 16 -0.066) | +100 |
 Best lead = RS+BOOK: positive in both sub-periods, but only 4 of 11 days positive (25 Nov + 30 Nov carry it); ~1.3 standard errors -> NOT proven.
 Decision: run RS+BOOK and RS+SECTOR+FLOW+BOOK as SHADOWS every live day (0v: >=100 live trades) next to the live rules; no live change.
+
+## 6 Dec 00:4x - BACKUP + Copilot plan adopted
+Research scripts of 2-6 Dec re-created in tools/research/dec2026 (cloud workspace was reset; results are in PROGRESS 5 Dec + REVIEWS R-001). Git tag backup-2026-12-06.
+Owner: 'obey Copilot' -> work order from R-001 review: 1 cost distribution, 2 winners/losers + events, 3 best 1-3 ranking, 4 mixed exits.

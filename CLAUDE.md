@@ -240,6 +240,9 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Rules: never assume acceptance; never hide contradictory evidence; mark PROVEN FACT vs OPINION; explain why a framework is kept or rejected;
 > the project goal is fixed, all strategies and rules are hypotheses. Owner 6 Dec 00:22: Claude may operate the Copilot desktop app on the laptop
 > (computer use) to paste packets and copy Copilot's replies back.
+> Owner 6 Dec 00:42: "obey Copilot" -> Copilot's accepted review sets the RESEARCH plan and priorities (R-001: 1 real cost distribution, 2 biggest
+> winners/losers reverse-engineering + event-driven entries, 3 rank only the best 1-3 stocks, 4 mixed exits; order-flow kept as shadows). Live rule changes
+> still need the owner's "do it" (0x) and every result goes back to Copilot as a packet.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
