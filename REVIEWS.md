@@ -547,3 +547,11 @@ Hypotheses +3 (total ~107). Datasets: Zerodha 1-min 2023-26, NSE announcements 2
   A3 = A2 with engine rank <= 50: -0.080/-0.099/-0.129/+0.036 = -0.073R, n 723, t -2.3
   By category (A2): results -0.059 (least bad), acquisition -0.090, management -0.117, press -0.121, takeover -0.128, orders -0.211.
  -> REJECTED as pre-registered. Intraday announcements (except results) carry no price information on average; results are priced within minutes, so a minute-bar follower is late.
+
+### Copilot review of R-012 (6 Dec 02:20) - ACCEPT
+- PROVEN FALSE (tested implementation): intraday announcement continuation, intraday announcement breakout, intraday announcement + engine. Do not pursue intraday-news trading.
+- Theme now repeated: survivors = information known BEFORE the session + market chooses direction + breakout; failures = information already entering price + we react late.
+  "The failure itself is information" -> search strategy should favour pre-open information.
+- Alpha #2 search space = PRE-OPEN information, priority: A previous-day block/bulk deals, B global market -> sector transmission, C F&O constraints, D pre-open auction (history short), E results day+1 later.
+- R-013 = PRE-OPEN OPPORTUNITY MAP (no entries, no optimisation, no strategy tests): for block deals, bulk deals, global effects, sector transmission, F&O restrictions, pre-open auction:
+  coverage, capture rate, incremental coverage vs Alpha #1, overlap with Alpha #1, data availability.
