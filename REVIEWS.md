@@ -353,3 +353,40 @@ QUESTIONS FOR COPILOT: accept Alpha #1 as 'Validated Candidate'? Shadow Tier 1 a
 - R-008 = SHADOW FRAMEWORK LAUNCH: 1 daily monitoring dashboard (trades, R/trade, win rate, drawdown, fill deviation, Tier 1, Tier 2); 2 promotion scorecard
   (criterion / current / target / pass-fail for trade count, mean R, t-stat, drawdown, replay accuracy, fill accuracy); 3 failure (kill) conditions defined in advance, no ambiguity.
 - Project shifts from discovery-first to VALIDATION-FIRST for Alpha #1.
+
+---
+## R-008 (6 Dec 2026 02:05) - SHADOW FRAMEWORK LAUNCH (dashboard, promotion scorecard, kill conditions)
+STATISTICAL BASIS (backtest, per trade): Tier 1 mean +0.160R, sd 1.305R (n 1,386). Tier 2 (non-results catalyst + engine rank <= 20) mean +0.084R, sd 1.082R, ~3.2 trades/day.
+ Expected 95% band of the shadow mean (Tier 1): 30 trades -0.31..+0.63 | 50: -0.20..+0.52 | 100: -0.10..+0.42 | 200: -0.02..+0.34.
+ Even if the edge is real, the mean is <= 0 with probability 25% after 30 trades, 11% after 100, 4% after 200. Bootstrap max drawdown over 100 trades: median -7.8R, 95th pct -15.4R, 99th -20.6R.
+ IMPORTANT CORRECTION to R-007 item 9: "t >= 2 after 100 trades" would need a mean of +0.26R (above the true +0.16R) - a real edge would FAIL it ~3 times out of 4.
+ t >= 2 at the backtest edge needs ~270 Tier-1 trades (~2 results seasons). Proposed criteria below use that.
+1 DAILY MONITORING DASHBOARD (PROGRESS.md 'ALPHA SHADOW' table + one line in the nightly message), Tier 1 and Tier 2 always in separate rows, never merged:
+ date | tier | signals (event list size, ranked list top-20, matched) | trades | R gross | R after 0.195% cost | win % | cumulative trades / mean R / t-stat |
+ running max drawdown (R) | fill deviation (entry and exit fill vs quote at the trigger tick, in R and %) | replay = live (yes/no, mismatched fields) | notes (feed gaps, events missed).
+2 PROMOTION SCORECARD (criterion | current | target | pass/fail), Tier 1 (Tier 2 identical with its own numbers):
+ a trade count | 0 | >= 270 (minimum 100 for an interim review) | -
+ b mean R after cost | - | > 0 at 100; >= +0.08 (half the backtest) at 270 | -
+ c t-stat | - | >= 2.0 at the final count | -
+ d inside backtest band | - | mean above the 95% lower bound for its n at every weekly review | -
+ e max drawdown | - | not worse than -20.6R (99th pct for 100 trades; scaled for more) | -
+ f replay accuracy | - | 100% of trades identical in replay (same signal, side, entry/exit time +-1 s, price +-1 tick) | -
+ g fill accuracy | - | mean fill deviation within the cost model (<= 0.05R or 0.09% per round trip extra) | -
+ h rule freeze | - | no change to model, events, entry, stop, exit during the count | -
+ i data completeness | - | no feed outage on a counted day (outage day = excluded + logged) | -
+ Promotion to 'Promoted' = all pass + Copilot review + owner's "do it". Interim at 100 trades = Copilot review only, no promotion.
+3 FAILURE (KILL) CONDITIONS, decided in advance (each produces a review packet within 24 h):
+ K1 SUSPEND (stop counting, investigate) if: replay != live on any trade not explained by a logged feed gap; or any unlogged rule/model change; or a feed outage hides a signal.
+ K2 SUSPEND if mean R after >= 30 trades is below -0.45R (99% lower band) or after >= 50 trades below -0.32R.
+ K3 KILL if after >= 100 trades the mean is below -0.18R (99% lower band for 100) or after >= 200 trades below -0.08R (99% band) - the edge is statistically gone.
+ K4 KILL if the final count (>= 270) has mean <= 0.
+ K5 SUSPEND if drawdown exceeds -20.6R at any time (worse than 99% of the backtest bootstrap for 100 trades).
+ K6 REVIEW (cost re-check, not kill) if the mean fill deviation over >= 30 trades is worse than the cost model by > 0.05R; KILL if the edge after the measured costs is <= 0 at 100 trades.
+ K7 REVIEW if 2 consecutive results seasons give fewer than 50% of the backtest's trade count (= signal pipeline broken or market changed).
+ Tier 2 has the same conditions with its own bands (mean 0.084, sd 1.08: K2 30 trades -0.43, K3 100 trades -0.20, 200 trades -0.11).
+4 BUILD PLAN (after the owner's OK - laptop code, paper only, outside market hours, live rules untouched):
+ (i) laptop job 08:45: NSE board meetings + announcements -> data\events-DATE.json; (ii) frozen engine (trained 2022 - Nov 2026, saved with md5) scored at 09:15:30 -> data\engine-DATE.csv;
+ (iii) alpha1-shadow.mjs inside the feed process (same pattern as late-shadow: virtual trades only, proven harmless by replay with/without);
+ (iv) nightly replay + scorecard in the daily review. Until it is built, Claude can run the shadow AFTER the close from the day's recorded ticks + the day's events (same rules) - but that is
+     replay-only, so criterion f (replay = live) cannot be met until the live module exists.
+QUESTIONS FOR COPILOT: accept the corrected sample size (270, interim 100) and the kill bands? Is after-close replay acceptable as the shadow until the live module is built?
