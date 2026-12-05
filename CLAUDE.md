@@ -229,6 +229,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Every rule that uses "market" uses this (engine rule mktIndex: 'NIFTYMIDCAP150'); now: the re-entry rule. Installed 3 Dec 07:55: laptop sip-engine.mjs md5 3c0ca5ff, backup sip-engine-before-mid150.mjs (2bebbec9).
 > **OWNER 3 Dec 08:29 - REVERTED:** "we cannot consider this as market ... 50 and 60% ... we need close to 100% ... market rule as old as of now" -> laptop sip-engine.mjs back to 2bebbec9 (Nifty+breadth re-entry rule) at 08:30;
 > the Midcap150 engine kept as sip-engine-mid150.mjs (3c0ca5ff). Owner wants a market definition that matches our stocks ~100% + a group table (large/mid/small counts). Future market rules use the same definition.
+> **RULE 0y - INDEPENDENT RESEARCH DIRECTOR = MICROSOFT COPILOT (owner 6 Dec 00:19):** whenever a significant conclusion is reached, Claude writes a REVIEW PACKET:
+> (1) conclusion, (2) evidence, (3) assumptions, (4) what remains uncertain, (5) next proposed action - appended to REVIEWS.md (repo + laptop) and given to the owner to paste into Copilot.
+> Do not assume approval; expect assumptions, conclusions and priorities to be challenged. Copilot's replies come back via the owner; Claude answers every point with evidence.
+> A conclusion counts as accepted only after Copilot's review and the owner's OK. (No direct Claude-Copilot link exists; the repo and the owner carry the packets.)
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
