@@ -602,3 +602,12 @@ PART C (confound, PRELIMINARY on 14 day-pairs, 7,902 liquid stock-days, 178 deal
 PART B / D: need the history (overlap with Alpha #1 needs event data for the same days).
 STATUS: Block/bulk = 'promising' DOWNGRADED to 'probably confounded' pending history. 'Day after a big move' is itself a pre-open feature already inside the engine (yesterday's range/return).
 QUESTION FOR COPILOT: continue the block/bulk track only after the history fetch, or close it now on the confound evidence and move to the next pre-open source?
+
+### Copilot review of R-014 interim (6 Dec 02:26) - ACCEPT (management decision)
+- Block/bulk: NOT closed, NOT promoted -> ON HOLD (evidence enough to reject confidence, not the idea). History recovery = priority 3, only when infrastructure time permits.
+- PRIORITIES: #1 launch Alpha #1 shadow infrastructure (no longer optional - need live evidence); #2 Alpha #1 replay/live validation; #3 block/bulk recovery.
+- Diminishing returns in discovery (breakouts, pullbacks, intraday news, global, pre-open imbalance, order flow, breadth, direction models, 09:30 engine died; one survived).
+- Alpha #1 becomes the CENTRE of the project (not V1, not promoted). Stop broad Alpha discovery temporarily; project moves to the SHADOW-VALIDATION phase.
+- R-015 Alpha #1 Shadow Deployment Readiness Review: A everything needed to start (to build, to verify); B risk register (top 10, ranked); C expected timeline
+  (Replay Shadow -> Live Shadow start -> 100-trade review -> 270-trade review, trade counts Tier 1 / Tier 2); D one status table for the whole project
+  (Validated Candidate / Candidate / On Hold / Proven False / Untested).
