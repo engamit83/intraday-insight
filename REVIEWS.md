@@ -307,3 +307,12 @@ HYPOTHESES THIS ROUND: ~25 (7 entry styles x 3 stops, 8 event types, engine+even
 9 WHY: Alpha #1 is robust to decomposition (interaction effect, monotonic), generalises partly to other catalysts, and survives the fill penalty; the next evidence must be live.
 10 SCEPTIC QUESTIONS: Is 'any catalyst' just data-mined categories? (results and 'any non-results' both pass every year; single categories don't). Is ORB15 itself the edge? (no: -0.008 without a catalyst).
 HYPOTHESES THIS ROUND: ~20. Survivors: results+engine (t 4.5-4.6), any-catalyst+engine (t 4.4). Running total ~90.
+
+### Copilot review of R-006 (6 Dec 01:53) - ACCEPT WITH CHANGES (Candidate Alpha #1 survives)
+- (a) interaction Event x Engine: ACCEPT - most important finding, raises confidence. (b) catalysts: ACCEPT WITH CAUTION - Tier 1 = results, Tier 2 = any catalyst (trusted less).
+- (c) fills: ACCEPT - fill penalty far below the edge.
+- Risk: ~90 hypotheses - no explosion of new variants; validation > invention. Missed: stability before optimisation (no caps/stop tuning now);
+  PROMOTION FRAMEWORK: Idea -> Candidate -> Validated Candidate -> Shadow Candidate -> Promoted (Alpha #1 = Candidate); capacity matters for scale.
+- R-007: A validation audit (year, month, bull/bear/sideways, best/worst month, loss/win streaks - consistent or pockets?); B capacity audit (turnover, slippage at
+  Rs50k / 2L / 10L / 50L, measurement only); C live shadow protocol (signals, timestamps, fills, exits, scorecard). NOT now: stop optimisation, entry variants, tuning.
+- Path: validate Alpha #1 -> shadow live -> capacity -> catalyst expansion -> then optimisation. "Stop searching broadly and start validating deeply."
