@@ -2952,3 +2952,11 @@ Laptop not linked at 10:00 Sat -> .md copy to the laptop at the next link (0c).
 - Fading our breakouts: -0.07 to -0.13R per trade every year. First-hour momentum (top/bottom 10 movers 10:15->15:15): -0.09 to -0.23% per trade after costs every year; its reverse also loses after costs.
 CONCLUSION: costs (~0.15% round trip) are larger than the edge of every simple price-timing rule tested; filters on top of this base cannot make it profitable. Next level: information price alone
 does not have (order flow + 5-level depth + pre-open book on the tick days, news/volume events), judged on ticks, accepted only if it beats costs on every tick day half AND (where valid) every year.
+
+## 5 Dec 17:30 - TICK ORDER-FLOW STUDY [TICK, 21 days: 9 Sharekhan 22 Oct-9 Nov + 12 Zerodha 12 Nov-4 Dec; ~340 liquid stocks; 446k stock-moments every 5 min 09:20-14:30]
+Features from raw ticks: signed (aggressor) volume 5/15 min, top-of-book imbalance, whole-book imbalance (Zerodha), 5-min rvol, return 5/15 min/from open, breadth + its 15-min change, Nifty/Midcap.
+Target: move over the next 15/30/60 min and to the close; cost 0.15% round trip. Split: A = first 10 days, B = last 11 days.
+RESULT: decile spreads of every feature are 0.01-0.05% over 30 min (cost is 0.15%); signs flip between A and B. Order flow / book imbalance do NOT predict 30-60 min moves after costs.
+Best combination ("everything agrees": up from open >1%, buy flow >0.3, breadth >55 and rising, rvol >2) held to close: A +0.39% gross, B +0.07% gross -> after cost A +0.24, B -0.08 = not stable.
+Down version loses in both halves. CONCLUSION (with 5 Dec 16:45): on our data there is no price/flow/market-breadth rule that beats 0.15% costs reliably at intraday horizons.
+Features saved: /home/claude/work/of/feat_all.pkl (+ per-day m-*.pkl).
