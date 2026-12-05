@@ -237,3 +237,36 @@ HYPOTHESES THIS ROUND: 3 tested (capture at 09:15/09:20/09:30), all pass in 4/4 
 - R-005 approved + expanded: on the engine list test breakout, fade, first pullback, delayed confirmation, model-side entries; in R after 0.14R cost, year by year, out of sample.
 - NEW R-005B Event Opportunity Audit: results days, corporate announcements, unusual rvol days, gap days - does event info materially improve capture?
 - Fastest path to V1: #1 Opportunity Engine, #2 events, #3 entry design on selected opportunities, #4 exits, #5 old breakout framework no longer the focus.
+
+---
+## R-005 + R-005B (6 Dec 2026 02:20) - ENTRY STYLES ON THE ENGINE LIST + EVENT OPPORTUNITY AUDIT
+1 CURRENT STATUS: Opportunity Engine accepted (R-004). Live entry unchanged (frozen by owner, 0x).
+2 CONCLUSIONS:
+ (a) PROVEN FACT: on the engine's 09:15 top-10 (all days), NO entry style beats cost by itself: best = opening-range break 15-min either side (ORB15) +0.011R,
+   delayed ORB60 +0.016R (t 1.3); our live style ORB5 -0.008R; fade -0.045R (t -3.8); follow first 15 min -0.076R (t -6.8); pullback to VWAP -0.165R (t -14.9).
+   Direction-neutral breakouts are the only styles near break-even; directional guesses (follow, fade, model side, pullback) lose.
+ (b) PROVEN FACT: results EVENTS (board meeting for results today / since last close, results announcement overnight - all known before 09:15) mark big movers:
+   3.6% of stock-days but 12.3% of the day's top-5 movers (rising: 2022 10% -> 2026 17%); |move| 2.1-2.7% vs 1.5%; 3x the top-1% rate.
+   Adding events to the engine raises capture a little: top-10 19.2% -> 20.1% (4/4 years better), event share of the list 11% -> 19%.
+   Orders/contracts, acquisitions, credit ratings, ex-dates: no real effect; F&O ban small (+0.2%).
+ (c) STRONGEST CANDIDATE SO FAR: EVENT + ENGINE + ORB15. Results-event stock that is in the engine's 09:15 top-10, enter on the first break of the 09:15-09:30 range
+   (either side, 09:30-13:00), stop 0.5 x ATR20, trail 1R from +1.5R, out 15:15: +0.167R/trade after 0.14R-equivalent cost, n=805, t=3.6, positive EVERY year
+   (2023 +0.173, 2024 +0.160, 2025 +0.177, 2026 +0.160). Stop 0.33 ATR: +0.206R (t 3.5), every year +0.19..+0.24. DOSE-RESPONSE by engine rank (0.5 ATR):
+   rank 1-10 +0.167 | 11-20 +0.150 | 21-50 +0.043 | 51-100 -0.062 | 101+ -0.064 (t -4.7). Results days WITHOUT high engine rank lose; engine top-10 WITHOUT event = -0.008.
+   Rank <= 20: 1,386 trades, R +0.160, Rs 2.22 lakh over 4 years at Rs1,000/R (2023 35.6k, 2024 65.3k, 2025 54.7k, 2026 66.5k); trades on 416 of 871 days (results seasons), days+ 58%, worst day -6.4R.
+3 EVIDENCE: 2022-26 1-min, engine scores walk-forward (model trained on earlier years only), 13,984 liquid results-event stock-days, NSE board-meeting / announcements /
+   results / actions / F&O-ban history (news-compact, 928k rows, 2022-26). Stop-first when a minute touches both; cost 0.195%. Breakout fill = range level or the open if it gaps through.
+4 ASSUMPTIONS: board-meeting dates were public before the day (NSE publishes them days ahead); minute data valid for breakout timing only as a HINT (0w: tick days decide);
+   event-to-day mapping: event before 09:15 counts for that day, after 09:15 for the next.
+5 UNCERTAIN: (c) was found after looking at event x entry splits (~25 hypotheses this round -> Bonferroni bar ~3.4; t 3.6 just passes); trailing/exits not optimised;
+   only ~1.6 trades/day in results seasons, none outside -> cannot meet "~3 trades every day" alone; worst day -6.4R (many results the same day).
+6 UNTESTED: results-day TIME (meeting during market vs after close - announcement time known for 'results ann'); result surprise direction (not available pre-open);
+   other catalysts (block/bulk deals, analyst meets, F&O OI); sector peers of a results stock; per-day cap (max N event trades) to limit the worst day.
+7 ALTERNATIVE EXPLANATIONS: the effect is 'very volatile stock on a news day' - a volatility-breakout premium that can vanish in calm markets; minute-bar fills flatter breakouts slightly.
+8 RECOMMENDED NEXT: (1) SHADOW from Monday: each morning list results-event stocks ranked by the engine (top-20), record ORB15 virtual trades on live ticks (no live change);
+   (2) robustness: per-day cap, stop variants 0.33-0.5 ATR, fills at next tick on the 12 tick days; (3) R-006: catalysts beyond results (bulk/block deals, analyst meets) and
+   non-event days - can the 'engine + catalyst' idea give trades every day?
+9 WHY: first candidate that is positive after costs in every one of 4 out-of-sample years with a monotonic dose-response; it fits the Opportunity -> Entry architecture.
+10 SCEPTIC QUESTIONS: Is t=3.6 enough after ~70 total hypotheses? (borderline - hence shadow on ticks before anything live). Does it survive tick-level fills? Why do results days
+   outside the engine top-20 lose? (likely: low-volatility stocks' results moves are too small vs the stop).
+HYPOTHESES THIS ROUND: ~25 (7 entry styles x 3 stops, 8 event types, engine+events, event x rank). Survivors: (c) only. Running total ~70.
