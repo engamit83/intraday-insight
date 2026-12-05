@@ -316,3 +316,31 @@ HYPOTHESES THIS ROUND: ~20. Survivors: results+engine (t 4.5-4.6), any-catalyst+
 - R-007: A validation audit (year, month, bull/bear/sideways, best/worst month, loss/win streaks - consistent or pockets?); B capacity audit (turnover, slippage at
   Rs50k / 2L / 10L / 50L, measurement only); C live shadow protocol (signals, timestamps, fills, exits, scorecard). NOT now: stop optimisation, entry variants, tuning.
 - Path: validate Alpha #1 -> shadow live -> capacity -> catalyst expansion -> then optimisation. "Stop searching broadly and start validating deeply."
+
+---
+## R-007 (6 Dec 2026 03:10) - ALPHA #1 VALIDATION AUDIT + CAPACITY + SHADOW PROTOCOL (no optimisation, measurement only)
+Alpha #1 (Tier 1, frozen as tested): results event known before 09:15 + engine 09:15 rank <= 20 + ORB15 either side 09:30-13:00, stop 0.5 x ATR20, trail 1R from +1.5R, out 15:15. Status: CANDIDATE.
+A VALIDATION (2023-26, 1,386 trades, R after 0.195% cost, Rs at Rs1,000 per R):
+ - By year: 2023 +0.13R (277 trades, Rs35.6k) | 2024 +0.19R (338, Rs65.3k) | 2025 +0.15R (375, Rs54.7k) | 2026 +0.17R (396, Rs66.5k). Win 51-56%, trade-days positive 56-60%.
+ - By month: 33 of 45 trading months positive (73%). Best 2024-10 +Rs36.5k; worst 2024-11 -Rs7.6k. Weak patches: Nov-Dec 2023, Jan 2024, Nov 2024, Jun 2025, Jul-Sep 2026 (-Rs12.6k).
+   Activity follows results seasons (Jan-Feb, Apr-May, Jul-Aug, Oct-Nov: 30-84 trades/month); off-season months have 2-10 trades.
+ - By market regime (Nifty 20-day return): bull +0.18R (330 trades) | sideways +0.16R (902) | bear +0.13R (154) -> positive in all three.
+ - By Nifty day type: down >0.75% +0.50R (169, 75% of days positive) | down 0.25-0.75 +0.04R | flat +0.16R | up 0.25-0.75 +0.09R | up >0.75% +0.18R -> positive in all five.
+ - Streaks: worst 8 losing trades / 8 losing trade-days in a row; best 12 / 12. Max drawdown -Rs15.3k (= -15R) vs total +Rs222k. Worst single day -6.4R.
+ => Consistent across years, regimes and day types; profits concentrated in results seasons; drawdowns of ~2 months happen (Jul-Sep 2026).
+B CAPACITY (measurement, model stated): selected stocks: 20-day avg turnover median Rs102 cr (p10 34, p90 450); on the event day the first 15 minutes alone trade median Rs70.6 cr (p10 11).
+   Spread from R-002 buckets + square-root impact (0.7 x daily sigma x sqrt(size/daily turnover), sigma ~0.6 ATR):
+   Rs50k: 0.11% of an opening minute, round trip 0.21% -> edge +0.153R | Rs2L: 0.43%, 0.18% -> +0.166R (brokerage cap helps) | Rs10L: 2.1% (p90 13%), 0.22% -> +0.146R |
+   Rs50L: 10.6% (p90 67%), 0.34% -> +0.080R. => capacity comfortable up to ~Rs10 lakh per trade; at Rs50 lakh the edge halves and the thin 10% of names become unfillable.
+C LIVE SHADOW PROTOCOL (proposed, paper only, no live rule change; laptop code needs the owner's OK):
+ 1. Before 09:10: fetch NSE board meetings (purpose = results, date = today or since last close) + corporate announcements since previous 15:30 -> event list (timestamped, saved).
+ 2. 09:15:00-09:15:30: engine score with the FROZEN model (trained on 2022 - Nov 2026 data, file md5 recorded), inputs = previous-day features + official open (gap); save the ranked list.
+ 3. Tier 1 = event AND rank <= 20 (Tier 2 = any catalyst AND rank <= 20, tracked separately).
+ 4. 09:15-09:30 range from live ticks; 09:30-13:00 the first tick beyond high/low -> virtual entry at the ASK (buy) / BID (sell); record timestamp, quote, top-of-book qty, 5-level depth.
+ 5. Stop 0.5 x ATR20 from entry; trail 1R behind best after +1.5R; exit on the first tick through the stop at BID/ASK; square-off 15:15 at BID/ASK.
+ 6. Log: data\alpha1-shadow-DATE.csv (day, tier, sym, event type + time, engine rank/score, range H/L, side, entry ts/price/quote/qty, stop, exit ts/price/reason, best R, R gross, R after 0.195%).
+ 7. After the close: replay the same rules on the day's recorded ticks -> must equal the live shadow (replay = live check).
+ 8. Scorecard (PROGRESS.md, daily + weekly): trades, R/trade after cost vs backtest +0.16R (95% band), win %, days+, drawdown, fill gap vs quote, Tier 1 vs Tier 2, live entries vs Alpha #1 on the same days.
+ 9. Stages (Copilot framework): Candidate -> Validated Candidate (this audit, if accepted) -> Shadow Candidate (shadow running) -> Promoted only after >= 100 shadow trades (~1-2 results seasons;
+    next season mid-Jan - mid-Feb 2027), mean R > 0 with t >= 2 and inside the backtest band, no rule change during the count, and the owner's "do it".
+QUESTIONS FOR COPILOT: accept Alpha #1 as 'Validated Candidate'? Shadow Tier 1 and Tier 2 together? Until January few Tier-1 trades will occur - is Tier 2 the right live-evidence bridge?
