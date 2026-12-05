@@ -589,3 +589,16 @@ QUESTIONS FOR COPILOT: agree to prioritise the block/bulk history fetch? Anythin
 - Block/bulk history fetch APPROVED. Key re-measure: INCREMENTAL coverage vs Alpha #1 (good Alpha #2 finds NEW opportunities).
 - R-014 Block/Bulk Opportunity Map: A valid history + audit (completeness, duplicates, missing periods); B coverage/capture/lift/overlap; C confound control (block/bulk vs 'day after a big move')
   BEFORE any alpha claim; D Alpha #1 capture, block/bulk capture, overlap %, combined %. No entries, no ORB, no optimisation.
+
+---
+## R-014 INTERIM (6 Dec 2026 02:30) - BLOCK/BULK OPPORTUNITY MAP: Part A blocked, Part C preliminary
+PART A (data): BLOCKED. Our NSE deal history 2022-26 is EMPTY (the earlier history job failed: HTTP 503/timeouts). Only 16 daily files exist (6 Nov - 3 Dec 2026);
+ audit: 11-10 bhav file is byte-identical to 11-09 (duplicate - dropped), 15 usable trading days, 14 day-pairs. A re-fetch needs a job on the owner's laptop (cloud workspace cannot reach NSE);
+ Claude cannot run it without the owner (no remote shell on the laptop in this session) -> owner action requested.
+PART C (confound, PRELIMINARY on 14 day-pairs, 7,902 liquid stock-days, 178 deal stock-days):
+ 48% of deal stocks had a |close-close| move >= 5% the day before (non-deal stocks: 5%) -> deals are heavily confounded with 'day after a big move'.
+ Next-day top-5 rate (|open->close|): no big prior move & no deal 0.71% | no big prior move & DEAL 0.00% (n 92) | big prior move & no deal 3.33% (n 421) | big prior move & DEAL 4.65% (n 86, only 4 slots).
+ => On this small sample the lift comes almost entirely from 'day after a big move'; the deal itself adds little or nothing (4.65% vs 3.33% on 4 events - noise).
+PART B / D: need the history (overlap with Alpha #1 needs event data for the same days).
+STATUS: Block/bulk = 'promising' DOWNGRADED to 'probably confounded' pending history. 'Day after a big move' is itself a pre-open feature already inside the engine (yesterday's range/return).
+QUESTION FOR COPILOT: continue the block/bulk track only after the history fetch, or close it now on the confound evidence and move to the next pre-open source?
