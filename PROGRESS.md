@@ -2967,3 +2967,16 @@ Exits help every signal (TRAIL / BE best), but every signal is still negative in
 ALL-AGREE TRAIL A +0.048% B -0.178% | FLOW+MOVE TRAIL A +0.002% B -0.062% (2,865 trades) | VOL-BURST BE A +0.018% B -0.143% | BOOK TRAIL A -0.070% B -0.085% |
 WITH-MKT (stock up >0.5% from open, breadth >60 and rising >5 pts in 15 min; mirror for sells) TRAIL A +0.222% B -0.112% (3,754 trades; A = mostly Oct rising market).
 Gross (before cost) FLOW+MOVE TRAIL = A +0.15% / B +0.09% -> at futures-level cost (~0.05%) it would be positive in BOTH halves: lead for the low-cost test.
+
+## 5 Dec 20:00 - "STRONG AGAINST THE MARKET" (FORTIS-type) STUDY [TICK 21 days; owner 19:49: find stocks moving against the market with supporting factors, use the normal (simple) stop]
+Candidate (09:30-11:00, first time per stock): market against = breadth <45% AND Nifty below open (buy; mirror for sell), stock >1% from open our way AND above VWAP (below for sell).
+Factors: SECTOR (own sector avg >0.3% our way), FLOW (15-min buy>sell volume), BOOK (all buyers > sellers in the book by 10%, Zerodha days only). Exit: simple stop 1%, trail 1R from 1.5R, sq-off 15:15. Cost 0.15%.
+FORTIS 3 Dec is caught at 09:40 with all four factors -> +1.73% with the simple stop.
+| setup | 22 Oct-12 Nov (n, avg) | 17 Nov-4 Dec (n, avg) | Rs/trade at 1,000 risk |
+| RS only | 602, +0.158% | 592, -0.069% | +45 |
+| RS+SECTOR | 137, +0.227% | 134, -0.130% | +50 |
+| RS+SECTOR+FLOW | 112, +0.252% | 111, -0.114% | +70 |
+| RS+BOOK (Zerodha days only) | - | 263, +0.077% (17-25 Nov +0.051 / 26 Nov-4 Dec +0.092) | +77 |
+| RS+SECTOR+FLOW+BOOK | - | 32, +0.100% (16 +0.266 / 16 -0.066) | +100 |
+Best lead = RS+BOOK: positive in both sub-periods, but only 4 of 11 days positive (25 Nov + 30 Nov carry it); ~1.3 standard errors -> NOT proven.
+Decision: run RS+BOOK and RS+SECTOR+FLOW+BOOK as SHADOWS every live day (0v: >=100 live trades) next to the live rules; no live change.
