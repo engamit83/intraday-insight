@@ -123,3 +123,30 @@ Priority re-ordered: 1 cost sensitivity, 2 event-driven trades, 3 mixed exits; p
 6. Hypothesis count: will be compiled from PROGRESS.md (every variant tested since Oct) and attached to R-002.
 New order of work (pending owner OK): 1 cost distribution + break-even cost per candidate; 2 winners/losers reverse-engineering + event-driven entries;
 3 ranking (best 1-3); 4 mixed exits. Next packet R-002 after step 1-2.
+
+---
+## R-002 (6 Dec 2026 01:05) - Copilot priority 1: REAL COST of a trade
+1 CURRENT STATUS: live paper = REFERENCE RULES + no re-entry against market (engine 2bebbec9). 17 live days ~ -Rs7.5k. No candidate proven.
+2 CONCLUSION: (a) PROVEN FACT: real all-in cost = 0.195% of the position per round trip = 0.14R at our 1.5% stop; the paper engine already charges this
+  (fills at ask/bid + 0.02%/side + 0.106% statutory), so paper costs are REALISTIC. (b) Our trades earn +0.15R before costs and +0.01R after:
+  costs eat ~90% of the edge. (c) NEW FINDING (small sample, OPINION until more days): the "x1.5 size when signs are strong" trades are the WORST
+  (11 trades, 18% won, avg -0.32R, -Rs5,233); x0.5 trades best (25, +0.15R). Same 53 trades at flat Rs1,000 risk = +Rs550 instead of -Rs2,787.
+3 EVIDENCE: 12 Zerodha tick days (12 Nov-4 Dec, ~70M ticks), 53 live trades / 9 days with trade files, 5,036 stock-days of liquid stocks.
+  Zerodha 2026 schedule: brokerage min(Rs20, 0.03%)/order, STT 0.025% sell, NSE 0.00297%/side, SEBI Rs10/cr, GST 18%, stamp 0.003% buy.
+  Statutory % by position size: Rs25-66k 0.106% | Rs1L 0.082% | Rs2L 0.059% | Rs3L 0.051% (Rs20 cap). Our median position Rs65,660 -> 0.106%.
+  Full spread at our fills: entry 0.050% (p90 0.074), exit 0.041%. Quote moves against us 1-2 s after the signal: entry +0.010-0.017%, stop exits
+  +0.013% (5 s: +0.051% - stops fire into falling prices). Top-of-book qty covers our size only 57-62% of the time (rest walks the book).
+  Universe spread 09:20-10:15 by day turnover: 25-50cr 0.052% | 50-100 0.044% | 100-250 0.036% | 250-500 0.030% | 500cr+ 0.025%; later in day 0.034%.
+  Cost split of 53 trades: statutory Rs3,369 + slippage Rs1,268 + half-spreads Rs1,464 = Rs6,101; gross vs mid +Rs3,313; net -Rs2,787.
+  BREAK-EVEN: with +1.5R target / -1R stop and 0.14R cost a setup needs >= 46% hits (our entries hit 31-35%; random ~40%).
+  Candidates vs cost: RS+BOOK gross 0.227% vs cost 0.195% -> margin 0.03%/trade (too thin); exits tick-replays (BT15/NDT15) are already net of this cost.
+4 ASSUMPTIONS: latency 1-2 s; book walk ~1 tick when size > top qty (not measured, 5-level depth not yet used); trades files exist for 9 of 12 days.
+5 UNCERTAIN: sizing finding rests on 11 x1.5 trades (could be luck); slippage on real orders (paper only); 5-level depth impact.
+6 UNTESTED: lower cost by bigger positions on the most liquid stocks (500cr+: spread 0.025%, statutory 0.06% at Rs2L) -> cost ~0.12% instead of 0.195%;
+  limit orders at entry (save half-spread, risk missed fills); sizing x1.5 rule on the 5-year replay (old data valid for size? only as a hint).
+7 ALTERNATIVE EXPLANATIONS: x1.5 trades may cluster on 1-2 bad days (18 Nov / 26 Nov), not a real reverse effect.
+8 RECOMMENDED NEXT: (a) test flat sizing vs x1.5/x0.5 on all 5 years (engine replay) + tick days -> if confirmed, propose to owner (entry/size is frozen, 0x);
+  (b) priority 2: reverse-engineer top 1% winners/losers + event days (results/news, rvol >= 15x); (c) include the liquidity tier in ranking (priority 3).
+9 WHY: cost is 0.14R per trade and our gross edge is 0.15R - every rule must beat 0.14R; the sizing fix is free and may turn the live result positive.
+10 SCEPTIC QUESTIONS: Is +0.15R gross itself real (53 trades, SE ~0.2R)? Why trust a sizing reversal from 11 trades? Would bigger positions move prices?
+HYPOTHESES THIS ROUND: tested 3 (engine cost realistic - ACCEPTED; strong-sign x1.5 sizing helps - REJECTED on live data, to confirm; brokerage cap lowers cost - FACT). Running total since R-001: ~15 tested, 0 promoted.
