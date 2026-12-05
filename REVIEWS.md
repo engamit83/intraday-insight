@@ -398,3 +398,39 @@ QUESTIONS FOR COPILOT: accept the corrected sample size (270, interim 100) and t
 - Missed: a challenge packet. R-009 = "HOW ALPHA #1 CAN DIE": 1 structural risks (results-season, regime, data, corporate-action dependency); 2 hidden bias audit
   (survivorship, announcement look-ahead, event classification, universe selection); 3 worst-case stress (years, months, sectors, volatility regimes); 4 predefined evidence that would prove it wrong.
 - Phase: discovery done; Alpha #1 = Validated Candidate; next Replay Shadow, then Live Shadow. "We are now trying to disprove the first credible edge we've found."
+
+---
+## R-009 (6 Dec 2026 02:12) - HOW ALPHA #1 CAN DIE (failure audit, no optimisation)
+1 STRUCTURAL RISKS
+ a FAT-TAIL DEPENDENCY (biggest risk found): the edge lives in a few big winners. Median trade +0.13R; 33% of trades are full stop-outs, 13% are big wins (>= +1.5R, mean +2.44R).
+   Removing the best 1% of trades (13) -> +0.102R; removing the best 5% (69) -> -0.012R. The top 20 trades = 48% of all profit.
+   => A shadow period that happens to miss the big winners will look flat or negative; anything that cuts big winners (early exits, caps, slippage on fast moves) can kill it.
+ b RESULTS-SEASON DEPENDENCY: 1,315 of 1,386 trades are in season months (Jan-Feb, Apr-May, Jul-Aug, Oct-Nov), +0.159R; off-season 71 trades +0.175R (same edge, few trades).
+   => months with almost no trades; live evidence accumulates only in seasons.
+ c REGIME: positive in bull/sideways/bear and every Nifty day type (R-007). India VIX quartiles: 9.5-12 +0.126R | 12-13.6 +0.184 | 13.6-16.2 +0.220 | 16.2-26.8 +0.114 -> positive in all.
+ d DATA DEPENDENCY: needs NSE board-meeting dates + announcements before 09:10 every day. If NSE's site/API fails (our history fetch had many HTTP 503/timeouts) the day is blind.
+   Board meetings carry a DATE only (no time); 'meeting today' is the weakest type (+0.055R, n 153) vs 'meeting before today' +0.169R (n 1,095) and 'results announcement' +0.203R (n 138).
+ e CORPORATE ACTIONS: not checked trade by trade; ATR/gap on split/bonus days could be distorted (open item).
+2 HIDDEN-BIAS AUDIT
+ a SURVIVORSHIP / UNIVERSE LOOK-AHEAD: our 5-year universe is today's ~510-stock list; NSE bhav shows 25-37% of liquid stock-days per year are NOT in it (ETFs, plus names like ABB, ACC,
+   HFCL, TATAMOTORS (demerged), ICICIPRULI ...). Missing names move more (|open-close| 1.99% vs 1.54%). Test: Alpha #1 on stocks that were ALREADY liquid in Q1 2022 (no hindsight in
+   their selection): +0.220R (n 742; 2023 +0.16, 2024 +0.24, 2025 +0.08, 2026 +0.39) vs stocks that became liquid later +0.091R (n 644) -> the hindsight-chosen names are WEAKER,
+   so universe look-ahead does not create the edge. The live engine uses the same list, so backtest and live universes match.
+ b ANNOUNCEMENT LOOK-AHEAD: all announcements and results carry exchange timestamps (0% missing); rule = before 09:15 counts today, after 09:15 counts tomorrow.
+   Board meetings are pre-announced (exchange rules require prior intimation); we use only the meeting DATE. Residual risk: revised/postponed meetings stored with the final date (unknown share).
+ c EVENT CLASSIFICATION: Tier 1 'results' was defined before testing (board purpose contains 'Result'; announcement subject contains 'financial result / outcome of board / results').
+   Tier 2 categories were chosen by keyword after seeing the subject list -> less trustworthy (already Tier 2).
+ d UNIVERSE SELECTION: liquidity filter uses the PREVIOUS 20 days only; engine trained only on earlier years (walk-forward) -> no look-ahead found.
+3 WORST-CASE STRESS
+ - Worst year 2023 +0.13R; worst months 2024-11 -Rs7.6k, 2026-07/08 -Rs5.1k/-5.5k, 2023-04 -Rs4.9k; longest run 8 losing trade-days; max drawdown -15R.
+ - SECTORS (n >= 30): auto -0.222R (78 trades, -Rs17.3k) and infra -0.190R (56, -Rs10.6k) are clearly negative; telecom/energy/power ~0; best consumer +0.70, services +0.68,
+   fmcg +0.36, pharma +0.34, metal +0.30. (Not used as a filter - would be optimisation; noted as a risk.)
+ - Crowded days: 113 days with >= 5 trades, mean +0.85R/day, worst -6.44R.
+4 PREDEFINED EVIDENCE THAT ALPHA #1 IS WRONG (adds to K1-K7)
+ W1 Live shadow mean <= 0 at 270 trades (K4), or below the 99% band at 100/200 (K3).
+ W2 Tail test: after >= 100 live trades, the share of trades >= +1.5R is below 7% (backtest 13%; 99% lower bound ~7%) -> the tail that carries the edge is gone.
+ W3 Stop-out share above 45% after >= 100 trades (backtest 33%).
+ W4 Fill test: big-win trades get worse fills than the model by > 0.3R on average (fast moves not capturable live).
+ W5 Event pipeline: > 10% of backtest-qualifying events missed by the live fetch over a season (data dependency) -> suspend until fixed (not a verdict on the edge).
+ W6 The pre-2022-liquid subset and the rest BOTH turn negative over a full season.
+QUESTIONS FOR COPILOT: Is the fat-tail dependency acceptable for V1 (positive skew, many small losses), or must V1 require a different trade-off? Should W2/W3 be kill or review conditions?
