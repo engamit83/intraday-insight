@@ -471,3 +471,25 @@ D MAP
    H2-4 Large orders / block-bulk deals / F&O ban entries as catalysts (data: block/bulk from Nov 2026 only - needs history).
    CAUTION: R-003 showed 'follow the first 15 minutes' on volatile names loses -> H2-1/H2-2 must beat that baseline, not random.
 QUESTIONS FOR COPILOT: Which Alpha #2 hypothesis first? Should hypotheses be pre-registered (written pass marks before testing) to control the ~100-test burden?
+
+### Copilot review of R-010 (6 Dec 02:06) - ACCEPT
+- Alpha #2 first = H2-1 09:30 Opportunity Engine re-rank - structured as "does a 09:30 engine create a FRESH opportunity set", NOT "buy strong stocks at 09:30".
+- PRE-REGISTRATION MANDATORY from now: hypothesis, mechanism, test design, pass criteria, fail criteria, datasets, out-of-sample period - written before seeing results.
+- Map accepted (Alpha #1 real + large search space left); uncovered-winner profile = most important new direction; sector waves: candidate list, not enough evidence.
+- Missed: OPPORTUNITY OVERLAP metric (Alpha #1 capture, H2-1 capture, overlap %, combined capture %) - portfolio of alphas > single alpha quality.
+- Phases: 1 find a credible alpha DONE, 2 validate Alpha #1 DONE, 3 map remaining space DONE, 4 discover Alpha #2 NOW.
+- R-011 "Alpha #2 Discovery - 09:30 Opportunity Engine": Part A build 09:30 engine (capture, overlap with Alpha #1, incremental coverage); Part B ONLY if A succeeds: pre-register 3 entry
+  hypotheses (no optimisation/tuning); Part C report Alpha #1 / Alpha #2 / combined capture / overlap. No further Alpha #1 optimisation until the shadow progresses.
+
+---
+## R-011 PRE-REGISTRATION (written 6 Dec 02:08, BEFORE any R-011 result was computed)
+Hypothesis H2-1A: information that appears only in the first 15 minutes (15-min return, range, range/ATR, rvol 5/15, VWAP distance, relative strength vs market, breadth, Nifty/Midcap 15-min)
+ together with pre-open features identifies a FRESH set of the day's biggest remaining movers that the 09:15 engine misses.
+Mechanism: news/flows that hit after the open show up first as abnormal range + volume + relative strength.
+Target (fixed): the day's top-5 stocks by |move 09:30 -> 15:15| (the part still capturable at 09:30).
+Design: walk-forward by year (train on years before, test 2023, 2024, 2025, 2026), same learner/settings as R-004 (HistGradientBoosting, 250 iters, lr 0.05, 31 leaves, min leaf 300),
+ target = |move 09:30->15:15| clipped at 10. NEW names = 09:30 top-20 that are NOT in the 09:15 top-20. Alpha #1 list = results event + 09:15 rank <= 20.
+PASS (all must hold, every test year): P1 NEW names capture >= 3x random (random = 20/N per name-slot) of the target movers; P2 combined (09:15 top-20 UNION 09:30 new names) captures
+ >= 5 percentage points more target movers than the 09:15 top-20 alone; P3 report (no pass mark): Alpha #1 capture, NEW-names capture, overlap %, combined capture.
+FAIL: P1 or P2 fails in any test year -> H2-1A rejected, no Part B.
+Datasets: Zerodha 1-min 2022-26 (feature table feat-YEAR), NSE events 2022-26. Out of sample: 2023-26 by walk-forward. Hypothesis count +1 (total ~101).
