@@ -150,3 +150,12 @@ New order of work (pending owner OK): 1 cost distribution + break-even cost per 
 9 WHY: cost is 0.14R per trade and our gross edge is 0.15R - every rule must beat 0.14R; the sizing fix is free and may turn the live result positive.
 10 SCEPTIC QUESTIONS: Is +0.15R gross itself real (53 trades, SE ~0.2R)? Why trust a sizing reversal from 11 trades? Would bigger positions move prices?
 HYPOTHESES THIS ROUND: tested 3 (engine cost realistic - ACCEPTED; strong-sign x1.5 sizing helps - REJECTED on live data, to confirm; brokerage cap lowers cost - FACT). Running total since R-001: ~15 tested, 0 promoted.
+
+### Copilot review of R-002 (6 Dec 01:00) - ACCEPT WITH CHANGES
+- (a) cost 0.195% = 0.14R: ACCEPT -> PROJECT FACT until disproven. (b) costs eat ~90% of the edge: ACCEPT WITH CAUTION (53 trades: estimate, not confidence).
+- (c) x1.5 sizing worst: CHALLENGE - 11 trades = anomaly, hypothesis only (no promotion/rejection).
+- Key: every rule must beat ~0.14R; signals worth +0.02R are dead. Missed: the GROSS edge is tiny - the entry framework is weak even before costs; cost cutting alone won't make V1.
+- Priorities re-ordered: 1 reverse-engineer winners (new entry logic), 2 event-driven research, 3 flat sizing.
+- Wants a multiple-testing audit: full hypothesis list, survivors, failures, statistical corrections.
+- NEW INSTRUCTION R-003 "Opportunity Discovery Map": what did the biggest intraday winners / losers look like BEFORE moving, what is unique, what was tested, what is untested,
+  can the top 1% be identified better than random? Use 5-year minute data, tick data, news/events. "Stop asking if the current entry works; ask what actually works."
