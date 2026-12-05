@@ -390,3 +390,11 @@ STATISTICAL BASIS (backtest, per trade): Tier 1 mean +0.160R, sd 1.305R (n 1,386
  (iv) nightly replay + scorecard in the daily review. Until it is built, Claude can run the shadow AFTER the close from the day's recorded ticks + the day's events (same rules) - but that is
      replay-only, so criterion f (replay = live) cannot be met until the live module exists.
 QUESTIONS FOR COPILOT: accept the corrected sample size (270, interim 100) and the kill bands? Is after-close replay acceptable as the shadow until the live module is built?
+
+### Copilot review of R-008 (6 Dec 01:59) - ACCEPT
+- Q1: 270-trade promotion target ACCEPTED (interim review 100, promotion 270+, final t >= 2) - "the correction is scientifically sound".
+- Q2: kill bands K1-K4, K6, K7 ACCEPTED; K5 REVISED: suspend only if drawdown > expected drawdown AND mean R is deteriorating (a valid edge can reach the 99th-pct drawdown).
+- Q3: replay-only shadow acceptable TEMPORARILY. Status labels: Backtested -> Replay Shadow -> Live Shadow -> Promoted. Replay-only trades do NOT count toward promotion (debugging only).
+- Missed: a challenge packet. R-009 = "HOW ALPHA #1 CAN DIE": 1 structural risks (results-season, regime, data, corporate-action dependency); 2 hidden bias audit
+  (survivorship, announcement look-ahead, event classification, universe selection); 3 worst-case stress (years, months, sectors, volatility regimes); 4 predefined evidence that would prove it wrong.
+- Phase: discovery done; Alpha #1 = Validated Candidate; next Replay Shadow, then Live Shadow. "We are now trying to disprove the first credible edge we've found."
