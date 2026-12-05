@@ -1,0 +1,75 @@
+// events.mjs - B1 (R-015): pre-open EVENT LIST for the Alpha #1 shadow. PAPER/RESEARCH ONLY - no orders, no live rule.
+// Run ~08:35 IST on trading days (and again 09:05 as a retry). Fetches from NSE (same cookie + retry method as news-live.mjs, which works daily):
+//   - board meetings (purpose contains 'Result') from 10 days back to today
+//   - corporate announcements from the previous trading day to today (all subjects)
+// Classifies with classify.mjs (identical to the research) and writes data\events-DAY.json:
+//   { day, fetched_at, status:'OK'|'PARTIAL'|'FAILED', counts, tier1:[{sym, why:[...]}], tier2:[{sym, why:[...]}], errors:[...] }
+// On FAILED/PARTIAL it sends one ntfy alert (same channel as the smart warning). Usage: node events.mjs [YYYY-MM-DD]
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { eventsByDay, isoOf } from './classify.mjs'
+const here = path.dirname(fileURLToPath(import.meta.url))
+const feedDir = process.env.FEED_DIR ?? path.join(here, '..', 'live-feed')        // laptop: D:\intraday\live-feed (set FEED_DIR there)
+const envFile = path.join(feedDir, '.env')
+if (fs.existsSync(envFile)) for (const line of fs.readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+  const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)
+  if (m && !line.trim().startsWith('#') && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '')
+}
+const ist = () => new Date(Date.now() + 330 * 60_000)
+const DAY = process.argv[2] ?? ist().toISOString().slice(0, 10)
+const dataDir = path.join(feedDir, 'data'), logDir = path.join(feedDir, 'logs')
+fs.mkdirSync(logDir, { recursive: true })
+const say = (s) => { const l = `[${ist().toISOString().slice(11, 19)}] ${s}`; console.log(l); try { fs.appendFileSync(path.join(logDir, `events-${DAY}.log`), l + '\n') } catch {} }
+const holidays = new Set(JSON.parse(fs.readFileSync(path.join(feedDir, 'nse-holidays.json'), 'utf8')))
+const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400_000).toISOString().slice(0, 10)
+const isTrading = (d) => { const w = new Date(d + 'T00:00:00Z').getUTCDay(); return w !== 0 && w !== 6 && !holidays.has(d) }
+const tradingDays = []; for (let d = addDays(DAY, -40); d <= addDays(DAY, 10); d = addDays(d, 1)) if (isTrading(d)) tradingDays.push(d)
+const prevDay = [...tradingDays].reverse().find((d) => d < DAY)
+const dmy = (d) => d.split('-').reverse().join('-')
+const UA = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9', Accept: '*/*' }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const fetchFn = globalThis.__eventsFetch ?? fetch
+let cookie = ''
+async function refresh() { try { const r = await fetchFn('https://www.nseindia.com/', { headers: UA, signal: AbortSignal.timeout(30_000) }); cookie = (r.headers.getSetCookie?.() ?? []).map((c) => c.split(';')[0]).join('; ') } catch (e) { say(`! cookie refresh failed: ${e.message}`) } }
+async function api(url) {
+  for (let a = 1; a <= 4; a++) {
+    if (!cookie) await refresh()
+    try {
+      const r = await fetchFn(url, { headers: { ...UA, Cookie: cookie, Referer: 'https://www.nseindia.com/' }, signal: AbortSignal.timeout(45_000) })
+      if (r.status === 401 || r.status === 403) { cookie = ''; await sleep(3000 * a); continue }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`)
+      const j = JSON.parse(await r.text()); return Array.isArray(j) ? j : (j.data ?? j.rows ?? [])
+    } catch (e) { if (a === 4) throw e; cookie = ''; await sleep(3000 * a) }
+  }
+  throw new Error('no access')
+}
+async function ntfy(text) {
+  try {
+    if (!process.env.GATEWAY_URL) return
+    const r = await fetch(process.env.GATEWAY_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-job-token': process.env.FEED_TOKEN }, body: JSON.stringify({ action: 'open_trades' }), signal: AbortSignal.timeout(20_000) })
+    const topic = (await r.json()).ntfyTopic; if (!topic) return
+    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: text, headers: { Title: 'TRD App' }, signal: AbortSignal.timeout(8000) })
+  } catch {}
+}
+const N = 'https://www.nseindia.com/api'
+const errors = [], items = []
+try {
+  const b = await api(`${N}/corporate-board-meetings?index=equities&from_date=${dmy(addDays(DAY, -10))}&to_date=${dmy(DAY)}`)
+  for (const o of b) items.push({ kind: 'board', sym: o.bm_symbol ?? o.symbol, date: isoOf(o.bm_date), time: '', text: String(o.bm_purpose ?? o.purpose ?? '') })
+  say(`board meetings: ${b.length}`)
+} catch (e) { errors.push(`board meetings: ${e.message}`) }
+await sleep(1500)
+try {
+  const a = await api(`${N}/corporate-announcements?index=equities&from_date=${dmy(prevDay)}&to_date=${dmy(DAY)}`)
+  for (const o of a) { const dt = String(o.an_dt ?? o.sort_date ?? ''); items.push({ kind: 'announcement', sym: o.symbol, date: isoOf(dt.slice(0, 11)) ?? dt.slice(0, 10), time: dt.slice(12, 20), text: String(o.desc ?? o.subject ?? '') }) }
+  say(`announcements: ${a.length}`)
+} catch (e) { errors.push(`announcements: ${e.message}`) }
+const ev = eventsByDay(items, tradingDays).get(DAY) ?? new Map()
+const pack = (tier) => [...ev].filter(([, f]) => f[tier]).map(([sym, f]) => ({ sym, why: Object.keys(f).filter((k) => f[k] === true && k !== 'tier1' && k !== 'tier2') }))
+const status = errors.length === 0 ? 'OK' : errors.length === 2 ? 'FAILED' : 'PARTIAL'
+const out = { day: DAY, prev_trading_day: prevDay, fetched_at: ist().toISOString().slice(0, 19), status, counts: { items: items.length }, tier1: pack('tier1'), tier2: pack('tier2'), errors }
+out.counts.tier1 = out.tier1.length; out.counts.tier2 = out.tier2.length
+fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out, null, 1))
+say(`events ${DAY}: ${status} | tier1 ${out.counts.tier1} | tier2 ${out.counts.tier2}${errors.length ? ' | ' + errors.join('; ') : ''}`)
+if (status !== 'OK') await ntfy(`Alpha shadow: NSE event list ${status} for ${DAY} (${errors.join('; ')}). Shadow is blind for Tier 1 until it works.`)
