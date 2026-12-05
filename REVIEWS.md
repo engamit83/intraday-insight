@@ -1,45 +1,102 @@
 # Review packets for the independent research director (Microsoft Copilot)
 
-Rule 0y (owner, 6 Dec 2026): every significant conclusion gets a packet. Not approved until Copilot has reviewed it and the owner agrees.
-Status per packet: OPEN (waiting for review) / CHALLENGED (answer pending) / ACCEPTED / REJECTED.
+Rule 0y (owner, 6 Dec 2026). Format set by Copilot (10 sections). Status: OPEN / CHALLENGED / ACCEPTED / REJECTED.
+Evidence labels: [FACT] = measured on our data; [OPINION] = Claude's judgement. [TICK] = recorded live ticks; [MINUTE] = 1-minute history.
 
 ---
 
-## R-001 (6 Dec 2026) - The current entry has no edge, and costs are larger than any intraday signal we tested - OPEN
+# REVIEW PACKET R-001 - Does the current entry have an edge? (6 Dec 2026) - OPEN
 
-**1. Conclusion**
-The live entry (09:20 opening-range breakout on high relative-volume stocks, NSE cash, intraday) has no measurable edge.
-No filter tested so far turns it profitable, because the round-trip cost (~0.15%) is larger than the edge of every price, order-flow and breadth signal tested.
-Exit design changes the result a lot (the simple stop beats our complex exits on recent tick days) but cannot create an edge the entry does not have.
+## 1. Current status
+- Project: "Intraday Insight", an automated PAPER trading system for NSE cash equities, intraday only. Goal (fixed): maximum profit with almost no loss;
+  Version 1 = 20 consecutive trading days, every day profitable after all costs, frozen rules, across all market types.
+- Live paper engine runs daily on the owner's laptop with a Zerodha tick feed (~494 stocks). Universe for trading: ~350 liquid Nifty-500 stocks (turnover >= Rs 25 cr/day).
+- Live entry rules ("REFERENCE RULES", frozen by the owner): at 09:20 pick stocks with relative volume >= 3x (first 5 min vs 10-day average), turnover >= Rs 25 cr,
+  side = 09:20 price vs official open, opening gap <= 1% in our direction, top 10 by relative volume; enter on the first break of the 09:15-09:20 range between
+  09:20 and 10:15; skip a side if Nifty already moved >= 0.2% that way by 09:20; skip stocks within 2% of a circuit limit; one re-entry allowed.
+  Stop = other side of the 09:15-09:20 range (0.5-1.5% from entry); risk Rs 1,000 per trade (x0.5 / x1.5 by strength signs).
+- Live exits ("LIVE EXITS"): range stop; fast-drop, stall, order-flow warning and volume-fade rules that tighten the stop while in loss; profit lock at +0.8R ("P8");
+  trailing stop from +1R; square-off 15:15.
+- Data: 21 recorded tick days (9 Sharekhan 22 Oct-9 Nov: price, volume, best bid/ask; 12 Zerodha 12 Nov-4 Dec: plus whole-book buy/sell totals, 5-level depth from 17 Nov),
+  1-minute candles 2017-2026 (~2,400 days), pre-open book, live NSE announcements (from 25 Nov).
+- Live paper result [FACT]: 17 trading days, about -Rs 7,500, 10 losing days, 96 trades.
 
-**2. Evidence**
-- Entry judged alone (exits ignored), 6,758 historical entries 2022-2026 (1-min data, entries happen on minute boundaries): price reached +1.5R before -1R in 31-35% of trades every year; a random entry would give 40%.
-- Every split tested shows the same small loss (~ -0.05R per trade) in-sample (2022-24) and out-of-sample (2025-26): relative volume, gap, stop distance, entry minute, opening-range width, market breadth, buy vs sell, re-entry.
-- Opposite trade (fading the breakout) loses every year (-0.07 to -0.13R). First-hour momentum and its reverse lose every year after costs.
-- 21 recorded tick days (9 Sharekhan, 12 Zerodha; ~350 stocks; 446k observations): order flow, top-of-book and full-book imbalance, 5-min volume bursts, recent returns, breadth level and slope -> next 15/30/60-min move differs by only 0.01-0.05% between best and worst decile; signs flip between the first and second half of the days.
-- Same signals with real exits (1% stop; fixed target / trailing / breakeven variants): every signal negative in the second half of the tick days.
-- Live paper: 17 days, about -7,500 Rs, 10 losing days; by exit reason: trades ending on a stop -37,434 Rs (57 trades), trades reaching the trail +29,985 Rs (36 trades).
-- Exits on the same entries (tick replay, replay = live verified on 3 and 4 Dec): simple stop +11,228 vs live exits -4,809 over 11 tick days; about break-even (-8 Rs/trade) over 5 years of minute data.
+## 2. Conclusion
+[OPINION, based on the facts below] The current entry has no measurable edge. No filter tested so far makes it profitable, because the round-trip cost (~0.15%)
+is larger than the predictive edge of every price, order-flow and market-breadth signal tested at 15-60 minute horizons. Exit design changes results a lot
+but cannot create an edge the entry does not have. Further tuning of filters on this entry is unlikely to reach Version 1.
 
-**3. Assumptions**
-- Cost 0.15% per round trip (brokerage 0.03% per side + STT, exchange, SEBI, GST, stamp duty + ~0.02% slippage per side).
-- 1-minute data is valid for judging the ENTRY (decided at minute boundaries) but only a hint for exits (cannot see the order inside a minute).
-- 'Liquid' = turnover >= Rs 25 cr/day; universe = Nifty 500 names available in our feed.
-- Buy/sell flow classified by trade price vs previous best bid/ask (tick rule); Sharekhan days lack full-book totals.
+## 3. Evidence
+- [FACT][MINUTE] Entry judged alone (exits ignored), 6,758 entries 2022-2026 generated by the live rules: price reached +1.5R before -1R in 31-35% of trades in EVERY year;
+  stop first 44-46%; neither 20-25%. A random entry with the same stop/target would reach +1.5R first ~40% of the time.
+- [FACT][MINUTE] Splits by relative volume (3-5/5-8/8-15/15+), gap, stop distance, entry minute, opening-range width, breadth at entry, side, first vs re-entry:
+  every bucket ~ -0.05R per trade, both in 2022-24 (build) and 2025-26 (unseen). The only positive out-of-sample bucket (rvol >= 15x) is small and not significant.
+- [FACT][MINUTE] Fading the breakout (opposite trade): -0.07 to -0.13R per trade every year. First-hour momentum (top/bottom 10 movers 09:15-10:15 held to 15:15):
+  -0.09 to -0.23% per trade after costs every year; its reverse also loses after costs.
+- [FACT][TICK] 21 tick days, ~340 liquid stocks, 446k observations (every 5 min, 09:25-14:30). Features: aggressor buy-minus-sell volume (5 and 15 min),
+  best bid/ask quantity imbalance, whole-book buy vs sell totals (Zerodha days), 5-min relative volume, returns over 5/15 min and from open, breadth level and
+  15-min change, Nifty and Midcap. Target: move over the next 15/30/60 min and to the close. Best-vs-worst decile difference over 30 min: 0.01-0.05%
+  (cost 0.15%); signs flip between the first 10 and last 11 days.
+- [FACT][TICK] Same signals with real exits (1% stop; target 1.5R / trailing from 1.5R / breakeven at +0.5R; stop counted first if a minute touched both):
+  every signal negative in the second half (17 Nov-4 Dec). Example: order flow + price move, 2,865 trades: first half +0.00%, second half -0.06% per trade after costs.
+- [FACT][TICK] "Stock moving against a weak market" (breadth < 45% and Nifty below open, stock > 1% up and above VWAP; mirror for shorts), 1,194 cases:
+  12% went >= 3% further. Adding sector, order flow or order-book support did not raise that share (9-10%).
+- [FACT] Live paper by exit reason: 57 trades ended on a stop = -Rs 37,434; 36 trades reached the trailing stop = +Rs 29,985.
+- [FACT][TICK] Exits on identical entries (replay matched live exactly on 3 and 4 Dec): simple stop (range stop + trail from 1.5R) +Rs 11,228 vs live exits -Rs 4,809
+  over 11 tick days. [FACT][MINUTE] Over 5 years the simple stop is about break-even (-Rs 8 per trade).
 
-**4. What remains uncertain**
-- 21 tick days (~7 weeks, one market phase) is a small sample; results could change in other regimes.
-- Not yet tested properly: sector-relative strength, pre-open order book, news/results events, lower-cost instruments (stock futures), longer holding (1-5 days), very selective trading (0-2 trades/day).
-- Best lead found: 'stock moving against a weak market + more buyers than sellers in the book' = +77 Rs/trade (263 trades, positive in both halves) but only 4 of 11 days positive and ~1.3 standard errors -> not proven.
-- Whether the owner's mixed exit (SIMPLE STOP for against-market stocks with support, LIVE EXITS otherwise) beats both pure exits.
+## 4. Assumptions
+- Round-trip cost 0.15% of trade value: brokerage 0.03% per side + STT, exchange, SEBI, GST, stamp duty + ~0.02% slippage per side.
+- 1-minute data is valid for judging the entry (the decision uses minute-boundary prices) but only a hint for exits.
+- Buy/sell aggressor classification: trade at or above the previous best ask = buy, at or below the previous best bid = sell.
+- "Liquid" = turnover >= Rs 25 cr on the day; universe = Nifty-500 names in our feed; short selling allowed intraday.
+- The 21 tick days (22 Oct-4 Dec 2026) are representative enough to reject signals with near-zero edge.
+- Version 1's "every day profitable" target is treated as a direction; this packet judges average edge per trade, not daily consistency.
 
-**5. Next proposed action**
-1. Stop tuning filters on the current entry (escape rule 0j).
-2. Test, with the same strict bar (after costs, both halves of tick days, every year where 1-min data is valid): (a) the owner's mixed exit on the 12 Zerodha tick days, trade by trade; (b) cost sensitivity - which signals turn profitable at futures-level cost (~0.05%); (c) event-driven trades (news/results, relative volume >= 15x).
-3. Keep the live paper engine unchanged and recording ticks; run the best lead as a shadow until >= 100 live trades.
-4. Owner decisions needed before solution design: numeric profit target, maximum drawdown, capital, whether instrument/holding time may change, time budget.
+## 5. What remains uncertain
+- 21 tick days cover ~7 weeks of one market phase; regime dependence is untested on ticks.
+- Statistical power: tick-day tests can reject large edges, not small ones; an edge of ~0.05% per trade could exist and be undetected.
+- Whether full-depth (5-level) order-book features differ from the whole-book totals tested.
+- Real fill quality (queue position, partial fills) is not modelled; paper fills use the traded price plus fixed slippage.
+- The owner's success target and acceptable drawdown are not yet quantified, so "good enough" is undefined.
 
-**Questions for the reviewer**
-- Is the cost estimate reasonable, or should we model a different broker plan?
-- Is judging entries alone on 1-min data acceptable given the decision is made on minute boundaries?
-- Is 21 tick days enough to reject the order-flow signals, or should they stay as shadows?
+## 6. Untested opportunities
+- Owner's mixed exit: SIMPLE STOP for trades that are against the market with order-book/flow/sector support, LIVE EXITS for the rest.
+- Lower-cost instruments (stock futures, ~1/3 of the cost): several signals are positive before costs.
+- Event-driven trades: NSE announcements / results days / relative volume >= 15x.
+- Pre-open order-book imbalance (recorded daily) as a direction signal.
+- Sector-relative strength measured properly (sector map is coarse: hospitals are inside 'pharma').
+- Fewer, longer trades (whole-day or 1-5 day holds) so the move per trade is much larger than the cost.
+- Liquidity/spread-aware selection (wide-spread stocks may be where costs are worst).
+
+## 7. Alternative explanations
+- The cost estimate may be too high (e.g. a zero-brokerage plan, or limit orders capturing the spread), which would turn some small positive-before-cost signals positive.
+- The entry may have an edge only in specific regimes (strong trend days) that the averages hide; a regime filter, not a stock filter, might be the missing piece.
+- Fixed 5-minute sampling and fixed horizons may miss signals that act faster (seconds) or need event timing.
+- The "random 40%" baseline assumes symmetric random walk; intraday mean reversion at the 1-2% scale could make 31-35% normal for any breakout, i.e. the issue is
+  the breakout idea itself, not this implementation.
+- The live loss is partly due to exits (simple stop did far better on recent days), so the system might be closer to break-even than the entry test suggests.
+
+## 8. Recommended next action
+Run three tests with a pre-written pass mark (positive after costs in BOTH halves of the tick days AND, where 1-minute data is valid, in every year 2022-2026;
+>= 100 trades; improvement > 2 standard errors):
+(a) the owner's mixed exit on the 12 Zerodha tick days, trade by trade on the live entries, vs pure LIVE EXITS and pure SIMPLE STOP;
+(b) cost sensitivity: the break-even cost of each candidate signal (what cost level makes it pass);
+(c) event-driven entries (announcements / relative volume >= 15x).
+Meanwhile keep the live engine unchanged and recording ticks; run the best lead ("against a weak market + book support", +Rs 77/trade, 263 trades, not significant)
+as a shadow until >= 100 live trades.
+
+## 9. Why this is the highest-priority step
+- (a) uses existing tick data and the owner's own hypothesis; it can be decided within days and directly affects the live result (exits move the outcome most).
+- (b) tells us in one pass whether the problem is "no edge" or "edge smaller than cost", which decides between continuing intraday cash vs changing instrument/holding time.
+- (c) is the only bucket with a positive out-of-sample hint in five years.
+- Continuing to tune filters on the current entry has failed repeatedly (rule 0j escape condition met) and would waste time.
+
+## 10. Research-director questions
+1. Is a 31-35% hit rate truly worse than random for this stop/target geometry, or is 40% the wrong baseline for intraday stocks?
+2. How many hypotheses have been tested in total, and how was multiple testing accounted for?
+3. Are the 21 tick days enough to reject order-flow signals, or should they stay as shadows?
+4. Is the 0.15% cost realistic for the owner's broker and order type?
+5. Why should the owner's mixed exit work if the entry has no edge?
+6. Is "every day profitable" compatible with any intraday strategy, and should Version 1's criteria be revised?
+7. Were the 5-year replays verified against live behaviour for entries (picks matched ~95%) and how large is the replay-vs-live gap for exits?

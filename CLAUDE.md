@@ -233,6 +233,13 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > (1) conclusion, (2) evidence, (3) assumptions, (4) what remains uncertain, (5) next proposed action - appended to REVIEWS.md (repo + laptop) and given to the owner to paste into Copilot.
 > Do not assume approval; expect assumptions, conclusions and priorities to be challenged. Copilot's replies come back via the owner; Claude answers every point with evidence.
 > A conclusion counts as accepted only after Copilot's review and the owner's OK. (No direct Claude-Copilot link exists; the repo and the owner carry the packets.)
+> PACKET FORMAT (set by Copilot, owner 6 Dec 00:26) - every significant conclusion, strategy change, experiment, discovery or recommendation, self-contained:
+> 1 Current status | 2 Conclusion | 3 Evidence (data, tests, sample sizes, statistics) | 4 Assumptions (all, explicit) | 5 What remains uncertain |
+> 6 Untested opportunities | 7 Alternative explanations (why it might be wrong) | 8 Recommended next action | 9 Why this is the highest-priority step
+> (fastest path to a trustworthy profitable Version 1) | 10 Research-director questions (what a sceptic would ask).
+> Rules: never assume acceptance; never hide contradictory evidence; mark PROVEN FACT vs OPINION; explain why a framework is kept or rejected;
+> the project goal is fixed, all strategies and rules are hypotheses. Owner 6 Dec 00:22: Claude may operate the Copilot desktop app on the laptop
+> (computer use) to paste packets and copy Copilot's replies back.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
