@@ -26,3 +26,4 @@ dist-ssr
 # back-test data and output
 history-*.json
 backtest-trades.csv
+research-data/
