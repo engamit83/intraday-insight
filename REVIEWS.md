@@ -555,3 +555,29 @@ Hypotheses +3 (total ~107). Datasets: Zerodha 1-min 2023-26, NSE announcements 2
 - Alpha #2 search space = PRE-OPEN information, priority: A previous-day block/bulk deals, B global market -> sector transmission, C F&O constraints, D pre-open auction (history short), E results day+1 later.
 - R-013 = PRE-OPEN OPPORTUNITY MAP (no entries, no optimisation, no strategy tests): for block deals, bulk deals, global effects, sector transmission, F&O restrictions, pre-open auction:
   coverage, capture rate, incremental coverage vs Alpha #1, overlap with Alpha #1, data availability.
+
+---
+## R-013 (6 Dec 2026 02:30) - PRE-OPEN OPPORTUNITY MAP (mapping only: no entries, no optimisation)
+Measure for each source: coverage (% of liquid stock-days flagged), capture (% of the day's top-5 movers by |09:15->15:15| that were flagged), lift (capture / coverage),
+incremental coverage vs Alpha #1, overlap with Alpha #1, data availability. Reference: Alpha #1 list coverage 0.50%, capture 4.66%, lift 9.3x (2023-26).
+| Source (known before 09:15)                         | Data        | Coverage | Capture | Lift | Incremental vs A#1 | Overlap with A#1 |
+| F&O ban list                                        | 2022-26     | 0.82%    | 0.78%   | 1.0x | 0.76%              | 0.4%             |
+| F&O ban AND engine rank <= 20                       | 2022-26     | 0.06%    | 0.34%   | 5.5x | 0.32%              | 5.4%             |
+| NASDAQ overnight |z| >= 1.5 -> IT stocks            | 2015-26     | 0.62%    | 0.48%   | 0.8x | 0.48%              | 1.0%             |
+| S&P500 |z| >= 1.5 -> IT                             | 2015-26     | 0.54%    | 0.34%   | 0.6x | 0.34%              | 0.7%             |
+| Brent |z| >= 1.5 -> energy                          | 2015-26     | 0.45%    | 0.46%   | 1.0x | 0.46%              | 0.1%             |
+| Dollar index |z| >= 1.5 -> IT/pharma               | 2015-26     | 1.40%    | 1.22%   | 0.9x | 1.15%              | 0.6%             |
+| USDINR |z| >= 1.5 -> IT/pharma                     | 2015-26     | 1.86%    | 1.61%   | 0.9x | 1.47%              | 0.4%             |
+| US 10Y |z| >= 1.5 -> banks/finance                  | 2015-26     | 1.40%    | 1.52%   | 1.1x | 1.47%              | 0.3%             |
+| Previous-day block/bulk deal (all NSE liquid EQ)    | 14 days only| 2.31%    | 10.7%   | 4.6x | n/a (no events data)| n/a              |
+| Pre-open auction imbalance picks (our feed)         | 10 days only| 49.4%    | 4.0%    | 0.1x | -                  | -                |
+Global -> sector detail: on big overnight moves the linked sector's stocks move more (|09:15->15:15| 1.60-1.86% vs 1.41-1.48%), the GAP takes the global direction (NASDAQ/S&P -> IT gaps
+ same sign 72-78%), but AFTER the open the direction is a coin toss (48-52% same sign). => global information is priced in the gap; no pre-open mapping lift.
+Block/bulk: deal stocks moved |3.58%| vs |2.00%| next day; 8 of 75 top-5 slots (lift 4.6x) - but only 14 day-pairs, and 11-09/11-10 bhav files are identical (one day duplicated),
+ and deals often follow a big day-1 move (confound: 'day after a big move'). History fetch for 2022-26 FAILED earlier (HTTP 503/timeouts) - NSE archive must be re-fetched.
+Pre-open picks (imbalance >= threshold, ~280 names/day): direction right 51%, signed move -0.01% -> no value as built.
+CONCLUSIONS: (a) PROVEN (5-11 years): global overnight moves -> no incremental opportunity after the gap. (b) PROVEN (10 days, weak sample): our pre-open imbalance picks carry no direction.
+ (c) PROMISING, UNPROVEN: previous-day block/bulk deals (4.6x lift on 14 days) -> needs the 2022-26 deal history (NSE archive) to map properly. (d) F&O ban: only with the engine (5.5x), tiny coverage.
+RECOMMENDED NEXT: re-fetch NSE bulk/block deal history 2022-26 on the laptop (needs the owner's OK to run the fetch job), then map block/bulk properly (coverage/capture/lift by year,
+ control for 'day after a big move'), pre-registered before any entry test.
+QUESTIONS FOR COPILOT: agree to prioritise the block/bulk history fetch? Anything in the map you want re-measured?
