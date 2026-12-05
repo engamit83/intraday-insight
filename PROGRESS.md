@@ -2944,3 +2944,11 @@ PROPOSALS (owner decides; entry frozen 0x): P1 [entry] skip an entry when breadt
 rule 6, it does not demand a strong market our way; on the live logs it removes 10 trades / +6,227. Small sample -> next step: 5-year old-data test (0w: breadth at entry is valid on minute data) +
 shadow on tick days. P2 [exit] two-phase exit (our loss rules until +1R, then simple-stop trail from 1.5R) - tick test on 11 days pending. P3 version D still pending.
 Laptop not linked at 10:00 Sat -> .md copy to the laptop at the next link (0c).
+
+## 5 Dec 16:45 - ONE LEVEL UP (rule 0j escape): DOES OUR ENTRY HAVE ANY EDGE AT ALL? [OLD DATA, entries judged alone, 6,758 REF entries 2022-26]
+- Entry alone (from the entry price: +1.5R before -1R?): win 31-35% every year, stop first 44-46%, neither 20-25%. A coin flip would give 40% -> our 09:20 breakout is no better than random (slightly worse).
+- No factor separates winners from losers: rvol, gap, stop distance, entry minute, 09:15-09:20 range, breadth level, side, re-entry -> every bucket ~ -0.05R, in-sample and out-of-sample.
+  (The 10-trade "strong-against breadth" pattern from the live log is NOT confirmed on 6,758 trades -> noise; proposal P1 withdrawn.)
+- Fading our breakouts: -0.07 to -0.13R per trade every year. First-hour momentum (top/bottom 10 movers 10:15->15:15): -0.09 to -0.23% per trade after costs every year; its reverse also loses after costs.
+CONCLUSION: costs (~0.15% round trip) are larger than the edge of every simple price-timing rule tested; filters on top of this base cannot make it profitable. Next level: information price alone
+does not have (order flow + 5-level depth + pre-open book on the tick days, news/volume events), judged on ticks, accepted only if it beats costs on every tick day half AND (where valid) every year.
