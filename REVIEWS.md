@@ -125,7 +125,7 @@ New order of work (pending owner OK): 1 cost distribution + break-even cost per 
 3 ranking (best 1-3); 4 mixed exits. Next packet R-002 after step 1-2.
 
 ---
-## R-002 (6 Dec 2026 01:05) - Copilot priority 1: REAL COST of a trade
+## R-002 (6 Dec 2026 00:58) - Copilot priority 1: REAL COST of a trade
 1 CURRENT STATUS: live paper = REFERENCE RULES + no re-entry against market (engine 2bebbec9). 17 live days ~ -Rs7.5k. No candidate proven.
 2 CONCLUSION: (a) PROVEN FACT: real all-in cost = 0.195% of the position per round trip = 0.14R at our 1.5% stop; the paper engine already charges this
   (fills at ask/bid + 0.02%/side + 0.106% statutory), so paper costs are REALISTIC. (b) Our trades earn +0.15R before costs and +0.01R after:
@@ -161,7 +161,7 @@ HYPOTHESES THIS ROUND: tested 3 (engine cost realistic - ACCEPTED; strong-sign x
   can the top 1% be identified better than random? Use 5-year minute data, tick data, news/events. "Stop asking if the current entry works; ask what actually works."
 
 ---
-## R-003 (6 Dec 2026 01:40) - OPPORTUNITY DISCOVERY MAP (Copilot instruction)
+## R-003 (6 Dec 2026 01:25) - OPPORTUNITY DISCOVERY MAP (Copilot instruction)
 1 CURRENT STATUS: cost = 0.195%/0.14R (project fact). Live entry = follow the opening direction (09:20 price vs open) + range break.
 2 CONCLUSION: (a) PROVEN FACT (out of sample): BIG intraday moves are predictable in SIZE, not much in DIRECTION. A model trained 2022-24 finds the
   top-1% movers in 2025-26 with AUC 0.80; its top-1% scores hit 13.3% (base 1.4%, ~9x). The winners and the losers look the SAME before the move:
@@ -205,7 +205,7 @@ MULTIPLE-TESTING AUDIT (all hypotheses since 22 Oct, best knowledge from PROGRES
   Research path changes from "entry -> opportunity" to "opportunity -> then design entry".
 
 ---
-## R-004 (6 Dec 2026 01:55) - OPPORTUNITY ENGINE AUDIT (Copilot instruction)
+## R-004 (6 Dec 2026 01:28) - OPPORTUNITY ENGINE AUDIT (Copilot instruction)
 1 CURRENT STATUS: R-003 accepted: big-move size predictable, following the first 15 min loses. Live entry unchanged (frozen by owner).
 2 CONCLUSION (PROVEN FACT, walk-forward, each year tested on a model trained only on earlier years):
   (a) The day's biggest movers can be ranked BEFORE THE OPEN: at 09:15 (only yesterday's data + gap) the engine's top-10 contains 16-22% of the day's
@@ -239,7 +239,7 @@ HYPOTHESES THIS ROUND: 3 tested (capture at 09:15/09:20/09:30), all pass in 4/4 
 - Fastest path to V1: #1 Opportunity Engine, #2 events, #3 entry design on selected opportunities, #4 exits, #5 old breakout framework no longer the focus.
 
 ---
-## R-005 + R-005B (6 Dec 2026 02:20) - ENTRY STYLES ON THE ENGINE LIST + EVENT OPPORTUNITY AUDIT
+## R-005 + R-005B (6 Dec 2026 01:42) - ENTRY STYLES ON THE ENGINE LIST + EVENT OPPORTUNITY AUDIT
 1 CURRENT STATUS: Opportunity Engine accepted (R-004). Live entry unchanged (frozen by owner, 0x).
 2 CONCLUSIONS:
  (a) PROVEN FACT: on the engine's 09:15 top-10 (all days), NO entry style beats cost by itself: best = opening-range break 15-min either side (ORB15) +0.011R,
@@ -280,7 +280,7 @@ HYPOTHESES THIS ROUND: ~25 (7 entry styles x 3 stops, 8 event types, engine+even
   management announcements, major contracts, result surprises) - are results unique or do events generally work?, 4 shadow trading immediately.
 
 ---
-## R-006 (6 Dec 2026 02:50) - CANDIDATE ALPHA #1: CONTRIBUTION, CATALYSTS, FILLS
+## R-006 (6 Dec 2026 01:50) - CANDIDATE ALPHA #1: CONTRIBUTION, CATALYSTS, FILLS
 1 CURRENT STATUS: Candidate Alpha #1 = results event + engine top-10/20 + ORB15 (status: candidate, not proven). Live rules unchanged.
 2 CONCLUSIONS:
  (a) CONTRIBUTION (ORB15, stop 0.5 ATR, R after cost, 2023-26): engine top-10 WITHOUT event -0.008 (n 6,728) | event with engine rank > 50 -0.064 (n 8,065, t -5.2) |
@@ -318,7 +318,7 @@ HYPOTHESES THIS ROUND: ~20. Survivors: results+engine (t 4.5-4.6), any-catalyst+
 - Path: validate Alpha #1 -> shadow live -> capacity -> catalyst expansion -> then optimisation. "Stop searching broadly and start validating deeply."
 
 ---
-## R-007 (6 Dec 2026 03:10) - ALPHA #1 VALIDATION AUDIT + CAPACITY + SHADOW PROTOCOL (no optimisation, measurement only)
+## R-007 (6 Dec 2026 01:56) - ALPHA #1 VALIDATION AUDIT + CAPACITY + SHADOW PROTOCOL (no optimisation, measurement only)
 Alpha #1 (Tier 1, frozen as tested): results event known before 09:15 + engine 09:15 rank <= 20 + ORB15 either side 09:30-13:00, stop 0.5 x ATR20, trail 1R from +1.5R, out 15:15. Status: CANDIDATE.
 A VALIDATION (2023-26, 1,386 trades, R after 0.195% cost, Rs at Rs1,000 per R):
  - By year: 2023 +0.13R (277 trades, Rs35.6k) | 2024 +0.19R (338, Rs65.3k) | 2025 +0.15R (375, Rs54.7k) | 2026 +0.17R (396, Rs66.5k). Win 51-56%, trade-days positive 56-60%.
