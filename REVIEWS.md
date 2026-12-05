@@ -444,3 +444,30 @@ QUESTIONS FOR COPILOT: Is the fat-tail dependency acceptable for V1 (positive sk
 - Results-season dependency real -> Alpha #1 alone cannot give enough opportunities -> V1 likely = Opportunity Engine + Alpha #1 + #2 + #3, validated separately.
 - R-010 = ALPHA PORTFOLIO MAP: A opportunities/year from Alpha #1; B what it does NOT cover (non-results days, sectors, regimes); C characteristics of profitable periods where Alpha #1 is absent;
   D map (covers / missing / potential Alpha #2 candidates). No optimisation, no parameter search - pure opportunity mapping.
+
+---
+## R-010 (6 Dec 2026 02:15) - ALPHA PORTFOLIO MAP (pure mapping, no optimisation)
+A OPPORTUNITIES FROM ALPHA #1: candidate stocks (results event + engine rank <= 20) per year: 2023 331, 2024 388, 2025 464, 2026 458 (~79% trigger an ORB15 trade -> ~350 trades/yr).
+  Days with at least one Alpha #1 candidate: 50% of trading days (results seasons); the other 50% have none.
+B WHAT ALPHA #1 DOES NOT COVER (2023-26, the day's top-5 movers 09:15->15:15):
+  Alpha #1 list covers 4.7% of them | engine top-20 without event 25.8% | event but engine rank > 20 8.3% | NOT covered at all 61.3%.
+  - Non-results days: 432 of 871 days have no Alpha #1 candidate; these days are not calmer (Nifty |move| 0.47% vs 0.48%).
+  - Sectors over-represented among uncovered top movers (share vs universe): diversified 2.2x, telecom 1.8x, capital goods 1.6x, Adani group 1.4x, media 1.3x, infra 1.3x.
+  - Direction: 78% of the uncovered top movers are UP moves.
+C CHARACTERISTICS OF THE UNCOVERED TOP MOVERS (median, percentile within all stock-days):
+  invisible at 09:15 (gap 0.27% ~56th pct, yesterday's move ~55th, yesterday's rvol ~52nd) but VISIBLE by 09:30: first-15-min return +0.87% (84th pct), first-15-min range 2.4% (85th),
+  rvol15 1.17 (75th), relative strength vs market +0.83% (84th); somewhat volatile (ATR 73rd pct), smaller (turnover 40th pct), extended above the 20-day low (65th).
+  Sector moving the same way >= 0.5% by 09:30: 37% (all stocks 30%). Big gap (>= 2%) only 6%; day-after a >= 5% move 7%.
+  => The missed opportunities are mostly 'mid-session strength' names that announce themselves in the first 15 minutes, NOT pre-open events.
+D MAP
+  Alpha #1 covers: results-season, high-volatility, catalyst stocks; direction from the breakout; ~50% of days; positive skew.
+  Missing: (1) engine top-20 without catalyst (25.8% of top movers; simple breakouts only break even there - R-005); (2) 'strength revealed at 09:30' names outside the engine list (largest
+  block, mostly up); (3) sector-wide moves (37% of the missing); (4) non-season days entirely.
+  POTENTIAL ALPHA #2 CANDIDATES (hypotheses only, to be pre-registered before any test):
+   H2-1 09:30 Opportunity Engine: re-rank at 09:30 with first-15-min range/rvol/relative strength (R-004 showed little capture gain at 09:30 for top-10, but the uncovered set says the
+        09:30 information matters for OTHER names) - test capture + ORB on the NEW names only.
+   H2-2 Sector-wave entry: stock leading a sector that moves >= 0.5% together by 09:30, breakout in the sector's direction.
+   H2-3 Results day+1 continuation: results stocks on the day after the reaction day (known pre-open, extends Alpha #1 beyond the first day).
+   H2-4 Large orders / block-bulk deals / F&O ban entries as catalysts (data: block/bulk from Nov 2026 only - needs history).
+   CAUTION: R-003 showed 'follow the first 15 minutes' on volatile names loses -> H2-1/H2-2 must beat that baseline, not random.
+QUESTIONS FOR COPILOT: Which Alpha #2 hypothesis first? Should hypotheses be pre-registered (written pass marks before testing) to control the ~100-test burden?
