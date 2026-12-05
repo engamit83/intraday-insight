@@ -506,3 +506,11 @@ Universe: NEW names (09:30 engine top-20 minus 09:15 engine top-20), walk-forwar
  E3 NEW-RANGE BREAK: first break of the 09:30-09:45 high/low (the range formed AFTER the stock was selected), 09:45-13:00, either side.
 PASS (per entry): mean R after cost > 0 in EACH of 2023, 2024, 2025, 2026 AND overall t >= 3.5 (Bonferroni for ~104 hypotheses). FAIL otherwise. Baseline to beat for context: R-005 'follow first 15 min' -0.076R.
 Report regardless: n, R by year, win %, t, share of trades >= +1.5R.
+
+### R-011 PART B RESULT - all 3 pre-registered entries FAIL
+ (NEW names, R after cost, 2023/2024/2025/2026, all, n, t, win, share >= +1.5R)
+ E1 ORB15 -0.034/+0.003/-0.056/-0.059 = -0.036R, n 5,749, t -2.6, win 44%, 8% big wins
+ E2 ORB60 +0.020/+0.030/-0.093/-0.060 = -0.029R, n 3,789, t -2.0, win 46%, 5%
+ E3 new-range 09:30-09:45 -0.002/+0.024/-0.069/-0.052 = -0.026R, n 6,920, t -2.2, win 47%, 6%
+ -> H2-1 entry hypotheses REJECTED as pre-registered. The 09:30 engine finds a real FRESH opportunity set (Part A) but breakouts cannot monetise it
+    (big-win share 5-8% vs Alpha #1's 13%; consistent with R-003: strength already shown by 09:30 tends to mean-revert).
