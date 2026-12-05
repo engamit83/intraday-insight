@@ -2960,3 +2960,10 @@ RESULT: decile spreads of every feature are 0.01-0.05% over 30 min (cost is 0.15
 Best combination ("everything agrees": up from open >1%, buy flow >0.3, breadth >55 and rising, rvol >2) held to close: A +0.39% gross, B +0.07% gross -> after cost A +0.24, B -0.08 = not stable.
 Down version loses in both halves. CONCLUSION (with 5 Dec 16:45): on our data there is no price/flow/market-breadth rule that beats 0.15% costs reliably at intraday horizons.
 Features saved: /home/claude/work/of/feat_all.pkl (+ per-day m-*.pkl).
+
+## 5 Dec 18:20 - SAME FACTORS WITH EXITS [21 tick days' 1-min OHLC; stop 1%; first signal per stock 09:25-11:00; stop counted first if a minute touches both; cost 0.15%]
+Exits tested: TIME30 (no stop, 30 min) | T15 (stop 1R, target 1.5R) | TRAIL (simple stop: 1R stop, trail 1R from 1.5R) | BE (stop to entry at +0.5R, trail from 1.5R).
+Exits help every signal (TRAIL / BE best), but every signal is still negative in the B half (17 Nov-4 Dec):
+ALL-AGREE TRAIL A +0.048% B -0.178% | FLOW+MOVE TRAIL A +0.002% B -0.062% (2,865 trades) | VOL-BURST BE A +0.018% B -0.143% | BOOK TRAIL A -0.070% B -0.085% |
+WITH-MKT (stock up >0.5% from open, breadth >60 and rising >5 pts in 15 min; mirror for sells) TRAIL A +0.222% B -0.112% (3,754 trades; A = mostly Oct rising market).
+Gross (before cost) FLOW+MOVE TRAIL = A +0.15% / B +0.09% -> at futures-level cost (~0.05%) it would be positive in BOTH halves: lead for the low-cost test.
