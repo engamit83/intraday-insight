@@ -243,6 +243,9 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Owner 6 Dec 00:42: "obey Copilot" -> Copilot's accepted review sets the RESEARCH plan and priorities (R-001: 1 real cost distribution, 2 biggest
 > winners/losers reverse-engineering + event-driven entries, 3 rank only the best 1-3 stocks, 4 mixed exits; order-flow kept as shadows). Live rule changes
 > still need the owner's "do it" (0x) and every result goes back to Copilot as a packet.
+> Owner 6 Dec 00:58-01:14: "keep on working with Copilot ... keep taking instructions from Copilot and paste it the results ... stop when Copilot shows it has exhausted its limit" /
+> "I have taken subscription for Copilot" / "make sure u store all things" -> Claude runs the Copilot packet loop itself (computer use on the Copilot app), every packet +
+> review stored in REVIEWS.md (repo + laptop), scripts in tools/research + tools/alpha1, data tables in D:\intraday\intraday-insight\research-data.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.

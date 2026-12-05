@@ -2992,3 +2992,17 @@ Owner: 'obey Copilot' -> work order from R-001 review: 1 cost distribution, 2 wi
 - Next (Copilot): R-005 entry styles on the engine list (R after 0.14R cost, year by year) + R-005B events (results/announcements/rvol/gap).
 - Stored: REVIEWS.md (all packets + Copilot reviews), tools/research/dec2026 (scripts), laptop D:\intraday\intraday-insight\research-data (feature tables 2022-26, spreads, fills).
 - No live rule changed (entry frozen 0x).
+
+## 6 Dec 01:35-02:50 - Copilot loop R-005..R-016 (summary; full packets + reviews in REVIEWS.md)
+- CANDIDATE ALPHA #1 = VALIDATED CANDIDATE (Copilot R-007): results event known before 09:15 (board meeting for results today/since last close, or results announcement overnight)
+  + 09:15 Opportunity Engine rank <= 20 + first break of the 09:15-09:30 range (09:30-13:00, either side), stop 0.5 x ATR20, trail 1R after +1.5R, out 15:15.
+  Backtest 2023-26 (walk-forward engine, minute data, cost 0.195%): 1,386 trades, +0.16R/trade, t 4.6, positive every year (2023 +0.13 .. 2026 +0.17), bull/bear/sideways all positive,
+  33/45 months positive, max drawdown -15R, worst day -6.4R; ~Rs55k/yr at Rs1,000 per R. Edge = interaction (event alone -0.02R, engine alone -0.01R). Risks: fat tail (top 5% of trades carry it),
+  results-season only (~50% of days have candidates), auto/infra sectors negative. Capacity fine to ~Rs10 lakh/trade.
+- PROVEN FALSE (pre-registered where marked): follow first 15 min (t -6.8), fade, VWAP pullback, 09:30 direction models, 09:30-engine breakouts (pre-reg), intraday announcements (pre-reg),
+  global -> sector after the open, pre-open imbalance picks. ON HOLD: block/bulk deals (history missing, confounded with 'day after a big move').
+- Copilot: project now in VALIDATION mode - no new alpha research, no tuning, until Alpha #1 runs in shadow. Promotion needs ~270 live shadow trades (interim 100), kill bands K1-K7, W1-W6.
+- BUILT (cloud, tools/alpha1, paper only): events.mjs (NSE board meetings + announcements -> events-DAY.json, alert on failure), frozen engine JSON + JS evaluator (V1 pass, diff 0),
+  JS features (V2 pass), classifier = research (Tier 1 1,641/1,641), shadow-core + shadow-live (separate process reading the tick file; live engine untouched), replay.mjs, check-config.mjs.
+- FOUND: the old NSE board-meeting/results fetch has FAILED every day since 16 Nov (timeouts) - events.mjs uses the working news-live method.
+- WAITING FOR THE OWNER: OK to install tools/alpha1 on the laptop + scheduled tasks (08:35/09:05 events, 09:08 config check, 09:10 shadow, 15:45 replay). Then V5 + V6 certification day, then counting.
