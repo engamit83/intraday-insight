@@ -203,3 +203,28 @@ MULTIPLE-TESTING AUDIT (all hypotheses since 22 Oct, best knowledge from PROGRES
 - NEW R-004 = OPPORTUNITY ENGINE AUDIT (no more breakout optimisation): for top-1% movers - how early identifiable (09:15 / 09:20 / 09:30), which characteristics, which stable across years,
   which survive out of sample, can we rank the day's best opportunities before they move. New metric: OPPORTUNITY CAPTURE RATE (of the day's biggest movers, how many the system flagged).
   Research path changes from "entry -> opportunity" to "opportunity -> then design entry".
+
+---
+## R-004 (6 Dec 2026 01:55) - OPPORTUNITY ENGINE AUDIT (Copilot instruction)
+1 CURRENT STATUS: R-003 accepted: big-move size predictable, following the first 15 min loses. Live entry unchanged (frozen by owner).
+2 CONCLUSION (PROVEN FACT, walk-forward, each year tested on a model trained only on earlier years):
+  (a) The day's biggest movers can be ranked BEFORE THE OPEN: at 09:15 (only yesterday's data + gap) the engine's top-10 contains 16-22% of the day's
+  top-5 movers (random 2.7%, ~7x); top-20 28-35%, top-50 44-56%. Waiting to 09:20 / 09:30 adds almost nothing (top-10: 18-23% / 18-24%).
+  (b) The engine beats our LIVE picks (rvol >= 3, top 10 by rvol at 09:20): capture 18-23% vs 10.5-13%; average remaining move of the picks 2.64% vs 2.14%.
+  (c) It beats "highest ATR" alone (capture 8-14%), so it is more than a volatility sort, but volatility is the core.
+3 EVIDENCE: 2022-26 1-min, 386,623 liquid stock-days, 1,098 days, ~350 stocks/day. Opportunity = absolute move from time T to 15:15; day's top-5.
+  Walk-forward: train < year, test year, for 2023, 2024, 2025, 2026 (4 independent tests). Capture of top-10 by year (09:15): 21.6 / 17.8 / 21.0 / 16.4%.
+  Average |move| T->15:15: engine top-10 2.94% (09:15), 2.64% (09:20), 2.52% (09:30) vs all stocks 1.52 / 1.36 / 1.28%.
+  STABLE characteristics (rank corr with |move|, every year 2023-26, min..mean): ATR20 0.21..0.25, yesterday's range 0.19..0.24, first-15-min range 0.22..0.24,
+  distance above 20-day low 0.07..0.12, 15-min range vs ATR 0.08..0.10, rvol 5/15-min 0.08..0.10, yesterday's rvol 0.05..0.06, gap vs market 0.03..0.06 (fading).
+  Weak/unstable: returns (gap, 5-min, 15-min, prior days), breadth, Nifty, VIX - for SIZE all near 0.
+4 ASSUMPTIONS: capture = in the engine's list at time T; move measured to 15:15 (not best point); costs not applied (selection only).
+5 UNCERTAIN: capture of 'top-5 movers' depends on the definition (top-1% global gave AUC 0.80 in R-003 - consistent); direction is still unsolved.
+6 UNTESTED: news/results calendar (could raise capture a lot: results days are the classic big movers); sector-wide moves; F&O ban/OI; pre-open order book (09:00-09:08) on tick days.
+7 ALTERNATIVE EXPLANATIONS: the engine mostly finds "stocks that are already volatile" - big moves there are bigger in % but the stop is wider too (R may not improve).
+8 RECOMMENDED NEXT: R-005 = entry design ON the engine's list (opportunity -> entry): for the 09:15 top-10, compare on minute data with stops sized to ATR:
+  (i) break of the opening range either side, (ii) fade the first move, (iii) wait for the first 30-60 min swing then break, (iv) model side. Measure in R after 0.14R cost.
+  In parallel: build an event/results calendar from NSE announcements history (data source to confirm) and add it to the engine; shadow the engine's daily top-10 from Monday.
+9 WHY: we now know WHERE the opportunities are (7x random, beats live picks); R-005 tests whether any entry style turns that into R after cost.
+10 SCEPTIC QUESTIONS: Does higher % move survive when measured in R (ATR-sized stops)? Is 20% capture enough to matter? Would news alone do the same job?
+HYPOTHESES THIS ROUND: 3 tested (capture at 09:15/09:20/09:30), all pass in 4/4 years. Running total ~45.
