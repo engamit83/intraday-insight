@@ -2930,3 +2930,17 @@ TRAP FILTER CHECK (blocked sells, with the falling market): NOTRAP = -3,693 (sel
 NOTRAP_T15 -3,469. The sells broke at 09:20 after Nifty had already dropped 0.38% and then reversed - exactly what the trap filter is for.
 Running since 1 Dec: REF +437 | BARE_T15 +2,340 | NIFTYDIR +3,091 | NIFTYDIR_T15 +3,611. 11 tick days (12 Nov-4 Dec): REF -4,809 | BARE_T15 +11,228 | NIFTYDIR +92 | NIFTYDIR_T15 +14,250.
 Week 30 Nov-4 Dec (live): -2,084 / +663 / no feed / +796 / -1,022 = -1,647. Losing days: REF 6 of 11 tick days; NIFTYDIR_T15 1 of 11.
+
+## 5 Dec (Sat) 10:00 - WEEKLY REVIEW [live paper trade logs, 17 live days 23 Oct-4 Dec, 96 trades + 30 Nov -2,084 (log not staged)]
+Total live: about -7,531 (17 days). Winning days 7, losing days 10. This week 30 Nov-4 Dec: -1,647 (2 Dec lost to no login).
+By side: BUY 48 trades -6,265 (41% win) | SELL 48 trades +818 (47%).
+By exit: stop 57 trades -37,434 (8% win) | trail 36 trades +29,985 (100%) | square-off 3 +2,002. -> money is made only by trades that reach the trail; 59% of trades end on a stop.
+Re-entries: 14 trades -1,256 (35% win) vs first entries 73 trades -8,159 (45%) [+9 early trades without the flag].
+BY BREADTH AT ENTRY (77 trades with breadth logged): AGAINST a STRONG market (BUY with <=40% of stocks up / SELL with >=60% up): 10 trades -6,227, 10% win (!) |
+AGAINST mild: 18 +5,023 (55%) | WITH mild: 17 -5,266 (35%) | WITH strong: 32 +2,158 (53%).
+DIAGNOSIS: the worst losers are entries straight against a strongly one-sided market (10 trades = 82% of the net loss). Exits: our exits protect on fast failures (4 Dec saved 1,113) but cut
+winners early (11 tick days: simple stop +11,228 vs ours -4,809); the trap filter is earning its keep (4 Dec saved 2,671).
+PROPOSALS (owner decides; entry frozen 0x): P1 [entry] skip an entry when breadth is STRONGLY against it at the entry moment (BUY with <=40% up, SELL with >=60% up) - unlike the removed
+rule 6, it does not demand a strong market our way; on the live logs it removes 10 trades / +6,227. Small sample -> next step: 5-year old-data test (0w: breadth at entry is valid on minute data) +
+shadow on tick days. P2 [exit] two-phase exit (our loss rules until +1R, then simple-stop trail from 1.5R) - tick test on 11 days pending. P3 version D still pending.
+Laptop not linked at 10:00 Sat -> .md copy to the laptop at the next link (0c).
