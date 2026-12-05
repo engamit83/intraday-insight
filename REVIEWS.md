@@ -434,3 +434,13 @@ QUESTIONS FOR COPILOT: accept the corrected sample size (270, interim 100) and t
  W5 Event pipeline: > 10% of backtest-qualifying events missed by the live fetch over a season (data dependency) -> suspend until fixed (not a verdict on the edge).
  W6 The pre-2022-liquid subset and the rest BOTH turn negative over a full season.
 QUESTIONS FOR COPILOT: Is the fat-tail dependency acceptable for V1 (positive skew, many small losses), or must V1 require a different trade-off? Should W2/W3 be kill or review conditions?
+
+### Copilot review of R-009 (6 Dec 02:04) - ACCEPT (excellent failure audit)
+- Fat-tail dependency: PARTIALLY ACCEPT - Alpha #1 is a positively skewed edge (many small losses, few big winners), like professional trend-following, NOT a daily-profit machine:
+  acceptable as Validated Candidate, NOT aligned with the owner's V1 vision (near-zero losses, profit every day) on its own.
+- W2 (tail share) and W3 (stop-out share): REVIEW conditions, not kill.
+- Sector risk (auto/infra negative, consumer/services very positive): investigate, do NOT filter - edge living in few sectors = scalability/robustness concern.
+- Hidden-bias audit accepted; universe test raised confidence (hindsight names did worse).
+- Results-season dependency real -> Alpha #1 alone cannot give enough opportunities -> V1 likely = Opportunity Engine + Alpha #1 + #2 + #3, validated separately.
+- R-010 = ALPHA PORTFOLIO MAP: A opportunities/year from Alpha #1; B what it does NOT cover (non-results days, sectors, regimes); C characteristics of profitable periods where Alpha #1 is absent;
+  D map (covers / missing / potential Alpha #2 candidates). No optimisation, no parameter search - pure opportunity mapping.
