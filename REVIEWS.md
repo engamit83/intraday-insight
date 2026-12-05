@@ -611,3 +611,46 @@ QUESTION FOR COPILOT: continue the block/bulk track only after the history fetch
 - R-015 Alpha #1 Shadow Deployment Readiness Review: A everything needed to start (to build, to verify); B risk register (top 10, ranked); C expected timeline
   (Replay Shadow -> Live Shadow start -> 100-trade review -> 270-trade review, trade counts Tier 1 / Tier 2); D one status table for the whole project
   (Validated Candidate / Candidate / On Hold / Proven False / Untested).
+
+---
+## R-015 (6 Dec 2026 02:35) - ALPHA #1 SHADOW DEPLOYMENT READINESS REVIEW
+A. WHAT IS NEEDED TO START
+ Already in place: live Zerodha tick feed with bid/ask + 5-level depth (recorded daily); NSE announcements live recorder (news-live, works daily since 25 Nov); daily 1-min candles;
+  shadow pattern proven earlier (late-shadow: virtual trades inside the feed, harmless by replay); cost model (R-002); daily review chain.
+ TO BUILD (laptop code, paper only, after the owner's OK, outside market hours):
+  B1 EVENTS FETCH FIX - the board-meeting/results calendar fetch has FAILED every day since 16 Nov (timeouts in the end-of-day job; the live news job works because it refreshes NSE cookies).
+     Move the calendar fetch to the news-live method, run 08:30 with retries, write data\events-DATE.json, alert the owner if it fails (risk W5 already real).
+  B2 FROZEN ENGINE - train the final 09:15 model on 2022 - Nov 2026, export the trees to JSON, tiny JS evaluator in the feed; record md5.
+  B3 09:15 FEATURES IN JS - from daily history + official open (gap, ATR20, yesterday range, 20-day high/low distance, turnover, rvol, Nifty/VIX gaps, market gap).
+  B4 alpha1-shadow.mjs - Tier 1 and Tier 2 lists at 09:15:30, ORB15 virtual trades at ask/bid, stop 0.5 ATR, trail after +1.5R, 15:15 out, full log per R-008.
+  B5 nightly replay + scorecard + dashboard rows in PROGRESS.md (Tier 1 / Tier 2 separate).
+ TO VERIFY before counting: V1 JS engine score = Python score on 1,000 stored rows (diff < 1e-9); V2 JS features = Python features on 20 past days; V3 JS shadow on historical minute data
+  reproduces the backtest trades for a sample month (same signals/sides/exits); V4 harmless: live engine trades identical with shadow on/off (replay); V5 one full live day: shadow = replay.
+B. RISK REGISTER (ranked by likelihood x impact)
+ 1 Event data pipeline fails (already failing since 16 Nov) -> blind days, missed Tier 1 trades. Mitigation B1 + daily alert + W5.
+ 2 Fat-tail dependency: shadow window misses the few big winners -> looks negative though the edge is real (25% chance at 30 trades, 11% at 100). Mitigation: pre-set bands, no early verdicts.
+ 3 Sparse Tier 1 until mid-Jan -> slow evidence; temptation to judge on Tier 2 or to tweak. Mitigation: rule freeze (criterion h), separate scoring.
+ 4 Engine/feature mismatch JS vs Python -> different lists from the backtest. Mitigation V1-V3.
+ 5 Board-meeting date semantics (meeting vs actual results release time; postponed meetings) -> wrong event day. Mitigation: log release time from announcements; tag 'meeting today' separately.
+ 6 Fills on fast breakouts worse than modelled (gap through the level on results days). Mitigation: fill deviation tracking (K6, W4).
+ 7 Feed outages / late start on results days (most valuable days). Mitigation: existing watchdog + K1/i; outage days excluded and logged.
+ 8 Universe drift: names outside our ~510 list or renamed/demerged symbols. Mitigation: refresh list monthly from Kite instruments; log events on symbols not covered.
+ 9 Crowded days (many results) -> -6R days and correlated losses. Mitigation: record only; no cap now (no optimisation) - monitor K5.
+ 10 Regime change (2027 behaves unlike 2023-26). Mitigation: kill/review bands (K2-K4, W1-W3).
+C. EXPECTED TIMELINE (if the owner OKs the build this week)
+ Build + verification: 2-3 evenings (outside market hours). Replay shadow: from the day the build passes V1-V4 (Dec) - Tier 2 only (Tier 1 ~0-5 events in Dec).
+ Live shadow start: target Mon 14 Dec 2026 (after V5).
+ Tier 2 (~3.2 trades/day): 100 trades ~ late Jan 2027; 270 trades ~ mid Apr 2027.
+ Tier 1 (backtest ~350/yr, seasonal): Q3 season mid-Jan - Feb ~50-60 trades; Q4 season Apr-May ~100-110 -> 100-trade interim review ~ mid/late May 2027; 270-trade promotion review ~ Oct-Nov 2027
+  (after Jul-Aug and Oct-Nov seasons). Off-season months add only 2-10 trades each.
+D. PROJECT STATUS TABLE
+ VALIDATED CANDIDATE: Alpha #1 Tier 1 (results event + engine rank <= 20 + ORB15, stop 0.5 ATR, trail after 1.5R).
+ CANDIDATE: Tier 2 (non-results pre-open catalysts + engine rank <= 20 + ORB15); simple-stop exits for the live engine (BT15/NDT15, tick days); RS+BOOK (thin).
+ USEFUL TOOLS (not alphas): 09:15 Opportunity Engine; 09:30 engine (scanner); cost model; event calendar.
+ ON HOLD: block/bulk deals (history missing, confounded); F&O ban (supporting feature); results day+1; sector-wave entry; strong-sign x1.5 sizing anomaly.
+ PROVEN FALSE (tested implementations): following the first-15-min direction; fades; VWAP pullbacks; direction models at 09:30; breakouts on engine names without catalyst;
+  09:30-engine breakouts (E1-E3); intraday announcement continuation/breakout (A1-A3); global -> sector after the open; pre-open imbalance picks; tick order-flow/book signals (8);
+  12 entry filters on the live picks; first-hour momentum; late entries 10:15-14:30; fade shadow; S1/R3; market-direction 60/40 + choppy; all-day/all-stock entry; Midcap150 market;
+  breakeven stop; intraday orders/acquisition/management/takeover announcements as signals.
+ UNTESTED: result surprise (needs numbers); sector peers of results stocks; options/OI data; analyst rating changes; index rebalancing days; IPO/lock-in expiries; promoter pledges.
+QUESTIONS FOR COPILOT: approve the build order B1 -> B2/B3 -> B4 -> B5 with verification V1-V5? Anything missing in the risk register?
