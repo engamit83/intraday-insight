@@ -73,3 +73,21 @@ first, a classic stop-hunt shape against faders). Conclusion (PROVEN, every year
 direction. Same message as P2 (size predictable, direction not). Lesson for V0.2: stop searching for direction at the open. Edges must come from catalysts
 (information) or from structure that makes the move one-sided (H2, H3) - or from trading the size without a direction guess.
 V0.2 hypotheses tried: 4.
+
+### H0 RESULT (run 8 Dec 2026 00:4x, spec unchanged) - FAIL. The results-day effect does NOT replicate with a simple volatility (ATR) ranking.
+Event mapping verified: results stock-days move 1.90% (09:30->close) vs 1.29% on other days, |gap| 1.27% vs 0.58% (11,329 results stock-days 2022-26).
+| H0a ATR top 10% | n 897 | ALL +0.010R (t 0.3, t-day 0.3) | BUILD +0.053 (t 1.3) | CHECK -0.055 (t -1.0) | years + 3/5 (2026 -0.17) | FAIL |
+| H0b ATR top 20% | n 1,812 | ALL +0.015R (t 0.7) | BUILD +0.029 (t 1.0) | CHECK -0.003 (t -0.1) | years + 3/5 | FAIL |
+Meaning: "results day on a normally-volatile stock" is NOT enough. V0.1's Alpha #1 (+0.17R, t 3.6) used an ML rank that includes the opening GAP; if its edge is real it comes
+from the market's REACTION to the news, not from the news + volatility alone. This is an important warning for Alpha #1 (V0.1) - reported, not acted on (V0.1 is not V0.2's).
+
+### H2 RESULT (same run) - FAIL. Catalysts beyond results lose.
+| H2a top 20/day by ATR | n 19,228 | -0.064R (t -9.8, t-day -6.8) | BUILD -0.068 | CHECK -0.055 | 0/5 years | FAIL |
+| H2b top 5/day by ATR | n 5,132 | -0.021R (t -1.7) | BUILD -0.018 | CHECK -0.026 | 1/5 | FAIL |
+Breakouts on stocks with a non-results announcement behave like any other breakout: they lose the cost. V0.2 hypotheses tried: 8, survivors 0.
+
+## H0c - RESULTS DAY + MARKET REACTION (gap)  (registered 8 Dec 2026 00:5x, AFTER H0 failed - a new idea, counted, stricter by count)  [OLD DATA 1-min + NSE history]
+Idea: the edge lives in how strongly the market reacts to the results at the open, not in the stock's normal volatility.
+Selection: results event stock-days (H0 definition) in the liquid universe; reaction = |gap| / ATR20 (gap = 09:15 open vs previous close); take the top 5 per day
+with reaction >= 0.5. Trade: the same ORB15 engine (unchanged). One variant only. PASS: same bar as H1 (combined t >= 3, both halves t >= 2, >= 4/5 years).
+
