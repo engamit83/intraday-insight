@@ -1,0 +1,18 @@
+// node rp.mjs DAY ticks.gz state.json baseline.json  -> per-variant day net (+ per-trade with V=1)
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
+import { SipEngine, SIP_RULES } from './sip-engine-rp.mjs'
+const [day, tf, sf, bf] = process.argv.slice(2)
+const st = JSON.parse(fs.readFileSync(sf, 'utf8')); const fp = (st.picks ?? []).map(({ book0, brokeAt, ...p }) => p)
+const SIMPLE = { smartExit: false, fastDropR: 99, stallMin: 99999, protectAt: 99, trailStart: 1.5 }
+const COMB = { protectAt: 99, noProfitTight: true, warnLossOnly: true, trailStart: 1.5 }
+const V = { REF: {}, BT15: SIMPLE, COMB, COMB_W: { protectAt: 99, noProfitTight: true, trailStart: 1.5 } }
+const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: false, fadeShadow: false, ...o } })]))
+const base = Date.parse(`${day}T00:00:00+05:30`); let first = true
+const rl = readline.createInterface({ input: fs.createReadStream(tf).pipe(zlib.createGunzip()) })
+for await (const line of rl) { if (first) { first = false; continue }
+  const p = line.split(','); const [hh, mm, ss] = p[0].split(':'); const ts = base + Math.round(((+hh) * 3600 + (+mm) * 60 + (+ss)) * 1000)
+  const tick = { price: +p[2], cum: p[3] ? +p[3] : undefined, bid: p[4] ? +p[4] : undefined, ask: p[6] ? +p[6] : undefined, totBuy: p[8] ? +p[8] : undefined, totSell: p[9] ? +p[9] : undefined }
+  for (const e of Object.values(engs)) e.onTick(p[1], tick, ts) }
+const out = {}
+for (const [k, e] of Object.entries(engs)) { e.onTimer(base + (15 * 3600 + 15 * 60) * 1000); out[k] = { net: Math.round(e.closed.reduce((a, t) => a + (t.netRs ?? 0), 0)), n: e.closed.length, trades: e.closed.map((t) => [t.sym, t.dir, t.reason, Math.round(t.netRs)]) } }
+console.log(JSON.stringify({ day, ...out }))

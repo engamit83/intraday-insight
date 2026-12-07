@@ -3018,3 +3018,15 @@ COMBINED idea (live loss-protection + simple profit-running = live engine with P
  per-trade approximation: total +8,020, half 1 +5,679, half 2 +2,341 (positive in BOTH halves, the only one), losing-trade sum -20,620, losing days 5/10 (same).
  Pre-registered pass mark (beats both on total AND losing trades in both halves): NOT met (total a little below simple, losing trades a little worse than live) - approximation only;
  exact test = engine replay with options protectAt off + warnLossOnly + noProfitTight + trailStart 1.5 on the same entries (needs forcePicks replay) - next. Live exits unchanged (owner decides).
+EXACT ENGINE REPLAY (7 Dec 16:1x) [TICK] - live engine 2bebbec9 + replay-only options (forcePicks/warnLossOnly/noProfitTight/trailStart; tools/research/dec2026/sip-engine-rp.mjs + rp-exit-variants.mjs), same 09:20 picks, 10 tick days:
+ REF (live rules) +402 (h1 -273 / h2 +675, 5 losing days, losing-trade sum -17,055) | SIMPLE (BT15) +9,016 (+10,205 / -1,189, 6 losing days, -21,204) |
+ COMBINED (protectAt off + no profit-tightening + warning-tightening only while in loss + trail from 1.5R) +9,327 (+7,115 / +2,212, 4 losing days, -17,978) | COMB_W (warning also when in profit before 1R) +8,309.
+ COMB vs REF per day mean +892, ~2.2 SE; worst day vs REF -891 (7 Dec). Not promoted: COMB vs SIMPLE = noise, 57 trades, removes P8 (owner's rule) -> owner decides; COMB kept as daily shadow.
+ REF != live: 7 Dec WOCKPHARMA re-entry (-466) not reproduced (REF +1,339 vs live +873) -> to find; days before 3 Dec differ by design (re-entry rule added 3 Dec).
+
+## 7 Dec - V0.1 BUILT (separate app, Copilot governs; owner 14:36/15:06/15:09) - V0 UNTOUCHED
+Folder v01/ (repo) = D:\intraday\intraday-insight\v01 (laptop): GOVERNANCE.md, start-v01.bat (owner/Claude double-clicks once, window stays open), app\run-v01.mjs (day supervisor:
+08:35 events + config check, 09:05 retry, 09:10 alpha1 shadow-live + exit shadow live, 15:40 alpha1 replay + exit-shadow replay), app\alpha1\ (frozen model, md5 b177320c; only path wiring changed:
+reads V0 data READ ONLY via V0_DIR=D:\intraday\live-feed, writes only v01\app\data + logs; MANIFEST md5s regenerated), app\exit-shadow.mjs (same, reads V0 sip-state + ticks).
+The 13:46 plan to edit V0's auto-feed.bat is CANCELLED (owner 14:36: V0 untouched). Tested here: exit-shadow replay 7 Dec reproduces +873 / -1,903; config check wiring OK.
+8 Dec = V6 certification day (not counted). Then R-017 Shadow Candidate Launch Report to Copilot.
