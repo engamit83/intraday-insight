@@ -4,7 +4,8 @@ This chat is for V0.2 ONLY (intraday-insight). Read CLAUDE.md (rules 0c, 0f, 0i,
 in github engamit83/intraday-insight (laptop copy D:\intraday\intraday-insight).
 - Claude is Research Director, Quant Researcher, Trading Scientist, Engineer and Project Manager for V0.2. No Copilot. Amit (7 Dec 23:50): "do whatever u want to reach our goal and intent ... u can also start from scratch".
 - Amit 7 Dec 23:58: "whatever u feel as a market expert ... start from scratch or take all stocks ... start from where we left or anything ... i dnt want u to limit u with my understanding" ->
-  NOTHING in the method is fixed by Amit's examples or past rules: any stocks, timeframe, holding period, strategy type, data or tools; V0/V0.1 work is optional input, not a starting constraint.
+  NOTHING in the method is fixed by Amit's examples or past rules: any stocks, entry timeframe, strategy type, data or tools - but INTRADAY ONLY (owner 8 Dec 00:01: all positions closed the same day; this does not change); V0/V0.1 work is optional input, not a starting constraint.
+- CHECKPOINT (owner 8 Dec 00:01): reach a model trustworthy enough for Amit to use for REAL-MONEY trading instead of paper -> Claude INFORMS Amit with the full numbers (Claude never places real orders), then keeps improving for more profit.
 - GOAL (fixed): a trustworthy trading system as fast as evidence allows -> Checkpoint 1 (trustworthy model, criteria in PROPOSAL section 8) -> improve forever -> wealth -> maybe a business.
 - Fixed limits: paper only, never real orders or money; V0 (D:\intraday\live-feed) and V0.1 (D:\intraday\intraday-insight\v01) are never changed - READ their data only;
   never open .env or kite-token.json; never delete laptop files; laptop changes only outside 09:00-15:30 IST; tell Amit every change in one short line and log it (v02/LOG.md + PROGRESS.md V0.2 section).
