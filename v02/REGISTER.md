@@ -33,6 +33,23 @@ and independent of V0.1); keep the top 20 such stock-days per day. Entry = first
 trail 1R from +1.5R; out 15:15. Variants (2): H2a as above; H2b top 5 per day only.
 PASS: same bar as H1.
 
+## H0 - INDEPENDENT REPLICATION OF THE RESULTS-DAY EFFECT  (registered 8 Dec 2026 00:3x IST, before any V0.2 run on events)  [OLD DATA 1-min + NSE history]
+Why: the only positive evidence in the project (P3, found by V0.1 with an ML ranking engine). V0.2 re-tests it with its own code and NO ML model - if a simple
+version also works, the edge is much more likely real. Data ends 9 Nov 2026 (news history), so the test window is 2022-01 .. 2026-11-09.
+Event (all known before 09:15 of day d): (a) a board meeting whose purpose contains "Financial Result" scheduled ON day d (published days ahead), OR
+(b) a results filing / an announcement whose subject contains "Financial Result" or "Outcome of Board Meeting", published after 15:30 of the previous trading day and before 09:15 of d.
+Selection: liquid universe (as H1); event stock-days whose ATR20 is in the top 10% of that day's liquid universe (H0a) / top 20% (H0b).
+Trade (= the shared ORB15 engine, also used by H2): range = high/low of 09:15-09:29; first minute 09:30-12:59 whose high > range high (long) or low < range low (short);
+fill at the range level; if one minute breaks both sides -> long taken and the stop is checked in that same minute (pessimistic); stop 0.5 x ATR20 from entry;
+once the high (low) reaches +1.5R the stop trails 1R behind the best price; stop is checked before the trail update in every minute; exit at 15:14 close.
+PASS: same bar as H1 (BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3, >= 4 of 5 years positive, top 5 trades < 50% of profit). 2 variants counted.
+
+## H2 keyword map (frozen with H2, written before the data was opened for H2)
+Day assignment for every announcement: published after 15:30 of the previous trading day and before 09:15 of day d -> belongs to d.
+acquisition/merger = subject contains Acquisition | Amalgamation | Merger | Scheme of Arrangement; takeover = SAST | Takeover | Open Offer;
+press = Press Release | Investor Presentation; analyst = Analysts/Institutional Investor Meet | Schedule of Analysts; management = Change in Management | Resignation |
+Appointment | Change in Director | Cessation. Excluded: any stock-day that is a results event by the H0 definition. Rank = ATR20 (descending) among the day's catalyst stock-days.
+
 ## H3..H10 - queued (spec written before each test; order = expected value / cost)
 H3 gap behaviour at stock level by context (gap-down fill / gap-up continuation, R-measured with stop).
 H4 relative strength vs own sector at 10:15, hold to close.
