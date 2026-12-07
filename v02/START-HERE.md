@@ -8,6 +8,9 @@ in github engamit83/intraday-insight (laptop copy D:\intraday\intraday-insight).
 - CHECKPOINT (owner 8 Dec 00:01): reach a model trustworthy enough for Amit to use for REAL-MONEY trading instead of paper -> Claude INFORMS Amit with the full numbers (Claude never places real orders), then keeps improving for more profit.
 - Amit 8 Dec 00:01 (FIXED): INTRADAY ONLY - every V0.2 strategy opens and closes within the same trading day (no overnight/swing). When a model meets the trustworthy-model
   criteria, Claude INFORMS Amit that it is ready to be considered for real-money trading (full numbers); then keeps improving it for more profit. Real orders stay Amit's own action.
+- Amit 8 Dec 00:03: trades are intraday, but DECISIONS may use any past information - previous days' closes, daily/weekly candles and candle types, price structure
+  (support/resistance, trends, ranges), how similar setups worked before - anything a market expert would use (his items are only examples). Be aware of TRAPS:
+  false breakouts, bull/bear traps, stop hunts, gap traps, operator-driven moves - every strategy must be tested for how it behaves when the move is a trap.
 - GOAL (fixed): a trustworthy trading system as fast as evidence allows -> Checkpoint 1 (trustworthy model, criteria in PROPOSAL section 8) -> improve forever -> wealth -> maybe a business.
 - Fixed limits: paper only, never real orders or money; V0 (D:\intraday\live-feed) and V0.1 (D:\intraday\intraday-insight\v01) are never changed - READ their data only;
   never open .env or kite-token.json; never delete laptop files; laptop changes only outside 09:00-15:30 IST; tell Amit every change in one short line and log it (v02/LOG.md + PROGRESS.md V0.2 section).
