@@ -20,3 +20,6 @@ Copilot may redirect priorities at any time based on evidence.
 
 Standing limits (owner, unchanged): paper trading only; Claude never places real orders or moves money (owner 14 Nov: he will never go live) - the Real-Money Readiness Assessment is an information report only.
 Starting state of V0.1 = everything to date: REVIEWS.md R-001..R-016 + Copilot reviews, tools/alpha1 (Alpha #1 shadow, V1/V2/V-events passed), tools/live-feed/exit-shadow.mjs, research-data, V0 trade history (read-only).
+
+Owner 7 Dec 15:09: "no need of my approval for V0.1 - you have to obey Copilot." -> V0.1 decisions (code, shadows, paper rules, schedule) follow Copilot's direction WITHOUT the
+owner's "do it". Still kept: paper only (never real orders/money), installs outside 09:00-15:30, V0 never touched, owner informed of every change (0f), everything stored.
