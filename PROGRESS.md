@@ -3032,3 +3032,4 @@ The 13:46 plan to edit V0's auto-feed.bat is CANCELLED (owner 14:36: V0 untouche
 8 Dec = V6 certification day (not counted). Then R-017 Shadow Candidate Launch Report to Copilot.
 7 Dec 22:42 V0.1 STARTED on the laptop (start-v01.bat double-clicked; supervisor pid 26360, window 'V0.1 (Copilot)'). First run on the laptop: alpha1 replay 7 Dec OK
  (23 history days, events MISSING for 7 Dec = expected, 0 trades), exit-shadow replay OK. Stop = close the window. 8 Dec = V6 certification day.
+7 Dec 23:03 (owner): V0 chat's 08:20 V0.1 morning check turned off; V0.1 removed from the V0 feed-check chain and daily review. V0.1 checks run only from the V0.1 chat (its 08:45 check + 16:15 review/R-017 are scheduled there).
