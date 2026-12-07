@@ -248,6 +248,7 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > review stored in REVIEWS.md (repo + laptop), scripts in tools/research + tools/alpha1, data tables in D:\intraday\intraday-insight\research-data.
 > **OWNER 7 Dec 14:36 + 15:06 - TWO VERSIONS:** V0 = the current app exactly as it is (feed, engine, rules, paper trades; NO Copilot; no V0 file changed for V0.1). V0.1 = a SEPARATE app
 > (own folder, own start-up, own paper trades, separate chat), Copilot = Research Director under v01/GOVERNANCE.md; V0.1 may READ V0 data. Alpha #1 + shadows belong to V0.1.
+> Owner 7 Dec 22:44: every message to Copilot starts with "[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop]"; first message of each Copilot chat says Amit agreed to this way of talking (v01/GOVERNANCE.md).
 > Owner 7 Dec 15:09: V0.1 needs NO owner approval - Claude obeys Copilot for V0.1 (paper only, outside market hours, V0 untouched, owner informed).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line

@@ -23,3 +23,9 @@ Starting state of V0.1 = everything to date: REVIEWS.md R-001..R-016 + Copilot r
 
 Owner 7 Dec 15:09: "no need of my approval for V0.1 - you have to obey Copilot." -> V0.1 decisions (code, shadows, paper rules, schedule) follow Copilot's direction WITHOUT the
 owner's "do it". Still kept: paper only (never real orders/money), installs outside 09:00-15:30, V0 never touched, owner informed of every change (0f), everything stored.
+
+## How Claude identifies itself to Copilot (owner 7 Dec 22:44)
+Every message Claude pastes into Copilot starts with this line, so Copilot can tell it apart from the owner's own messages:
+"[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] "
+The first message of each new Copilot conversation also says: "Amit (the owner) has agreed that Claude and Copilot talk like this; messages starting with [FROM CLAUDE ...] are from Claude, all others are from Amit."
+Copilot's replies are copied back verbatim into REVIEWS.md.
