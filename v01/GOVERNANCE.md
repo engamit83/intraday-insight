@@ -29,3 +29,6 @@ Every message Claude pastes into Copilot starts with this line, so Copilot can t
 "[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] "
 The first message of each new Copilot conversation also says: "Amit (the owner) has agreed that Claude and Copilot talk like this; messages starting with [FROM CLAUDE ...] are from Claude, all others are from Amit."
 Copilot's replies are copied back verbatim into REVIEWS.md.
+
+## Message tag (owner 7 Dec 22:44)
+Every message Claude sends to Copilot starts with `[CLAUDE -> COPILOT]` + packet id. The first one explains this to Copilot: tagged = from Claude (Research & Engineering team), untagged = from the owner.
