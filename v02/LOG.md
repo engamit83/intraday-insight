@@ -4,3 +4,5 @@
 - 8 Dec 00:1x | v02/REGISTER.md written + pushed BEFORE any test (H1 fade-the-open, H2 catalysts, H3-H8 queued) | pre-registration = no fitting after the fact | git revert
 - 8 Dec 00:1x | Copied 2022-26 minute bundles (read only) into the cloud workspace; v02/research/extract.py + h1_fade.py written | Phase 1 test H1 | delete the scripts
 - 8 Dec 00:2x | H1 fade-the-open RUN: FAIL all 4 variants (R -0.06 to -0.11/trade, every year negative, 11,780 trades each) | pre-registered test | none (finding only)
+- 8 Dec 00:4x | H0 (results day + ATR, independent replication) FAIL; H2 (non-results catalysts) FAIL | pre-registered | none
+- 8 Dec 00:5x | H0c (results day + gap reaction) registered after H0 failed, then run: PASS (+0.131R, t 4.07, 5/5 years) -> CANDIDATE V2-A | first V0.2 candidate | none (finding only)

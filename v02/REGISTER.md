@@ -91,3 +91,12 @@ Idea: the edge lives in how strongly the market reacts to the results at the ope
 Selection: results event stock-days (H0 definition) in the liquid universe; reaction = |gap| / ATR20 (gap = 09:15 open vs previous close); take the top 5 per day
 with reaction >= 0.5. Trade: the same ORB15 engine (unchanged). One variant only. PASS: same bar as H1 (combined t >= 3, both halves t >= 2, >= 4/5 years).
 
+### H0c RESULT (run 8 Dec 2026 00:5x, spec unchanged) - PASS -> CANDIDATE "V2-A" (first V0.2 candidate)
+n 1,682 trades on 554 days (2022-01 .. 2026-11-09), +0.131R/trade after costs, t 4.07 (t-day 3.88), win 50.6%, days positive 54.5%, worst day -5.6R, top 5 trades = 19% of profit.
+| 2022 +0.063 (237) | 2023 +0.082 (355) | 2024 +0.114 (407) | 2025 +0.153 (359) | 2026 +0.229 (324) | -> 5/5 years positive, rising.
+BUILD 22-24 +0.090 (t 2.41) PASS; CHECK 25-26 +0.189 (t 3.33) PASS; combined t 4.07 >= 3 PASS; top-5 share 0.19 PASS.
+Multiple testing: V0.2 count 9 (+ ~90 project-wide before) -> Bonferroni 5% bar ~3.6; t 4.07 / t-day 3.88 clear it.
+Observations (NOT used, NOT tuned - would be new hypotheses): shorts +0.21R vs longs +0.04R; trades in the gap's direction +0.21R vs against +0.07R.
+Still required before live paper: (1) 2017-21 final exam - needs NSE board/results history for 2017-21 (not yet collected); (2) tick-level fill check;
+(3) live paper on frozen rules (next results season mid-Jan 2027). V0.2 hypotheses tried: 9, survivors 1.
+
