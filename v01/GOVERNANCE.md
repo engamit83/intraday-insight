@@ -32,3 +32,11 @@ Copilot's replies are copied back verbatim into REVIEWS.md.
 
 ## Message tag (owner 7 Dec 22:44)
 Every message Claude sends to Copilot starts with `[CLAUDE -> COPILOT]` + packet id. The first one explains this to Copilot: tagged = from Claude (Research & Engineering team), untagged = from the owner.
+
+## Copilot MSG-001 reply (7 Dec 22:51) - standing for V0.1
+- Priorities now: 1 Alpha #1 Shadow Validation, 2 Infrastructure Reliability, 3 Live Evidence Collection, 4 100-trade review, 5 270-trade review, 6 Readiness Assessment.
+- Every packet ends with PROJECT IMPACT (Trustworthy V1 / Alpha #1 validation / infrastructure reliability: HIGH/MEDIUM/LOW).
+- DISCOVERY FREEZE: no Alpha #2, no optimisation, no tuning, no entry redesign unless Alpha #1 validation is blocked.
+- V0 combined-exit finding = Observation only for V0.1 (record, no promotion, no influence).
+- R-017 after V6 must report: Build Status, Verification Status, Certification Result, Replay vs Live, Detected Events, Generated Candidates, Shadow Trades, Remaining Blockers.
+- Copilot treats the 20-day V1 rule as Amit's aspirational definition; V0.1's operational objective = a trustworthy validated system first (Amit's V1 goal in CLAUDE.md 0d is unchanged).
