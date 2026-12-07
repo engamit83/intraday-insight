@@ -3033,3 +3033,12 @@ The 13:46 plan to edit V0's auto-feed.bat is CANCELLED (owner 14:36: V0 untouche
 7 Dec 22:42 V0.1 STARTED on the laptop (start-v01.bat double-clicked; supervisor pid 26360, window 'V0.1 (Copilot)'). First run on the laptop: alpha1 replay 7 Dec OK
  (23 history days, events MISSING for 7 Dec = expected, 0 trades), exit-shadow replay OK. Stop = close the window. 8 Dec = V6 certification day.
 7 Dec 23:03 (owner): V0 chat's 08:20 V0.1 morning check turned off; V0.1 removed from the V0 feed-check chain and daily review. V0.1 checks run only from the V0.1 chat (its 08:45 check + 16:15 review/R-017 are scheduled there).
+
+## 7 Dec 23:3x - V0 RECORDERS REPORT, ALL DAYS SO FAR (owner 23:25) [TICK, record-only virtual trades]
+LATE-MOVE recorder (late-shadow, stocks spiking after 09:20, every spike traded virtually with our exits): 20 days, 2,930 virtual trades, -7,10,197, win 38%, avg -0.24R,
+ losing EVERY day (best -9,581 7 Dec, worst -82,474 9 Nov). Spikes passing our entry signs (rule_ok yes): 814 trades -2,24,804, win 36% - no better than the rest.
+PRE-OPEN recorder (preopen-shadow, top 10 by pre-open buy/sell imbalance entered at 09:15): 19 days, 190 trades, -50,207, win 37%, 14 of 19 days losing (best +4,354 3 Dec, worst -9,759 26 Oct);
+ gap agrees with the book: 133 trades -31,783 (38%), disagrees 57 trades -18,424 (35%).
+BREADTH at entry (live trades, 15 days with the field, 87 trades): with the market 55 trades -964 (win 47%); against 32 trades -2,475 (38%);
+ STRONGLY against (BUY with <=40% up / SELL with >=60% up) 12 trades -6,502 (win 17%). 7 Dec: all 10 trades had breadth 44-66%; the 3 SELLs into 60-64% up breadth lost/flat.
+Plain reading: late spikes and the pre-open book, traded as they are, lose money; breadth is the one recorder whose data separates good from bad trades (strongly-against).
