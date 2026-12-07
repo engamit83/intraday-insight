@@ -1,0 +1,6 @@
+# V0.2 LOG - every change and finding, newest last (rule 0f). Each line: time IST | what | why | undo.
+
+- 8 Dec 00:0x | Laptop link OK; folder access granted for D:\intraday\intraday-insight (write, v02 only) and D:\intraday\live-feed (READ ONLY) | V0.2 needs the 5-year minute data | nothing to undo (no laptop file changed)
+- 8 Dec 00:1x | v02/REGISTER.md written + pushed BEFORE any test (H1 fade-the-open, H2 catalysts, H3-H8 queued) | pre-registration = no fitting after the fact | git revert
+- 8 Dec 00:1x | Copied 2022-26 minute bundles (read only) into the cloud workspace; v02/research/extract.py + h1_fade.py written | Phase 1 test H1 | delete the scripts
+- 8 Dec 00:2x | H1 fade-the-open RUN: FAIL all 4 variants (R -0.06 to -0.11/trade, every year negative, 11,780 trades each) | pre-registered test | none (finding only)

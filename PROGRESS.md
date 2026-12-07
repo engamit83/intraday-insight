@@ -21,6 +21,13 @@
 
 ---
 
+## 🧪 V0.2 (independent mission, Claude = research lead; files in v02/) - status
+- Plan: v02/PROPOSAL.md (Phase 0 truth + register, Phase 1 pre-registered edge search, Phase 2 frozen live paper, Phase 3 checkpoint = section 8). Intraday only, paper only.
+- Files: v02/REGISTER.md (hypotheses written before testing + results), v02/SCOREBOARD.md (one standard: R/trade after 0.195% cost, t per trade and per day), v02/LOG.md (every change).
+- 8 Dec 00:2x: H1 fade-the-open (4 variants, 2022-26, 11,780 trades each) = DISPROVEN: -0.06 to -0.11R/trade, 0/5 years positive. The opening move of volatile
+  in-play stocks has no direction edge either way after costs. Next: H2 catalyst days beyond results, H3 gap behaviour at stock level (with trap checks).
+- V0.2 hypotheses tried: 4, survivors 0.
+
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 
 FEED AUTO-START FIXED 30 Oct 07:21 (owner 'do it' 29 Oct): fix-auto-feed.bat run on the laptop -> both IntradayFeed tasks: battery-blocked=False, start-if-missed=True, wake-laptop=True (logs\fix-auto-feed.txt). Verify the 09:00 start daily.

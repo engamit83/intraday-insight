@@ -42,3 +42,17 @@ H7 Monday / expiry-day effects on volatile stocks.
 H8 exits on SAME entries (tick days only): trail from +1.5R vs live exits (P8 candidate).
 
 ## RESULTS (appended after each run; spec above is never edited)
+
+### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
+Data: 2022-26 (to 7 Dec 2026) Zerodha 1-min, 11,780 trades per variant, 1,178 days (10 per day). Script v02/research/h1_fade.py.
+| Variant | ALL R/trade (t, t-day) | BUILD 22-24 | CHECK 25-26 | Years + | Win % | Days + | % per trade net |
+| H1a stop 0.5 ATR | -0.087 (-7.5, -6.7) | -0.082 | -0.094 | 0/5 | 41.0 | 38.9 | -0.11% |
+| H1b stop 1.0 ATR | -0.056 (-8.2, -7.2) | -0.053 | -0.061 | 0/5 | 47.6 | 40.5 | -0.14% |
+| H1c no stop (3 ATR) | -0.058 (-7.6, -6.7) | -0.058 | -0.059 | 0/5 | 49.2 | 43.6 | -0.15% |
+| H1d stretch rank, 0.5 ATR | -0.114 (-10.3, -8.5) | -0.110 | -0.121 | 0/5 | 40.6 | 36.4 | -0.14% |
+Reading: with no stop, the fade earns only about +0.05% before costs (49% win), i.e. the 09:30 -> 15:15 path of volatile in-play stocks is close to a coin flip in
+BOTH directions; costs (0.195%) make following AND fading lose. Stops make it worse (stopped 45% of the time at 0.5 ATR - the opening move often continues
+first, a classic stop-hunt shape against faders). Conclusion (PROVEN, every year negative): there is no direction edge in the opening move of these stocks in either
+direction. Same message as P2 (size predictable, direction not). Lesson for V0.2: stop searching for direction at the open. Edges must come from catalysts
+(information) or from structure that makes the move one-sided (H2, H3) - or from trading the size without a direction guess.
+V0.2 hypotheses tried: 4.
