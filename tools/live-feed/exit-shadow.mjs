@@ -40,6 +40,7 @@ function step(s, time, p, bid, ask) {
     if (time >= R.squareOff) return close(s, sg > 0 ? (bid > 0 ? bid : p) : (ask > 0 ? ask : p), 'squareoff', time)
     if (sg > 0 ? p <= s.stop : p >= s.stop) return close(s, sg > 0 ? (bid > 0 ? Math.min(bid, p) : p) : (ask > 0 ? Math.max(ask, p) : p), s.best >= R.trailStart ? 'trail' : 'stop', time)
     const r = (p - s.t.entry) * sg / s.risk
+    { const el = (Date.parse(DAY + 'T' + time + '+05:30') - s.t.inTs) / 60000; if (el <= 10) { s.b10 = Math.max(s.b10 ?? 0, r); s.w10 = Math.min(s.w10 ?? 0, r) } if (el <= 30) { s.b30 = Math.max(s.b30 ?? 0, r); s.w30 = Math.min(s.w30 ?? 0, r) } }
     if (r > s.best) { s.best = r; if (s.best >= R.trailStart) { const ns = +(s.t.entry + sg * (s.best - R.trailGap) * s.risk).toFixed(2); if ((ns - s.stop) * sg > 0) s.stop = ns } }
   }
 }
@@ -49,12 +50,12 @@ function close(s, quote, reason, time) {
   Object.assign(s, { exit, reason, outT: time, net, Rnet: +(net / (s.risk * t.qty)).toFixed(2) })
   say(`SIMPLE EXIT ${t.dir} ${t.sym} (in ${s.inT.slice(0, 8)} at ${t.entry}) -> ${reason} ${time.slice(0, 8)} at ${exit}: ${net >= 0 ? '+' : ''}${net} (${s.Rnet}R)`)
 }
-const HEAD = 'day,symbol,dir,entry_time,entry,stop0,qty,risk_pct,rvol,gap_with,size_mult,signs,book_at_entry,breadth,re_entry,live_exit_time,live_exit,live_reason,live_net,live_R,live_best_R,simple_exit_time,simple_exit,simple_reason,simple_net,simple_R,simple_best_R,diff_simple_minus_live'
+const HEAD = 'day,symbol,dir,entry_time,entry,stop0,qty,risk_pct,rvol,gap_with,size_mult,signs,book_at_entry,breadth,re_entry,live_exit_time,live_exit,live_reason,live_net,live_R,live_best_R,simple_exit_time,simple_exit,simple_reason,simple_net,simple_R,simple_best_R,diff_simple_minus_live,live_tight,live_fastcut,live_protected,best10,worst10,best30,worst30'
 function writeCsv() {
   const rows = [...sims.values()].sort((a, b) => a.t.inTs - b.t.inTs).map((s) => { const t = s.t
     return [DAY, t.sym, t.dir, s.inT.slice(0, 8), t.entry, t.stop0, t.qty, t.riskPct, t.rvol, t.gapWith, t.sizeMult, (t.signsAtEntry ?? []).join('+'), t.bookAtEntry != null ? (+t.bookAtEntry).toFixed(2) : '', t.breadth ?? '', t.re ? 1 : 0,
       t.outTs ? hms(t.outTs).slice(0, 8) : '', t.exit ?? '', t.reason ?? '', t.netRs ?? '', t.R ?? '', t.best != null ? (+t.best).toFixed(2) : '',
-      s.outT ? s.outT.slice(0, 8) : '', s.exit ?? '', s.reason ?? '', s.net ?? '', s.Rnet ?? '', s.best.toFixed(2), s.net != null && t.netRs != null ? s.net - t.netRs : ''].join(',') })
+      s.outT ? s.outT.slice(0, 8) : '', s.exit ?? '', s.reason ?? '', s.net ?? '', s.Rnet ?? '', s.best.toFixed(2), s.net != null && t.netRs != null ? s.net - t.netRs : '', t.tight ? 1 : 0, t.fastCut ? 1 : 0, t.protected ? 1 : 0, (s.b10 ?? 0).toFixed(2), (s.w10 ?? 0).toFixed(2), (s.b30 ?? 0).toFixed(2), (s.w30 ?? 0).toFixed(2)].join(',') })
   fs.writeFileSync(path.join(dataDir, `exit-shadow-${DAY}${REPLAY ? '-replay' : ''}.csv`), [HEAD, ...rows].join('\n') + '\n')
 }
 function summary() {

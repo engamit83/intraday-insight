@@ -3006,3 +3006,15 @@ Owner: 'obey Copilot' -> work order from R-001 review: 1 cost distribution, 2 wi
   JS features (V2 pass), classifier = research (Tier 1 1,641/1,641), shadow-core + shadow-live (separate process reading the tick file; live engine untouched), replay.mjs, check-config.mjs.
 - FOUND: the old NSE board-meeting/results fetch has FAILED every day since 16 Nov (timeouts) - events.mjs uses the working news-live method.
 - WAITING FOR THE OWNER: OK to install tools/alpha1 on the laptop + scheduled tasks (08:35/09:05 events, 09:08 config check, 09:10 shadow, 15:45 replay). Then V5 + V6 certification day, then counting.
+
+## 7 Dec - V0 day + SIMPLE-EXIT comparison (owner 13:38) [TICK]
+V0 live paper 7 Dec: +873 (10 trades: KPITTECH +1564, TATAELXSI +965, RBLBANK +824, PETRONET +145, TATATECH -284, SHREECEM -420, GAIL -450, MANAPPURAM -459, WOCKPHARMA -466/-546).
+With market at entry 6 trades +2,144; against 4 trades -1,271. Login problem 08:50 (token from 4 Dec) fixed by owner 08:56 (old kite-login window blocking port 5005).
+SIMPLE vs LIVE exits, same 63 live trades on 10 tick days (12 Nov-7 Dec), exit-shadow.mjs replay: LIVE -1,914 | SIMPLE +8,342 (11-19 alone +6,166) | half 1: live -1,625 simple +9,442 |
+ half 2: live -289 simple -1,100 | today live +873 simple -1,903. Losing-trade sum: live -19,371, simple -28,052 (live cuts losers at ~-0.5R; simple takes the full -1.1R).
+Where each wins: LIVE better on trades that never get going (stall/smart/fast-drop cut them at ~-0.45R instead of -1.1R: GAIL, WOCKPHARMA x2, SIGNATURE x2, ENRIN, APLAPOLLO, SOBHA);
+ SIMPLE better on runners that live closes early through P8 (+0.8R lock) or profit-tightening (POLYCAB 215 vs 3476, VOLTAS -267 vs 1410, ENRIN -570 vs 1873, FORTIS 332 vs 2030, PHOENIXLTD 865 vs 2902).
+COMBINED idea (live loss-protection + simple profit-running = live engine with P8 off, no warning-tightening once in profit, trail from 1.5R):
+ per-trade approximation: total +8,020, half 1 +5,679, half 2 +2,341 (positive in BOTH halves, the only one), losing-trade sum -20,620, losing days 5/10 (same).
+ Pre-registered pass mark (beats both on total AND losing trades in both halves): NOT met (total a little below simple, losing trades a little worse than live) - approximation only;
+ exact test = engine replay with options protectAt off + warnLossOnly + noProfitTight + trailStart 1.5 on the same entries (needs forcePicks replay) - next. Live exits unchanged (owner decides).
