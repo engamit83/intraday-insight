@@ -257,6 +257,8 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Owner 7 Dec 23:20: "Only shadow is for exits" -> in V0 the ONLY shadow test is the EXIT comparison (live exits vs simple stop vs combined, same live trades). No other shadow tests in V0 (entry ideas, version D, P1 etc. are not run).
 > Owner 7 Dec 23:25: the 3 V0 engine recorders (late-move = late-shadow, pre-open = preopen-shadow, breadth at entry) "are important ... give the report of this also daily n till now" ->
 > they stay ON; every daily review reports each one (day + running total) next to the exit comparison. Reporting only - no new tests built on them unless the owner asks.
+> Owner 7 Dec 23:40: V0.2 INDEPENDENT MISSION - a separate branch where Claude is Research Director/quant/engineer/PM, no Copilot; vision fixed (trustworthy system fast -> checkpoint 1 -> improve forever -> wealth -> business),
+> everything else open. First step = strategic proposal only (v02/PROPOSAL.md), no code, nothing built until Amit decides.
 > Owner 7 Dec 15:09: V0.1 needs NO owner approval - Claude obeys Copilot for V0.1 (paper only, outside market hours, V0 untouched, owner informed).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
