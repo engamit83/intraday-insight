@@ -3030,3 +3030,5 @@ Folder v01/ (repo) = D:\intraday\intraday-insight\v01 (laptop): GOVERNANCE.md, s
 reads V0 data READ ONLY via V0_DIR=D:\intraday\live-feed, writes only v01\app\data + logs; MANIFEST md5s regenerated), app\exit-shadow.mjs (same, reads V0 sip-state + ticks).
 The 13:46 plan to edit V0's auto-feed.bat is CANCELLED (owner 14:36: V0 untouched). Tested here: exit-shadow replay 7 Dec reproduces +873 / -1,903; config check wiring OK.
 8 Dec = V6 certification day (not counted). Then R-017 Shadow Candidate Launch Report to Copilot.
+7 Dec 22:42 V0.1 STARTED on the laptop (start-v01.bat double-clicked; supervisor pid 26360, window 'V0.1 (Copilot)'). First run on the laptop: alpha1 replay 7 Dec OK
+ (23 history days, events MISSING for 7 Dec = expected, 0 trades), exit-shadow replay OK. Stop = close the window. 8 Dec = V6 certification day.
