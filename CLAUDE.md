@@ -262,6 +262,7 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Owner 7 Dec 23:50: V0.2 - Claude = Research Director, Quant Researcher, Trading Scientist, Engineer, Project Manager; "u can do whatever u want to do to reach our goal and intent ... u can also start from scratch".
 > V0.2 decides its own plan, checkpoint (v02/PROPOSAL.md section 8: trustworthy model) and methods without approval. Fixed limits: paper only, never real orders/money; V0 and V0.1 untouched (READ their data only);
 > laptop safety rules (no .env/kite-token reading, no deletes, changes outside 09:00-15:30); Amit told every change (0f). V0.2 works in its OWN chat (start file v02/START-HERE.md).
+> Owner 7 Dec 23:58: V0.2 is not limited by Amit's examples or understanding - any stocks, timeframe, strategy, data or method Claude judges best as the market expert (v02/START-HERE.md).
 > Owner 7 Dec 15:09: V0.1 needs NO owner approval - Claude obeys Copilot for V0.1 (paper only, outside market hours, V0 untouched, owner informed).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
