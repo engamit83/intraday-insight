@@ -3053,3 +3053,13 @@ PRE-OPEN recorder (preopen-shadow, top 10 by pre-open buy/sell imbalance entered
 BREADTH at entry (live trades, 15 days with the field, 87 trades): with the market 55 trades -964 (win 47%); against 32 trades -2,475 (38%);
  STRONGLY against (BUY with <=40% up / SELL with >=60% up) 12 trades -6,502 (win 17%). 7 Dec: all 10 trades had breadth 44-66%; the 3 SELLs into 60-64% up breadth lost/flat.
 Plain reading: late spikes and the pre-open book, traded as they are, lose money; breadth is the one recorder whose data separates good from bad trades (strongly-against).
+
+## 8 Dec (Tue) - V0 day [TICK]
+Live paper: -3,393 (8 trades, all closed by 09:50): BEML S -1098 (fast drop->stop), ADANIPOWER B -696 and -606 (bought after a -5.5% gap, 2 stops), TENNIND B -566, TECHM S -452 (stall),
+ JYOTICNC B -288 (smart tightening), SRF B +157 (P8), BANKINDIA B +156 (trail). Breadth at entry 66-71% (strong up market): 6 buys with it -1,843; 2 sells strongly against -1,550.
+ Re-entry rule blocked a 2nd BEML sell (against Nifty + breadth 68.5%). Feed fine all day (login 07:35, connected 09:00, watchdog OK). Week: Mon +873, Tue -3,393 = -2,520.
+EXIT SHADOW (same picks, engine replay; REF = live exactly today): LIVE -3,393 | SIMPLE -4,757 | COMBINED -3,362.
+EXIT SHADOW RUNNING (11 tick days 12 Nov-8 Dec): LIVE(REF) -2,991 | SIMPLE +4,259 | COMBINED +5,965.
+RECORDERS today: LATE-MOVE 148 virtual trades +1,801 (47% won; first positive day; rule_ok yes 42 trades +4,991) | PRE-OPEN 10 trades -4,808 (40%) | BREADTH see above.
+RECORDERS RUNNING: LATE-MOVE 21 days 3,078 trades -7,08,396 | PRE-OPEN 20 days 200 trades -55,015 | BREADTH 95 live trades: with 61 -2,807, against 34 -4,025, strongly against 14 -8,052.
+Open item: 7 Dec WOCKPHARMA re-entry not reproduced by the replay (today REF = live exactly).
