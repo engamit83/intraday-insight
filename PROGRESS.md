@@ -33,6 +33,7 @@
 - 8 Dec 23:0x T1 tick check (30 V2-A trades, Q2 results season): same side 29/30, same sign 30/30; found a BAD PRINT in Zerodha minute history (INFY 23 Oct low -12%) that faked +8.45R.
   D1 re-run on cleaned bars: V2-A still passes (+0.121R, t 3.9, 5/5 years). Realistic expectation +0.07..0.12R/trade. Results-day spread ~0.053% (1.5x normal tier).
 - 2017-21 final exam BLOCKED: NSE's API refuses automated calls from the laptop since mid-Nov (V0.1 found the same); a browser-based workaround was refused and dropped.
+- 8 Dec 23:25 V0.2 LIVE PAPER PROGRAM INSTALLED on the laptop (task V0.2-Live, daily 09:05-15:25, reads V0 ticks read-only; validated 27/30 trades identical to the tick check). Night-Shutdown task installed for all chats (needs done-v0/v01/v02 markers in night\).
 - V0.2 hypotheses tried: 9, survivors 1 (V2-A).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.

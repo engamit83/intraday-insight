@@ -18,3 +18,4 @@
 - 8 Dec 23:0x | E1 live paper program built + validated (27/30 trades identical to T1, rest within 0.08R); install files written | owner 22:48 live ticks | uninstall-v02-live.bat
 - 8 Dec 23:2x | E1 fixes (holiday folder, NSE full names, daily task schedule) + Night-Shutdown tool (night\, all three chats write done markers) in one installer v2 | install log + owner 23:19 | uninstall-v02-live.bat / uninstall-night-shutdown.bat
 - 8 Dec 23:2x | V0.2 night marker done-v02-2026-12-08 written (nothing of V0.2 pending tonight; install check moved to 9 Dec 15:45 block) | night shutdown | -
+- 8 Dec 23:25 | INSTALLED (Amit's double-click): task V0.2-Live daily 09:05 every 10 min to 15:25 (next run 9 Dec 09:05); task Night-Shutdown daily 22:00 every 15 min for 7 h (next 23:30). Self-test: 510 stocks with stats, 0 results events on 8 Dec (correct) | live paper + night rest | uninstall-v02-live.bat / uninstall-night-shutdown.bat
