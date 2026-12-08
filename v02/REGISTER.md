@@ -154,3 +154,8 @@ Cleaned bars: 1,747 trades, +0.121R/trade (flat 0.195% cost), t 3.90 (t-day 3.74
 64 of 1,753 trades changed by > 0.5R (77 got a different entry because the filter also trims spikes inside the 09:15-09:30 range). Biggest: INFY 23 Oct 2026 +8.39 -> +1.87.
 Bad prints cut V2-A by ~0.01R/trade on average - small. Best current estimate for V2-A at Rs 2,500 risk with real costs: about +0.16R (minute), and a further ~0.05-0.1R
 lower for earlier tick trailing exits (T1) -> realistic expectation +0.07 to +0.12R per trade until live paper shows otherwise. From now on every V0.2 minute test uses the cleaned bars.
+
+## DECISION 8 Dec 22:4x - V2-A FINAL EXAM
+The 2017-21 final exam cannot be run: NSE refuses automated downloads of 2017-21 board-meeting/results history from the laptop, and V0.2 will not depend on Amit
+downloading it by hand. V2-A's final test = FROZEN LIVE PAPER from the Jan 2027 results season (truly unseen data, stronger than any history test). The checkpoint
+(PROPOSAL section 8) is judged on that paper record. Any future hypothesis that needs no event data still gets its 2017-21 exam (minute bundles 2017-21 are on the laptop).
