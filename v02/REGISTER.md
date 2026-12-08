@@ -147,3 +147,10 @@ min(close[m-1], close[m], close[m+1]) x (1 - 0.5 x ATR20) (a genuine fast move m
 Read-out: same table as H0c + number of trades whose R changed by more than 0.5R + the 10 biggest changes.
 Decision: V2-A stays a CANDIDATE only if the cleaned run still passes the H0c bar (BUILD t >= 2, CHECK t >= 2, combined t >= 3, >= 4/5 years, top-5 < 50%).
 If it fails, V2-A is demoted and the result is reported as it is.
+
+### D1 RESULT (run 8 Dec 2026 23:2x, spec unchanged) - PASS. V2-A stays a CANDIDATE (flag from T1 cleared).
+Cleaned bars: 1,747 trades, +0.121R/trade (flat 0.195% cost), t 3.90 (t-day 3.74), win 50.5%, days positive 54.6%, worst day -5.6R, top-5 share 19%.
+| 2022 +0.064 | 2023 +0.088 | 2024 +0.123 | 2025 +0.105 | 2026 +0.212 | -> 5/5 positive. BUILD 22-24 +0.097 (t 2.65) PASS; CHECK 25-26 +0.156 (t 2.87) PASS.
+64 of 1,753 trades changed by > 0.5R (77 got a different entry because the filter also trims spikes inside the 09:15-09:30 range). Biggest: INFY 23 Oct 2026 +8.39 -> +1.87.
+Bad prints cut V2-A by ~0.01R/trade on average - small. Best current estimate for V2-A at Rs 2,500 risk with real costs: about +0.16R (minute), and a further ~0.05-0.1R
+lower for earlier tick trailing exits (T1) -> realistic expectation +0.07 to +0.12R per trade until live paper shows otherwise. From now on every V0.2 minute test uses the cleaned bars.

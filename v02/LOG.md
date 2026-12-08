@@ -10,3 +10,6 @@
 - 8 Dec 08:28 | Owner: no questions to him for V0.2, daily reports only (CLAUDE.md) | independence | -
 - 8 Dec 08:34 | Owner: work day and night; extra V0.2 work block scheduled in this chat for 15:45 today (send_later, trig_013j6qyvH3LbfA7rdnyjeeqS) | pace | delete the scheduled task
 - 8 Dec 09:5x | C1 cost study run: V2-A real cost 0.11-0.17%; paper size Rs 2,500 risk/trade (+0.176R, t 5.5) | measurement | none
+- 8 Dec 15:5x-23:2x | Laptop copies updated; run-newshist-2017-21.bat written to v02 but NOT run: NSE's API blocks the laptop's automated calls since mid-Nov (V0.1 note) - running it would only time out and could worsen the block for V0's news feed. Browser route refused by safety check, dropped. Do NOT run the .bat | final-exam data | delete the .bat by hand if wanted
+- 8 Dec 23:0x | T1 tick fill check: V2-A flagged by a bad print in minute data; D1 cleaned re-run: V2-A passes (+0.121R, t 3.9). common.py now has the bad-print filter (clean=True) | data correctness | git revert
+- 8 Dec 23:2x | NOTE for Amit: the V0.2 scheduled task was re-created at 22:25 IST (new id trig_01Fns45gxdopXGF126ZqUkoC) WITHOUT the laptop folders; the 19:41 run left no trace | - | -

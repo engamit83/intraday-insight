@@ -27,11 +27,18 @@ def universe(D):
 def grids(DD):
     return {y: tuple(np.load(os.path.join(DD, y, f'{n}.npy'), mmap_mode='r') for n in ('hi', 'lo', 'cl')) for y in YEARS}
 
-def orb15(rows, G, k_stop=0.5, trail_at=1.5, trail_by=1.0, last_entry=225):
+def clean_bars(hi, lo, cl, atr):
+    """D1 bad-print filter: cap each minute's high/low to the neighbouring closes +- 0.5 x ATR20."""
+    prv = np.r_[cl[0], cl[:-1]]; nxt = np.r_[cl[1:], cl[-1]]
+    top = np.maximum(np.maximum(prv, cl), nxt) * (1 + 0.5 * atr); bot = np.minimum(np.minimum(prv, cl), nxt) * (1 - 0.5 * atr)
+    return np.minimum(hi, top), np.maximum(lo, bot)
+
+def orb15(rows, G, k_stop=0.5, trail_at=1.5, trail_by=1.0, last_entry=225, clean=False):
     """ORB15 either side, spec in REGISTER H0. minute index: 0=09:15, 15=09:30, 225=13:00, 359=15:14."""
     out = []
     for r in rows.itertuples():
         hi, lo, cl = (np.asarray(a[r.row], dtype=np.float64) for a in G[r.yr])
+        if clean: hi, lo = clean_bars(hi, lo, cl, r.atr20)
         rh, rl = hi[:15].max(), lo[:15].min(); side = 0
         for m in range(15, last_entry):
             if hi[m] > rh: side, e, m0 = 1, rh, m; break

@@ -30,6 +30,9 @@
   H0c results day + GAP REACTION (|gap|/ATR >= 0.5, top 5/day, ORB15, stop 0.5 ATR) PASS: 1,682 trades, +0.131R after cost, t 4.07, 5/5 years positive (2022 +0.06 .. 2026 +0.23)
   -> first V0.2 CANDIDATE "V2-A". Next: 2017-21 final exam (needs NSE results history 2017-21), tick fill check, frozen live paper from the Jan 2027 results season.
 - 8 Dec 09:5x C1 cost study: V2-A's real cost is 0.11-0.17% (not 0.195%); paper size set to Rs 2,500 risk/trade -> +0.176R (t 5.5), ~Rs 440/trade, positive every year.
+- 8 Dec 23:0x T1 tick check (30 V2-A trades, Q2 results season): same side 29/30, same sign 30/30; found a BAD PRINT in Zerodha minute history (INFY 23 Oct low -12%) that faked +8.45R.
+  D1 re-run on cleaned bars: V2-A still passes (+0.121R, t 3.9, 5/5 years). Realistic expectation +0.07..0.12R/trade. Results-day spread ~0.053% (1.5x normal tier).
+- 2017-21 final exam BLOCKED: NSE's API refuses automated calls from the laptop since mid-Nov (V0.1 found the same); a browser-based workaround was refused and dropped.
 - V0.2 hypotheses tried: 9, survivors 1 (V2-A).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
