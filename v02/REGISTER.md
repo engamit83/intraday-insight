@@ -122,3 +122,13 @@ Flat 0.195% (as tested in H0c) was CONSERVATIVE for V2-A: real cost 0.11-0.17% d
 Fill size: positions are far below the stocks' average first-15-min turnover (>5% only for 2% of trades at Rs 10k risk).
 DECISION (by the frozen rule): V2-A paper size = Rs 2,500 risk per trade (smallest step with average cost <= 0.15%). Expected about +0.18R = ~Rs 440 per trade before
 the 2017-21 exam and tick checks. Open item: spreads on RESULTS days are not yet measured on ticks (x1.5 case covers a 50% wider spread; still t 5.0).
+
+## T1 - V2-A TICK-LEVEL FILL CHECK + RESULTS-DAY SPREAD  (registered 8 Dec 2026 22:5x IST, before computing; a measurement, not counted)  [TICK]
+Data: the V2-A trades (H0c list) that fall on recorded tick days 22, 23, 26, 27, 28, 29, 30 Oct and 6 Nov 2026 (29 trades, Q2 results season).
+Tick replay per trade: range = high/low of traded prices 09:15:00-09:29:59; entry = first tick 09:30-12:59 with price above the range high (long) / below the low (short),
+filled at that tick's OFFER (long) / BID (short); stop 0.5 x ATR20 from the fill (same ATR as the minute test); stop triggers on the first tick at or beyond it and exits at
+that tick's BID (long) / OFFER (short); trail 1R behind the best price once +1.5R is reached; else exit at the last quote before 15:15. Costs: statutory at Rs 2,500 risk +
+0.015%/side latency slippage (spread is already inside the bid/offer fills). Also: full spread (offer-bid)/mid at the entry tick.
+Read-out: tick R vs minute R per trade (mean difference, same sign %), and results-day entry spread vs the C1 tier assumption.
+Decision: if tick R averages more than 0.15R below minute R, V2-A is flagged (minute-data results overstated) and the paper cost model is raised; otherwise the minute
+results stand. 29 trades = a sanity check, not proof.
