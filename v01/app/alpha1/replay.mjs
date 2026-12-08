@@ -22,4 +22,6 @@ for await (const ln of rl) {
 }
 const trades = sh.finish('15:30:00', last)
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'data', `alpha1-replay-${DAY}.csv`), [CSV_HEAD, ...trades.map(csvRow)].join('\n') + '\n')
+// V5.1 (Copilot R-017): persist the replay's ranked list + top-20 + event lists, same shape as the live alpha1-list-DAY.json, for live vs replay comparison on any day.
+try { fs.writeFileSync(path.join(OUT, 'data', `alpha1-replay-list-${DAY}.json`), JSON.stringify({ day: DAY, events_status: events.status, events_tier1: (events.tier1 ?? []).map((x) => x.sym ?? x), events_tier2: (events.tier2 ?? []).map((x) => x.sym ?? x), list: [...sh.list.values()].map(({ trade, ...x }) => x), top20: (sh.ranked ?? []).slice(0, 20).map((r) => ({ sym: r.sym, rank: r.rank, score: +r.score.toFixed(4) })) }, null, 1)) } catch (e) { console.log(`[replay ${DAY}] ! replay list not saved: ${e.message}`) }
 for (const tier of [1, 2]) { const x = trades.filter((t) => t.tier === tier); console.log(`[replay ${DAY}] Tier ${tier}: ${x.length} trades, R after cost ${x.reduce((s, t) => s + t.Rnet, 0).toFixed(2)}`) }

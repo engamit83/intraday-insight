@@ -1,15 +1,16 @@
 {
- "version": "alpha1-shadow-1.0 (frozen 6 Dec 2026); V0.1 path wiring 7 Dec (reads V0 data read-only, writes to v01/app) - model + logic unchanged",
+ "version": "alpha1-shadow-1.1 (frozen model + logic of 6 Dec unchanged); 8 Dec 23:xx R-017 infrastructure fixes approved by Copilot: events.mjs runs a RECORD-ONLY fallback (rss-events.mjs -> events-fallback-DAY.json, not used by the shadow), replay.mjs saves alpha1-replay-list-DAY.json (V5.1)",
  "files": {
   "engine-0915.json": "b177320c2d04d5b6e26a9df5cd22d20d",
   "engine.mjs": "ff3427f160f82547c2a17af35b04ecb2",
   "features.mjs": "247af5003df59a43da75745ffd8ec53e",
   "hist.mjs": "cc94ed868db79e9ff4ec0e1e310ef010",
   "classify.mjs": "0bc574dd4df51c67faa7e137389a06aa",
-  "events.mjs": "dbd59efdb2e6356ebb0472dcafa019ca",
+  "events.mjs": "0278ca783ce936bb6959ef710aece2b6",
   "shadow-core.mjs": "68a421282e604028c64b9b72435e2aae",
   "shadow-live.mjs": "b3283186d987b98ec46a2f1f8b89a0cf",
-  "replay.mjs": "42cc08fc6307d3a53daec4337c6e5303"
+  "replay.mjs": "e6193279437303cd9412d1296878f688",
+  "rss-events.mjs": "bcfa4790a2e42f9ca290e0006825ed96"
  },
  "event_schema": [
   "day",

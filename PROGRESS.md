@@ -3075,3 +3075,15 @@ Open item: 7 Dec WOCKPHARMA re-entry not reproduced by the replay (today REF = l
 - V6 blockers: events source; no V0.1 dashboard; replay does not save top-20 (minor).
 - R-017 written (REVIEWS.md) recommending: RSS 2nd route + V0 recorded announcements 3rd route, V-events re-test on past days, minimal EOD dashboard, save replay top-20, repeat V6 Wed 9 Dec. NOT sent: Copilot app access expired (2 h idle) and the approval prompt timed out at 16:2x. No code changed - fixes wait for Copilot's approval (governance).
 - 8 Dec 22:28 R-017 SENT to Copilot (Copilot app, governance chat). 22:30 Copilot: ACCEPT WITH CHANGES - fixes (a)-(e) APPROVED (RSS fallback, recorded-announcements fallback, historical verification, dashboard, replay top-20); passed V1-V4 carry forward; re-certify only Events, Dashboard, V5, V6; NEW V5.1 = on zero-trade days compare live vs replay top-20 + event list + candidate list; Tier 1 on a fallback route ONLY if historical verification = research Tier 1 (else wait); Risk #1 (events) = CRITICAL. Next packet R-017A (6 items, concise). Status stays Validated Candidate.
+- 8 Dec 23:0x V0.1 R-017 FIXES INSTALLED on the laptop (outside market hours; approved by Copilot 22:30): events.mjs (md5 0278ca78) now also runs a RECORD-ONLY fallback every day
+  (new rss-events.mjs bcfa4790: NSE archive RSS + V0's recorded NSE-ANN news-live files, read only; board-meeting dates from 'Board Meeting Intimation' text; symbol from PDF name or
+  kite-instruments name) -> data\events-fallback-DAY.json, NEVER used by the shadow (Copilot rule (c)); replay.mjs (e6193279) saves data\alpha1-replay-list-DAY.json (V5.1);
+  new dashboard.mjs builds data\dashboard-DAY.html/.json at the end of the 15:40 exit-shadow replay (exit-shadow.mjs calls it) with V6 PASS/FAIL per criterion; MANIFEST updated
+  (model b177320c, logic unchanged); v-fallback-test.mjs = the verification script. Backups: *-before-r017.* next to each file. UNDO = copy each *-before-r017 file back.
+  Tested here: events.mjs offline end to end (API fails -> FAILED + fallback file 8 Dec: tier1 20, tier2 52 from 5,856 recorded items); dashboard on the real 8 Dec files
+  (V6 FAIL: events, V5.1 n/a); laptop md5s = MANIFEST. No supervisor restart needed (each step is a fresh process).
+- HISTORICAL VERIFICATION (Copilot (c)) = NOT PASSED: research Tier 1 2023-26 vs announcements-only route = 61.0/60.4/57.5/49.7% kept, 0 extra; the loss is mostly
+  'board meeting today' (calendar). The intimation-based calendar cannot be checked against the research: research announcements hold only the subject line (no meeting date),
+  research board data ends 9 Nov, V0's RSS recordings start 26 Nov (no overlap). RSS polls reach back only to ~07:00, V0's recorder stops 15:40 -> overnight hole.
+  -> Tier 1 keeps WAITING (record only); 9 Dec V6 will fail on events again unless the NSE API answers. Next: forward comparison (fallback vs API on any day the API works) and
+  a source for the NSE board-meeting calendar that the laptop can reach; both go to Copilot in R-017A.

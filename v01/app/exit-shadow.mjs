@@ -72,6 +72,8 @@ if (REPLAY) {
   for await (const ln of rl) { if (head) { head = false; continue } const p = ln.split(','); last.set(p[1], [p[0], +p[2], +p[4], +p[6]]); onTick(p[0], p[1], +p[2], +p[4], +p[6]) }
   for (const s of sims.values()) if (!s.exit) { const l = last.get(s.t.sym); if (l) close(s, s.sg > 0 ? (l[2] > 0 ? l[2] : l[1]) : (l[3] > 0 ? l[3] : l[1]), 'feed-end', l[0]) }
   writeCsv(); summary()
+  // R-017 (Copilot 8 Dec): end-of-day V0.1 dashboard, built after this last replay step of the day
+  try { const o = (await import('./dashboard.mjs')).buildDashboard(DAY, undefined, { runningStep: 'exit-shadow-replay' }); say(`dashboard ${DAY}: V6 ${o.v6_pass ? 'PASS' : 'FAIL'} -> data\\dashboard-${DAY}.html`) } catch (e) { say(`! dashboard failed: ${e.message}`) }
 } else {
   const alive = path.join(logDir, `exit-shadow-${DAY}.alive`)
   try { if (Date.now() - fs.statSync(alive).mtimeMs < 30_000) { console.log('exit shadow already running - this copy exits'); process.exit(0) } } catch {}

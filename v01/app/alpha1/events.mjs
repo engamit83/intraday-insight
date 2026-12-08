@@ -73,4 +73,12 @@ const out = { day: DAY, prev_trading_day: prevDay, fetched_at: ist().toISOString
 out.counts.tier1 = out.tier1.length; out.counts.tier2 = out.tier2.length
 fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out, null, 1))
 say(`events ${DAY}: ${status} | tier1 ${out.counts.tier1} | tier2 ${out.counts.tier2}${errors.length ? ' | ' + errors.join('; ') : ''}`)
+// R-017 (Copilot 8 Dec 22:30): fallback route, RECORD ONLY - runs every day (so it can be compared with the API list on days the API works);
+// written to events-fallback-DAY.json, never to events-DAY.json, so the shadow does not use it until it is verified.
+try {
+  const { buildFallback } = await import('./rss-events.mjs')
+  const fb = await buildFallback({ DAY, tradingDays, v0Data: path.join(V0, 'data'), fetchFn, UA })
+  fs.writeFileSync(path.join(dataDir, `events-fallback-${DAY}.json`), JSON.stringify(fb, null, 1))
+  say(`fallback ${DAY} (RECORD ONLY, not used by the shadow): rss ${fb.counts.rss_items} items, recorded ${fb.counts.recorded_items} | tier1 ${fb.counts.tier1} | tier2 ${fb.counts.tier2}${fb.errors.length ? ' | ' + fb.errors.join('; ') : ''}`)
+} catch (e) { say(`! fallback failed: ${e.message}`) }
 if (status !== 'OK') await ntfy(`Alpha shadow: NSE event list ${status} for ${DAY} (${errors.join('; ')}). Shadow is blind for Tier 1 until it works.`)
