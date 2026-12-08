@@ -1,0 +1,208 @@
+// V0.2 live paper program - strategy V2-A (results day + gap reaction, ORB15). PAPER ONLY, never places orders.
+// Reads V0's files READ-ONLY (ticks, minute candles, NSE announcements); writes only under v02/app/{data,logs}.
+// Usage:
+//   node v02-live.mjs live                         -> today, follows the growing ticks file until 15:35
+//   node v02-live.mjs replay YYYY-MM-DD [--ticks file(.csv|.gz)] [--cands file.json] [--force SYM,SYM]
+//        --cands: JSON {SYM:{atr20,pclose,to20}} = results candidates (skips own events/stats; used to validate vs research)
+//        --force: trade exactly these symbols (skips selection)
+// Rules are FROZEN (v02/REGISTER.md H0c + C1 + T1). Change only with a new register entry.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const FEED = process.env.V0_FEED_DIR || 'D:\\intraday\\live-feed'          // V0 folder - read only
+const DATA = path.join(FEED, 'data'); const OUT = path.join(HERE, 'data'); const LOGS = path.join(HERE, 'logs')
+fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(LOGS, { recursive: true })
+const R = { minTurnoverCr: 25, minPrice: 50, atrDays: 20, react: 0.5, topN: 5, stopAtr: 0.5, trailAt: 1.5, trailBy: 1.0,
+  risk: 2500, slipSide: 0.00015, rangeEnd: '09:30:00', lastEntry: '13:00:00', squareOff: '15:15:00', finish: '15:35:00' }
+
+const mode = process.argv[2] || 'live'
+const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null }
+const istNow = () => new Date(Date.now() + 330 * 60000).toISOString()
+const DAY = mode === 'replay' ? process.argv[3] : istNow().slice(0, 10)
+const logFile = path.join(LOGS, `v02-${mode}-${DAY}.log`)
+const log = (s) => { const l = `[${istNow().slice(11, 19)}] ${s}`; console.log(l); fs.appendFileSync(logFile, l + '\n') }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let doneToday = false
+
+function statutory(P) {   // Zerodha intraday equity, round trip on position value P (checked 8 Dec 2026)
+  const brok = 2 * Math.min(20, 0.0003 * P), stt = 0.00025 * P, txn = 2 * 0.0000322 * P, sebi = 2 * 1e-6 * P, stamp = 0.00003 * P
+  return brok + stt + txn + sebi + stamp + 0.18 * (brok + txn + sebi)
+}
+
+// ---------- daily stats from V0's Zerodha minute candles (data\kite\day\DATE\SYM.csv) ----------
+function dailyStats(day) {
+  const dir = path.join(DATA, 'kite', 'day'); if (!fs.existsSync(dir)) return {}
+  const days = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day).sort().slice(-R.atrDays)
+  const cacheF = path.join(OUT, 'daily-cache.json'); let cache = {}
+  try { cache = JSON.parse(fs.readFileSync(cacheF, 'utf8')) } catch {}
+  for (const d of days) {
+    if (cache[d]) continue
+    const rows = {}
+    for (const f of fs.readdirSync(path.join(dir, d))) {
+      if (!f.endsWith('.csv')) continue
+      const lines = fs.readFileSync(path.join(dir, d, f), 'utf8').trim().split(/\r?\n/).slice(1)
+      let hi = -Infinity, lo = Infinity, cl = 0, to = 0
+      for (const ln of lines) { const [, , h, l, c, v] = ln.split(','); hi = Math.max(hi, +h); lo = Math.min(lo, +l); cl = +c; to += +c * +v }
+      if (lines.length >= 30 && cl > 0) rows[f.slice(0, -4)] = [hi, lo, cl, to / 1e7]
+    }
+    cache[d] = rows
+  }
+  for (const k of Object.keys(cache)) if (!days.includes(k)) delete cache[k]
+  fs.writeFileSync(cacheF, JSON.stringify(cache))
+  const out = {}
+  if (days.length < R.atrDays) log(`WARN only ${days.length} days of candles for ATR`)
+  const syms = new Set(days.flatMap((d) => Object.keys(cache[d] || {})))
+  for (const s of syms) {
+    const rs = days.map((d) => cache[d]?.[s]).filter(Boolean); if (rs.length < R.atrDays) continue
+    const atr20 = rs.reduce((a, r) => a + (r[0] - r[1]) / r[2], 0) / rs.length, to20 = rs.reduce((a, r) => a + r[3], 0) / rs.length
+    out[s] = { atr20, to20, pclose: rs[rs.length - 1][2] }
+  }
+  return out
+}
+
+// ---------- results events from V0's NSE announcement recorder (data\news-live-*.jsonl) ----------
+const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 }
+const dmy = (s) => { const m = /(\d{1,2})-([A-Za-z]{3})-(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(s || ''); if (!m) return null
+  return `${m[3]}-${String(MON[m[2]] + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}` + (m[4] ? ` ${m[4]}:${m[5]}:${m[6] || '00'}` : '') }
+const norm = (s) => (s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(LIMITED|LTD|THE)\b\.?/g, '').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+function nameMap() {
+  const f = fs.readdirSync(DATA).filter((x) => /^kite-instruments-\d{4}-\d{2}-\d{2}\.csv$/.test(x)).sort().pop(); const m = new Map(), syms = new Set()
+  if (!f) return { m, syms }
+  for (const ln of fs.readFileSync(path.join(DATA, f), 'utf8').split(/\r?\n/).slice(1)) {
+    const c = ln.match(/("([^"]*)"|[^,]*)/g)?.filter((x, i, a) => i % 2 === 0) ; if (!c || c.length < 12) continue
+    const sym = c[2], name = (c[3] || '').replace(/"/g, ''), seg = c[10], typ = c[9]
+    if (seg === 'NSE' && typ === 'EQ') { syms.add(sym); if (!m.has(norm(name))) m.set(norm(name), sym) }
+  }
+  return { m, syms }
+}
+function prevTradingDay(day) {
+  const hol = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')))
+  let d = new Date(day + 'T00:00:00Z')
+  do { d = new Date(d.getTime() - 86400000) } while ([0, 6].includes(d.getUTCDay()) || hol.has(d.toISOString().slice(0, 10)))
+  return d.toISOString().slice(0, 10)
+}
+function resultsEvents(day) {
+  const { m, syms } = nameMap(); const prev = prevTradingDay(day)
+  const from = `${prev} 15:30:00`, to = `${day} 09:15:00`, ev = new Map()
+  const files = fs.readdirSync(DATA).filter((x) => /^news-live-\d{4}-\d{2}-\d{2}\.jsonl$/.test(x) && x.slice(10, 20) <= day).sort()
+  for (const f of files) for (const ln of fs.readFileSync(path.join(DATA, f), 'utf8').split(/\r?\n/)) {
+    if (!ln.trim()) continue; let j; try { j = JSON.parse(ln) } catch { continue }
+    const it = j.item || {}; if (j.kind !== 'announcement') continue
+    let sym = m.get(norm(it.title)); const pre = (it.link || '').split('/').pop().split('_')[0].toUpperCase()
+    if (!sym && syms.has(pre)) sym = pre
+    if (!sym) continue
+    const ts = dmy(it.date), desc = it.desc || ''
+    if (ts && ts >= from && ts < to && /Financial Result|Outcome of Board Meeting/i.test(desc)) ev.set(sym, 'filing ' + ts)
+    const bm = /Board Meeting to be held on (\d{1,2}-[A-Za-z]{3}-\d{4})[^|]*Financial Result/i.exec(desc)
+    if (bm && dmy(bm[1]) === day) ev.set(sym, 'board meeting today')
+  }
+  return ev
+}
+
+// ---------- tick engine (identical in live and replay) ----------
+function makeEngine(cands, force) {
+  const st = new Map(); for (const s of Object.keys(cands)) st.set(s, { open: null, rh: -Infinity, rl: Infinity, lastBid: 0, lastOff: 0, lastPx: 0 })
+  let selected = null; const trades = [], pos = new Map()
+  function select() {
+    if (force) return force.filter((s) => st.has(s))
+    const rows = []
+    for (const [s, x] of st) { const c = cands[s]; if (!x.open) continue
+      const react = Math.abs(x.open / c.pclose - 1) / c.atr20; if (react >= R.react) rows.push([s, react]) }
+    rows.sort((a, b) => b[1] - a[1]); return rows.slice(0, R.topN).map((r) => r[0])
+  }
+  function close(s, p, px, t, why) {
+    const qty = p.qty, gross = p.side * (px - p.e) * qty, value = p.e * qty
+    const cost = statutory(value) + R.slipSide * 2 * value, net = gross - cost
+    trades.push({ day: DAY, sym: s, side: p.side > 0 ? 'BUY' : 'SELL', entry_time: p.t, entry: p.e, qty, stop0: +p.stop0.toFixed(2), exit_time: t, exit: px, why,
+      gross: +gross.toFixed(2), cost: +cost.toFixed(2), net: +net.toFixed(2), R: +(net / (p.d * qty)).toFixed(3) })
+    pos.delete(s); log(`EXIT ${s} ${why} @${px} net Rs ${net.toFixed(0)} (${(net / (p.d * qty)).toFixed(2)}R)`)
+  }
+  return {
+    tick(t, s, px, bid, off) {
+      const x = st.get(s); if (!x || !(px > 0)) return
+      if (bid > 0) x.lastBid = bid; if (off > 0) x.lastOff = off; x.lastPx = px
+      if (t < '09:15:00') return
+      if (t < R.rangeEnd) { if (x.open === null) x.open = px; x.rh = Math.max(x.rh, px); x.rl = Math.min(x.rl, px); return }
+      if (selected === null) { selected = select(); log(`SELECTED (${selected.length}): ${selected.join(', ') || 'none'}`) }
+      if (!selected.includes(s)) return
+      const p = pos.get(s)
+      if (t >= R.squareOff) { if (p) close(s, p, (p.side > 0 ? x.lastBid : x.lastOff) || x.lastPx, t, 'square-off'); return }
+      if (p) {
+        if ((p.side > 0 && px <= p.stop) || (p.side < 0 && px >= p.stop)) { close(s, p, (p.side > 0 ? bid : off) || px, t, p.trail ? 'trail' : 'stop'); return }
+        p.best = p.side > 0 ? Math.max(p.best, px) : Math.min(p.best, px)
+        if (p.side * (p.best - p.e) >= R.trailAt * p.d) { p.trail = true; p.stop = p.side > 0 ? Math.max(p.stop, p.best - R.trailBy * p.d) : Math.min(p.stop, p.best + R.trailBy * p.d) }
+        return
+      }
+      if (x.done || t >= R.lastEntry || x.open === null) return
+      const side = px > x.rh ? 1 : px < x.rl ? -1 : 0; if (!side) return
+      x.done = true; const e = (side > 0 ? off : bid) || px, d = R.stopAtr * cands[s].atr20 * e, qty = Math.floor(R.risk / d)
+      if (qty < 1) { log(`SKIP ${s}: qty 0`); return }
+      pos.set(s, { side, e, d, qty, stop: e - side * d, stop0: e - side * d, best: e, t, trail: false })
+      log(`ENTRY ${s} ${side > 0 ? 'BUY' : 'SELL'} ${qty} @${e} stop ${(e - side * d).toFixed(2)} (range ${x.rl}-${x.rh})`)
+    },
+    finish(t) { for (const [s, p] of [...pos]) { const x = st.get(s); close(s, p, (p.side > 0 ? x.lastBid : x.lastOff) || x.lastPx, t || R.squareOff, 'square-off (end)') } },
+    trades, pos, get selected() { return selected },
+  }
+}
+
+function writeOut(eng, final) {
+  const f = path.join(OUT, `trades-${mode}-${DAY}.csv`), cols = ['day', 'sym', 'side', 'entry_time', 'entry', 'qty', 'stop0', 'exit_time', 'exit', 'why', 'gross', 'cost', 'net', 'R']
+  fs.writeFileSync(f, [cols.join(',')].concat(eng.trades.map((t) => cols.map((c) => t[c]).join(','))).join('\n') + '\n')
+  fs.writeFileSync(path.join(OUT, `state-${mode}-${DAY}.json`), JSON.stringify({ day: DAY, updated: istNow(), final, selected: eng.selected,
+    open: Object.fromEntries(eng.pos), net: eng.trades.reduce((a, t) => a + t.net, 0) }, null, 1))
+}
+
+function parseLine(ln) { const c = ln.split(','); return [c[0], c[1], +c[2], +c[4], +c[6]] }   // time,symbol,price,day_volume,bid,bid_qty,offer,...
+
+function pidAlive(pid) { try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' } }
+async function main() {
+  if (mode === 'live') {   // single instance: the scheduled task re-launches every 10 min; a second copy exits silently
+    const lockF = path.join(OUT, 'live.lock'); let lk = null
+    try { lk = JSON.parse(fs.readFileSync(lockF, 'utf8')) } catch {}
+    if (lk && lk.day === DAY && (lk.done || pidAlive(lk.pid))) return
+    if (istNow().slice(11, 19) >= R.finish) return
+    fs.writeFileSync(lockF, JSON.stringify({ pid: process.pid, day: DAY, started: istNow() }))
+    process.on('exit', () => { try { const l = JSON.parse(fs.readFileSync(lockF, 'utf8')); if (l.pid === process.pid) fs.writeFileSync(lockF, JSON.stringify({ ...l, ended: istNow(), done: istNow().slice(11, 19) >= R.finish || doneToday })) } catch {} })
+  }
+  log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A)`)
+  const hol = JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
+  if (mode === 'live' && (hol.includes(DAY) || wd === 0 || wd === 6)) { log('market holiday / weekend - nothing to do'); doneToday = true; return }
+  let cands = {}, force = arg('--force') ? arg('--force').split(',') : null
+  if (arg('--cands')) cands = JSON.parse(fs.readFileSync(arg('--cands'), 'utf8'))
+  else {
+    if (mode === 'live') while (istNow().slice(11, 19) < '09:14:30') await sleep(10000)
+    const stats = dailyStats(DAY), ev = resultsEvents(DAY)
+    for (const [s, why] of ev) { const c = stats[s]; if (c && c.to20 >= R.minTurnoverCr && c.pclose >= R.minPrice) cands[s] = c }
+    log(`stats ${Object.keys(stats).length} stocks | results events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'} | tradable candidates ${Object.keys(cands).length}`)
+  }
+  fs.writeFileSync(path.join(OUT, `cands-${mode}-${DAY}.json`), JSON.stringify(cands, null, 1))
+  const eng = makeEngine(cands, force)
+  if (!Object.keys(cands).length && !force) { log('no results candidates today - no trades'); writeOut(eng, true); doneToday = true; return }
+  if (mode === 'replay') {
+    const tf = arg('--ticks') || path.join(DATA, `ticks-${DAY}.csv`)
+    const input = tf.endsWith('.gz') ? fs.createReadStream(tf).pipe(zlib.createGunzip()) : fs.createReadStream(tf)
+    let first = true
+    for await (const ln of readline.createInterface({ input, crlfDelay: Infinity })) { if (first) { first = false; continue } const [t, s, px, b, o] = parseLine(ln); eng.tick(t.slice(0, 8), s, px, b, o) }
+    eng.finish(); writeOut(eng, true)
+  } else {
+    const tf = path.join(DATA, `ticks-${DAY}.csv`); let off = 0, rest = '', header = true, lastT = ''
+    while (!fs.existsSync(tf)) { log('waiting for V0 ticks file ...'); await sleep(15000) }
+    for (;;) {
+      const size = fs.statSync(tf).size
+      if (size > off) {
+        const fd = fs.openSync(tf, 'r'), buf = Buffer.alloc(size - off); fs.readSync(fd, buf, 0, buf.length, off); fs.closeSync(fd); off = size
+        const lines = (rest + buf.toString('utf8')).split('\n'); rest = lines.pop()
+        for (const ln of lines) { if (header) { header = false; continue } if (!ln) continue; const [t, s, px, b, o] = parseLine(ln.replace('\r', '')); lastT = t.slice(0, 8); eng.tick(lastT, s, px, b, o) }
+        writeOut(eng, false)
+      }
+      if (istNow().slice(11, 19) >= R.finish || lastT >= '15:30:00') break
+      await sleep(1000)
+    }
+    eng.finish(lastT); writeOut(eng, true)
+  }
+  const net = eng.trades.reduce((a, t) => a + t.net, 0)
+  doneToday = true
+  log(`DONE ${eng.trades.length} trades, net Rs ${net.toFixed(0)}, R ${eng.trades.reduce((a, t) => a + t.R, 0).toFixed(2)}`)
+}
+main().catch((e) => { log('ERROR ' + (e.stack || e)); process.exitCode = 1 })

@@ -159,3 +159,12 @@ lower for earlier tick trailing exits (T1) -> realistic expectation +0.07 to +0.
 The 2017-21 final exam cannot be run: NSE refuses automated downloads of 2017-21 board-meeting/results history from the laptop, and V0.2 will not depend on Amit
 downloading it by hand. V2-A's final test = FROZEN LIVE PAPER from the Jan 2027 results season (truly unseen data, stronger than any history test). The checkpoint
 (PROPOSAL section 8) is judged on that paper record. Any future hypothesis that needs no event data still gets its 2017-21 exam (minute bundles 2017-21 are on the laptop).
+
+## E1 - V0.2 LIVE PAPER PROGRAM (engineering, 8 Dec 2026 23:0x)  [TICK, live]
+v02/app/v02-live.mjs runs V2-A (frozen: H0c selection, ORB15, stop 0.5 ATR, trail 1R from +1.5R, out 15:15, Rs 2,500 risk, Zerodha costs + 0.015%/side) on V0's live ticks file
+(read-only). Daily stats = last 20 days of V0's Zerodha minute candles (data\kite\day); results events = V0's NSE announcement recorder (data\news-live-*.jsonl): results/outcome
+filings 15:30 prev day - 09:15, plus 'Board Meeting ... Financial Results' intimations naming today. Writes only v02/app/{data,logs}.
+VALIDATION (same code, replay mode, 8 tick days, forced to the H0c picks): 30 trades, 27 identical to T1 and 3 within 0.08R (square-off quote timing); mean +0.599R vs T1 +0.603R.
+Self-selection differs from the research picks on some days because research prices are dividend-adjusted while ticks are not; live uses same-day unadjusted data on both sides.
+Known differences from the research spec (accepted, measured live): board-meeting events come from RSS intimations (coverage may be lower than NSE's API list); open = first tick at 09:15.
+Start: user scheduled task "V0.2-Live" every 10 min 09:05-15:25, hidden (run-hidden.vbs); single-instance lock; restart-safe (re-reads the day's ticks). Undo: uninstall-v02-live.bat.
