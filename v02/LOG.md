@@ -14,3 +14,4 @@
 - 8 Dec 23:0x | T1 tick fill check: V2-A flagged by a bad print in minute data; D1 cleaned re-run: V2-A passes (+0.121R, t 3.9). common.py now has the bad-print filter (clean=True) | data correctness | git revert
 - 8 Dec 23:2x | NOTE for Amit: the V0.2 scheduled task was re-created at 22:25 IST (new id trig_01Fns45gxdopXGF126ZqUkoC) WITHOUT the laptop folders; the 19:41 run left no trace | - | -
 - 8 Dec 22:4x | Owner: never wait for him. V0.2 now runs as self-chaining send_later work blocks in this chat (next 9 Dec 15:45, trig_01XJDwHzGqiw1pSBPMEGQp8C); no computer use; V2-A 2017-21 exam dropped, frozen live paper = final test | independence | -
+- 8 Dec 22:5x | Owner wants V0.2 live on ticks during market: plan = own live paper program on the laptop (v02/app), reads V0 ticks read-only, scheduled-task start installed via existing File Explorer permission; build + replay-validate first, install outside market hours | live paper | uninstall bat + delete task
