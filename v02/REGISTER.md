@@ -100,3 +100,13 @@ Observations (NOT used, NOT tuned - would be new hypotheses): shorts +0.21R vs l
 Still required before live paper: (1) 2017-21 final exam - needs NSE board/results history for 2017-21 (not yet collected); (2) tick-level fill check;
 (3) live paper on frozen rules (next results season mid-Jan 2027). V0.2 hypotheses tried: 9, survivors 1.
 
+
+## C1 - TRADE-COST STUDY FOR V2-A  (registered 8 Dec 2026 09:4x IST, before computing; a measurement, not a hypothesis - not counted)  [OLD DATA trades + TICK-measured cost parts]
+Question: is the flat 0.195% right for V2-A's stocks, and what is V2-A worth at different trade sizes?
+Per-trade round-trip cost = statutory (Zerodha schedule checked 8 Dec 2026: brokerage min(Rs20, 0.03%)/order, STT 0.025% sell, NSE txn 0.00322%/side (highest value
+on Zerodha's pages, conservative), SEBI Rs10/cr, GST 18% on brokerage+txn+SEBI, stamp 0.003% buy) + full spread by the stock's 20-day turnover tier (R-002, measured on
+12 tick days: <50cr 0.052% | 50-100 0.044 | 100-250 0.036 | 250-500 0.030 | 500cr+ 0.025) + slippage 0.015%/side (R-002: 0.010-0.017).
+Position = risk / stop distance (0.5 x ATR20). Sizes: risk Rs 1,000 / 2,500 / 5,000 / 10,000 per trade. Sensitivity: spread x1.5 (results days may be wider - not yet measured).
+Also: position as % of the stock's average 15-minute turnover (fill-size realism).
+Decision rule: V2-A stays a CANDIDATE only if net R > 0 with t >= 3 at the paper size chosen; paper size = the smallest risk step where the average cost <= 0.15%,
+unless position > 5% of average 15-min turnover for more than 10% of trades.
