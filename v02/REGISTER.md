@@ -110,3 +110,15 @@ Position = risk / stop distance (0.5 x ATR20). Sizes: risk Rs 1,000 / 2,500 / 5,
 Also: position as % of the stock's average 15-minute turnover (fill-size realism).
 Decision rule: V2-A stays a CANDIDATE only if net R > 0 with t >= 3 at the paper size chosen; paper size = the smallest risk step where the average cost <= 0.15%,
 unless position > 5% of average 15-min turnover for more than 10% of trades.
+
+### C1 RESULT (run 8 Dec 2026 09:5x, spec unchanged)
+V2-A stocks: median stop 1.48%, median 20-day turnover Rs 108 cr (352 trades <50cr, 441 50-100, 498 100-250, 230 250-500, 161 500cr+).
+| risk/trade | median position | avg cost (statutory) | net R (t) spread x1.0 | net R spread x1.5 | Rs per trade (x1.0) |
+| Rs 1,000 | Rs 67.8k | 0.168% (0.098) | +0.153 (4.75) | +0.139 (4.32) | +153 |
+| Rs 2,500 | Rs 1.69 L | 0.135% (0.065) | +0.176 (5.49) | +0.162 (5.05) | +441 |
+| Rs 5,000 | Rs 3.39 L | 0.120% (0.051) | +0.186 (5.78) | +0.172 (5.35) | +928 |
+| Rs 10,000 | Rs 6.78 L | 0.113% (0.043) | +0.190 (5.93) | +0.176 (5.49) | +1,904 |
+Flat 0.195% (as tested in H0c) was CONSERVATIVE for V2-A: real cost 0.11-0.17% depending on size. Every size and both spread cases: positive every year 2022-26.
+Fill size: positions are far below the stocks' average first-15-min turnover (>5% only for 2% of trades at Rs 10k risk).
+DECISION (by the frozen rule): V2-A paper size = Rs 2,500 risk per trade (smallest step with average cost <= 0.15%). Expected about +0.18R = ~Rs 440 per trade before
+the 2017-21 exam and tick checks. Open item: spreads on RESULTS days are not yet measured on ticks (x1.5 case covers a 50% wider spread; still t 5.0).

@@ -29,6 +29,7 @@
 - 8 Dec 00:4x-00:5x: H0 results day + ATR rank (independent replication of V0.1's effect) FAIL (+0.01R, t 0.3); H2 non-results catalysts FAIL (-0.02/-0.06R).
   H0c results day + GAP REACTION (|gap|/ATR >= 0.5, top 5/day, ORB15, stop 0.5 ATR) PASS: 1,682 trades, +0.131R after cost, t 4.07, 5/5 years positive (2022 +0.06 .. 2026 +0.23)
   -> first V0.2 CANDIDATE "V2-A". Next: 2017-21 final exam (needs NSE results history 2017-21), tick fill check, frozen live paper from the Jan 2027 results season.
+- 8 Dec 09:5x C1 cost study: V2-A's real cost is 0.11-0.17% (not 0.195%); paper size set to Rs 2,500 risk/trade -> +0.176R (t 5.5), ~Rs 440/trade, positive every year.
 - V0.2 hypotheses tried: 9, survivors 1 (V2-A).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.

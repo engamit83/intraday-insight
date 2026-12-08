@@ -9,7 +9,7 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 | H1a-d | Fade the opening move, volatile in-play stocks | DISPROVEN 8 Dec | -0.05 to -0.11 (t -5 to -8) | -0.06 to -0.12 (t -4.7 to -6.8) | 0/5 | - | no direction edge either way after costs |
 | H0a-b | Results day + ATR rank (independent replication) | FAILED 8 Dec | +0.03 to +0.05 (t 1.0-1.3) | -0.06 to 0.00 | 3/5 | - | results + volatility alone is not enough |
 | H2a-b | Catalyst days beyond results (ORB15) | FAILED 8 Dec | -0.02 to -0.07 | -0.03 to -0.06 | 0-1/5 | - | non-results news = ordinary breakouts |
-| **H0c = V2-A** | **Results day + gap reaction (|gap|/ATR >= 0.5, top 5/day), ORB15 0.5 ATR stop** | **CANDIDATE 8 Dec** | **+0.090 (t 2.4)** | **+0.189 (t 3.3)** | **5/5** | - | all-years t 4.07; final exam 2017-21 + ticks pending |
+| **H0c = V2-A** | **Results day + gap reaction (|gap|/ATR >= 0.5, top 5/day), ORB15 0.5 ATR stop** | **CANDIDATE 8 Dec** | **+0.090 (t 2.4)** | **+0.189 (t 3.3)** | **5/5** | - | all-years t 4.07; real cost 0.11-0.17% (C1) -> at Rs 2,500 risk +0.176R (t 5.5); final exam 2017-21 + ticks pending |
 | ref P3 | Alpha #1 (results + engine top-20 + ORB15) - V0.1's, used as a benchmark only | CANDIDATE (V0.1) | +0.16 (from R-005) | +0.17 | 4/4 | - | V0.2 does not run it (belongs to V0.1) |
 
 V0.2 hypotheses tried so far: 9 (H1a-d, H0a-b, H2a-b, H0c), survivors 1 (H0c) (count rises with every variant run).
