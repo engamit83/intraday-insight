@@ -132,3 +132,18 @@ that tick's BID (long) / OFFER (short); trail 1R behind the best price once +1.5
 Read-out: tick R vs minute R per trade (mean difference, same sign %), and results-day entry spread vs the C1 tier assumption.
 Decision: if tick R averages more than 0.15R below minute R, V2-A is flagged (minute-data results overstated) and the paper cost model is raised; otherwise the minute
 results stand. 29 trades = a sanity check, not proof.
+
+### T1 RESULT (run 8 Dec 2026 23:0x, spec unchanged) - FLAG (by the frozen rule), cause found
+30 V2-A trades on 8 tick days (Q2 results season). Same side in 29/30, same sign in 30/30. Minute R mean +0.934, tick R mean +0.603, difference -0.331 (median -0.042).
+Without INFY 23 Oct the two agree closely (most trades within +-0.1R; gaps on trailing winners: KEI -0.39, MPHASIS -0.49, GODFRYPHLP -0.42, THERMAX -0.34 - ticks trail out earlier).
+INFY 23 Oct: minute R +8.45 vs tick R +1.16. CAUSE: a BAD PRINT in the Zerodha minute history (minute low 1014.8 = -12%; ticks never below ~1154). The minute test's trailing
+stop followed the fake low and booked a fake +8.45R. Also: Zerodha history is dividend-adjusted (~2% below tick prices that day) - harmless for % moves.
+Results-day entry spread (ticks): median 0.053%, mean 0.056%, p90 0.086% - about 1.5x the C1 tier assumption (C1's x1.5 case covers it: +0.162R at Rs 2,500).
+Decision by the rule: V2-A FLAGGED until a clean-data re-run (D1) confirms it; trailing-stop exits on minute data are optimistic by ~0.1-0.4R on big winners.
+
+## D1 - V2-A ON CLEANED MINUTE DATA (bad-print filter)  (registered 8 Dec 2026 23:1x, before running; a data-correctness re-run of H0c, spec otherwise unchanged)
+Filter, applied to every minute before the ORB15 engine: high capped at max(close[m-1], close[m], close[m+1]) x (1 + 0.5 x ATR20), low floored at
+min(close[m-1], close[m], close[m+1]) x (1 - 0.5 x ATR20) (a genuine fast move moves the closes too; a lone spike does not). Range, entry, stop, trail, exit = H0c unchanged.
+Read-out: same table as H0c + number of trades whose R changed by more than 0.5R + the 10 biggest changes.
+Decision: V2-A stays a CANDIDATE only if the cleaned run still passes the H0c bar (BUILD t >= 2, CHECK t >= 2, combined t >= 3, >= 4/5 years, top-5 < 50%).
+If it fails, V2-A is demoted and the result is reported as it is.
