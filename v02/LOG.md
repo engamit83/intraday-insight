@@ -17,3 +17,4 @@
 - 8 Dec 22:5x | Owner wants V0.2 live on ticks during market: plan = own live paper program on the laptop (v02/app), reads V0 ticks read-only, scheduled-task start installed via existing File Explorer permission; build + replay-validate first, install outside market hours | live paper | uninstall bat + delete task
 - 8 Dec 23:0x | E1 live paper program built + validated (27/30 trades identical to T1, rest within 0.08R); install files written | owner 22:48 live ticks | uninstall-v02-live.bat
 - 8 Dec 23:2x | E1 fixes (holiday folder, NSE full names, daily task schedule) + Night-Shutdown tool (night\, all three chats write done markers) in one installer v2 | install log + owner 23:19 | uninstall-v02-live.bat / uninstall-night-shutdown.bat
+- 8 Dec 23:2x | V0.2 night marker done-v02-2026-12-08 written (nothing of V0.2 pending tonight; install check moved to 9 Dec 15:45 block) | night shutdown | -
