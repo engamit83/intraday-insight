@@ -168,3 +168,9 @@ VALIDATION (same code, replay mode, 8 tick days, forced to the H0c picks): 30 tr
 Self-selection differs from the research picks on some days because research prices are dividend-adjusted while ticks are not; live uses same-day unadjusted data on both sides.
 Known differences from the research spec (accepted, measured live): board-meeting events come from RSS intimations (coverage may be lower than NSE's API list); open = first tick at 09:15.
 Start: user scheduled task "V0.2-Live" every 10 min 09:05-15:25, hidden (run-hidden.vbs); single-instance lock; restart-safe (re-reads the day's ticks). Undo: uninstall-v02-live.bat.
+
+## E1 fixes (8 Dec 23:2x) - found by the laptop install log
+(1) daily stats: an empty holiday folder (10 Nov) made every stock look short of 20 days -> 0 stocks. Fixed: holidays/empty folders skipped, >= 15 of 20 days required.
+(2) company names: Zerodha names are abbreviated, NSE announcements use full names -> ~66 of 511 stocks would be missed. Fixed: nse-names.json (2,446 NSE full names
+-> symbols from NSE's own announcement history) covers all 490 tradable stocks; Zerodha names stay as fallback.
+(3) scheduled task was created as "today only" -> re-created as DAILY 09:05, every 10 min for 6h20m. Validation re-run unchanged (23 Oct: 5 trades, same result).

@@ -33,7 +33,9 @@ function statutory(P) {   // Zerodha intraday equity, round trip on position val
 // ---------- daily stats from V0's Zerodha minute candles (data\kite\day\DATE\SYM.csv) ----------
 function dailyStats(day) {
   const dir = path.join(DATA, 'kite', 'day'); if (!fs.existsSync(dir)) return {}
-  const days = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day).sort().slice(-R.atrDays)
+  const hol = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')))
+  const days = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day && !hol.has(d) && ![0, 6].includes(new Date(d + 'T00:00:00Z').getUTCDay())
+    && fs.readdirSync(path.join(dir, d)).some((f) => f.endsWith('.csv'))).sort().slice(-R.atrDays)   // skip holidays / empty folders (10 Nov bug)
   const cacheF = path.join(OUT, 'daily-cache.json'); let cache = {}
   try { cache = JSON.parse(fs.readFileSync(cacheF, 'utf8')) } catch {}
   for (const d of days) {
@@ -54,7 +56,7 @@ function dailyStats(day) {
   if (days.length < R.atrDays) log(`WARN only ${days.length} days of candles for ATR`)
   const syms = new Set(days.flatMap((d) => Object.keys(cache[d] || {})))
   for (const s of syms) {
-    const rs = days.map((d) => cache[d]?.[s]).filter(Boolean); if (rs.length < R.atrDays) continue
+    const rs = days.map((d) => cache[d]?.[s]).filter(Boolean); if (rs.length < R.atrDays - 5) continue   // allow a few missing days
     const atr20 = rs.reduce((a, r) => a + (r[0] - r[1]) / r[2], 0) / rs.length, to20 = rs.reduce((a, r) => a + r[3], 0) / rs.length
     out[s] = { atr20, to20, pclose: rs[rs.length - 1][2] }
   }
@@ -68,6 +70,7 @@ const dmy = (s) => { const m = /(\d{1,2})-([A-Za-z]{3})-(\d{4})(?:\s+(\d{2}):(\d
 const norm = (s) => (s || '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(LIMITED|LTD|THE)\b\.?/g, '').replace(/[^A-Z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
 function nameMap() {
   const f = fs.readdirSync(DATA).filter((x) => /^kite-instruments-\d{4}-\d{2}-\d{2}\.csv$/.test(x)).sort().pop(); const m = new Map(), syms = new Set()
+  try { for (const [name, sym] of Object.entries(JSON.parse(fs.readFileSync(path.join(HERE, 'nse-names.json'), 'utf8')))) m.set(norm(name), sym) } catch {}   // NSE full names (same style as the RSS titles)
   if (!f) return { m, syms }
   for (const ln of fs.readFileSync(path.join(DATA, f), 'utf8').split(/\r?\n/).slice(1)) {
     const c = ln.match(/("([^"]*)"|[^,]*)/g)?.filter((x, i, a) => i % 2 === 0) ; if (!c || c.length < 12) continue
