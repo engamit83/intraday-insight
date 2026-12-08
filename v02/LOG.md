@@ -6,3 +6,5 @@
 - 8 Dec 00:2x | H1 fade-the-open RUN: FAIL all 4 variants (R -0.06 to -0.11/trade, every year negative, 11,780 trades each) | pre-registered test | none (finding only)
 - 8 Dec 00:4x | H0 (results day + ATR, independent replication) FAIL; H2 (non-results catalysts) FAIL | pre-registered | none
 - 8 Dec 00:5x | H0c (results day + gap reaction) registered after H0 failed, then run: PASS (+0.131R, t 4.07, 5/5 years) -> CANDIDATE V2-A | first V0.2 candidate | none (finding only)
+- 8 Dec 08:27 | Scheduled task 'V0.2 daily research session' (every day 19:41 IST, laptop, auto-approve) created by Amit; verified | V0.2 works on its own | Amit can pause/delete it in the app
+- 8 Dec 08:28 | Owner: no questions to him for V0.2, daily reports only (CLAUDE.md) | independence | -
