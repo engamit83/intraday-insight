@@ -3063,3 +3063,11 @@ EXIT SHADOW RUNNING (11 tick days 12 Nov-8 Dec): LIVE(REF) -2,991 | SIMPLE +4,25
 RECORDERS today: LATE-MOVE 148 virtual trades +1,801 (47% won; first positive day; rule_ok yes 42 trades +4,991) | PRE-OPEN 10 trades -4,808 (40%) | BREADTH see above.
 RECORDERS RUNNING: LATE-MOVE 21 days 3,078 trades -7,08,396 | PRE-OPEN 20 days 200 trades -55,015 | BREADTH 95 live trades: with 61 -2,807, against 34 -4,025, strongly against 14 -8,052.
 Open item: 7 Dec WOCKPHARMA re-entry not reproduced by the replay (today REF = live exactly).
+
+## 8 Dec - V0.1 V6 CERTIFICATION DAY = FAIL (infrastructure, not model)
+- 08:35 + 09:05 events.mjs FAILED: NSE API board meetings + announcements timed out every attempt (4 x 45 s). Config check correctly FAIL (model b177320c OK). 0 events -> Alpha #1 0 trades (live and replay).
+- Engine ranked 395 stocks at 09:15:30 on time; top-20 saved; list empty. All processes exit 0; day complete 15:41; supervisor = 7 Dec 22:42 process (no restart, no duplicate).
+- Exit shadow: 8 V0 trades, live file = replay file byte-identical (V0 live exits -3,393 vs simple stop -6,421; observation only).
+- ROOT CAUSE: NSE API blocks the laptop's automated calls (board meetings since 16 Nov, announcements since 25 Nov: 148/148). V0 news-live fixed this 25 Nov with NSE archive RSS (Online_announcements.xml); V0.1 events.mjs copied only the API route. R-016 wrongly called it "the working method".
+- V6 blockers: events source; no V0.1 dashboard; replay does not save top-20 (minor).
+- R-017 written (REVIEWS.md) recommending: RSS 2nd route + V0 recorded announcements 3rd route, V-events re-test on past days, minimal EOD dashboard, save replay top-20, repeat V6 Wed 9 Dec. NOT sent: Copilot app access expired (2 h idle) and the approval prompt timed out at 16:2x. No code changed - fixes wait for Copilot's approval (governance).

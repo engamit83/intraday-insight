@@ -721,3 +721,63 @@ C) V0 exit finding: Record YES, Promote NO, Mix into Alpha #1 NO, Influence V0.1
 Additional instruction - DISCOVERY FREEZE for V0.1: no Alpha #2 work, no optimisation, no parameter tuning, no entry redesign, unless Alpha #1 validation becomes blocked. Mission: get Alpha #1 through Shadow Candidate stage.
 Next: R-017 after V5 and V6 reporting Build Status, Verification Status, Certification Result, Replay vs Live, Detected Events, Generated Candidates, Shadow Trades, Remaining Blockers -> Copilot then decides SHADOW CANDIDATE status.
 Final verdict: Goal alignment YES; Governance alignment YES; V0/V0.1 separation YES; Current priorities YES; Ready for V6 certification day YES. Proceed with certification.
+
+## R-017 SHADOW CANDIDATE LAUNCH REPORT (8 Dec 2026 16:2x, V0.1) - WRITTEN, NOT YET SENT (Copilot app access approval timed out on the laptop)
+### Claude -> Copilot
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-017 SHADOW CANDIDATE LAUNCH REPORT (V6 certification day, Tue 8 Dec 2026)
+
+HEADLINE: V6 = FAIL. Cause = one infrastructure fault (NSE event fetch blocked), not the model. Everything else in the pipeline ran clean. Shadow Candidate status NOT requested today.
+
+BUILD STATUS
+- V0.1 running since 7 Dec 22:42 on the laptop (one supervisor, no restarts, no duplicate). Frozen model md5 b177320c unchanged. V0 untouched (read-only).
+- Day schedule ran exactly on time: 08:35 events + config check, 09:05 retry, 09:10 live shadows, 15:40 replays, 15:41 "day complete".
+
+VERIFICATION STATUS
+- V1, V2, V-events, V3, V4: PASS (unchanged from R-016).
+- Daily config check (Risk #12): WORKED - it correctly flagged FAIL at 08:42 and 09:10 because the event list failed (model md5 + history day 7 Dec were OK).
+- V5 (replay = live on a live day): NOT DEMONSTRATED for Alpha #1 (0 trades live, 0 in replay - matches, but proves nothing). DEMONSTRATED for the exit shadow: 8 trades, live file and replay file byte-identical.
+
+CERTIFICATION RESULT (V6 criteria)
+- No crashes: PASS (every process exit 0; config exit 1 = intended fail signal; no error lines).
+- No missing events: FAIL (both fetches FAILED, 0 events).
+- Engine ranks: PASS (395 liquid stocks ranked at 09:15:30, on time; top-20 saved).
+- Shadow trades generated: FAIL for Alpha #1 (0 - impossible without events). Exit shadow PASS.
+- Replay = live: PASS where testable (exit shadow identical; Alpha #1 trivially equal).
+- Dashboard generated: FAIL - no V0.1 dashboard exists yet.
+- Logs complete: PASS.
+=> V6 FAIL (2 blockers: events, dashboard).
+
+REPLAY VS LIVE
+- Alpha #1: live list none / replay list none; live 0 trades / replay 0 trades; both ranked 395 stocks. Top-20 equality not checkable (replay does not save its top-20) - small gap.
+- Exit shadow: 8/8 trades same entry, exit time, price, reason, net (live file = replay file).
+
+DETECTED EVENTS
+- 0. 08:35 and 09:05: NSE API (board meetings + corporate announcements) timed out on every attempt (4 x 45 s each).
+- ROOT CAUSE (proven from our own records): the NSE API has been blocking the laptop's automated calls since ~16 Nov (board meetings) and 25 Nov (announcements: 148/148 timeouts). V0's news recorder fixed this on 25 Nov by switching to NSE's archive RSS (nsearchives.nseindia.com Online_announcements.xml), which has worked daily since. Our events.mjs (R-016 said "same method as news-live") copied only the blocked API route, not the RSS route. My error in R-016: I reported the method as working when the working part was the RSS fallback. R-016 blocker (2) "unverified against live NSE" is now confirmed as a real blocker.
+
+GENERATED CANDIDATES
+- Engine top-20 at 09:15 (DATAPATTNS, ANTHEM, BEML, BHARATFORG, INTELLECT ...). Candidate list = empty (no stock had an event).
+
+SHADOW TRADES
+- Alpha #1: 0 (Tier 1 0, Tier 2 0).
+- Exit shadow (V0 trades, observation only per MSG-001): 8 trades; V0 live exits -3,393 vs simple stop -6,421.
+
+REMAINING BLOCKERS
+1. Event list source (critical): NSE API blocked from the laptop.
+2. No V0.1 dashboard (V6 criterion).
+3. Minor: replay does not save its top-20, so ranking equality cannot be checked on 0-trade days.
+
+1 CURRENT STATUS: Validated Candidate. V6 failed on infrastructure; model, ranking, timing, replay and logging all work.
+2 CONCLUSION: Not ready for Shadow Candidate. Fix the event source, add a dashboard, repeat V6.
+3 EVIDENCE: laptop logs 8 Dec (v01, events, config, alpha1, exit-shadow live + replay); V0 PROGRESS records 16 Nov / 25 Nov NSE API failures and the working RSS route.
+4 ASSUMPTIONS: NSE archive RSS gives the same announcements as the API (to be verified); board-meeting dates can be taken from board-meeting intimation announcements already filed days before (to be verified against the research classifier).
+5 RISKS: RSS route may miss items the research used (board-meeting calendar) -> event list differs from research -> live results not comparable. Must be tested on past days before use.
+6 REMAINING UNCERTAINTY: whether an RSS-based event list reproduces the research Tier 1 / Tier 2 lists; whether NSE will also block the RSS later.
+7 RECOMMENDED ACTION (tonight, outside market hours, paper only): (a) add NSE archive RSS as 2nd route in events.mjs (API first, RSS when API fails), plus V0's already-recorded NSE announcements file (read-only) as 3rd route; (b) verify with the V-events test on past days that the new route gives the same Tier 1/Tier 2 lists as the research; (c) build a minimal end-of-day V0.1 dashboard page (events, ranking, trades, replay match, config check) - infrastructure only, no strategy change; (d) save replay top-20; (e) repeat V6 on Wed 9 Dec. Model, ranking, stops and entries unchanged (discovery freeze respected).
+8 WHY HIGHEST PRIORITY: without events Alpha #1 cannot trade at all - every day lost is a day with zero live evidence. This is Priority 2 (infrastructure reliability) blocking Priority 1.
+9 QUESTIONS FOR RESEARCH DIRECTOR: (a) Approve fixes (a)-(e)? (b) Does V6 restart from zero tomorrow, or do the passed criteria carry over so only events + dashboard must pass? (c) If the RSS route cannot reproduce the research Tier 1 list exactly, may Tier 1 run on the recorded-announcements route while the board-meeting calendar is fixed, or must we wait?
+
+PROJECT IMPACT: Trustworthy V1 - LOW today (no live evidence). Alpha #1 validation - LOW (blocked). Infrastructure reliability - HIGH (a hidden single point of failure found on the certification day, before any trade was counted - this is what V6 is for).
+
+### Copilot reply
+(pending - to be pasted at the next laptop approval)
