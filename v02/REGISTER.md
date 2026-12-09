@@ -58,6 +58,21 @@ H6 overnight-news-free high-rvol days (attention without news) - ORB15.
 H7 Monday / expiry-day effects on volatile stocks.
 H8 exits on SAME entries (tick days only): trail from +1.5R vs live exits (P8 candidate).
 
+## H3 - BIG GAPS WITHOUT RESULTS: GO, FILL, OR TRAP?  (registered 9 Dec 2026 15:5x IST, before running; 3 variants, all counted)  [OLD DATA 1-min, CLEANED bars (D1)]
+Why: V2-A works on results days when the opening gap is big vs the stock's normal range (reaction >= 0.5 ATR20). Question: is it the NEWS or the GAP REACTION?
+If big gaps without results also work, V0.2 gets many more trades a day; if they fail, V2-A's edge is tied to results news (and stays seasonal).
+Trap check (owner 8 Dec 00:03): a break that fails is a trap - H3c trades the trap itself.
+Selection each day: liquid universe (as H1), NOT a results stock-day (H0 definition), reaction = |gap| / ATR20 >= 0.5; top 5 per day by reaction. Window 2022-01 .. 2026-11-09
+(results history ends there - outside it non-results days cannot be told apart). Engine = shared ORB15 on cleaned bars (range 09:15-09:29, entries 09:30-12:59, fill at the
+range level, stop 0.5 x ATR20, trail 1R from +1.5R, exit 15:14 close, cost 0.195%).
+- H3a GAP-AND-GO: only the break IN the gap's direction is traded (a break the other way first = no trade that day).
+- H3b GAP-FILL: only the break AGAINST the gap's direction is traded (a break in the gap's direction first = no trade).
+- H3c TRAP REVERSAL: the first break goes in the gap's direction and FAILS - a minute closes back inside the range within 15 minutes of the break; enter the OTHER way at
+  that minute's close; stop 0.5 x ATR20 from entry; same trail / exit; entries only up to 12:59.
+Read-out also: trap rate = share of gap-direction breaks that close back inside the range within 15 minutes.
+PASS (each variant): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4 of 5 years positive, top 5 trades < 50% of profit. V0.2 count becomes 12;
+Bonferroni 5% bar ~3.6 is reported next to each t for honesty. FAIL -> disproven, no tuning.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
