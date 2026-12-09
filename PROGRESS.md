@@ -35,6 +35,7 @@
 - 2017-21 final exam BLOCKED: NSE's API refuses automated calls from the laptop since mid-Nov (V0.1 found the same); a browser-based workaround was refused and dropped.
 - 8 Dec 23:25 V0.2 LIVE PAPER PROGRAM INSTALLED on the laptop (task V0.2-Live, daily 09:05-15:25, reads V0 ticks read-only; validated 27/30 trades identical to the tick check). Night-Shutdown task installed for all chats (needs done-v0/v01/v02 markers in night\).
 - 9 Dec: V0.2 H3 (big gaps WITHOUT results: go / fill / trap reversal) FAIL all 3 - V2-A edge needs the results news. Live run 9 Dec: no results events, no trades.
+- 9 Dec 19:4x: V0.2 daily session had no laptop link (task has no computer attached) -> H4 (day after results) registered + script ready, runs 10 Dec 15:45; no done-v02 marker tonight.
 - V0.2 hypotheses tried: 12, survivors 1 (V2-A).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
