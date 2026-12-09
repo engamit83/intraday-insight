@@ -73,6 +73,16 @@ Read-out also: trap rate = share of gap-direction breaks that close back inside 
 PASS (each variant): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4 of 5 years positive, top 5 trades < 50% of profit. V0.2 count becomes 12;
 Bonferroni 5% bar ~3.6 is reported next to each t for honesty. FAIL -> disproven, no tuning.
 
+## H4 - THE DAY AFTER RESULTS  (registered 9 Dec 2026 19:5x IST by the daily session, before running; 2 variants, all counted; script v02/research/h4.py)  [OLD DATA 1-min, CLEANED bars (D1)]
+Why: H3 proved the edge needs results NEWS. V2-A trades only the results day itself; if the information keeps moving the stock on the NEXT day, V0.2 gets more
+trades per results season (faster evidence toward the 200-trade checkpoint). Also covers results released DURING market hours, which V2-A never trades.
+Engine = shared ORB15 on cleaned bars, unchanged (range 09:15-09:29, entries 09:30-12:59 either side, fill at the range level, stop 0.5 x ATR20, trail 1R from +1.5R,
+exit 15:14 close, cost 0.195%). Day d must not itself be a results day (H0 definition); d-1 = the previous trading day and <= 9 Nov 2026 (results history ends).
+- H4a DAY-2 AFTER A V2-A PICK: the stock was a V2-A pick on d-1 (results before 09:15 of d-1, |gap|/ATR20 >= 0.5, top 5 of d-1 by reaction); trade it on d; top 5 per day by the d-1 reaction.
+- H4b NEXT DAY AFTER IN-HOURS RESULTS: a results announcement/filing published 09:15-15:29 on d-1; reaction = |close d-1 / close d-2 - 1| / ATR20 (of d) >= 0.5; top 5 per day by reaction.
+PASS (each variant): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4 of 5 years positive, top 5 trades < 50% of profit. V0.2 count becomes 14;
+Bonferroni 5% bar ~3.7 (incl. ~90 project tries) reported next to each t. FAIL -> disproven, no tuning. A pass = a second candidate, NOT merged into V2-A without its own live paper.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
