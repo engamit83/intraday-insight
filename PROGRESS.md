@@ -3089,3 +3089,12 @@ Open item: 7 Dec WOCKPHARMA re-entry not reproduced by the replay (today REF = l
   research board data ends 9 Nov, V0's RSS recordings start 26 Nov (no overlap). RSS polls reach back only to ~07:00, V0's recorder stops 15:40 -> overnight hole.
   -> Tier 1 keeps WAITING (record only); 9 Dec V6 will fail on events again unless the NSE API answers. Next: forward comparison (fallback vs API on any day the API works) and
   a source for the NSE board-meeting calendar that the laptop can reach; both go to Copilot in R-017A.
+
+## 9 Dec (Wed) - V0 day [TICK]
+Live paper: +8,626 (7 trades, last closed 13:44): SWIGGY B +5,758 (+5.8R trail), COHANCE S +2,284 (+1.5R), HSCL S +1,561 (+1.0R), UPL S +736, NAVINFLUOR B -355, LT B -404, GODREJPROP S -954.
+ Breadth at entry 57-62% (mildly up): with the market 3 trades +4,999; mildly against 4 trades +3,627; strongly against (GODREJPROP, 61.6% up) -954. Re-entry rule blocked a 2nd GODREJPROP sell.
+ Feed fine all day (login 08:36, connected 09:00). Week: +873, -3,393, +8,626 = +6,106. Streak: 1 day without a losing day.
+EXIT SHADOW (REF = live exactly): LIVE +8,626 | SIMPLE +8,101 | COMBINED +6,335 (live's P8/trail kept more on COHANCE +2,284 vs +841 and HSCL +1,561 vs +748).
+EXIT SHADOW RUNNING (12 tick days 12 Nov-9 Dec): LIVE(REF) +5,635 | SIMPLE +12,360 | COMBINED +12,300.
+RECORDERS today: LATE-MOVE 152 trades -16,666 (49% won; rule_ok yes 43 trades +4,402) | PRE-OPEN 10 trades -1,225 (20%).
+RECORDERS RUNNING: LATE-MOVE 22 days 3,230 trades -7,25,062 | PRE-OPEN 21 days 210 trades -56,240 | BREADTH 102 live trades: with 64 +2,192, against 38 -398, strongly against 15 -9,006.
