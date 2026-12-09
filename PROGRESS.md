@@ -3099,3 +3099,14 @@ EXIT SHADOW (REF = live exactly): LIVE +8,626 | SIMPLE +8,101 | COMBINED +6,335 
 EXIT SHADOW RUNNING (12 tick days 12 Nov-9 Dec): LIVE(REF) +5,635 | SIMPLE +12,360 | COMBINED +12,300.
 RECORDERS today: LATE-MOVE 152 trades -16,666 (49% won; rule_ok yes 43 trades +4,402) | PRE-OPEN 10 trades -1,225 (20%).
 RECORDERS RUNNING: LATE-MOVE 22 days 3,230 trades -7,25,062 | PRE-OPEN 21 days 210 trades -56,240 | BREADTH 102 live trades: with 64 +2,192, against 38 -398, strongly against 15 -9,006.
+
+## 9 Dec - V0.1: SUPERVISOR DOWN ALL DAY (no events, no shadows, V6 not run) -> auto-start task installed; R-017A sent
+- No v01-2026-12-09.log until 19:51: the supervisor (started 7 Dec 22:42 from start-v01.bat in a console window) had stopped after the 8 Dec run; cause unknown
+  (window closed / process ended). Night-Shutdown did NOT fire (done-v01 marker never written). Laptop locked from ~10:50, so no restart during the day.
+- FIX (after hours): run-v01.mjs single-instance heartbeat guard (logs\supervisor.alive, 120 s; md5 739d3552; backup run-v01-before-guard.mjs f26c21fb) +
+  Windows task "V0.1-Supervisor" (install-v01-task.bat, double-clicked 19:51 via File Explorer): DAILY 08:15, every 15 min for 8 h, hidden (run-v01-hidden.vbs)
+  -> V0.1 starts each morning by itself and is restarted within 15 min if it stops. UNDO: uninstall-v01-task.bat + copy run-v01-before-guard.mjs back. Running again 19:51.
+- R-017A sent 19:52 (Level 1 + daily). Copilot 19:53: ACCEPT; NO fixed-N rule - equivalence rule (fallback Tier 1 = research Tier 1, candidate + event equivalence);
+  V-events-2 comparison report required before fallback may feed Tier 1; V6 cannot pass without verified events; priorities 1 event-source equivalence, 2 V6, 3 Shadow Candidate;
+  Risk #12 Operational Drift = demonstrated; next report R-017B only on equivalence verified/rejected, new blocker, or V6 rerun.
+- Communication protocol (owner 9 Dec 08:34) recorded in CLAUDE.md + v01/GOVERNANCE.md.

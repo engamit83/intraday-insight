@@ -23,5 +23,11 @@ async function tick() {
   if (hm >= '09:10' && hm < '15:30' && !done[k('live')]) { done[k('live')] = 1; run(['alpha1/shadow-live.mjs'], 'alpha1-live'); run(['exit-shadow.mjs'], 'exit-shadow-live') }
   if (hm >= '15:40' && !done[k('replay')]) { done[k('replay')] = 1; await run(['alpha1/replay.mjs', d], 'alpha1-replay'); await run(['exit-shadow.mjs', d], 'exit-shadow-replay'); say('day complete') }
 }
+// Single-instance guard (9 Dec, after V0.1 was found stopped all day): a heartbeat file is refreshed every 30 s; a second copy started while the
+// heartbeat is fresh (< 120 s) exits at once and silently. Lets the Windows task "V0.1-Supervisor" re-launch V0.1 every 15 min safely (restart if it died).
+const HB = path.join(logDir, 'supervisor.alive')
+try { if (Date.now() - fs.statSync(HB).mtimeMs < 120_000) process.exit(0) } catch {}
+const beat = () => { try { fs.writeFileSync(HB, `${process.pid} ${ist().toISOString()}`) } catch {} }
+beat(); setInterval(beat, 30_000)
 say(`V0.1 supervisor started (pid ${process.pid}); V0 data read-only from ${V0}`)
 let busy = false; setInterval(async () => { if (busy) return; busy = true; try { await tick() } catch (e) { say(`! ${e.message}`) } busy = false }, 30_000); tick()

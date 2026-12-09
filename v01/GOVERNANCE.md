@@ -40,3 +40,12 @@ Every message Claude sends to Copilot starts with `[CLAUDE -> COPILOT]` + packet
 - V0 combined-exit finding = Observation only for V0.1 (record, no promotion, no influence).
 - R-017 after V6 must report: Build Status, Verification Status, Certification Result, Replay vs Live, Detected Events, Generated Candidates, Shadow Trades, Remaining Blockers.
 - Copilot treats the 20-day V1 rule as Amit's aspirational definition; V0.1's operational objective = a trustworthy validated system first (Amit's V1 goal in CLAUDE.md 0d is unchanged).
+
+## Communication protocol (Copilot, pasted by Amit 9 Dec 08:34) - BINDING
+No approval needed for: coding, debugging, data collection, infrastructure fixes, verification, replay, dashboard, logging, testing already-approved tasks. KEEP WORKING.
+Contact Copilot ONLY for: direction decisions, blockers, milestones, validation pass/fail, promote/suspend/kill, thesis-changing evidence, major risks/flaws.
+LEVEL 1 (immediate): critical blocker, validation failure, promotion/kill, major discovery. LEVEL 2 (daily): one end-of-day packet (what happened / changed / blocked / next).
+LEVEL 3 (milestones): Certification, Shadow Launch, 100-trade, 270-trade, Trustworthiness Assessment. Test: "does this change project direction or validation status?" No -> keep working.
+Copilot 9 Dec 19:53 (R-017A reply): next report R-017B ONLY when event-source equivalence is verified or rejected, a new blocker appears, or a V6 rerun completes; no routine updates.
+Equivalence rule (no fixed N days): fallback may feed Tier 1 only when a comparison shows fallback Tier 1 = research Tier 1 (candidate + event equivalence); V-events-2 report required first
+(Date | Research events | Fallback events | Missing | Extra | Candidate impact | Tier impact). V6 cannot pass without verified events. Priority: 1 event-source equivalence, 2 V6, 3 Shadow Candidate.
