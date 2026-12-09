@@ -12,4 +12,6 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 | **H0c = V2-A** | **Results day + gap reaction (|gap|/ATR >= 0.5, top 5/day), ORB15 0.5 ATR stop** | **CANDIDATE 8 Dec** | **+0.090 (t 2.4)** | **+0.189 (t 3.3)** | **5/5** | - | all-years t 4.07; cleaned data (D1) +0.121R t 3.9, 5/5 years; real cost 0.11-0.17% (C1); ticks (T1, 30 trades) same sign 30/30, trailing exits ~0.05-0.1R lower; realistic +0.07..0.12R; final exam 2017-21 BLOCKED (NSE API) |
 | ref P3 | Alpha #1 (results + engine top-20 + ORB15) - V0.1's, used as a benchmark only | CANDIDATE (V0.1) | +0.16 (from R-005) | +0.17 | 4/4 | - | V0.2 does not run it (belongs to V0.1) |
 
-V0.2 hypotheses tried so far: 9 (H1a-d, H0a-b, H2a-b, H0c), survivors 1 (H0c) (count rises with every variant run).
+| H3a/b/c big gaps without results (go / fill / trap reversal) | 9 Dec | -0.011 / -0.028 / -0.111R | FAIL (all) | edge needs results news; quick return into the range is noise, not a trap |
+
+V0.2 hypotheses tried so far: 12 (H1a-d, H0a-b, H2a-b, H0c, H3a-c), survivors 1 (H0c) (count rises with every variant run).

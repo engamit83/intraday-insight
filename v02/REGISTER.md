@@ -189,3 +189,14 @@ Start: user scheduled task "V0.2-Live" every 10 min 09:05-15:25, hidden (run-hid
 (2) company names: Zerodha names are abbreviated, NSE announcements use full names -> ~66 of 511 stocks would be missed. Fixed: nse-names.json (2,446 NSE full names
 -> symbols from NSE's own announcement history) covers all 490 tradable stocks; Zerodha names stay as fallback.
 (3) scheduled task was created as "today only" -> re-created as DAILY 09:05, every 10 min for 6h20m. Validation re-run unchanged (23 Oct: 5 trades, same result).
+
+### H3 RESULT (run 9 Dec 2026 15:4x IST, spec unchanged) - FAIL, all 3 variants. DISPROVEN.
+5,477 big-gap non-results stock-days (top 5/day, reaction >= 0.5 ATR20) on 1,172 days, 2022-01 .. 2026-11-09, cleaned bars, script v02/research/h3.py.
+| H3a gap-and-go | n 1,827 | -0.011R (t -0.4) | BUILD +0.014 (t 0.4) | CHECK -0.043 (t -1.0) | years + 3/5 | FAIL |
+| H3b gap-fill   | n 2,758 | -0.028R (t -1.3) | BUILD -0.009 | CHECK -0.057 (t -1.5) | years + 2/5 | FAIL |
+| H3c trap reversal | n 1,411 | -0.111R (t -4.0) | BUILD -0.089 | CHECK -0.137 | years + 1/5 | FAIL |
+Trap rate: 77% of gap-direction breaks close back inside the 09:15-09:30 range within 15 minutes - but trading that "trap" the other way LOSES (-0.11R, every year but 2024):
+a quick dip back into the range is normal noise, not a trap signal.
+Meaning (PROVEN on 5 years): the same gap reaction that works on results days (V2-A +0.12R) is worth nothing without results news. V2-A's edge comes from the NEWS
+plus the reaction together, so V0.2's live candidate stays seasonal (results weeks). Next ideas must bring their own information (news, flows), not price shape alone.
+V0.2 hypotheses tried: 12, survivors 1 (V2-A).
