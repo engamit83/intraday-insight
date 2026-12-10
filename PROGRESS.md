@@ -3155,3 +3155,5 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   day stays FAILED. Tested offline: overlap -> FALLBACK, gap -> FAILED. V0.1 night marker allowed again.
 - 10 Dec 21:25 R-017B-1 sent (Amit's request). Copilot: overlap method ACCEPTED, night shutdown OK, fail-closed approved; log source/coverage/overlap daily; V-events-3 once before
   V6 promotion. Installed 21:3x: fallback file keeps its classified items (rss-events 3165eb90) for V-events-3; dashboard logs Event Source / Coverage / Overlap; events 6a674545.
+- 10 Dec 21:36 R-017B-2 to Copilot (Amit's request): Copilot ACCEPT; new direction = 3 tracks A Alpha #1 validation 60% / B discovery 25% / C infrastructure 15%; Track B must never
+  touch Alpha #1. Task R-018 = Alpha Discovery Portfolio Plan (preparation only, no tests). Amit's idle rule accepted. Tomorrow: V6 pass -> Shadow Candidate stays priority 1.

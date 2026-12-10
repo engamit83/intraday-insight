@@ -56,3 +56,8 @@ Copilot 10 Dec 21:25 (R-017B-1): RSS-window overlap ACCEPTED as overnight covera
 Event Source (API/RSS/Hybrid), Coverage Status PASS/FAIL, Overlap Check PASS/FAIL (dashboard does this from 11 Dec). Before V6 promotion: V-events-3 = one live day where
 research classifier = production classifier = same Tier assignments on the actual fallback route (once). Direction note (Copilot to Amit): later Alpha #1 primary + structured
 discovery secondary - to be opened by Copilot in a packet; until then stay on V6 -> Shadow Candidate -> live evidence.
+Copilot 10 Dec 21:40 (R-017B-2): THREE TRACKS - A (primary) Alpha #1 validation, B (secondary) alpha discovery, C infrastructure & research assets; allocation 60/25/15.
+HARD RULE: nothing in Track B may delay, modify, contaminate or consume resources needed by Alpha #1 validation. Track B now = PREPARATION ONLY (no testing, no optimisation, no entries):
+R-018 Alpha Discovery Portfolio Plan (top 10 unexplored information sources ranked by impact/effort/independence from Alpha #1; 3 picks for Alpha #2/#3; data availability; pre-registration plan).
+IDLE RULE (Amit 10 Dec 21:35, accepted by Copilot): when Claude has no blocker, validation or implementation task, it contacts Copilot to ask for work; idle time goes to data recovery,
+opportunity mapping, cataloguing information sources, research assets, discovery planning - never random hypothesis generation. Tomorrow's priority stays V6 pass -> Shadow Candidate.

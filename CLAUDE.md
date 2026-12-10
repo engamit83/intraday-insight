@@ -293,3 +293,4 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > reply about the feed FIRST tries the laptop tools (load them if they are listed as deferred) and uses the link the moment it exists, without being asked.
 > Limit (honest): the link itself is made by the Claude desktop app + this chat; if the tools are not offered in this chat at all, Claude cannot create them -
 > then it tells the owner in one line and keeps trying at every check (16 Nov: tools absent 08:50-21:57 although the app was open).
+> Owner 10 Dec 21:35 (V0.1): "i want u to contact copilot when u are idle and no instruction are there - jsut ask if u guys can work" -> in V0.1, whenever Claude has no open task or instruction, it contacts Copilot and asks for the next work (Copilot accepted, R-017B-2: idle time = data recovery, opportunity mapping, cataloguing sources, research assets, discovery planning).
