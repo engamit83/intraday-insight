@@ -14,4 +14,6 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 
 | H3a/b/c big gaps without results (go / fill / trap reversal) | 9 Dec | -0.011 / -0.028 / -0.111R | FAIL (all) | edge needs results news; quick return into the range is noise, not a trap |
 
-V0.2 hypotheses tried so far: 12 (H1a-d, H0a-b, H2a-b, H0c, H3a-c), survivors 1 (H0c) (count rises with every variant run). REGISTERED, not yet run: H4a/H4b (day after results) -> count 14 once run.
+| H4a/b the day after results (V2-A pick day 2 / in-hours results next day) | 10 Dec | +0.017 / +0.028R (t 0.6 / 0.9) | FAIL (both) | news is used up on the first session |
+
+V0.2 hypotheses tried so far: 14 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b), survivors 1 (H0c) (count rises with every variant run).

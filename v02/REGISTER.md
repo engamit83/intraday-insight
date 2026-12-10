@@ -210,3 +210,9 @@ a quick dip back into the range is normal noise, not a trap signal.
 Meaning (PROVEN on 5 years): the same gap reaction that works on results days (V2-A +0.12R) is worth nothing without results news. V2-A's edge comes from the NEWS
 plus the reaction together, so V0.2's live candidate stays seasonal (results weeks). Next ideas must bring their own information (news, flows), not price shape alone.
 V0.2 hypotheses tried: 12, survivors 1 (V2-A).
+
+### H4 RESULT (run 10 Dec 2026 15:5x IST by the work block, spec + script unchanged) - FAIL, both variants. DISPROVEN.
+| H4a day-2 after a V2-A pick | n 1,592 on 548 days | +0.017R (t 0.6) | BUILD +0.027 (t 0.8) | CHECK +0.004 (t 0.1) | years + 4/5 | FAIL (t far below 2/3) |
+| H4b next day after in-hours results | n 1,172 on 483 days | +0.028R (t 0.9) | BUILD +0.028 (t 0.7) | CHECK +0.028 (t 0.6) | years + 4/5 | FAIL |
+Meaning (PROVEN on 5 years): the results news is used up on the FIRST session that can trade it. The next day is a near coin flip after costs (shorts a little better than
+longs in both - not tested, would be a new idea). V2-A stays results-day only. V0.2 hypotheses tried: 14, survivors 1 (V2-A).
