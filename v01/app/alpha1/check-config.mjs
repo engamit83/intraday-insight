@@ -7,7 +7,7 @@ const md5 = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(her
 const man = JSON.parse(fs.readFileSync(path.join(here, 'MANIFEST.json'), 'utf8')); const bad = []
 for (const [f, h] of Object.entries(man.files)) { try { if (md5(f) !== h) bad.push(`${f} md5 changed`) } catch { bad.push(`${f} missing`) } }
 const evf = path.join(OUT, 'data', `events-${DAY}.json`)
-if (fs.existsSync(evf)) { const e = JSON.parse(fs.readFileSync(evf, 'utf8')); for (const k of man.event_schema) if (!(k in e)) bad.push(`events file lacks '${k}'`); if (e.status !== 'OK') bad.push(`events status ${e.status}`) } else bad.push('events file missing')
+if (fs.existsSync(evf)) { const e = JSON.parse(fs.readFileSync(evf, 'utf8')); for (const k of man.event_schema) if (!(k in e)) bad.push(`events file lacks '${k}'`); if (e.status !== 'OK' && e.status !== 'FALLBACK') bad.push(`events status ${e.status}`) } else bad.push('events file missing')
 const dayRoot = path.join(V0, 'data', 'kite', 'day'); const prior = fs.existsSync(dayRoot) ? fs.readdirSync(dayRoot).filter((d) => d < DAY).sort() : []
 if (prior.length < 21) bad.push(`only ${prior.length} history days (need >= 21)`)
 const line = `[${new Date().toISOString()}] alpha1 config ${DAY}: ${bad.length ? 'FAIL - ' + bad.join('; ') : 'OK'} (model ${man.files['engine-0915.json'].slice(0, 8)}, last history day ${prior.at(-1) ?? '-'})`

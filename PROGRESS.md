@@ -3140,3 +3140,11 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   top-20 identical in order (SAMMAANCAP, SWIGGY, OLAELEC ...), candidates identical (none). Fallback (record only): Tier1 31, Tier2 47, 1 would-be candidate (PWL T2).
   R-017B written (v01/app/data/r017b-draft.txt: V-events-2 result + V6 rerun + blocker; decision asked: is 92% identical days / 0.13% candidate-days negligible;
   night coverage vs laptop off) - NOT YET SENT: needs the Copilot app (Amit's go + click). install-v01-tasks-v2.bat still waiting for Amit's double-click.
+- 10 Dec 20:19-20:3x V0.1 (Amit at the laptop, gave access): install-v01-tasks-v2 FAILED for the logon part ('Access is denied' - logon trigger needs admin); found the old
+  supervisor task had 'No Start On Batteries' (another reason starts were missed). v3 installed 20:20 (no admin): V0.1-Supervisor + V0.1-RSS-Night from XML (daily +
+  StartWhenAvailable catch-up + run on battery) + logon start via %APPDATA%\...\Startup\V0.1-start.vbs. RSS night recorder first poll 20:20:35: 1,152 items (window deeper than ~200).
+  R-017B sent 20:21. Copilot 20:22: EQUIVALENCE ACCEPTED (condition: night recorder operational); 73% laptop-off mode REJECTED - overnight coverage REQUIRED;
+  V6 = overnight coverage verified + one good certification day -> Shadow Candidate; next R-017C.
+  Installed 20:3x: events.mjs (ffabd1c5) writes events-DAY.json with status FALLBACK (backup lists) when the API fails AND rss-night-DAY.log shows a poll before 01:00
+  (polled across midnight); otherwise FAILED as before. check-config + dashboard accept FALLBACK. Backups *-before-fallback-use.*. Tested offline both cases (8 Dec data: FALLBACK T1 26 / T2 57).
+  OPEN: overnight coverage conflicts with the owner's night-shutdown rest rule -> owner decision asked (V0.1 marker not written meanwhile, so no automatic shutdown).

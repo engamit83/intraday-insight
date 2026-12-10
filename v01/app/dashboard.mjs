@@ -30,7 +30,7 @@ export function buildDashboard(DAY, base = here, { runningStep = null } = {}) { 
   const dayDone = /day complete/.test(sup) || (runningStep != null && openSteps.length === 0 && ends.some((e) => e.step === 'alpha1-replay'))
   const v6 = {
     'no crashes': crashes.length === 0,
-    'no missing events': ev?.status === 'OK',
+    'no missing events': ev?.status === 'OK' || ev?.status === 'FALLBACK',
     'engine ranked': !!live?.top20?.length,
     'replay = live (V5 trades)': v5.equal,
     'replay = live (V5.1 ranking/candidates)': v51 ? v51.top20_equal && v51.candidates_equal : false,

@@ -3,7 +3,7 @@
 //   - board meetings (purpose contains 'Result') from 10 days back to today
 //   - corporate announcements from the previous trading day to today (all subjects)
 // Classifies with classify.mjs (identical to the research) and writes data\events-DAY.json:
-//   { day, fetched_at, status:'OK'|'PARTIAL'|'FAILED', counts, tier1:[{sym, why:[...]}], tier2:[{sym, why:[...]}], errors:[...] }
+//   { day, fetched_at, status:'OK'|'PARTIAL'|'FAILED'|'FALLBACK' (API failed, accepted fallback list used - R-017B), counts, tier1:[{sym, why:[...]}], tier2:[{sym, why:[...]}], errors:[...] }
 // On FAILED/PARTIAL it sends one ntfy alert (same channel as the smart warning). Usage: node events.mjs [YYYY-MM-DD]
 import fs from 'node:fs'
 import path from 'node:path'
@@ -71,14 +71,25 @@ const pack = (tier) => [...ev].filter(([, f]) => f[tier]).map(([sym, f]) => ({ s
 const status = errors.length === 0 ? 'OK' : errors.length === 2 ? 'FAILED' : 'PARTIAL'
 const out = { day: DAY, prev_trading_day: prevDay, fetched_at: ist().toISOString().slice(0, 19), status, counts: { items: items.length }, tier1: pack('tier1'), tier2: pack('tier2'), errors }
 out.counts.tier1 = out.tier1.length; out.counts.tier2 = out.tier2.length
-fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out, null, 1))
+if (status === 'OK') fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out, null, 1))   // non-OK: written once below, after the fallback decision
 say(`events ${DAY}: ${status} | tier1 ${out.counts.tier1} | tier2 ${out.counts.tier2}${errors.length ? ' | ' + errors.join('; ') : ''}`)
 // R-017 (Copilot 8 Dec 22:30): fallback route, RECORD ONLY - runs every day (so it can be compared with the API list on days the API works);
 // written to events-fallback-DAY.json, never to events-DAY.json, so the shadow does not use it until it is verified.
 try {
   const { buildFallback } = await import('./rss-events.mjs')
   const fb = await buildFallback({ DAY, tradingDays, v0Data: path.join(V0, 'data'), fetchFn, UA })
+  // R-017B (Copilot 10 Dec 20:22): equivalence ACCEPTED - the fallback list is USED when the API fails, ONLY if the night RSS recorder covered the
+  // night (its log for today starts before 01:00 = it polled across midnight). Without overnight coverage (Copilot rejected the 73% mode) the day stays FAILED.
+  let cover = null
+  try { const lg = fs.readFileSync(path.join(path.dirname(dataDir), 'logs', `rss-night-${DAY}.log`), 'utf8'); const first = lg.match(/^\[\d{4}-\d\d-\d\d (\d\d:\d\d)/m)?.[1]; const polls = (lg.match(/poll ok/g) ?? []).length; cover = { first_poll: first ?? null, polls_today: polls, overnight: !!first && first < '01:00' } } catch { cover = { first_poll: null, polls_today: 0, overnight: false } }
+  fb.coverage = cover
   fs.writeFileSync(path.join(dataDir, `events-fallback-${DAY}.json`), JSON.stringify(fb, null, 1))
-  say(`fallback ${DAY} (RECORD ONLY, not used by the shadow): rss ${fb.counts.rss_items} items, recorded ${fb.counts.recorded_items} | tier1 ${fb.counts.tier1} | tier2 ${fb.counts.tier2}${fb.errors.length ? ' | ' + fb.errors.join('; ') : ''}`)
+  const use = status !== 'OK' && cover.overnight && (fb.counts.recorded_items > 0 || fb.counts.night_items > 0)
+  say(`fallback ${DAY} (${use ? 'USED as the event list' : 'record only'}): rss ${fb.counts.rss_items} items, night ${fb.counts.night_items}, recorded ${fb.counts.recorded_items} | tier1 ${fb.counts.tier1} | tier2 ${fb.counts.tier2} | night coverage ${cover.overnight ? 'OK' : 'MISSING'} (first poll today ${cover.first_poll ?? '-'}, ${cover.polls_today} polls)${fb.errors.length ? ' | ' + fb.errors.join('; ') : ''}`)
+  if (use) {
+    const out2 = { ...out, status: 'FALLBACK', source: 'NSE archive RSS + night recorder + V0 recorded NSE-ANN (equivalence accepted R-017B)', api_status: status, coverage: cover, counts: { items: fb.counts.classified_items, tier1: fb.tier1.length, tier2: fb.tier2.length }, tier1: fb.tier1, tier2: fb.tier2 }
+    fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out2, null, 1))
+  }
 } catch (e) { say(`! fallback failed: ${e.message}`) }
-if (status !== 'OK') await ntfy(`Alpha shadow: NSE event list ${status} for ${DAY} (${errors.join('; ')}). Shadow is blind for Tier 1 until it works.`)
+if (status !== 'OK' && !fs.existsSync(path.join(dataDir, `events-${DAY}.json`))) fs.writeFileSync(path.join(dataDir, `events-${DAY}.json`), JSON.stringify(out, null, 1))
+if (status !== 'OK' && !fs.readFileSync(path.join(dataDir, `events-${DAY}.json`), 'utf8').includes('"FALLBACK"')) await ntfy(`Alpha shadow: NSE event list ${status} for ${DAY} (${errors.join('; ')}). Shadow is blind for Tier 1 until it works.`)

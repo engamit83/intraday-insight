@@ -49,3 +49,6 @@ LEVEL 3 (milestones): Certification, Shadow Launch, 100-trade, 270-trade, Trustw
 Copilot 9 Dec 19:53 (R-017A reply): next report R-017B ONLY when event-source equivalence is verified or rejected, a new blocker appears, or a V6 rerun completes; no routine updates.
 Equivalence rule (no fixed N days): fallback may feed Tier 1 only when a comparison shows fallback Tier 1 = research Tier 1 (candidate + event equivalence); V-events-2 report required first
 (Date | Research events | Fallback events | Missing | Extra | Candidate impact | Tier impact). V6 cannot pass without verified events. Priority: 1 event-source equivalence, 2 V6, 3 Shadow Candidate.
+Copilot 10 Dec 20:22 (R-017B reply): event-source EQUIVALENCE ACCEPTED for live use, condition: night RSS recorder operational. 73% mode (laptop off 00:00-07:00) REJECTED:
+overnight coverage REQUIRED (any means: laptop on, other device, scheduled wake/sleep). Stop perfecting events; focus on candidates -> trades -> evidence.
+V6 = verified overnight coverage + one successful certification day -> then Shadow Candidate. Next report R-017C (short): overnight coverage, event capture, candidates, V6, first non-zero candidate/trade.
