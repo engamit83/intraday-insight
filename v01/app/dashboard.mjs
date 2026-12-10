@@ -38,7 +38,7 @@ export function buildDashboard(DAY, base = here, { runningStep = null } = {}) { 
     'dashboard generated': true,
     'logs complete (every step ended)': dayDone,
   }
-  const out = { day: DAY, built: new Date().toISOString(), crashes, config: cfg, events: ev ? { status: ev.status, tier1: ev.tier1?.length, tier2: ev.tier2?.length, errors: ev.errors } : null,
+  const out = { day: DAY, built: new Date().toISOString(), event_source: ev?.status === 'FALLBACK' ? 'RSS' : ev?.status === 'OK' ? 'API' : 'none', coverage_status: (ev?.coverage?.overnight || fb?.coverage?.overnight) ? 'PASS' : 'FAIL', overlap_check: fb?.window?.overlap ? 'PASS' : 'FAIL', crashes, config: cfg, events: ev ? { status: ev.status, tier1: ev.tier1?.length, tier2: ev.tier2?.length, errors: ev.errors } : null,
     fallback: fb ? { counts: fb.counts, use: fb.use, tier1: fb.tier1?.map((x) => x.sym) } : null, v5, v51, exit_shadow_equal: exitEq, v6, v6_pass: Object.values(v6).every(Boolean) }
   fs.writeFileSync(path.join(D, `dashboard-${DAY}.json`), JSON.stringify(out, null, 1))
   const ok = (b) => (b === true ? '<b style="color:#1a7f37">PASS</b>' : b === false ? '<b style="color:#c62828">FAIL</b>' : '-')
@@ -48,7 +48,7 @@ export function buildDashboard(DAY, base = here, { runningStep = null } = {}) { 
 <h1>V0.1 (Alpha #1 shadow, paper only) - ${DAY}</h1><p>V6 overall: ${ok(out.v6_pass)} &nbsp; built ${esc(out.built)}</p>
 <h2>V6 criteria</h2><table>${Object.entries(v6).map(([k, v]) => tr(k, ok(v))).join('')}</table>
 <h2>Processes</h2><table>${ends.map((e) => tr(e.step, `exit ${esc(e.code)}`)).join('')}</table><p>Config check: <code>${esc(cfg)}</code></p>
-<h2>Events</h2><table>${tr('API list', ev ? `${esc(ev.status)} | Tier 1 ${ev.tier1?.length ?? 0} | Tier 2 ${ev.tier2?.length ?? 0}${ev.errors?.length ? ' | ' + esc(ev.errors.join('; ')) : ''}` : 'missing')}${tr('Fallback (RECORD ONLY)', fb ? `Tier 1 ${fb.counts.tier1}: ${esc(fb.tier1.map((x) => x.sym).join(' '))} | Tier 2 ${fb.counts.tier2} | rss items ${fb.counts.rss_items} | recorded ${fb.counts.recorded_items}` : 'not run')}</table>
+<h2>Events</h2><table>${tr('API list', ev ? `${esc(ev.status)} | Tier 1 ${ev.tier1?.length ?? 0} | Tier 2 ${ev.tier2?.length ?? 0}${ev.errors?.length ? ' | ' + esc(ev.errors.join('; ')) : ''}` : 'missing')}${tr('Event source / coverage / overlap (Copilot R-017B-1 log)', ev ? `${ev.status === 'FALLBACK' ? 'RSS fallback' : ev.status === 'OK' ? 'API' : 'none'} | coverage ${ev.coverage?.overnight || fb?.coverage?.overnight ? 'PASS' : 'FAIL'} | overlap ${fb?.window?.overlap ? 'PASS' : 'FAIL'}${fb?.coverage?.by ? ' (' + esc(fb.coverage.by) + ')' : ''}` : 'missing')}${tr('Fallback', fb ? `Tier 1 ${fb.counts.tier1}: ${esc(fb.tier1.map((x) => x.sym).join(' '))} | Tier 2 ${fb.counts.tier2} | rss items ${fb.counts.rss_items} | recorded ${fb.counts.recorded_items}` : 'not run')}</table>
 <h2>Ranking at 09:15 - live vs replay (V5.1)</h2><table>${tr('live top-20', esc(top(live)) || '-')}${tr('replay top-20', esc(top(rep)) || '-')}${tr('top-20 equal', ok(v51?.top20_equal))}${tr('candidates live / replay', `${esc(cand(live)) || 'none'} / ${esc(cand(rep)) || 'none'}`)}${tr('candidates equal', ok(v51?.candidates_equal))}</table>
 <h2>Alpha #1 trades - live vs replay (V5)</h2><p>live ${v5.live_trades}, replay ${v5.replay_trades}, equal ${ok(v5.equal)}</p><h3>live</h3>${tradeTable(tLive)}<h3>replay</h3>${tradeTable(tRep)}
 <h2>Exit shadow (V0 trades, observation only)</h2><p>live file = replay file: ${ok(exitEq)}</p>

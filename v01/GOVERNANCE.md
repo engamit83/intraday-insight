@@ -52,3 +52,7 @@ Equivalence rule (no fixed N days): fallback may feed Tier 1 only when a compari
 Copilot 10 Dec 20:22 (R-017B reply): event-source EQUIVALENCE ACCEPTED for live use, condition: night RSS recorder operational. 73% mode (laptop off 00:00-07:00) REJECTED:
 overnight coverage REQUIRED (any means: laptop on, other device, scheduled wake/sleep). Stop perfecting events; focus on candidates -> trades -> evidence.
 V6 = verified overnight coverage + one successful certification day -> then Shadow Candidate. Next report R-017C (short): overnight coverage, event capture, candidates, V6, first non-zero candidate/trade.
+Copilot 10 Dec 21:25 (R-017B-1): RSS-window overlap ACCEPTED as overnight coverage; night shutdown acceptable; fail-closed approved. Log EVERY shadow-validation day:
+Event Source (API/RSS/Hybrid), Coverage Status PASS/FAIL, Overlap Check PASS/FAIL (dashboard does this from 11 Dec). Before V6 promotion: V-events-3 = one live day where
+research classifier = production classifier = same Tier assignments on the actual fallback route (once). Direction note (Copilot to Amit): later Alpha #1 primary + structured
+discovery secondary - to be opened by Copilot in a packet; until then stay on V6 -> Shadow Candidate -> live evidence.

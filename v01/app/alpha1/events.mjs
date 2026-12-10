@@ -85,6 +85,7 @@ try {
   // laptop off at night is fine when this morning's RSS window overlaps the night recorder's last item (rss-events window.overlap) - no gap
   if (!cover.overnight && fb.window?.overlap) { cover.overnight = true; cover.by = `RSS window ${fb.window.rss_oldest} <= last night item ${fb.window.night_latest_before_today}` }
   fb.coverage = cover
+  cover.overlap = fb.window?.overlap ?? false
   fs.writeFileSync(path.join(dataDir, `events-fallback-${DAY}.json`), JSON.stringify(fb, null, 1))
   const use = status !== 'OK' && cover.overnight && (fb.counts.recorded_items > 0 || fb.counts.night_items > 0)
   say(`fallback ${DAY} (${use ? 'USED as the event list' : 'record only'}): rss ${fb.counts.rss_items} items, night ${fb.counts.night_items}, recorded ${fb.counts.recorded_items} | tier1 ${fb.counts.tier1} | tier2 ${fb.counts.tier2} | night coverage ${cover.overnight ? 'OK' : 'MISSING'} (first poll today ${cover.first_poll ?? '-'}, ${cover.polls_today} polls)${fb.errors.length ? ' | ' + fb.errors.join('; ') : ''}`)

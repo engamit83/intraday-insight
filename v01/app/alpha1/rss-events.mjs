@@ -98,5 +98,6 @@ export async function buildFallback({ DAY, tradingDays, v0Data, ownData = null, 
     window: { rss_oldest: rssOldest, night_latest_before_today: nightLatest, overlap: !!(rssOldest && nightLatest && nightLatest >= rssOldest) },
     known_gaps: ['night recorder (rss-night.mjs) covers 15:30 -> laptop shutdown; announcements while the laptop is off are covered only as far back as the ~200-item RSS window reaches at the first morning poll'],
     tier1, tier2, errors,
+    items,   // classified input items (V-events-3: research classifier vs production classifier on the same live day)
   }
 }

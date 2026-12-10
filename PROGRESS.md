@@ -3153,3 +3153,5 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   (b3075484 / 704294f1, backup rss-events-before-overlap.mjs) now also accept coverage when this morning's RSS window reaches back to or before the night recorder's last
   item of the evening (window.overlap) -> the laptop may shut down at night (owner's rest rule kept) and the night is still complete; if the windows do not overlap the
   day stays FAILED. Tested offline: overlap -> FALLBACK, gap -> FAILED. V0.1 night marker allowed again.
+- 10 Dec 21:25 R-017B-1 sent (Amit's request). Copilot: overlap method ACCEPTED, night shutdown OK, fail-closed approved; log source/coverage/overlap daily; V-events-3 once before
+  V6 promotion. Installed 21:3x: fallback file keeps its classified items (rss-events 3165eb90) for V-events-3; dashboard logs Event Source / Coverage / Overlap; events 6a674545.
