@@ -1,0 +1,21 @@
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-017B (Thu 10 Dec, after market) - triggers: V-events-2 result + V6 rerun complete + new blocker
+
+1 V-EVENTS-2 (event-source equivalence, historical, 951 days 2023-01..2026-11-06)
+Method: research route = research news file (NSE API announcements + board meetings) -> unchanged classifier. Fallback route re-created from NSE's own raw board records: 'Board Meeting Intimation' text (= exactly the RSS item text; date + purpose parsed) + the same announcements -> unchanged classifier. Candidate impact = differences among the liquid stocks Alpha #1 ranks each day.
+Results (liquid candidates; days with IDENTICAL candidate lists; differing candidate-days):
+- Full overnight coverage + NSE name map: 2026: 92% days identical, 11 missing + 8 extra of 14,257 (0.13%). 2025: 81%, 104 + 39 of 17,025 (0.84%). Tier 1 all stocks kept 96.7% / 94.5%.
+- Current coverage (nothing seen 15:40-07:00): ~35% kept -> NOT equivalent.
+- Laptop off 00:00-07:00: 2026 73% / 2025 66% days identical.
+- 2023-24: NOT equivalent (results meetings were not XBRL intimations then) - irrelevant for live use from 2026.
+- RSS keeps ~200 latest items; largest burst seen per 10-min poll 194 -> 10-min polling loses nothing.
+Built (record only): night RSS recorder (one poll every 10 min 15:30 -> 09:00) + NSE name map; fallback stays RECORD ONLY.
+
+2 V6 RERUN (10 Dec): no crashes PASS, engine ranked 396 PASS, V5 replay = live PASS (0 = 0 trades), V5.1 PASS (live and replay top-20 identical in order, candidates identical - first V5.1 day), exit shadow replay = live PASS, dashboard PASS, logs complete PASS. ONLY FAIL: events (NSE API timed out again). Fallback (record only) found Tier 1 = 31, Tier 2 = 47; 1 would have been a candidate (PWL, Tier 2).
+
+3 NEW BLOCKER (fixed): V0.1 missed 9 Dec and started late 10 Dec because the laptop was OFF at the 08:15 start time and Windows does not catch up a missed daily start. Fix built: both tasks now also start at logon and catch up when missed (needs one double-click by Amit, pending). 10 Dec started 09:35 by Amit; shadows still covered the full day from recorded ticks.
+
+DECISION NEEDED:
+(a) Is 92% identical days / 0.13% differing candidate-days (2026) 'negligible' -> equivalence ACCEPTED for the fallback route once the night recorder runs every night? If not, what threshold?
+(b) Night coverage: the laptop is switched off at night (owner's rest rule). With the laptop off 00:00-07:00 equivalence drops to 73%. Accept that, or require overnight coverage (owner decision on keeping the laptop on)?
+
+PROJECT IMPACT: Trustworthy V1 - MEDIUM (first equivalence evidence; V6 now fails on one item only); Alpha #1 validation - unblocked if (a) is accepted; Infrastructure reliability - HIGH.
