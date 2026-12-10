@@ -229,3 +229,13 @@ PASS (same bar as H0c): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3,
 DECISION: H5 REPLACES V2-A as the frozen live-paper rule (from the Jan 2027 season, before any V2-A live trade) only if it PASSES and its mean R is higher than V2-A's in
 BOTH BUILD and CHECK and the only-H5 trades have a positive mean R. Otherwise V2-A stays unchanged and H5 is logged as failed / not better. No further variants (no beta fitting, no thresholds).
 V0.2 hypotheses tried after this run: 15.
+
+### H5 RESULT (run 10 Dec 2026 20:3x IST, spec + script unchanged; laptop folders attached by Amit at ~20:00) - PASSES the bar but is NOT BETTER -> V2-A stays unchanged.
+Same-run V2-A baseline reproduces D1 exactly (1,747 trades, +0.121R, t 3.90) = the data pipeline is the same as on 8 Dec.
+| H5 own reaction | n 1,659 on 528 days | +0.112R (t 3.48, t-day 3.36) | BUILD +0.080 (t 2.10) | CHECK +0.158 (t 2.81) | years + 4/5 (2022 -0.021) | top-5 23% | bar PASSED |
+| V2-A (same run) | n 1,747 on 557 days | +0.121R (t 3.90) | BUILD +0.097 (t 2.65) | CHECK +0.156 (t 2.87) | years + 5/5 | top-5 19% |
+Picks: 1,725 of ~2,000 shared. Trades only H5 takes: 161, +0.001R (zero). Trades only V2-A takes: 249, +0.107R.
+DECISION by the frozen rule: H5 is NOT higher in BUILD (0.080 < 0.097) and the only-H5 trades are not positive -> V2-A stays the frozen rule, unchanged.
+Meaning (PROVEN on 5 years): removing the market's overnight move does not clean the signal. Stocks that gapped partly with the market on results day still earn (+0.107R);
+the stocks H5 adds instead (small gap, but against the market) earn nothing. The size of the whole gap, market part included, is the better measure.
+V0.2 hypotheses tried: 15, survivors 1 (V2-A).
