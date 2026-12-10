@@ -3135,3 +3135,7 @@ EXIT SHADOW (REF = live exactly): LIVE -2,614 | SIMPLE -3,258 | COMBINED -3,134 
 EXIT SHADOW RUNNING (13 tick days 12 Nov-10 Dec): LIVE(REF) +3,021 | SIMPLE +9,102 | COMBINED +9,166.
 RECORDERS today: LATE-MOVE 132 trades -35,167 (37% won; rule_ok yes 45 trades -11,109) | PRE-OPEN 10 trades -2,482 (50%).
 RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 220 trades -58,722 | BREADTH 107 live trades: with 65 +1,689, against 42 -2,509, strongly against 18 -10,652.
+- 10 Dec 16:15 review: supervisor 09:35-15:41 (Amit's start), replay + dashboard ran. V6 checks: all PASS except events (API failed). FIRST V5.1 PASS: live and replay
+  top-20 identical in order (SAMMAANCAP, SWIGGY, OLAELEC ...), candidates identical (none). Fallback (record only): Tier1 31, Tier2 47, 1 would-be candidate (PWL T2).
+  R-017B written (v01/app/data/r017b-draft.txt: V-events-2 result + V6 rerun + blocker; decision asked: is 92% identical days / 0.13% candidate-days negligible;
+  night coverage vs laptop off) - NOT YET SENT: needs the Copilot app (Amit's go + click). install-v01-tasks-v2.bat still waiting for Amit's double-click.
