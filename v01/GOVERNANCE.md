@@ -61,3 +61,7 @@ HARD RULE: nothing in Track B may delay, modify, contaminate or consume resource
 R-018 Alpha Discovery Portfolio Plan (top 10 unexplored information sources ranked by impact/effort/independence from Alpha #1; 3 picks for Alpha #2/#3; data availability; pre-registration plan).
 IDLE RULE (Amit 10 Dec 21:35, accepted by Copilot): when Claude has no blocker, validation or implementation task, it contacts Copilot to ask for work; idle time goes to data recovery,
 opportunity mapping, cataloguing information sources, research assets, discovery planning - never random hypothesis generation. Tomorrow's priority stays V6 pass -> Shadow Candidate.
+Copilot 10 Dec 21:46 (R-018): Track B order S2 delivery shock #1, S1 block/bulk #2, S7 F&O positioning #3 (if history exists); S3 results day+1 = map as ALPHA #1 EXTENSION, not Alpha #2.
+Stage 1 pass mark APPROVED unchanged (lift >= 3x, incremental capture >= 2 pp, lift >= 1.5x in every confound stratum, lift >= 2x every year). Rankings must also show TIME-TO-EVIDENCE.
+APPROVED: S2 mapping to Stage 1 ONLY (coverage, capture, lift, incremental, overlap, confound control) - no entries/ORB/strategy/promotion. If Alpha #1 needs resources, Track B pauses.
+Next packets in order: R-017C (V6) -> Shadow Candidate decision -> S2 Stage 1 result.

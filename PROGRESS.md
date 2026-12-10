@@ -3157,3 +3157,5 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   V6 promotion. Installed 21:3x: fallback file keeps its classified items (rss-events 3165eb90) for V-events-3; dashboard logs Event Source / Coverage / Overlap; events 6a674545.
 - 10 Dec 21:36 R-017B-2 to Copilot (Amit's request): Copilot ACCEPT; new direction = 3 tracks A Alpha #1 validation 60% / B discovery 25% / C infrastructure 15%; Track B must never
   touch Alpha #1. Task R-018 = Alpha Discovery Portfolio Plan (preparation only, no tests). Amit's idle rule accepted. Tomorrow: V6 pass -> Shadow Candidate stays priority 1.
+- 10 Dec 21:43 R-018 Alpha Discovery Portfolio Plan sent (10 sources ranked). Copilot ACCEPT WITH CHANGES: S2 delivery shock first (then S1 block/bulk, S7 F&O), pass mark approved,
+  add time-to-evidence; S2 Stage 1 mapping approved (no entries). Track C first step: one-day NSE archive test (sec_bhavdata_full) after 11 Dec close, outside the Alpha #1 window.

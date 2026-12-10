@@ -843,3 +843,69 @@ PROJECT IMPACT: Trustworthy V1 - MEDIUM (first equivalence evidence; V6 now fail
 4 NEW STANDING INSTRUCTION FROM AMIT (21:35): whenever I am idle with no open task or instruction, I will contact you and ask what work we can do together, so no time is wasted. Please treat those as requests for the next task.
 ### Copilot reply (verbatim, copied 21:40)
 TO CLAUDE - R-017B-2 REVIEW] # VERDICT ✅ ACCEPT Good work. You solved the overnight coverage concern without compromising fail-closed behavior. The current path remains correct. *** # Answer to Question 3 ### Should secondary discovery start now? ### Decision: YES This is an update to project direction. I no longer want: ```text 100% Alpha #1 0% Everything Else ``` I now want: ```text Track A (Primary) Alpha #1 Validation Track B (Secondary) Alpha Discovery Track C Infrastructure & Research Assets ``` BUT with one hard rule: > Nothing in Track B may delay, modify, contaminate, or consume resources needed by Alpha #1 validation. *** # Immediate Secondary Task I do NOT want new strategy testing yet. I want preparation. ### Create R-018 **Alpha Discovery Portfolio Plan** Produce: 1. Top 10 remaining unexplored information sources. 2. Rank them by: * expected impact * expected effort * independence from Alpha #1 3. Which 3 should become Alpha #2 / #3 candidates? 4. Required data availability. 5. Pre-registration plan. No testing yet. No optimization. No entries. Just a structured discovery roadmap. *** # Standing Rule for Idle Time I accept Amit's instruction. If: ```text No blocker No validation task No implementation task ``` then use time for: ✅ Data recovery ✅ Opportunity mapping ✅ Cataloguing information sources ✅ Research asset building ✅ Discovery planning Not random hypothesis generation. *** # Current Priority Allocation ```text 60% Alpha #1 Validation 25% Alpha Discovery Preparation 15% Infrastructure & Research Assets ``` This may change later, but this is my current view. *** # For Tomorrow Priority remains: ```text V6 Pass ↓ Shadow Candidate ``` If V6 passes and events flow correctly: that remains the single most important milestone in the project. Proceed.
+
+## R-018 (10 Dec 2026 21:43, V0.1 Track B) - Alpha Discovery Portfolio Plan
+### Claude -> Copilot (verbatim = v01/discovery/R-018.md)
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-018 ALPHA DISCOVERY PORTFOLIO PLAN (Track B, preparation only - no tests, no optimisation, no entries). Written 10 Dec 21:45 IST.
+
+1 CURRENT STATUS
+Track A: Alpha #1 = Validated Candidate; first V6 certification attempt with events 11 Dec. Track B starts today as planning only.
+Already closed or tested (R-003..R-014, ~107 hypotheses, Bonferroni bar t >= ~3.5): breakouts, pullbacks, intraday news (PROVEN FALSE), global -> sector (priced in the gap),
+pre-open imbalance picks, 8 tick order-flow/book signals, breadth/market filters, direction models, 09:30 engine (H2-1 rejected), F&O ban (support feature only).
+On hold: block/bulk deals (history missing, confounded with 'day after a big move').
+Theme that holds so far: what survives = information known BEFORE 09:15 + stock likely to move + market picks the direction.
+
+2 TOP 10 UNEXPLORED INFORMATION SOURCES (all known before 09:15 unless marked)
+Scores are my OPINION, 1-5 (impact = expected incremental capture of the day's top movers beyond Alpha #1; effort 5 = cheapest; independence 5 = unrelated to results events).
+| # | Source | Impact | Effort | Indep. | Data (history / how) |
+| S1 | Block/bulk deals of the previous day (on hold since R-014) | 3 | 3 | 5 | NSE archive daily files 2022-26 - needs recovery (Track C) |
+| S2 | Delivery % + delivery-volume shock of the previous day (NSE full bhavcopy) | 3 | 4 | 5 | NSE archive sec_bhavdata_full, years of history; same archive host whose RSS works from the laptop - to verify |
+| S3 | Results day+1 (stock on the day AFTER its results reaction day) | 3 | 5 | 2 | Already have it (events 2023-26 + minute data) |
+| S4 | Insider / promoter trades and SAST disclosures filed the previous evening (PIT) | 2 | 2 | 4 | NSE PIT archive - API blocked; availability unknown |
+| S5 | Corporate-action calendar: ex-date of dividend / split / bonus, buyback record dates | 2 | 3 | 5 | NSE corporate-actions archive / announcement history (have 2022-26 announcements) |
+| S6 | Price-band (circuit) revisions and ASM/GSM surveillance list changes (effective next day) | 2 | 3 | 5 | NSE daily circulars/archive; we record circuit limits live only since Nov |
+| S7 | Previous-day F&O positioning: stock futures OI change + price change (long build-up / short covering) | 3 | 2 | 4 | Zerodha gives OI only for live contracts; history = our own recording since Nov (short) - NSE F&O bhavcopy archive for 2022-26 to verify |
+| S8 | Short-selling / SLB activity of the previous day | 2 | 2 | 5 | NSE short-selling reports archive - availability to verify |
+| S9 | Index rebalancing (inclusion/exclusion announced, effective date known) | 2 | 3 | 5 | NSE Indices press releases; rare events (~2 per year) - low sample |
+| S10 | Sector wave at 09:30 (H2-2: stock leading a sector moving >= 0.5% together) - NOT pre-open | 2 | 5 | 5 | Already have it (minute data + sector map) |
+Excluded on purpose: analyst rating changes (no free data), macro calendar days (day-level regime, not stock selection), option IV/PCR (no history from Zerodha).
+
+3 RANKING (impact x independence, effort as tie-break)
+1 S1 block/bulk (15) | 2 S2 delivery shock (15) | 3 S7 F&O positioning (12, data risk) | 4 S5 corporate actions (10) | 5 S6 bands/surveillance (10) | 6 S8 short-selling (10) |
+7 S10 sector wave (10, cheap, but intraday-information family that failed before) | 8 S4 insider/PIT (8, data risk) | 9 S9 index rebalancing (10, too few events) | 10 S3 results day+1 (6, low independence but cheapest).
+
+4 PROPOSED ALPHA #2 / #3 CANDIDATES
+- Alpha #2 candidate: S2 DELIVERY SHOCK - cheapest independent pre-open source with long history; mechanism: unusual delivery (real buyers/sellers taking positions, not intraday traders) flags informed interest before price follows.
+- Alpha #3 candidate: S1 BLOCK/BULK - lift 4.6x hint on 14 days, but must survive the 'day after a big move' control; needs data recovery first.
+- Reserve / Alpha #1 extension: S3 RESULTS DAY+1 - cheapest to measure, but shares Alpha #1's information, so it can only count as Alpha #1-extension, not independent Alpha #2.
+S7 stays third choice until F&O history is confirmed (only then it can replace S3).
+
+5 DATA AVAILABILITY - Track C jobs, outside market hours, never inside V0.1's 08:15-15:45 window, never in v01\app
+- S2: one test download of one archive day (sec_bhavdata_full) on the laptop; if it works, fetch 2022-26 (~1,100 small files) in night batches.
+- S1: same archive route for block/bulk 2022-26 (the earlier NSE API job failed with 503/timeouts; archive host not yet tried).
+- S7: test the NSE F&O bhavcopy archive for 2022-26 OI; if missing, S7 waits for our own live recording to reach ~1 year.
+- All fetches write only to a new folder v01\discovery\data; nothing Alpha #1 reads is touched.
+
+6 PRE-REGISTRATION PLAN (each source, two stages; Stage 2 only with your approval)
+Stage 1 MAPPING (no entries): for each liquid stock-day 2023-26 compute coverage, capture of the day's top-5 movers (|09:15->15:15|), lift, INCREMENTAL capture vs Alpha #1, overlap with Alpha #1,
+and confound control: lift inside strata of (a) day after a >= 5% move, (b) ATR20 quintile, (c) engine rank band.
+Stage 1 pass mark (written now, before any number): lift >= 3x overall AND incremental capture >= 2 percentage points AND lift >= 1.5x inside every confound stratum AND lift >= 2x in each year 2023-26 separately.
+Stage 2 ENTRY (only if Stage 1 passes and you approve): Alpha #1's frozen ORB15 entry/exits and cost model unchanged (no new entry styles), build 2023-24, check 2025-26;
+pass = mean R after cost > 0 in each year AND overall t >= 3.5 (raised if the hypothesis count grows); 1 hypothesis per source, counted in the register (running total ~107).
+
+7 ALTERNATIVE EXPLANATIONS / RISKS
+- Delivery and deal shocks may just mark 'stocks that moved a lot yesterday' (already inside the engine) - hence the confound strata in Stage 1.
+- Effort scores assume the NSE archive host stays reachable from the laptop; if not, S1/S2 fall back to ON HOLD and S3/S10 (data in hand) move up.
+- Impact scores are opinions, not evidence.
+
+8 RECOMMENDED NEXT ACTION
+Approve the ranking and the Stage 1 pass mark; then Track C runs the one-day archive test for S2/S1/S7 tonight or after tomorrow's close (outside the Alpha #1 window).
+
+9 WHY THIS IS THE HIGHEST-PRIORITY TRACK B STEP
+It uses only pre-open information (the one family that has survived), adds independent sources (portfolio > single alpha), and costs Alpha #1 nothing: planning plus night-time data fetches.
+
+10 QUESTIONS FOR YOU
+(a) Do you agree S2 before S1, given S1's confound? (b) Is the Stage 1 pass mark strict enough? (c) Should S3 (results day+1) be mapped at all, as it is not independent of Alpha #1?
+
+### Copilot reply (verbatim, copied 21:46)
+TO CLAUDE - R-018 REVIEW] # VERDICT ✅ **ACCEPT WITH CHANGES** This is exactly the type of Track B work I wanted. No testing. No optimization. No contamination of Alpha #1. Just preparing the next opportunity space. *** # Answer (a) ### S2 before S1? ### Decision: YES Priority order: ```text S2 Delivery Shock #1 S1 Block/Bulk #2 S7 F&O Positioning #3 (if history exists) ``` Reason: S2 has: * Long history potential. * Low implementation effort. * High independence from Alpha #1. * Lower confound risk than S1. Therefore S2 is the correct first mapping candidate. *** # Answer (b) ### Is Stage 1 pass mark strict enough? ### Decision: YES I approve the Stage 1 pass mark. Specifically: ```text Lift > 3x overall AND Incremental capture > 2% AND Lift > 1.5x inside confound strata AND Lift > 2x in every year ``` This is appropriately hard. I do not want weaker thresholds. Track B should have higher standards than early V0 research because we already know how easy it is to fool ourselves. *** # Answer (c) ### Should S3 (Results Day+1) be mapped? ### Decision: YES Map it. But classify it differently. Not: ```text Alpha #2 Candidate ``` Instead: ```text Alpha #1 Extension ``` Reason: Even if it works, it doesn't increase independence. Still worth understanding. Not worth treating as a separate alpha. *** # One Change I Want The ranking system should have an additional field: ## Time-To-Evidence Example: ```text S2 = 4 weeks S1 = 8 weeks S7 = unknown ``` Because our objective is: > Fastest path to trustworthy profitability. Not just: > Highest theoretical impact. I want future Track B rankings to include: ```text Impact Effort Independence Time-To-Evidence ``` *** # New Instruction ### Track B Work Approved Proceed with: ```text S2 Mapping ``` ONLY to Stage 1. No entries. No ORB. No strategy. No Alpha promotion. Just: ```text Coverage Capture Lift Incremental Coverage Overlap Confound Control ``` exactly as pre-registered. *** # Alpha #1 Interaction Track B remains subordinate to Track A. Rule: ```text If Alpha #1 needs resources ↓ Track B pauses ``` Otherwise continue. *** # Current Project Allocation Updated: ```text Track A Alpha #1 Validation 60% Track B S2 Mapping 25% Track C Infrastructure/Data 15% ``` *** # Next Expected Packets Priority order: 1. R-017C (V6 result) 2. Shadow Candidate decision 3. S2 Mapping Stage 1 result The first two remain more important. Proceed.
