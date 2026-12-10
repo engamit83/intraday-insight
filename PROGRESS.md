@@ -3126,3 +3126,12 @@ RECORDERS RUNNING: LATE-MOVE 22 days 3,230 trades -7,25,062 | PRE-OPEN 21 days 2
   alpha1 ranked 396 at 09:15:30, list none (no events); exit shadow 5 trades OUR EXITS -2,614 vs SIMPLE -4,416.
 - FIX v2 deployed 15:3x (needs Amit's double-click of v01\install-v01-tasks-v2.bat): tasks from XML with LOGON trigger + StartWhenAvailable:
   V0.1-Supervisor (logon + 08:15 every 15 min 8 h) and V0.1-RSS-Night (logon + 15:30 every 10 min to 09:00, first install). Undo: uninstall-v01-task.bat + uninstall-v01-rss.bat.
+
+## 10 Dec (Thu) - V0 day [TICK]
+Live paper: -2,614 (5 trades, all SELLs, last closed 10:10): ZYDUSLIFE S -967, PWL S -832, ZYDUSLIFE S re-entry -503, ENGINERSIN S -465, PTCIL S +153 (P8 then trail).
+ Trap filter (0.2%) blocked BANDHANBNK + OLAELEC buys (Nifty +0.21% by 09:20). Breadth at entry: 3 sells STRONGLY against (64-66% up) -1,646; ENGINERSIN mildly against -465; re-entry with market (36% up) -503.
+ Feed fine all day (login 08:05, connected 09:00). Week: +873, -3,393, +8,626, -2,614 = +3,492 (2 losing days). Streak: 0.
+EXIT SHADOW (REF = live exactly): LIVE -2,614 | SIMPLE -3,258 | COMBINED -3,134 (PTCIL: live P8 kept +153; simple/combined gave it back to -827/-367).
+EXIT SHADOW RUNNING (13 tick days 12 Nov-10 Dec): LIVE(REF) +3,021 | SIMPLE +9,102 | COMBINED +9,166.
+RECORDERS today: LATE-MOVE 132 trades -35,167 (37% won; rule_ok yes 45 trades -11,109) | PRE-OPEN 10 trades -2,482 (50%).
+RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 220 trades -58,722 | BREADTH 107 live trades: with 65 +1,689, against 42 -2,509, strongly against 18 -10,652.
