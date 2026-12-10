@@ -216,3 +216,16 @@ V0.2 hypotheses tried: 12, survivors 1 (V2-A).
 | H4b next day after in-hours results | n 1,172 on 483 days | +0.028R (t 0.9) | BUILD +0.028 (t 0.7) | CHECK +0.028 (t 0.6) | years + 4/5 | FAIL |
 Meaning (PROVEN on 5 years): the results news is used up on the FIRST session that can trade it. The next day is a near coin flip after costs (shorts a little better than
 longs in both - not tested, would be a new idea). V2-A stays results-day only. V0.2 hypotheses tried: 14, survivors 1 (V2-A).
+
+## H5 - V2-A RANKED BY THE STOCK'S OWN REACTION (market part of the gap removed)  (registered 10 Dec 2026 19:4x IST by the cloud-only daily session, BEFORE any real-data run; counted as 1)  [OLD DATA 1-min + NSE history]
+Why (lessons H3 + H4): the edge lives in the market's reaction to the STOCK'S OWN news on the first session. V2-A measures that reaction as |gap| / ATR20, but the gap also
+contains the whole market's overnight move (Nifty gaps of 1-2% on global news). On such days V2-A's top 5 can be filled with stocks that only moved with the market.
+Removing the market part should measure the news reaction more cleanly. Nothing is fitted (beta fixed at 1). This idea was NOT looked at in any earlier run.
+Spec: identical to V2-A on cleaned bars (D1) - same results-event definition, liquid universe, 2022-01 .. 2026-11-09, ORB15, stop 0.5 x ATR20, trail 1R from +1.5R, out 15:15,
+flat 0.195% cost - except the ranking: own reaction = |gap - Nifty 50 gap| / ATR20 (Nifty gap = Nifty 09:15 open vs previous Nifty close, from the same daily tables);
+keep own reaction >= 0.5, top 5 per day by own reaction. Script v02/research/h5.py (V2-A baseline is recomputed in the same run on the same stock-days).
+Read-out: H5 table (H0c format), picks shared with V2-A, the trades only H5 takes vs only V2-A takes, mean R V2-A vs H5 in BUILD and CHECK.
+PASS (same bar as H0c): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3, >= 4/5 years positive, top 5 trades < 50% of profit.
+DECISION: H5 REPLACES V2-A as the frozen live-paper rule (from the Jan 2027 season, before any V2-A live trade) only if it PASSES and its mean R is higher than V2-A's in
+BOTH BUILD and CHECK and the only-H5 trades have a positive mean R. Otherwise V2-A stays unchanged and H5 is logged as failed / not better. No further variants (no beta fitting, no thresholds).
+V0.2 hypotheses tried after this run: 15.
