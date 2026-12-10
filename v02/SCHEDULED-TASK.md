@@ -13,4 +13,4 @@ You are Claude working on intraday-insight V0.2 (Amit's independent research bra
 5. Commit with attribution lines, push (rebase on conflicts, never force), copy changed .md files + scripts to the laptop (stage the laptop copy first, check it only lacks your changes, commit with expectedMtimeMs).
 6. Finish with a short plain-English report to Amit: what was done, numbers, what changed (what/why/undo), next step. Never claim a model is trustworthy unless the PROPOSAL section 8 checkpoint is fully met.
 
-NOTE 9 Dec: the live task (re-created 8 Dec 22:25, id trig_01Fns45gxdopXGF126ZqUkoC) runs WITHOUT the laptop (no computer/folders). Fix: in the desktop app, task settings -> "Require this computer" on.
+NOTE 10 Dec 21:1x: replaced by "V0.2 daily research session (laptop)" (trig_01VA5bwXG5J3yTVvT1Vhg4AQ, requires this laptop + both folders); the old task trig_01Fns45gxdopXGF126ZqUkoC is paused.
