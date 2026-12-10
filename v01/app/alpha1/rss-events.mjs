@@ -11,6 +11,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { eventsByDay } from './classify.mjs'
+import { fileURLToPath } from 'node:url'
 
 export const RSS_URL = 'https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml'
 const MON = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' }
@@ -28,6 +29,8 @@ export function parseRss(xml) {   // same parser as V0 news-live.mjs
 export const normName = (s) => String(s ?? '').toUpperCase().replace(/&/g, ' AND ').replace(/\b(LIMITED|LTD|PVT|PRIVATE|THE|CO|COMPANY|CORPORATION|CORP|INC)\b\.?/g, ' ').replace(/[^A-Z0-9]+/g, ' ').trim()
 export function loadNameMap(v0Data) {
   const map = new Map()
+  // NSE's own company-name -> symbol pairs (from the board-meeting history, built 9 Dec for V-events-2), then V0's latest kite-instruments names
+  try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'nse-names.json'), 'utf8')))) map.set(k, v) } catch {}
   try {
     const f = fs.readdirSync(v0Data).filter((x) => /^kite-instruments-\d{4}-\d\d-\d\d\.csv$/.test(x)).sort().at(-1); if (!f) return map
     for (const ln of fs.readFileSync(path.join(v0Data, f), 'utf8').split(/\r?\n/).slice(1)) {
@@ -53,7 +56,7 @@ export function toItems(it, names) {
   return out
 }
 // Build the fallback list. Never throws (errors are returned in the result).
-export async function buildFallback({ DAY, tradingDays, v0Data, fetchFn = fetch, UA = {}, lookbackDays = 15 }) {
+export async function buildFallback({ DAY, tradingDays, v0Data, ownData = null, fetchFn = fetch, UA = {}, lookbackDays = 15 }) {
   const errors = [], seen = new Set(), raw = []
   const names = loadNameMap(v0Data)
   let rssCount = -1
@@ -64,6 +67,13 @@ export async function buildFallback({ DAY, tradingDays, v0Data, fetchFn = fetch,
     for (const it of items) raw.push({ src: 'rss', it })
   } catch (e) { errors.push(`rss: ${e.message}`) }
   const past = tradingDays.filter((d) => d < DAY).slice(-lookbackDays)
+  // V0.1's own night recorder (rss-night.mjs, from 9 Dec): calendar days from the earliest past trading day up to DAY
+  let nightItems = 0
+  try {
+    const own = ownData ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data')
+    for (const f of fs.readdirSync(own).filter((x) => /^rss-night-\d{4}-\d\d-\d\d\.jsonl$/.test(x) && x.slice(10, 20) >= (past[0] ?? DAY) && x.slice(10, 20) <= DAY))
+      for (const ln of fs.readFileSync(path.join(own, f), 'utf8').split(/\r?\n/)) { if (!ln) continue; try { const o = JSON.parse(ln); if (o.item) { raw.push({ src: 'night', it: o.item }); nightItems++ } } catch {} }
+  } catch (e) { errors.push(`night files: ${e.message}`) }
   let recDays = 0, recItems = 0
   for (const d of [...past, DAY]) {
     const f = path.join(v0Data, `news-live-${d}.jsonl`); if (!fs.existsSync(f)) continue; recDays++
@@ -80,8 +90,8 @@ export async function buildFallback({ DAY, tradingDays, v0Data, fetchFn = fetch,
   return {
     day: DAY, route: 'NSE archive RSS + V0 recorded NSE-ANN', verified: false,
     use: 'RECORD ONLY - not used by the shadow until historical verification = research Tier 1 (Copilot R-017 (c))',
-    counts: { rss_items: rssCount, recorded_days: recDays, recorded_items: recItems, unique_items: seen.size, unmapped_items: unmapped, classified_items: items.length, board_intimations: items.filter((i) => i.kind === 'board').length, tier1: tier1.length, tier2: tier2.length },
-    known_gaps: ['RSS reaches back only to ~07:00 of the same morning; V0 recorder stops 15:40 -> announcements ~15:40 (previous day) to ~07:00 are not covered'],
+    counts: { rss_items: rssCount, night_items: nightItems, recorded_days: recDays, recorded_items: recItems, unique_items: seen.size, unmapped_items: unmapped, classified_items: items.length, board_intimations: items.filter((i) => i.kind === 'board').length, tier1: tier1.length, tier2: tier2.length },
+    known_gaps: ['night recorder (rss-night.mjs) covers 15:30 -> laptop shutdown; announcements while the laptop is off are covered only as far back as the ~200-item RSS window reaches at the first morning poll'],
     tier1, tier2, errors,
   }
 }

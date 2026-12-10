@@ -1,5 +1,5 @@
 {
- "version": "alpha1-shadow-1.1 (frozen model + logic of 6 Dec unchanged); 8 Dec 23:xx R-017 infrastructure fixes approved by Copilot: events.mjs runs a RECORD-ONLY fallback (rss-events.mjs -> events-fallback-DAY.json, not used by the shadow), replay.mjs saves alpha1-replay-list-DAY.json (V5.1)",
+ "version": "alpha1-shadow-1.1 (frozen model + logic of 6 Dec unchanged); 8 Dec 23:xx R-017 infrastructure fixes approved by Copilot: events.mjs runs a RECORD-ONLY fallback (rss-events.mjs -> events-fallback-DAY.json, not used by the shadow), replay.mjs saves alpha1-replay-list-DAY.json (V5.1); 9 Dec 21:xx: rss-events.mjs also reads the night recorder (rss-night.mjs -> data\\rss-night-DATE.jsonl) + NSE name map nse-names.json (V-events-2); still RECORD ONLY",
  "files": {
   "engine-0915.json": "b177320c2d04d5b6e26a9df5cd22d20d",
   "engine.mjs": "ff3427f160f82547c2a17af35b04ecb2",
@@ -10,7 +10,9 @@
   "shadow-core.mjs": "68a421282e604028c64b9b72435e2aae",
   "shadow-live.mjs": "b3283186d987b98ec46a2f1f8b89a0cf",
   "replay.mjs": "e6193279437303cd9412d1296878f688",
-  "rss-events.mjs": "bcfa4790a2e42f9ca290e0006825ed96"
+  "rss-events.mjs": "bcba27eeabccb17caf7f32ae1c49db88",
+  "rss-night.mjs": "74b79d9e922affae730e6ff04a7ac3c0",
+  "nse-names.json": "6905b1c8c32e71df6ad96e48b4fba91a"
  },
  "event_schema": [
   "day",

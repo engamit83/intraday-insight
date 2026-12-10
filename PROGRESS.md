@@ -3110,3 +3110,18 @@ RECORDERS RUNNING: LATE-MOVE 22 days 3,230 trades -7,25,062 | PRE-OPEN 21 days 2
   V-events-2 comparison report required before fallback may feed Tier 1; V6 cannot pass without verified events; priorities 1 event-source equivalence, 2 V6, 3 Shadow Candidate;
   Risk #12 Operational Drift = demonstrated; next report R-017B only on equivalence verified/rejected, new blocker, or V6 rerun.
 - Communication protocol (owner 9 Dec 08:34) recorded in CLAUDE.md + v01/GOVERNANCE.md.
+
+## 9 Dec night - 10 Dec - V0.1: V-events-2 DONE (event-source equivalence, historical), night RSS recorder + task fix v2
+- V-events-2 (v01/app/alpha1/v-events-2.mjs, report v01/app/data/v-events-2-report.md/.csv): research route (news-compact: API announcements + board) vs fallback route
+  re-created from NSE's own raw board records ('Board Meeting Intimation' text = the RSS item text, date + purpose parsed) + the same announcements, 951 days 2023-01..2026-11-06.
+  Liquid-candidate equivalence (stocks Alpha #1 can pick): F2 full overnight coverage + NSE name map (v01/app/alpha1/nse-names.json, 2,519 names):
+  2026 identical on 92% of days (11 missing + 8 extra of 14,257 candidate-days), 2025 81% (104+39 of 17,025); Tier 1 kept 96.7% / 94.5% (all stocks).
+  F3 current coverage (nothing 15:40-07:00): ~35% kept, 0-4% days identical -> NOT equivalent. F4 laptop off 00:00-07:00: 2026 73% / 2025 66% identical days.
+  2023-24 not equivalent (results meetings were not XBRL intimations then). RSS window ~200 items; polls show max 194 new items -> 10-min polling has no burst loss.
+- Built + deployed 9 Dec ~21:4x (record only): rss-night.mjs (one RSS poll -> data\rss-night-DATE.jsonl), rss-events.mjs reads night files + nse-names.json
+  (md5 bcba27ee; backups rss-events-before-night.mjs, MANIFEST-before-night.json); install-v01-rss.bat NOT run (Amit stopped Claude's screen use 9 Dec ~21:50).
+- 10 Dec: laptop was OFF at 08:15 (switched off ~22:00 9 Dec; Night-Shutdown never ran) -> the DAILY task did not start V0.1 (missed start not caught up).
+  Amit double-clicked run-v01-hidden ~09:35; supervisor 09:35:46; events API FAILED again (timeouts); fallback RECORD ONLY: tier1 31, tier2 47 (rss 269 + recorded 6,832);
+  alpha1 ranked 396 at 09:15:30, list none (no events); exit shadow 5 trades OUR EXITS -2,614 vs SIMPLE -4,416.
+- FIX v2 deployed 15:3x (needs Amit's double-click of v01\install-v01-tasks-v2.bat): tasks from XML with LOGON trigger + StartWhenAvailable:
+  V0.1-Supervisor (logon + 08:15 every 15 min 8 h) and V0.1-RSS-Night (logon + 15:30 every 10 min to 09:00, first install). Undo: uninstall-v01-task.bat + uninstall-v01-rss.bat.
