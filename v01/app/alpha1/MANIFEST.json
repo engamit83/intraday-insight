@@ -1,16 +1,16 @@
 {
- "version": "alpha1-shadow-1.1 (frozen model + logic of 6 Dec unchanged); 8 Dec 23:xx R-017 infrastructure fixes approved by Copilot: events.mjs runs a RECORD-ONLY fallback (rss-events.mjs -> events-fallback-DAY.json, not used by the shadow), replay.mjs saves alpha1-replay-list-DAY.json (V5.1); 9 Dec 21:xx: rss-events.mjs also reads the night recorder (rss-night.mjs -> data\\rss-night-DATE.jsonl) + NSE name map nse-names.json (V-events-2); still RECORD ONLY; 10 Dec 20:3x: R-017B equivalence ACCEPTED -> events.mjs uses the fallback list (status FALLBACK) when the API fails AND the night recorder polled across midnight; check-config + dashboard accept FALLBACK",
+ "version": "alpha1-shadow-1.1 (frozen model + logic of 6 Dec unchanged); 8 Dec 23:xx R-017 infrastructure fixes approved by Copilot: events.mjs runs a RECORD-ONLY fallback (rss-events.mjs -> events-fallback-DAY.json, not used by the shadow), replay.mjs saves alpha1-replay-list-DAY.json (V5.1); 9 Dec 21:xx: rss-events.mjs also reads the night recorder (rss-night.mjs -> data\\rss-night-DATE.jsonl) + NSE name map nse-names.json (V-events-2); still RECORD ONLY; 10 Dec 20:3x: R-017B equivalence ACCEPTED -> events.mjs uses the fallback list (status FALLBACK) when the API fails AND the night recorder polled across midnight; check-config + dashboard accept FALLBACK; 10 Dec 20:3x: overnight coverage also proven when the morning RSS window overlaps the night recorder's last item (laptop may be off at night)",
  "files": {
   "engine-0915.json": "b177320c2d04d5b6e26a9df5cd22d20d",
   "engine.mjs": "ff3427f160f82547c2a17af35b04ecb2",
   "features.mjs": "247af5003df59a43da75745ffd8ec53e",
   "hist.mjs": "cc94ed868db79e9ff4ec0e1e310ef010",
   "classify.mjs": "0bc574dd4df51c67faa7e137389a06aa",
-  "events.mjs": "ffabd1c591211dd3b95452223d104b06",
+  "events.mjs": "b30754849aca8531b80fe310dad5294c",
   "shadow-core.mjs": "68a421282e604028c64b9b72435e2aae",
   "shadow-live.mjs": "b3283186d987b98ec46a2f1f8b89a0cf",
   "replay.mjs": "e6193279437303cd9412d1296878f688",
-  "rss-events.mjs": "bcba27eeabccb17caf7f32ae1c49db88",
+  "rss-events.mjs": "704294f147c589a92db553d866f87a71",
   "rss-night.mjs": "74b79d9e922affae730e6ff04a7ac3c0",
   "nse-names.json": "6905b1c8c32e71df6ad96e48b4fba91a"
  },

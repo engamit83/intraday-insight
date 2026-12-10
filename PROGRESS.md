@@ -3149,3 +3149,7 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   Installed 20:3x: events.mjs (ffabd1c5) writes events-DAY.json with status FALLBACK (backup lists) when the API fails AND rss-night-DAY.log shows a poll before 01:00
   (polled across midnight); otherwise FAILED as before. check-config + dashboard accept FALLBACK. Backups *-before-fallback-use.*. Tested offline both cases (8 Dec data: FALLBACK T1 26 / T2 57).
   OPEN: overnight coverage conflicts with the owner's night-shutdown rest rule -> owner decision asked (V0.1 marker not written meanwhile, so no automatic shutdown).
+- 10 Dec 20:3x: night coverage WITHOUT keeping the laptop on: one RSS poll (20:20) reached back to 00:03 the same day (1,152 items, ~20 h). events.mjs/rss-events.mjs
+  (b3075484 / 704294f1, backup rss-events-before-overlap.mjs) now also accept coverage when this morning's RSS window reaches back to or before the night recorder's last
+  item of the evening (window.overlap) -> the laptop may shut down at night (owner's rest rule kept) and the night is still complete; if the windows do not overlap the
+  day stays FAILED. Tested offline: overlap -> FALLBACK, gap -> FAILED. V0.1 night marker allowed again.

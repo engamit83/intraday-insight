@@ -17,6 +17,8 @@ export const RSS_URL = 'https://nsearchives.nseindia.com/content/RSS/Online_anno
 const MON = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' }
 const iso = (d, m, y) => (MON[m.slice(0, 3).toLowerCase()] ? `${y}-${MON[m.slice(0, 3).toLowerCase()]}-${String(d).padStart(2, '0')}` : null)
 const unx = (t) => String(t ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim()
+// 'DD-Mon-YYYY HH:MM:SS' -> sortable 'YYYY-MM-DD HH:MM:SS'
+export const toTs = (d) => { const m = String(d ?? '').match(/^(\d{1,2})-([A-Za-z]{3})-(\d{4})\s+(\d\d:\d\d:\d\d)/); const i = m && iso(m[1], m[2], m[3]); return i ? `${i} ${m[4]}` : null }
 export function parseRss(xml) {   // same parser as V0 news-live.mjs
   const items = []
   for (const m of String(xml).matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)) {
@@ -59,11 +61,12 @@ export function toItems(it, names) {
 export async function buildFallback({ DAY, tradingDays, v0Data, ownData = null, fetchFn = fetch, UA = {}, lookbackDays = 15 }) {
   const errors = [], seen = new Set(), raw = []
   const names = loadNameMap(v0Data)
-  let rssCount = -1
+  let rssCount = -1, rssOldest = null, nightLatest = null
   try {
     const r = await fetchFn(RSS_URL, { headers: UA, signal: AbortSignal.timeout(30_000) })
     if (!r.ok) throw new Error(`HTTP ${r.status}`)
     const items = parseRss(await r.text()); rssCount = items.length
+    for (const it of items) { const t = toTs(it.date); if (t && (!rssOldest || t < rssOldest)) rssOldest = t }
     for (const it of items) raw.push({ src: 'rss', it })
   } catch (e) { errors.push(`rss: ${e.message}`) }
   const past = tradingDays.filter((d) => d < DAY).slice(-lookbackDays)
@@ -72,7 +75,7 @@ export async function buildFallback({ DAY, tradingDays, v0Data, ownData = null, 
   try {
     const own = ownData ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data')
     for (const f of fs.readdirSync(own).filter((x) => /^rss-night-\d{4}-\d\d-\d\d\.jsonl$/.test(x) && x.slice(10, 20) >= (past[0] ?? DAY) && x.slice(10, 20) <= DAY))
-      for (const ln of fs.readFileSync(path.join(own, f), 'utf8').split(/\r?\n/)) { if (!ln) continue; try { const o = JSON.parse(ln); if (o.item) { raw.push({ src: 'night', it: o.item }); nightItems++ } } catch {} }
+      for (const ln of fs.readFileSync(path.join(own, f), 'utf8').split(/\r?\n/)) { if (!ln) continue; try { const o = JSON.parse(ln); if (o.item) { raw.push({ src: 'night', it: o.item }); nightItems++; if (f.slice(10, 20) < DAY) { const t = toTs(o.item.date); if (t && (!nightLatest || t > nightLatest)) nightLatest = t } } } catch {} }
   } catch (e) { errors.push(`night files: ${e.message}`) }
   let recDays = 0, recItems = 0
   for (const d of [...past, DAY]) {
@@ -91,6 +94,8 @@ export async function buildFallback({ DAY, tradingDays, v0Data, ownData = null, 
     day: DAY, route: 'NSE archive RSS + V0 recorded NSE-ANN', verified: false,
     use: 'RECORD ONLY - not used by the shadow until historical verification = research Tier 1 (Copilot R-017 (c))',
     counts: { rss_items: rssCount, night_items: nightItems, recorded_days: recDays, recorded_items: recItems, unique_items: seen.size, unmapped_items: unmapped, classified_items: items.length, board_intimations: items.filter((i) => i.kind === 'board').length, tier1: tier1.length, tier2: tier2.length },
+    // overnight coverage proof: this morning's RSS window reaches back to (or before) the last item the night recorder saw before today -> no gap
+    window: { rss_oldest: rssOldest, night_latest_before_today: nightLatest, overlap: !!(rssOldest && nightLatest && nightLatest >= rssOldest) },
     known_gaps: ['night recorder (rss-night.mjs) covers 15:30 -> laptop shutdown; announcements while the laptop is off are covered only as far back as the ~200-item RSS window reaches at the first morning poll'],
     tier1, tier2, errors,
   }

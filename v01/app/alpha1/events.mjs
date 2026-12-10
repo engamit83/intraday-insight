@@ -77,11 +77,13 @@ say(`events ${DAY}: ${status} | tier1 ${out.counts.tier1} | tier2 ${out.counts.t
 // written to events-fallback-DAY.json, never to events-DAY.json, so the shadow does not use it until it is verified.
 try {
   const { buildFallback } = await import('./rss-events.mjs')
-  const fb = await buildFallback({ DAY, tradingDays, v0Data: path.join(V0, 'data'), fetchFn, UA })
-  // R-017B (Copilot 10 Dec 20:22): equivalence ACCEPTED - the fallback list is USED when the API fails, ONLY if the night RSS recorder covered the
-  // night (its log for today starts before 01:00 = it polled across midnight). Without overnight coverage (Copilot rejected the 73% mode) the day stays FAILED.
+  const fb = await buildFallback({ DAY, tradingDays, v0Data: path.join(V0, 'data'), ownData: dataDir, fetchFn, UA })
+  // R-017B (Copilot 10 Dec 20:22): equivalence ACCEPTED - the fallback list is USED when the API fails, ONLY if the night was covered: the recorder polled
+  // across midnight, OR this morning's RSS window overlaps the recorder's last item of the evening (laptop may be off at night). Without overnight coverage (Copilot rejected the 73% mode) the day stays FAILED.
   let cover = null
   try { const lg = fs.readFileSync(path.join(path.dirname(dataDir), 'logs', `rss-night-${DAY}.log`), 'utf8'); const first = lg.match(/^\[\d{4}-\d\d-\d\d (\d\d:\d\d)/m)?.[1]; const polls = (lg.match(/poll ok/g) ?? []).length; cover = { first_poll: first ?? null, polls_today: polls, overnight: !!first && first < '01:00' } } catch { cover = { first_poll: null, polls_today: 0, overnight: false } }
+  // laptop off at night is fine when this morning's RSS window overlaps the night recorder's last item (rss-events window.overlap) - no gap
+  if (!cover.overnight && fb.window?.overlap) { cover.overnight = true; cover.by = `RSS window ${fb.window.rss_oldest} <= last night item ${fb.window.night_latest_before_today}` }
   fb.coverage = cover
   fs.writeFileSync(path.join(dataDir, `events-fallback-${DAY}.json`), JSON.stringify(fb, null, 1))
   const use = status !== 'OK' && cover.overnight && (fb.counts.recorded_items > 0 || fb.counts.night_items > 0)
