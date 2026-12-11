@@ -256,3 +256,15 @@ DECISION by the frozen rule: H5 is NOT higher in BUILD (0.080 < 0.097) and the o
 Meaning (PROVEN on 5 years): removing the market's overnight move does not clean the signal. Stocks that gapped partly with the market on results day still earn (+0.107R);
 the stocks H5 adds instead (small gap, but against the market) earn nothing. The size of the whole gap, market part included, is the better measure.
 V0.2 hypotheses tried: 15, survivors 1 (V2-A).
+
+### H6 + H7 RESULTS (run 11 Dec 2026 16:0x IST, specs unchanged, script v02/research/h6_h7.py) - FAIL, all 3. DISPROVEN.
+| H6a last-hour momentum | n 11,780 on 1,178 days | -0.105R (t -17.4) | BUILD -0.101 | CHECK -0.110 | years + 0/5 | FAIL |
+| H6b last-hour reversal | n 11,780 | -0.180R (t -32.0) | BUILD -0.179 | CHECK -0.181 | years + 0/5 | FAIL |
+| H7 attention without news | n 4,776 on 1,171 days | -0.031R (t -1.9) | BUILD -0.009 | CHECK -0.063 | years + 0/5 | FAIL |
+Reading: H6 cost alone is ~0.13R (0.195% cost vs a ~1.5% stop over one hour). Momentum earns only ~+0.03R before cost, reversal ~-0.05R: the last hour does carry
+a small continuation, far too small to pay costs. H7: a volume surge with no news is noise (every year <= 0). V0.2 hypotheses tried: 18, survivors 1 (V2-A).
+ESCAPE RULE (0j) TRIGGERED: 5 rounds in a row without a new survivor (H3, H4, H5, H6, H7), all built on minute prices/volumes. Going one level up:
+price-and-volume shape on minute data looks exhausted for daily-trading edges in this universe. Next level = information minute data cannot see:
+(a) ORDER FLOW on the recorded tick days (total buy vs sell quantity, 5-level depth, bid/ask imbalance - ~25 tick days, Oct-Dec 2026), (b) the PRE-OPEN order book
+(09:00-09:08, recorded daily), (c) F&O positioning (open interest change) where Zerodha gives it. Tick-only ideas are tested on tick days first (rule 0w) with a
+pre-registered pass mark sized for the smaller sample; a pass there = shadow on live days, not proof.

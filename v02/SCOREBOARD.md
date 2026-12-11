@@ -18,4 +18,7 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 
 | H5 V2-A ranked by own reaction (gap minus Nifty gap) | 10 Dec | +0.112R (t 3.48); BUILD +0.080 / CHECK +0.158; 4/5 yrs | PASSED the bar, NOT better than V2-A (+0.121, BUILD +0.097) -> not adopted | only-H5 trades +0.001R: the market part of the gap is not noise |
 
-V0.2 hypotheses tried so far: 15 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5), survivors 1 (H0c) (count rises with every variant run).
+| H6a/b last-hour momentum / reversal | 11 Dec | -0.105 / -0.180R | FAIL | edge before cost ~+0.03R, cost ~0.13R |
+| H7 volume surge without news | 11 Dec | -0.031R | FAIL | noise |
+
+V0.2 hypotheses tried so far: 18 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7), survivors 1 (H0c). Escape rule triggered 11 Dec: next = tick order flow / pre-open book / OI.
