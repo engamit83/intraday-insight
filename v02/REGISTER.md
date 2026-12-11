@@ -83,6 +83,23 @@ exit 15:14 close, cost 0.195%). Day d must not itself be a results day (H0 defin
 PASS (each variant): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4 of 5 years positive, top 5 trades < 50% of profit. V0.2 count becomes 14;
 Bonferroni 5% bar ~3.7 (incl. ~90 project tries) reported next to each t. FAIL -> disproven, no tuning. A pass = a second candidate, NOT merged into V2-A without its own live paper.
 
+## H6 - LAST-HOUR DRIFT ON THE DAY'S STRONGEST / WEAKEST STOCKS  (registered 11 Dec 2026 15:5x IST by the work block, before running; 2 variants, counted)  [OLD DATA 1-min, CLEANED bars (D1)]
+Why: V0.2's only survivor (V2-A) trades only in results weeks. V0.2 needs ideas that can trade EVERY day. Queued idea from 8 Dec (old H5 slot): does a strong intraday
+move continue (or reverse) in the last hour, when funds finish their orders? No news needed, so it can trade daily. Owner 8 Dec: check for traps -> both directions tested.
+Selection each day at 14:15 (close of the 14:14 bar, minute 299): liquid universe (as H1); move = close(14:14) / day open - 1; strength = move / ATR20; take the 5 highest
+strength (> 0) and the 5 lowest (< 0). Entry = close of the 14:14 bar; exit = close of the 15:14 bar unless stopped; stop 0.5 x ATR20 from entry (no trail - 1 hour);
+cleaned bars; cost 0.195%; window 2022-01 .. 2026-12-07 (no news needed).
+- H6a MOMENTUM: long the 5 strongest, short the 5 weakest.
+- H6b REVERSAL: short the 5 strongest, long the 5 weakest.
+PASS (each): BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4 of 5 years positive, top 5 trades < 50% of profit. A pass also needs its 2017-21 exam
+(minute bundles exist) before live paper.
+
+## H7 - ATTENTION WITHOUT NEWS (volume surge at the open, no announcement)  (registered 11 Dec 2026 15:5x IST, before running; 1 variant, counted)  [OLD DATA 1-min + NSE history, CLEANED bars]
+Why: news days work (V2-A); H2 showed announcements other than results do not. Is unusual buying/selling interest with NO public news (informed traders / block flow) itself
+the information? It would trade on most days. Selection at 09:30: liquid universe, rvol15 = volume 09:15-09:29 / its 10-day average >= 3, NOT a results stock-day and NO
+H2-catalyst announcement for that day (H0/H2 definitions, so window 2022-01 .. 2026-11-09); top 5 per day by rvol15. Trade = shared ORB15 engine on cleaned bars (V2-A exits).
+PASS: same bar as H6. V0.2 count after H6 + H7 = 18; Bonferroni 5% bar ~3.7 reported next to each t.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
