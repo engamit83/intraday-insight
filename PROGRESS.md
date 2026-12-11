@@ -3164,3 +3164,8 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
 ## 11 Dec 08:02-08:38 - Zerodha login failed "Invalid api_key" (V0)
 Cause: Kite Connect app subscription (Rs 500 / 30 days, set up ~11 Nov) lapsed; .env / kite-login untouched since 11 Nov. Amit renewed it on developers.kite.trade and logged in on the laptop: token saved 08:37. Feed auto-starts 09:00.
 To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.md 11 Dec) - build tonight. Note: the subscription renews every 30 days -> next ~10 Jan; remind Amit a few days before.
+
+## 11 Dec - V0 day (partial: laptop link down 10:15 onward)
+- Feed OK at 09:17 (515/515, watchdog OK). Picks: JSWENERGY S, KOTAKBANK B, SAIL B, PATANJALI B, GLAND S, CHENNPETRO B, SWIGGY B, KEC B, AUBANK B, PFC S. Breadth ~65% (up market).
+- At 09:45: KEC +319 (trail, with market), SWIGGY -842 (fast drop -> stop, with market); open PATANJALI B 395.78, GLAND S 3364.03 (against market), KOTAKBANK B 510.15.
+- Laptop bridge NOT connected from 10:15 to 16:00 (checked every 30 min, owner told hourly). Final day result + exit shadow + recorders pending until the link returns (retries tonight, else 12 Dec weekly review). Night marker not written (no link).
