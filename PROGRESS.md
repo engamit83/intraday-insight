@@ -3169,3 +3169,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Feed OK at 09:17 (515/515, watchdog OK). Picks: JSWENERGY S, KOTAKBANK B, SAIL B, PATANJALI B, GLAND S, CHENNPETRO B, SWIGGY B, KEC B, AUBANK B, PFC S. Breadth ~65% (up market).
 - At 09:45: KEC +319 (trail, with market), SWIGGY -842 (fast drop -> stop, with market); open PATANJALI B 395.78, GLAND S 3364.03 (against market), KOTAKBANK B 510.15.
 - Laptop bridge NOT connected from 10:15 to 16:00 (checked every 30 min, owner told hourly). Final day result + exit shadow + recorders pending until the link returns (retries tonight, else 12 Dec weekly review). Night marker not written (no link).
+- 11 Dec V0.1 (Level 1): supervisor auto-started 07:59 (task fix OK); NSE API FAILED again; fallback NOT used (coverage FAIL) -> V6 not certified. FINDING: NSE archive RSS
+  holds only TODAY's items (restarts at midnight) -> the R-017B-1 overlap test can never pass (my 10 Dec claim was wrong). Lost: 10 Dec 22:00-24:00 items (laptop off).
+  FIX built (repo, deploy to laptop before 23:50 when the link is back): rss-night.mjs late poll at 23:59 + writes night\done-v01-DAY after it; events.mjs coverage =
+  'late poll ok at 23:59' on every calendar night prevDay..yesterday (weekends included), else FAILED. Weekend nights off -> Mondays fail closed.
+  V-EVENTS-3 PASSED: research classifier = production classify.mjs = live fallback file on 11 Dec items (T1 43 = 43, T2 109 = 109, 0 differences;
+  scripts tools/alpha1/v-events-3-*.{mjs,py}, result v01/v-events-3-result-2026-12-11.txt). Laptop link down from ~16:15 -> R-017C (drafted) waits for the link.
