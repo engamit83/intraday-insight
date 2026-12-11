@@ -82,10 +82,16 @@ try {
   // across midnight, OR this morning's RSS window overlaps the recorder's last item of the evening (laptop may be off at night). Without overnight coverage (Copilot rejected the 73% mode) the day stays FAILED.
   let cover = null
   try { const lg = fs.readFileSync(path.join(path.dirname(dataDir), 'logs', `rss-night-${DAY}.log`), 'utf8'); const first = lg.match(/^\[\d{4}-\d\d-\d\d (\d\d:\d\d)/m)?.[1]; const polls = (lg.match(/poll ok/g) ?? []).length; cover = { first_poll: first ?? null, polls_today: polls, overnight: !!first && first < '01:00' } } catch { cover = { first_poll: null, polls_today: 0, overnight: false } }
-  // laptop off at night is fine when this morning's RSS window overlaps the night recorder's last item (rss-events window.overlap) - no gap
-  if (!cover.overnight && fb.window?.overlap) { cover.overnight = true; cover.by = `RSS window ${fb.window.rss_oldest} <= last night item ${fb.window.night_latest_before_today}` }
+  // 11 Dec (Level 1): the RSS restarts at midnight (holds only today's items), so the R-017B-1 'overlap' test can never pass and is NOT used.
+  // NIGHT COVERED = for EVERY calendar day from the previous trading day up to yesterday, the recorder logged a 'late poll ok' at >= 23:59
+  // (that poll holds the whole day). Weekends/holidays included: a missed night -> FAILED (fail closed).
+  const nights = []; for (let d = prevDay; d && d < DAY; d = addDays(d, 1)) nights.push(d)
+  const late = nights.map((d) => { try { const lg = fs.readFileSync(path.join(path.dirname(dataDir), 'logs', `rss-night-${d}.log`), 'utf8'); return { day: d, late_poll: /late poll ok at 23:59/.test(lg) } } catch { return { day: d, late_poll: false } } })
+  cover.nights = late
+  cover.overnight = nights.length > 0 && late.every((x) => x.late_poll)
+  if (cover.overnight) cover.by = `late 23:59 poll on ${nights.join(', ')}`
   fb.coverage = cover
-  cover.overlap = fb.window?.overlap ?? false
+  cover.overlap = fb.window?.overlap ?? false // logged only (cannot pass since 11 Dec finding)
   fs.writeFileSync(path.join(dataDir, `events-fallback-${DAY}.json`), JSON.stringify(fb, null, 1))
   const use = status !== 'OK' && cover.overnight && (fb.counts.recorded_items > 0 || fb.counts.night_items > 0)
   say(`fallback ${DAY} (${use ? 'USED as the event list' : 'record only'}): rss ${fb.counts.rss_items} items, night ${fb.counts.night_items}, recorded ${fb.counts.recorded_items} | tier1 ${fb.counts.tier1} | tier2 ${fb.counts.tier2} | night coverage ${cover.overnight ? 'OK' : 'MISSING'} (first poll today ${cover.first_poll ?? '-'}, ${cover.polls_today} polls)${fb.errors.length ? ' | ' + fb.errors.join('; ') : ''}`)
