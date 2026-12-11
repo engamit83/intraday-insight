@@ -3159,3 +3159,7 @@ RECORDERS RUNNING: LATE-MOVE 23 days 3,362 trades -7,60,229 | PRE-OPEN 22 days 2
   touch Alpha #1. Task R-018 = Alpha Discovery Portfolio Plan (preparation only, no tests). Amit's idle rule accepted. Tomorrow: V6 pass -> Shadow Candidate stays priority 1.
 - 10 Dec 21:43 R-018 Alpha Discovery Portfolio Plan sent (10 sources ranked). Copilot ACCEPT WITH CHANGES: S2 delivery shock first (then S1 block/bulk, S7 F&O), pass mark approved,
   add time-to-evidence; S2 Stage 1 mapping approved (no entries). Track C first step: one-day NSE archive test (sec_bhavdata_full) after 11 Dec close, outside the Alpha #1 window.
+
+## 11 Dec 08:02-08:38 - Zerodha login failed "Invalid api_key" (V0)
+Cause: Kite Connect app subscription (Rs 500 / 30 days, set up ~11 Nov) lapsed; .env / kite-login untouched since 11 Nov. Amit renewed it on developers.kite.trade and logged in on the laptop: token saved 08:37. Feed auto-starts 09:00.
+To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.md 11 Dec) - build tonight. Note: the subscription renews every 30 days -> next ~10 Jan; remind Amit a few days before.
