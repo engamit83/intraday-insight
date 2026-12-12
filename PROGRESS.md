@@ -3223,3 +3223,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 12 Dec 15:54 R-020 -> Copilot ACCEPT: S10 CLOSED, S3/S3b family CLOSED (observation kept), S7 + S6/S8 mapping continue, NEW R-021 Opportunity Engine Gap Analysis after S7.
 - 12 Dec 16:0x R-021 Opportunity Engine Gap Analysis done (mapping only): top-20 misses 69.6% of top-5 movers; blind spots = UP moves (74% missed), quiet stocks
   (gap<0.5%: 84%), low liquidity (80%), late movers, results-day stocks ranked > 20 (3.25x); regime/VIX not blind spots. Sent to Copilot as R-021.
+- 12 Dec 16:1x R-022 Engine Boundary Analysis: results-day rank band is decided by the opening gap (|gap| pct 98/91/60) and by whether results were already out
+  pre-open; 'board meeting today, results during session' = 48% of rank>50 (89% of them land >50) -> the results blind spot is a timing limit (R-012 family), not
+  independent. Inventory got the Independent? field.

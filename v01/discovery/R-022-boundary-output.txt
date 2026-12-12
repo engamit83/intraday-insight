@@ -1,0 +1,78 @@
+results-day stock-days: 12027
+{'rank 1-20': 1641, 'rank 21-50': 1506, 'rank >50': 8880}
+
+== outcome by band
+               n  top5_hit%  median |move 09:15-15:15| %  mean |move| %
+band                                                                   
+rank 1-20   1641      12.37                         2.70           3.37
+rank 21-50  1506       6.77                         2.22           2.82
+rank >50    8880       2.92                         1.54           2.06
+
+== pre-open/09:30 feature percentiles (median, within all stock-days)
+band        rank 1-20  rank 21-50  rank >50
+atr_pct          73.0        72.0      43.0
+to20_pct         45.0        44.0      50.0
+gap_pct          94.0        77.0      56.0
+prng1_pct        85.0        84.0      55.0
+rvday1_pct       80.0        76.0      63.0
+p1_pct           60.0        57.0      51.0
+p5_pct           65.0        60.0      49.0
+p20_pct          63.0        59.0      47.0
+rng15_pct        95.0        89.0      67.0
+rv15_pct         98.0        93.0      78.0
+absgap_pct       98.0        91.0      60.0
+
+== event type by band (row %)
+band                                       rank 1-20  rank 21-50  rank >50
+event                                                                     
+board meeting TODAY (results not yet out)       11.3        22.2      48.3
+board meeting yesterday, no filing seen          5.1         4.1       2.2
+results filed: after close (prev day)           57.2        41.9      28.2
+results filed: during session (prev day)        25.2        30.9      21.1
+results filed: pre-open same day                 1.2         0.9       0.3
+
+== band by event type (row %, n)
+                                           rank 1-20  rank 21-50  rank >50     n
+event                                                                           
+board meeting TODAY (results not yet out)        3.9         7.0      89.2  4807
+board meeting yesterday, no filing seen         24.7        17.9      57.4   340
+results filed: after close (prev day)           23.0        15.5      61.5  4072
+results filed: during session (prev day)        15.0        16.9      68.0  2751
+results filed: pre-open same day                33.3        24.6      42.1    57
+
+== sector (n>=60): share in each band %
+band          rank 1-20  rank 21-50  rank >50     n
+sector                                             
+finance            12.3        11.1      76.5  1588
+capgoods           22.8        17.7      59.5  1405
+pharma             12.7        10.3      77.0  1031
+auto               10.9        10.9      78.3   940
+bank                8.9        11.0      80.1   754
+it                 16.4        12.4      71.2   687
+fmcg                7.7        10.3      82.1   624
+chemicals          13.8        15.6      70.6   622
+(not in map)       16.9        15.0      68.2   528
+energy              9.1        11.6      79.2   481
+metal               9.4        11.2      79.4   457
+power              12.6        10.7      76.7   420
+consumer           13.3        12.3      74.4   383
+infra              18.9        18.3      62.9   334
+realty             13.2        16.4      70.3   317
+services           18.3        11.6      70.1   301
+telecom            17.0        12.6      70.4   247
+cement              4.8         6.6      88.6   229
+adani              13.6        10.2      76.2   206
+insurance          12.4         6.7      80.8   193
+media              15.4        16.2      68.4   117
+textiles           11.8        14.5      73.6   110
+
+== results-day TOP-5 movers by band: {'rank 1-20': 203, 'rank 21-50': 102, 'rank >50': 259}
+band        rank 1-20  rank 21-50  rank >50
+atr_pct          72.0        73.0      52.0
+to20_pct         49.0        37.0      38.0
+prng1_pct        86.0        80.0      63.0
+rvday1_pct       79.0        71.0      63.0
+p5_pct           65.0        55.0      43.0
+absgap_pct       99.0        93.0      65.0
+
+== direction of results-day top movers by band (UP %): {'rank 1-20': 49.8, 'rank 21-50': 49.0, 'rank >50': 49.8}
