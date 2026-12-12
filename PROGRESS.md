@@ -3265,3 +3265,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   LIVE +5,635 (6 losing days) | C+BE (1R gap) +13,403 (5) | 0.7R gap +15,684 (5, worst -2,870; vs live +10,049, t 2.07, both halves better) |
   0.5R gap +6,467 | 0.3R gap +3,774 | STEP (1R to +2R, 0.7R to +3R, then 0.5R) +14,841. Tighter than 0.7R cuts the big winners (SWIGGY 9 Dec: 5,550 at 0.7R vs 1,517 at 0.5R;
   POLYCAB 19 Nov: 3,484 vs 949). Best candidate so far = C + breakeven at +1R + trail 0.7R behind from +1.5R. Not yet promoted: 6 variants tried today -> stricter bar; 10 Dec to add; owner decides.
+- 12 Dec 22:1x trail-gap test COMPLETE with 10 Dec (13 days, 79 live trades; 10 Dec: live -2,614, every C+BE gap -2,774):
+  LIVE +3,021 (7 losing days) | C+BE 1R +10,629 (6) | 0.7R +12,910 (6, worst -2,870) | 0.5R +3,693 | 0.3R +1,000 | STEP +12,067.
+  0.7R vs live: +9,889, t 2.0, half 1 (12 Nov-1 Dec) +10,485 / half 2 (3-10 Dec) -596 -> NOT better in both halves yet; keep as the leading shadow candidate.
