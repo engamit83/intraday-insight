@@ -31,10 +31,14 @@ import { FadeShadow } from './fade-shadow.mjs'
 import { PreopenShadow } from './preopen-shadow.mjs'
 import { BreadthShadow } from './breadth-shadow.mjs'
 
-export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60, flipMode: true, flipMkt: 60, flipMax: 2, flipLast: 10 * 3600 + 15 * 60, flipNoFlip: true, flipNiftyCross: 3, flipReSigns: true, /* LIVE 30 Nov (owner 29 Nov 12:25 'make it a rule'): trade WITH the market (>=60% up for BUY, <=40% for SELL) + Nifty-choppy filter (no entry if Nifty crossed its open >=3x in 30 min); undo = flipMode: false; owner 29 Nov 13:21: LAST ENTRY TIME 13:00 (was 10:15) */
-  topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
+export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60,
+  topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reNoAgainstMkt: true /* owner 2 Dec 23:43 'make this rule'; undo = false */, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
   fastDropR: 0.5, fastSec: 60, stallMin: 10, stallBest: 0.5, // X3g FAST DROP + X3h STALL (owner 'do it' 27 Oct 16:43)
-  protectAt: 0.8, protectFrac: 0.5, // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57)
+  protectAt: 0, protectFrac: 0.5, // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57) - OFF from 14 Dec (owner 12 Dec 23:23 'use what u suggested as live rule'); undo = protectAt 0.8
+  // 12 Dec 23:23 OWNER - NEW EXIT (live paper from 14 Dec): no profit lock at +0.8R; warnings tighten only while in loss; at +1R stop to entry (+costs);
+  // from +1.5R stop 1R behind the best, 0.7R behind from +2R, 0.5R behind from +3R. 20 tick days: +25,477 vs +8,415 (old exits), losing days 8 vs 9.
+  // UNDO = protectAt 0.8, beAt 0, warnLossOnly false, noProfitTight false, trailStart 1, trailSteps [] (or restore sip-engine-before-step.mjs)
+  beAt: 1, warnLossOnly: true, noProfitTight: true, trailStart: 1.5, trailSteps: [[2, 0.7], [3, 0.5]],
   trapPct: 0.2, trapMode: 'skip', trapSide: 'BOTH', qsBigRvol: 10, officialOpen: true } // ENTRY RULES FROZEN (OWNER 18 Nov 10:48 'this are the best rules for entry dnt change' + 10:49 trap 'Back to 0.2%' from 19 Nov). Was for 18 Nov only: TRAP 0.2 -> 2 (OWNER 18 Nov 08:04-08:06 'change the base rule for today': skip a side only if Nifty moved >= 2% our way 09:15-09:20; 1% our way = enter). Undo: trapPct 0.2 // BASE RULES LIVE (owner 10 Nov 00:40 'remove v9 that 2 filters I want trade all days for paper trade'): V9's 2 filters removed - minRvol 10->3 (stocks in play low bar), breadth 60/40 -> 0/100 (breadth still recorded, never blocks). Undo = V9: minRvol 10, breadthBuyMin 60, breadthSellMax 40 // V9 (Claude, rule 0e, 9 Nov 01:55 IST): minRvol 3->10 + breadth 45/55->60/40. Replay 2026 (209d): -41,566/90 losing days -> +11,315/16; 2025 unseen (247d): -24,230/111 -> +850/34. Undo: minRvol 3, breadthBuyMin 45, breadthSellMax 55 // DON'T CHASE + 1.5x ONLY AT >=10x VOLUME (owner 'Do it' 8 Nov 23:45): 2026 replay 209 days -61,706 -> -41,566, losing days 125 -> 90 // P8 PROFIT PROTECT (owner 'do it' 5 Nov 21:57): at +0.8R stop locks half the best profit until +1R. Ticks 22-30 Oct: +10,165 vs +8,719, losing days 2 vs 5
 
 const istSec = (ms) => { const d = new Date(ms + 330 * 60_000); return d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 + d.getUTCSeconds() }
@@ -93,9 +97,7 @@ export class SipEngine {
     if (!(p > 0)) return ev
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
-    if (this.r.flipMode && sym === 'NIFTY' && sec >= this.r.orStart) { const no = this.or.get('NIFTY')?.open; if (this.lastNifty > 0 && no > 0 && (this.lastNifty - no) * (p - no) < 0) (this.niftyCrosses ??= []).push(ts); this.lastNifty = p; this.niftyHi = Math.max(this.niftyHi ?? p, p); this.niftyLo = Math.min(this.niftyLo ?? p, p) }
-    if (this.r.flipMode && sym === 'NIFTY' && sec >= this.r.orStart && (this.r.flipER || this.r.flipNRange30 || this.r.flipBrCross || this.r.flipDirNifty15 || this.r.flipDirBr15)) { // CHOPPY TESTS 29 Nov (off unless set): per-minute Nifty path + breadth side
-      const mi = Math.floor(ts / 60_000), nm = (this.nMin ??= []); if (!nm.length || nm.at(-1)[0] !== mi) { const br = this.breadth(); nm.push([mi, p, br]); if (nm.length > 90) nm.shift(); if (br != null) { const sd = br >= 50 ? 1 : -1; if (this.brSide && sd !== this.brSide) (this.brCrosses ??= []).push(ts); this.brSide = sd } } else nm.at(-1)[1] = p }
+    if (sym === 'NIFTY' && p > 0) this.niftyPx = p // re-entry vs market rule (2 Dec): latest Nifty price, index ticks carry no volume
     if (this.r.officialOpen && sec >= 9 * 3600 + 8 * 60 && sec < this.r.orStart) (this.preOpenPx ??= new Map()).set(sym, p) // LIVE 10 Nov (owner 10:22 'go to basics and decide'): open = last pre-open price = NSE official open (99% equal on 9 Nov) - same open as history, so live = replay. Undo: officialOpen false
     if (sec >= this.r.orStart && sec < this.r.orEnd) {
       if (this.firstTickSec === null) this.firstTickSec = sec
@@ -116,9 +118,7 @@ export class SipEngine {
     if (this.r.withBreadth && this.bshadow === undefined) { try { this.bshadow = new BreadthShadow({ dataDir: this.dataDir, sw: this.sw, baseline: this.baseline, day: this.day }) } catch { this.bshadow = null } }
     if (this.bshadow) { try { this.bshadow.onTick(sym, tick, ts, istHM(ts), sec >= this.r.squareOff) } catch { this.bshadow = null } }
     if (this.r.smartExit && sec < this.r.squareOff) ev.push(...this.smart(sym, tick, ts, t))
-    if (this.r.allDay && this.picks && this.r.flipMode && sec >= this.r.orEnd + 60 && sec < (this.r.flipLast ?? this.r.lastEntry)) this.adScan(ts)
     if (t && !t.exit) { ev.push(...this.manage(t, tick, ts, sec)); while (this.pendingNotes.length) ev.push({ kind: 'note', text: this.pendingNotes.shift() }) }
-    else if (this.picks && this.r.flipMode) { if (sec < (this.r.flipLast ?? this.r.lastEntry)) ev.push(...this.flipEntry(sym, tick, ts)) }
     else if (this.picks && sec < this.r.lastEntry) {
       const pk = this.picks.find((x) => x.sym === sym)
       if (pk && !t && !pk.breadthSkip) ev.push(...this.tryEntry(pk, tick, ts))
@@ -126,7 +126,14 @@ export class SipEngine {
         const B = pk.dir === 'BUY', lvl = B ? pk.high : pk.low
         if (!t.rearmed) { if (B ? tick.price <= lvl : tick.price >= lvl) { t.rearmed = true; this.save() } }
         else if (B ? tick.price > lvl : tick.price < lvl) {
-          const f = this.sw.favourFor(sym, pk.dir, tick.price, pk.book0, ts)
+          // RE-ENTRY vs MARKET (owner 2 Dec 23:43 'make this rule'): NO re-entry in the same direction while trading AGAINST the market AND Nifty,
+          // checked at the moment of the re-entry break. Nifty against = BUY with NIFTY below its 09:15 open / SELL above it. Market against = BUY with
+          // breadth < 50% of liquid stocks above their open / SELL with breadth > 50%. Both must be against; if one is unknown the other decides.
+          const nO = this.or.get('NIFTY')?.open, nP = this.niftyPx, brR = this.breadth()
+          const nAg = nO > 0 && nP > 0 ? (B ? nP < nO : nP > nO) : null, mAg = brR != null ? (B ? brR < 50 : brR > 50) : null
+          const against = !!(this.r.reNoAgainstMkt && (nAg ?? mAg) && (mAg ?? nAg))
+          if (against && !t.reAgainstNote) { t.reAgainstNote = true; this.save(); ev.push({ kind: 'note', text: `RE-ENTRY SKIPPED: ${pk.dir} ${sym} broke again but trading against the market (NIFTY ${nP ?? '?'} vs open ${nO ?? '?'}, breadth ${brR ?? '?'}% up) - paper` }) }
+          const f = against ? null : this.sw.favourFor(sym, pk.dir, tick.price, pk.book0, ts)
           // RE-ENTRY RULE (owner 26 Oct 18:05): sign 3 (volume burst, on time) is a MUST + at least reMinSigns of the other 5 signs
           const others = f ? f.score - (f.signs.volume ? 1 : 0) : 0
           if (f && (this.r.reNeedVolume ? f.signs.volume && others >= this.r.reMinSigns : f.score >= this.r.reMinSigns) && (!this.r.reNeedFlow || f.signs.flow)) {
@@ -195,7 +202,7 @@ export class SipEngine {
   }
   select(ts) {
     this.picks = []
-    if (!this.r.forcePicks && (this.firstTickSec === null || this.firstTickSec > this.r.orStart + this.r.lateStartSec)) {
+    if (this.firstTickSec === null || this.firstTickSec > this.r.orStart + this.r.lateStartSec) {
       this.status = 'skipped: feed started after 09:15 (no full opening range)'; this.save()
       return [{ kind: 'note', text: `SIP: no picks today - ${this.status}` }]
     }
@@ -214,10 +221,7 @@ export class SipEngine {
     }
     cand.sort((a, b) => b.rvol - a.rvol)
     this.gapSkipped = gapSkipped.sort((a, b) => b.rvol - a.rvol)
-    this.picks = cand.slice(0, this.r.topK).map((p) => ({ ...p, book0: this.bookNow.get(p.sym) ?? null })); this.status = 'picked'
-    if (this.r.forcePicks) this.picks = this.r.forcePicks.map((p) => ({ ...p, book0: this.bookNow.get(p.sym) ?? null })) // REPLAY ONLY (29 Nov): use the live day's recorded 09:20 picks (baseline of that day not kept)
-    if (this.r.niftyDir) { const n = this.or.get('NIFTY'); const nd = n?.open > 0 && n.last > 0 ? (n.last > n.open ? 'BUY' : n.last < n.open ? 'SELL' : null) : null; this.picks = this.picks.filter((p) => p.dir === nd) } // TEST owner 30 Nov/1 Dec: only stocks whose 09:20 side = Nifty's 09:20 side (Nifty vs its open)
-    this.save()
+    this.picks = cand.slice(0, this.r.topK).map((p) => ({ ...p, book0: this.bookNow.get(p.sym) ?? null })); this.status = 'picked'; this.save()
     if (this.fade) { try { this.fade.onPicks([...cand, ...gapSkipped].sort((a, b) => b.rvol - a.rvol).slice(0, this.r.topK).map((c) => { const o = this.or.get(c.sym); return { sym: c.sym, rvol: c.rvol, price: o?.last, high: o?.high, low: o?.low, rng5: o?.open > 0 ? +((o.high - o.low) / o.open * 100).toFixed(2) : null } }), ts) } catch { this.fade = null } } // SHADOW R3: same picks as replay S-RAW (before the gap filter)
     if (this.r.oneSidedHalf && this.picks.length >= 3) { const nb = this.picks.filter((p) => p.dir === 'BUY').length, share = Math.max(nb, this.picks.length - nb) / this.picks.length; this.oneSided = share >= this.r.oneSidedHalf ? (nb * 2 > this.picks.length ? 'BUY' : 'SELL') : null } // TEST 31 Oct
     if (this.r.trapPct || this.r.sectorRel) { // TEST 7 Nov: market + sector move over the first 5 minutes
@@ -319,88 +323,12 @@ export class SipEngine {
     const reRuleOk = !!(fs6 && fs6.signs.volume && fs6.score - 1 >= this.r.reMinSigns)
     const t = { sym: pk.sym, dir: pk.dir, rvol: pk.rvol, gapWith: pk.gapWith ?? null, riskRs, sizeMult: mult, signsAtEntry, reRuleOk, slowVolume: fs6 ? fs6.slowVolume : null, entrySigns: pk.entrySigns ?? null, waitedTicks: pk.waited ?? 0, bookAtEntry: this.bookNow.get(pk.sym) ?? null, entry, stop: +(entry - sg * risk).toFixed(2), stop0: +(entry - sg * risk).toFixed(2), risk, riskPct: +riskPct.toFixed(2), qty, best: 0, inTs: ts, lastPrice: tick.price }
     t.breadth = br
-    if (this.r.scaleIn && t.qty > 1) { t.qtyFull = t.qty; t.qty = Math.floor(t.qty / 2); t.qty2 = t.qtyFull - t.qty } // TEST idea 3 (owner 29 Nov, what-if only): half size first, the rest at +scaleIn R, stop to the first entry
     if (againstBreadth) { // E6: not taken. First entry -> virtual trade for the monitoring list; re-entry attempt -> simply not taken now
       if (!confirmed) { pk.breadthSkip = true; try { this.bshadow?.add(t, br, ts) } catch {} this.save(); return [{ kind: 'note', text: `SIP: ${pk.dir} ${pk.sym} broke its level but NOT taken - against market breadth (${br}% of stocks up; rule: buy only >= ${this.r.breadthBuyMin}%, sell only <= ${this.r.breadthSellMax}%). Recorded as virtual trade.` }] }
       return []
     }
     this.trades.set(pk.sym, t); this.save()
     return [{ kind: 'entry', trade: t, ts }]
-  }
-  // FLIP MODE (owner 29 Nov 01:00-01:41 plan, TEST ONLY - off unless rules.flipMode): one entry rule all day for the 09:20 watch list.
-  // A stock is entered when it makes a FRESH break of its 09:15-09:20 range (first break, or a new break after the price came back inside),
-  // on that break's side (above high = BUY, below low = SELL), when the MARKET AGREES (breadth >= flipMkt for BUY, <= 100-flipMkt for SELL;
-  // optional Nifty above/below its open; optional choppy filters), with limits (flipMax entries per stock, cut-off flipLast, dayLossStop).
-  // First entry follows the 09:20 side unless flipFirstAny. Exits stay the exit rules (0n). The gap rule is re-checked for the side taken.
-  // ALL-DAY ALL-STOCK ENTRY (owner 29 Nov 13:12-13:31 "make this rules"): every new minute 09:21-lastEntry, every liquid stock not in the 09:20 picks is
-  // re-checked with the entry rules: market side (breadth), volume of the last 5 closed 1-min bars >= minRvol x its normal 5-min volume (median daily
-  // turnover / price / 75), price on the market's side of its own open, gap <= maxGapWithPct our way, top adTop by that rvol. Each candidate's range = the
-  // high/low of those 5 bars; flipEntry then enters on a break of it in the market's direction (choppy + all other filters apply; trap only for 09:20 picks).
-  adScan(ts) {
-    const mi = Math.floor(ts / 60_000); if (this.adMin === mi) return; this.adMin = mi
-    const br = this.breadth(), m = this.r.flipMkt ?? 60, side = br == null ? null : br >= m ? 'BUY' : br <= 100 - m ? 'SELL' : null
-    const c = new Map(); this.adCands = c; if (!side) return
-    const rows = [], inPicks = new Set((this.picks ?? []).map((x) => x.sym))
-    for (const [sym, x] of this.sw.sym) {
-      if (sym.startsWith('NIFTY') || inPicks.has(sym)) continue
-      const turn = median(this.baseline.turnover?.[sym] ?? []); if (!(turn >= this.r.minTurnoverCr)) continue
-      const b = x.bars; if (b.length < 6) continue
-      const l5 = b.slice(-5), px = l5.at(-1).c, v5 = l5.reduce((a, y) => a + y.v, 0), normal = turn * 1e7 / px / 75
-      if (!(normal > 0)) continue
-      const rv = v5 / normal; if (rv < (this.r.adRel ? 0 : this.r.minRvol)) continue
-      const o = this.or.get(sym); if (!(o?.open > 0)) continue
-      if (side === 'BUY' ? px <= o.open : px >= o.open) continue
-      const pc = this.prevCloseFor(sym), gapRaw = pc > 0 ? (o.open / pc - 1) * 100 : null, gapWith = gapRaw == null ? null : +(gapRaw * (side === 'BUY' ? 1 : -1)).toFixed(2)
-      if (this.r.maxGapWithPct != null && gapWith != null && gapWith > this.r.maxGapWithPct) continue
-      rows.push({ sym, dir: side, rvol: +rv.toFixed(1), high: Math.max(...l5.map((y) => y.h)), low: Math.min(...l5.map((y) => y.l)), gapWith, orTicks: 999, book0: this.bookNow.get(sym) ?? null, allDay: true, at: istHM(ts) })
-    }
-    if (this.r.adRel && rows.length) { // TEST: volume relative to what is normal at THIS time of day = the market-wide median ratio this minute
-      const prof = median(rows.map((r) => r.rvol)); for (const r of rows) r.rvol = +(r.rvol / (prof > 0 ? prof : 1)).toFixed(1)
-      for (let k = rows.length - 1; k >= 0; k--) if (rows[k].rvol < this.r.minRvol) rows.splice(k, 1)
-    }
-    rows.sort((a, b) => b.rvol - a.rvol); for (const r of rows.slice(0, this.r.adTop ?? 10)) c.set(r.sym, r)
-  }
-  flipEntry(sym, tick, ts) {
-    const pk = this.picks.find((x) => x.sym === sym) ?? (this.r.allDay ? this.adCands?.get(sym) : null); if (!pk) return []
-    const fs = (this.fst ??= new Map()); let st = fs.get(sym); if (!st) { st = { n: 0, armed: true }; fs.set(sym, st) }
-    const p = tick.price
-    if (p <= pk.high && p >= pk.low) { st.armed = true; return [] }
-    if (!st.armed || st.n >= (this.r.flipMax ?? 3)) return []
-    const side = p > pk.high ? 'BUY' : 'SELL'
-    if (st.n === 0 && !this.r.flipFirstAny && side !== pk.dir) return []
-    if (this.r.flipNoFlip && side !== pk.dir) return []
-    const br = this.breadth(); if (br == null) return []
-    const m = this.r.flipMkt ?? 60
-    if (side === 'BUY' ? br < m : br > 100 - m) return []
-    if (this.r.flipNifty) { const n = this.or.get('NIFTY'), np = this.lastNifty; if (n?.open > 0 && np > 0 && (np - n.open) * (side === 'BUY' ? 1 : -1) <= 0) return [] }
-    if (this.r.flipNiftyRange) { const nr = this.niftyHi > 0 ? (this.niftyHi - this.niftyLo) / this.niftyLo * 100 : 0; if (nr < this.r.flipNiftyRange) return [] }
-    if (this.r.flipNiftyCross && (this.niftyCrosses?.filter((x) => ts - x <= (this.r.flipCrossWin ?? 30) * 60_000).length ?? 0) >= this.r.flipNiftyCross) return []
-    if (this.r.flipER || this.r.flipNRange30) { const W = this.r.flipERWin ?? 30, nm = (this.nMin ?? []).slice(-(W + 1)); if (nm.length >= Math.min(W + 1, 6)) {
-      if (this.r.flipER) { let path = 0; for (let k = 1; k < nm.length; k++) path += Math.abs(nm[k][1] - nm[k - 1][1]); const er = path > 0 ? Math.abs(nm.at(-1)[1] - nm[0][1]) / path : 1; if (er < this.r.flipER) return [] }
-      if (this.r.flipNRange30) { const ps = nm.map((x) => x[1]), hi = Math.max(...ps), lo = Math.min(...ps); if ((hi - lo) / lo * 100 < this.r.flipNRange30) return [] } } }
-    if (this.r.flipDirNifty15 || this.r.flipDirBr15) { // TEST 30 Nov: market direction RIGHT NOW = Nifty / breadth now vs 15 min ago must agree with the side
-      const nm = this.nMin ?? [], W = this.r.flipDirWin ?? 15, sg = side === 'BUY' ? 1 : -1
-      if (nm.length < 2) return []
-      const a0 = nm.length >= W + 1 ? nm.at(-(W + 1)) : nm[0], a1 = nm.at(-1) // owner 30 Nov 16:19: decide from 09:20 - until W minutes exist, compare with the first minute after the open
-      if (this.r.flipDirNifty15 && (p => (a1[1] - a0[1]) * sg <= 0)()) return []
-      if (this.r.flipDirBr15 && (a0[2] == null || a1[2] == null || (a1[2] - a0[2]) * sg <= 0)) return []
-    }
-    if (this.r.flipBrCross && (this.brCrosses?.filter((x) => ts - x <= 30 * 60_000).length ?? 0) >= this.r.flipBrCross) return []
-    if (this.r.flipVol) { const f = this.sw.favourFor(sym, side, p, pk.book0, ts); if (!f || !f.signs.volume) return [] }
-    const gapRaw = pk.gapWith == null ? null : pk.gapWith * (pk.dir === 'BUY' ? 1 : -1) // + = gap up
-    const gapSide = gapRaw == null ? null : +(gapRaw * (side === 'BUY' ? 1 : -1)).toFixed(2)
-    if (this.r.maxGapWithPct != null && gapSide != null && gapSide > this.r.maxGapWithPct) return []
-    if (this.r.flipReSigns && st.n > 0 && side === pk.dir) { // RE-ENTRY RULE kept (0x): same side again only if the last trade ended before +1R, with volume burst + reMinSigns of the other signs
-      const prev = this.trades.get(sym); if (prev && !(prev.best < 1)) return []
-      const f = this.sw.favourFor(sym, side, p, pk.book0, ts), others = f ? f.score - (f.signs.volume ? 1 : 0) : 0
-      if (!f || !(this.r.reNeedVolume ? f.signs.volume && others >= this.r.reMinSigns : f.score >= this.r.reMinSigns)) return []
-    }
-    if (pk.allDay && this.r.adMaxOpen && [...this.trades.values()].filter((x) => !x.exit).length >= this.r.adMaxOpen) return []
-    const saveTrap = this.r.trapPct; if (st.n > 0 || (pk.allDay && !this.r.adTrap)) this.r.trapPct = 0
-    const e = this.tryEntry({ ...pk, dir: side, gapWith: gapSide, waited: 0 }, tick, ts, st.n > 0)
-    this.r.trapPct = saveTrap
-    if (e[0]?.kind === 'entry') { st.n++; st.armed = false; const t = this.trades.get(sym); t.flipN = st.n; t.flip = side !== pk.dir; if (pk.allDay) { t.allDay = pk.at; e[0].allDay = pk.at }; this.save() }
-    return e
   }
   // smart warning on 1-minute bars (all stocks, so VWAP is the day's VWAP); on a closed bar of an open trade, evaluate
   smart(sym, tick, ts, t) {
@@ -429,12 +357,12 @@ export class SipEngine {
     const w = this.sw.evaluate({ sym, dir: t.dir, entry: t.entry, risk: t.risk, inMin, bookAtEntry: t.bookAtEntry ?? null }, m)
     if (!w) return ev
     let tightened = false
-    if (t.best < 1 && this.r.lossTightR && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down); TEST warnLossOnly: only while the trade is in loss
+    if (t.best < 1 && this.r.lossTightR && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8 (12 Dec: warnLossOnly = only while in loss): warning before +1R -> stop 0.3R from the current price (never down)
       const sg = t.dir === 'BUY' ? 1 : -1
       const ns = +(w.price - sg * this.r.lossTightR * t.risk).toFixed(2)
       if ((ns - t.stop) * sg > 0) { t.stop = ns; tightened = true; this.save() }
     }
-    if (t.best >= 1 && !this.r.noProfitTight) { // TEST noProfitTight: a warning never tightens a trade that is already >= +1R
+    if (t.best >= 1 && !this.r.noProfitTight) { // 12 Dec: noProfitTight = a warning never tightens a winning trade
       const sg = t.dir === 'BUY' ? 1 : -1
       t.tight = true
       const ns = +(t.entry + sg * (t.best - this.r.warnTightR) * t.risk).toFixed(2)
@@ -466,7 +394,6 @@ export class SipEngine {
       const ext = sg > 0 ? Math.max(...t.win.map((x) => x[1])) : Math.min(...t.win.map((x) => x[1]))
       if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk) { const ns = +(p - sg * this.r.lossTightR * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.fastCut; t.stop = ns; t.fastCut = true; this.save(); if (first) this.pendingNotes.push(`⚠️ FAST DROP: ${t.dir} ${t.sym} fell ${this.r.fastDropR}R within ${this.r.fastSec ?? 60}s while in loss - stop moved to ₹${ns} (0.3R from price) - stocks in play (paper)`) } }
     }
-    if (this.r.scaleIn && t.qty2 > 0 && !t.added && r >= this.r.scaleIn) { const ap = B ? (tick.ask > 0 ? Math.max(tick.ask, p) : p) : (tick.bid > 0 ? Math.min(tick.bid, p) : p); t.addPx = +(ap * (1 + sg * this.r.slipPct / 100)).toFixed(2); t.added = true; if ((t.entry - t.stop) * sg > 0) t.stop = t.entry }
     if (this.r.beAt && r >= this.r.beAt) { const be = +(t.entry * (1 + sg * (this.r.costPct + 2 * this.r.slipPct) / 100)).toFixed(2); if ((be - t.stop) * sg > 0) t.stop = be }
     if (r > t.best) {
       t.best = r
@@ -474,8 +401,10 @@ export class SipEngine {
         const keep = Math.max(this.r.protectKeepR ?? 0, (this.r.protectFrac ?? 0) * t.best)
         const ns = +(t.entry + sg * keep * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.protected; t.stop = ns; t.protected = true; this.dirty = true; if (first) this.pendingNotes.push(`🔒 PROFIT PROTECT: ${t.dir} ${t.sym} reached +${this.r.protectAt}R - stop moved to ₹${ns} (keeps half the best profit) - stocks in play (paper)`) }
       }
-      if (t.best >= (this.r.trailStart ?? 1)) { // TEST trailStart: start trailing later (e.g. 1.5R)
-        const ns = +(t.entry + sg * (t.best - (t.tight ? this.r.warnTightR : 1)) * t.risk).toFixed(2)
+      if (t.best >= (this.r.trailStart ?? 1)) { // 12 Dec owner 'do it': trail starts at trailStart; gap shrinks with trailSteps [[bestR, gapR], ...]
+        let dist = t.tight ? this.r.warnTightR : (this.r.trailDist ?? 1)
+        for (const [b, dd] of (this.r.trailSteps ?? [])) if (t.best >= b) dist = Math.min(dist, dd)
+        const ns = +(t.entry + sg * (t.best - dist) * t.risk).toFixed(2)
         if ((ns - t.stop) * sg > 0) { t.stop = ns; this.dirty = true }
       }
     }
@@ -484,10 +413,9 @@ export class SipEngine {
   close(t, quote, reason, ts) {
     const sg = t.dir === 'BUY' ? 1 : -1
     const exit = +(quote * (1 - sg * this.r.slipPct / 100)).toFixed(2)
-    const q2 = t.added ? t.qty2 : 0
-    const gross = (exit - t.entry) * sg * t.qty + (q2 ? (exit - t.addPx) * sg * q2 : 0)
-    const cost = (t.entry * t.qty + (q2 ? t.addPx * q2 : 0)) * this.r.costPct / 100
-    Object.assign(t, { exit, reason, outTs: ts, netRs: Math.round(gross - cost), R: +((gross - cost) / (t.risk * (t.qtyFull ?? t.qty))).toFixed(2) })
+    const gross = (exit - t.entry) * sg * t.qty
+    const cost = t.entry * t.qty * this.r.costPct / 100
+    Object.assign(t, { exit, reason, outTs: ts, netRs: Math.round(gross - cost), R: +((gross - cost) / (t.risk * t.qty)).toFixed(2) })
     this.closed.push({ ...t }); this.save(); this.logTrade(t)
     return { kind: 'exit', trade: t, ts }
   }

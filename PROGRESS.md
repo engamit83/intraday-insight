@@ -3272,3 +3272,11 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   REF +5,394 (2 losing days) | C+BE 1R +11,819 | 0.7R +12,394 (worst -1,847) | 0.5R +10,159 | 0.3R +6,294 | STEP +13,410 (2 losing days).
   ALL 20 TICK DAYS: REF +8,415 (9 losing days, worst -3,393) | C+BE +22,448 | 0.7R +25,304 (9, worst -2,870; vs REF +16,889, t 2.73, halves +14,260 / +2,629) |
   STEP (1R gap to +2R, 0.7R to +3R, then 0.5R) +25,477 (8 losing days; vs REF +17,062, t 2.64, halves +15,084 / +1,978). Both pass the 0v bar on 20 days (>50 trades, >2 SE, both halves, no extra losing days).
+
+## 12 Dec 23:4x - NEW LIVE EXIT INSTALLED (owner 23:23 "use what u suggested as live rule the new one and .7 rule as shadow") - live paper from Mon 14 Dec
+- Exit now: loss-cutting unchanged; NO profit lock at +0.8R; warnings tighten only in loss; +1R -> stop to entry (+costs); from +1.5R stop 1R behind best, 0.7R from +2R, 0.5R from +3R; 15:15 square-off.
+- Evidence [TICK] 20 days: +25,477 vs +8,415 (old exits), losing days 8 vs 9, worst day -2,870 vs -3,393, both halves better (t 2.64).
+- Install: laptop D:\intraday\live-feed\sip-engine.mjs 2bebbec9 -> 439d4f03 (42,724 b); backup sip-engine-before-step.mjs (2bebbec9). Checked before install: the new engine's replay
+  = the tested rule exactly (9 Dec 7,739 = 7,739; 19 Nov 7,635 = 7,635). Repo tools/live-feed/sip-engine.mjs now = live (old version in git history + sip-engine-before-step.mjs).
+- UNDO: protectAt 0.8, beAt 0, warnLossOnly false, noProfitTight false, trailStart 1, trailSteps [] in SIP_RULES, or copy sip-engine-before-step.mjs back to sip-engine.mjs (outside market hours).
+- Nightly exit shadows from 14 Dec (rp-exit-variants.mjs, checked on 9 Dec): LIVE 7,739 | OLD 8,626 | T07 (0.7R) 8,001 | SIMPLE 8,101 | rule-2 signs 8,975 | exit-at-once 7,091.
