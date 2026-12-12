@@ -3255,3 +3255,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   LIVE +3,021 (7 losing days, worst -3,393) | SIMPLE +9,102 (8) | C +9,166 (6) | C+BE +10,629 (6, worst -3,014) | R2S +4,024 (7) | FXNOW +3,648 (7, no loss > 1,000).
   vs LIVE: C+BE +7,608 (t 1.36; half 1 +9,816 / half 2 -2,208) | R2S +1,003 (only changed 7-10 Dec) | FXNOW +627. None passes the promotion bar yet.
   From 14 Dec the daily review reports all of them (same script).
+- 12 Dec 22:0x OWNER TEST "C+BE + factor exit at +0.8R" [TICK, 13 days]: 25 trades reached >= +0.9R and later broke back below +0.8R.
+  Exit at the 0.8R break ALWAYS: -10,333 vs C+BE (better 12, worse 13; big misses POLYCAB -2,879, PHOENIXLTD -2,092, FORTIS -1,688).
+  Only when a factor is against us (60 s): breadth falling -6,546 (21 exits) | Nifty500 falling -5,266 (19) | sector breadth falling -3,460 (15) | volume >= 1.5x -6,803 (18) |
+  volume < 1x -10,714 (22) | sellers growing +0.2 -3,070 (4) | sellers > buyers -6,379 (9) | bids halved -9,585 (24); every 2/3-factor combination <= +450 (1 trade).
+  -> no factor or combination picks the dips that keep falling; the dips mostly recover. The real leak: 4 trades with best 0.92-1.1R that ended at a loss (JSWENERGY, IPCALAB, BANKINDIA, PTCIL).
+  Data: tools/research/dec2026/fastdrop/p8probe-13days.json; replay option p8Probe.

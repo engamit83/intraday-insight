@@ -96,7 +96,8 @@ export class SipEngine {
     if (!(p > 0)) return ev
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
-    if (this.r.r2Signs && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
+    if (sym === 'NIFTY500') this.n500 = p
+    if ((this.r.r2Signs || this.r.p8Probe) && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
     if (sym === 'NIFTY' && p > 0) this.niftyPx = p // re-entry vs market rule (2 Dec): latest Nifty price, index ticks carry no volume
     if (this.r.officialOpen && sec >= 9 * 3600 + 8 * 60 && sec < this.r.orStart) (this.preOpenPx ??= new Map()).set(sym, p) // LIVE 10 Nov (owner 10:22 'go to basics and decide'): open = last pre-open price = NSE official open (99% equal on 9 Nov) - same open as history, so live = replay. Undo: officialOpen false
     if (sec >= this.r.orStart && sec < this.r.orEnd) {
@@ -386,6 +387,21 @@ export class SipEngine {
     let n = 0, up = 0; for (const [s, o] of this.sOpen) { if (s === sym || industry(s, this.r.indFile) !== g) continue; n++; if (this.sLast.get(s) > o) up++ }
     return n >= 2 ? up / n * 100 : null
   }
+  allBreadth() { if (!this.sLast) return null; let n = 0, up = 0; for (const [s, o] of this.sOpen) { if (s.startsWith('NIFTY') || s === 'INDIAVIX') continue; n++; if (this.sLast.get(s) > o) up++ } return n >= 50 ? up / n * 100 : null }
+  p8Factors(t, ts, sg) { // all measured over the last 60 s; positive = AGAINST our trade
+    const w = t.vw ?? []; if (w.length < 2) return {}
+    const now = w[w.length - 1], at = (sec) => { let x = null; for (const r of w) { if (r[0] <= ts - sec * 1000) x = r; else break } return x }
+    const a60 = at(60) ?? w[0], a360 = at(360) ?? w[0]
+    const f = {}
+    if (Number.isFinite(now[1]) && Number.isFinite(a60[1]) && Number.isFinite(a360[1]) && a60[0] > a360[0]) { const mins = Math.max((a60[0] - a360[0]) / 60000, 0.5); const base = (a60[1] - a360[1]) / mins; if (base > 0) f.volX = +((now[1] - a60[1]) / base).toFixed(2) }
+    const ratio = (r) => (r && r[2] > 0 && r[3] > 0) ? (sg > 0 ? r[3] / r[2] : r[2] / r[3]) : null
+    const r0 = ratio(a60), r1 = ratio(now); if (r0 != null && r1 != null) { f.book = +r1.toFixed(2); f.dBook = +(r1 - r0).toFixed(2) }
+    if (a60[4] != null && now[4] != null) f.dSec = +((a60[4] - now[4]) * sg).toFixed(1)
+    if (a60[5] != null && now[5] != null) f.dBr = +((a60[5] - now[5]) * sg).toFixed(1)
+    if (a60[6] && now[6]) f.dN500 = +((a60[6] / now[6] - 1) * 100 * sg).toFixed(3)
+    if (a60[8] > 0 && now[8] >= 0) f.topX = +(now[8] / a60[8]).toFixed(2)
+    return f
+  }
   // rule-2 signs: volume >= 1.5x its last 5 min -> 'hold'; (volume < 1x AND sellers/buyers ratio up >= 0.2) OR sector breadth down >= 20 pts in 60 s -> 'exit'; else 'now'
   r2Decide(t, ts, sg) {
     const w = t.vw ?? []; if (w.length < 2) return 'now'
@@ -410,12 +426,19 @@ export class SipEngine {
       return [this.close(t, q, t.best >= 1 ? 'trail' : 'stop', ts)]
     }
     const r = (p - t.entry) * sg / t.risk
+    if (this.r.p8Probe) { // 12 Dec owner: trade had reached +0.9R or more and now breaks back below +0.8R -> record the factors at that moment (exit price if we left now)
+      if (t.best >= 0.9 && (t.prevR ?? 0) > 0.8 && r <= 0.8) {
+        const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p)
+        ;(this.p8ev ??= []).push({ sym: t.sym, dir: t.dir, inTs: t.inTs, ts, r: +r.toFixed(2), best: +t.best.toFixed(2), quote: q, entry: t.entry, qty: t.qty, f: this.p8Factors(t, ts, sg) })
+      }
+      t.prevR = r
+    }
     // EXIT TESTS 27 Oct (owner: exit closer to 0 loss) - all OFF unless the rule is set
     if (this.r.fastDropR) { // tick-level: price fell fastDropR R within fastSec seconds while in loss -> stop 0.3R from price
       (t.win ??= []).push([ts, p]); while (t.win.length && ts - t.win[0][0] > (this.r.fastSec ?? 60) * 1000) t.win.shift()
       const ext = sg > 0 ? Math.max(...t.win.map((x) => x[1])) : Math.min(...t.win.map((x) => x[1]))
-      if (this.r.r2Signs || this.r.fastExitNow) { // 12 Dec SHADOW: history for the rule-2 signs
-        (t.vw ??= []).push([ts, tick.cum, tick.totBuy, tick.totSell, this.secBreadth(t.sym)]); while (t.vw.length && ts - t.vw[0][0] > 370 * 1000) t.vw.shift()
+      if (this.r.r2Signs || this.r.fastExitNow || this.r.p8Probe) { // 12 Dec SHADOW: history for the rule-2 / 0.8R signs
+        (t.vw ??= []).push([ts, tick.cum, tick.totBuy, tick.totSell, this.secBreadth(t.sym), this.allBreadth(), this.n500 ?? null, B ? tick.bid : tick.ask, B ? tick.bidQty : tick.askQty]); while (t.vw.length && ts - t.vw[0][0] > 370 * 1000) t.vw.shift()
       }
       if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk && this.r.fastExitNow) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); t.fastCut = true; return [this.close(t, q, 'fastexit', ts)] }
       let r2hold = false
