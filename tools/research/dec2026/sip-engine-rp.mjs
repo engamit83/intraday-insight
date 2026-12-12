@@ -30,6 +30,9 @@ import { LateShadow } from './late-shadow.mjs'
 import { FadeShadow } from './fade-shadow.mjs'
 import { PreopenShadow } from './preopen-shadow.mjs'
 import { BreadthShadow } from './breadth-shadow.mjs'
+// 12 Dec (owner 20:14, SHADOW ONLY): rule-2 signs need each stock's industry (our own stocks = sector breadth)
+let IND = null
+function industry(sym, file) { if (!IND) { IND = new Map(); try { for (const l of fs.readFileSync(file, 'utf8').split(/\r?\n/).slice(1)) { const i = l.indexOf(','); if (i > 0) IND.set(l.slice(0, i).trim(), l.slice(i + 1).trim()) } } catch {} } return IND.get(sym) }
 
 export const SIP_RULES = { orStart: 9 * 3600 + 15 * 60, orEnd: 9 * 3600 + 20 * 60, lastEntry: 10 * 3600 + 15 * 60, squareOff: 15 * 3600 + 15 * 60,
   topK: 10, maxGapWithPct: 1, minRvol: 3, minTurnoverCr: 25, stopMinPct: 0.5, stopMaxPct: 1.5, riskRs: 1000, smartExit: true, warnTightR: 0.3, lossTightR: 0.3, entryBase: false, entryMinSigns: 3, entryNeedFlow: true, reentries: 1, reNoAgainstMkt: true /* owner 2 Dec 23:43 'make this rule'; undo = false */, reMinSigns: 3, reNeedFlow: false, reNeedVolume: true, circuitSafety: true, minCircuitRoomPct: 2, qualitySize: true, slipPct: 0.02, costPct: 0.10628, baselineDays: 10, lateStartSec: 20, lateShadow: true, fadeShadow: false, preopenShadow: true, withBreadth: true, breadthBuyMin: 0, breadthSellMax: 100,
@@ -93,6 +96,7 @@ export class SipEngine {
     if (!(p > 0)) return ev
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
+    if (this.r.r2Signs && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
     if (sym === 'NIFTY' && p > 0) this.niftyPx = p // re-entry vs market rule (2 Dec): latest Nifty price, index ticks carry no volume
     if (this.r.officialOpen && sec >= 9 * 3600 + 8 * 60 && sec < this.r.orStart) (this.preOpenPx ??= new Map()).set(sym, p) // LIVE 10 Nov (owner 10:22 'go to basics and decide'): open = last pre-open price = NSE official open (99% equal on 9 Nov) - same open as history, so live = replay. Undo: officialOpen false
     if (sec >= this.r.orStart && sec < this.r.orEnd) {
@@ -375,6 +379,28 @@ export class SipEngine {
       fs.appendFileSync(f, head + [this.day, w.minute, t.sym, t.dir, w.price, w.R, w.best, w.mode, w.score, w.signs.join('+'), tightened ? (t.best >= 1 ? 'stop tightened 0.3R behind best' : (w.R < 0 ? 'IN LOSS: stop 0.3R from price' : 'early: stop 0.3R from price')) : 'no change'].join(',') + '\n')
     } catch {}
   }
+  // 12 Dec SHADOW (owner): sector breadth = % of OUR stocks in the same industry above their first price after 09:15 (self excluded)
+  secBreadth(sym) {
+    if (!this.sOpen) return null
+    const g = industry(sym, this.r.indFile); if (!g) return null
+    let n = 0, up = 0; for (const [s, o] of this.sOpen) { if (s === sym || industry(s, this.r.indFile) !== g) continue; n++; if (this.sLast.get(s) > o) up++ }
+    return n >= 2 ? up / n * 100 : null
+  }
+  // rule-2 signs: volume >= 1.5x its last 5 min -> 'hold'; (volume < 1x AND sellers/buyers ratio up >= 0.2) OR sector breadth down >= 20 pts in 60 s -> 'exit'; else 'now'
+  r2Decide(t, ts, sg) {
+    const w = t.vw ?? []; if (w.length < 2) return 'now'
+    const now = w[w.length - 1], at = (sec) => { let x = null; for (const r of w) { if (r[0] <= ts - sec * 1000) x = r; else break } return x }
+    const a60 = at(60), a360 = at(360) ?? w[0]
+    let volX = null
+    if (a60 && Number.isFinite(now[1]) && Number.isFinite(a60[1]) && Number.isFinite(a360?.[1]) && a60[0] > a360[0]) { const mins = Math.max((a60[0] - a360[0]) / 60000, 0.5); const base = (a60[1] - a360[1]) / mins; if (base > 0) volX = (now[1] - a60[1]) / base }
+    const ratio = (r) => (r && r[2] > 0 && r[3] > 0) ? (sg > 0 ? r[3] / r[2] : r[2] / r[3]) : null
+    const r0 = ratio(a60), r1 = ratio(now), dR = (r0 != null && r1 != null) ? r1 - r0 : null
+    const sb0 = a60?.[4], sb1 = now[4], dS = (sb0 != null && sb1 != null) ? (sb1 - sb0) * sg : null
+    t.r2info = { volX, dR, dS }
+    if (volX != null && volX >= 1.5) return 'hold'
+    if ((volX != null && volX < 1 && dR != null && dR >= 0.2) || (dS != null && dS <= -20)) return 'exit'
+    return 'now'
+  }
   manage(t, tick, ts, sec) {
     const B = t.dir === 'BUY', sg = B ? 1 : -1, p = tick.price
     t.lastPrice = p
@@ -388,7 +414,17 @@ export class SipEngine {
     if (this.r.fastDropR) { // tick-level: price fell fastDropR R within fastSec seconds while in loss -> stop 0.3R from price
       (t.win ??= []).push([ts, p]); while (t.win.length && ts - t.win[0][0] > (this.r.fastSec ?? 60) * 1000) t.win.shift()
       const ext = sg > 0 ? Math.max(...t.win.map((x) => x[1])) : Math.min(...t.win.map((x) => x[1]))
-      if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk) { const ns = +(p - sg * this.r.lossTightR * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.fastCut; t.stop = ns; t.fastCut = true; this.save(); if (first) this.pendingNotes.push(`⚠️ FAST DROP: ${t.dir} ${t.sym} fell ${this.r.fastDropR}R within ${this.r.fastSec ?? 60}s while in loss - stop moved to ₹${ns} (0.3R from price) - stocks in play (paper)`) } }
+      if (this.r.r2Signs || this.r.fastExitNow) { // 12 Dec SHADOW: history for the rule-2 signs
+        (t.vw ??= []).push([ts, tick.cum, tick.totBuy, tick.totSell, this.secBreadth(t.sym)]); while (t.vw.length && ts - t.vw[0][0] > 370 * 1000) t.vw.shift()
+      }
+      if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk && this.r.fastExitNow) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); t.fastCut = true; return [this.close(t, q, 'fastexit', ts)] }
+      let r2hold = false
+      if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk && this.r.r2Signs) {
+        const act = this.r2Decide(t, ts, sg)
+        if (act === 'hold') { t.r2 = 'hold'; r2hold = true }
+        else if (act === 'exit') { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); t.fastCut = true; t.r2 = 'exit'; return [this.close(t, q, 'fastsign', ts)] }
+      }
+      if (r < 0 && (ext - p) * sg >= this.r.fastDropR * t.risk && !r2hold) { const ns = +(p - sg * this.r.lossTightR * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.fastCut; t.stop = ns; t.fastCut = true; this.save(); if (first) this.pendingNotes.push(`⚠️ FAST DROP: ${t.dir} ${t.sym} fell ${this.r.fastDropR}R within ${this.r.fastSec ?? 60}s while in loss - stop moved to ₹${ns} (0.3R from price) - stocks in play (paper)`) } }
     }
     if (this.r.beAt && r >= this.r.beAt) { const be = +(t.entry * (1 + sg * (this.r.costPct + 2 * this.r.slipPct) / 100)).toFixed(2); if ((be - t.stop) * sg > 0) t.stop = be }
     if (r > t.best) {

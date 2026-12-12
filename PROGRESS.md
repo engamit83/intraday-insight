@@ -3249,3 +3249,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 12 Dec 20:3x (owner): breadth DIRECTION since 09:15 at the fast drop (rule 2) - NO EDGE. [TICK] 19 drops (25 Nov excluded, feed started 09:18): breadth moved against us since 09:15 -> 4 of 11 real; with us -> 4 of 8 real.
   [OLD DATA - hint] 16,031 drops 2022-26: against 68.4% / 67.9% real (build/check), with 67.5% / 68.8%, any size 5-20 pts the same (66.8-69.6%); prev-close breadth the same.
   -> market direction (level or since-09:15) does not help rule 2; useful for rule 2 so far only: volume / order-book signs + sector-breadth crash (shadow candidates).
+- 12 Dec 20:5x EXIT SHADOW v2 (owner 20:14/20:23): replay variants added to tools/research/dec2026 (sip-engine-rp.mjs r2Signs / fastExitNow; rp-exit-variants.mjs):
+  COMB_BE = C + breakeven at +1R; R2S = rule-2 signs (vol >= 1.5x hold / vol < 1x + sellers ratio +0.2 or sector breadth -20 pts in 60 s -> exit at once / else as now);
+  FXNOW = exit at once on every fast drop (re-entry rule as normal). [TICK] 13 days, REF = live on all 13:
+  LIVE +3,021 (7 losing days, worst -3,393) | SIMPLE +9,102 (8) | C +9,166 (6) | C+BE +10,629 (6, worst -3,014) | R2S +4,024 (7) | FXNOW +3,648 (7, no loss > 1,000).
+  vs LIVE: C+BE +7,608 (t 1.36; half 1 +9,816 / half 2 -2,208) | R2S +1,003 (only changed 7-10 Dec) | FXNOW +627. None passes the promotion bar yet.
+  From 14 Dec the daily review reports all of them (same script).
