@@ -30,4 +30,9 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 
 | S1 V2-A shadow filter: skip breaks against the order book (H8 side finding) | 12 Dec registered | - | LIVE SHADOW from Jan 2027 (retro look on the 30 Oct-Nov tick trades = hint only) | promote only on >= 20 skipped LIVE trades, skipped t <= -2 |
 
-V0.2 hypotheses tried so far: 24 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c, H10, S1), survivors 1 (H0c); S1 open (shadow).
+| H11 in-hours results, same-day reaction (adds event trades V2-A cannot take) | 12 Dec registered | - | to run when the laptop data is attached | would become V2-B |
+
+C2 power check (12 Dec, arithmetic): V2-A alone needs ~460-1,400 live trades (1.3-3.8 years) to show live t >= 2 (section 8 criterion 2); 200 trades only give a 11-25% chance.
+Pass mark NOT moved -> the fast path is more independent event edges pooled with V2-A.
+
+V0.2 hypotheses tried so far: 25 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c, H10, S1, H11), survivors 1 (H0c); S1 open (shadow); H11 registered, not run.
