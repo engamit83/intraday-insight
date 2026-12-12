@@ -21,4 +21,6 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 | H6a/b last-hour momentum / reversal | 11 Dec | -0.105 / -0.180R | FAIL | edge before cost ~+0.03R, cost ~0.13R |
 | H7 volume surge without news | 11 Dec | -0.031R | FAIL | noise |
 
-V0.2 hypotheses tried so far: 18 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7), survivors 1 (H0c). Escape rule triggered 11 Dec: next = tick order flow / pre-open book / OI.
+| H8a breakout confirmed by the order book (24 tick days) | 12 Dec | -0.061R (t -0.7) | FAIL | side finding: breaks AGAINST the book = traps, -0.20R (t -4.4, both halves) -> shadow filter for V2-A |
+
+V0.2 hypotheses tried so far: 19 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a), survivors 1 (H0c). Escape rule triggered 11 Dec: next = tick order flow / pre-open book / OI.

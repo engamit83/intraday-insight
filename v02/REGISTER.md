@@ -282,3 +282,16 @@ price-and-volume shape on minute data looks exhausted for daily-trading edges in
 (a) ORDER FLOW on the recorded tick days (total buy vs sell quantity, 5-level depth, bid/ask imbalance - ~25 tick days, Oct-Dec 2026), (b) the PRE-OPEN order book
 (09:00-09:08, recorded daily), (c) F&O positioning (open interest change) where Zerodha gives it. Tick-only ideas are tested on tick days first (rule 0w) with a
 pre-registered pass mark sized for the smaller sample; a pass there = shadow on live days, not proof.
+
+### H8 RESULT (run 12 Dec 2026 14:1x IST, spec unchanged, script v02/research/h8_book.py) - H8a FAIL. Side finding (not tested as a rule): breaks AGAINST the book are traps.
+24 book days 19 Oct - 10 Dec 2026 (skipped, feed started late: 23 Oct, 10 Nov, 23 Nov, 25 Nov), 11,284 first breaks of the 09:15-09:30 range by liquid stocks.
+| group | n | mean R | t-day | win | half 1 | half 2 |
+| ALL breaks (baseline) | 11,284 | -0.090 | -3.0 | 44% | -0.053 | -0.127 |
+| H8a book agrees, top 10/day | 240 | -0.061 | -0.7 | 41% | +0.019 | -0.142 | -> FAIL (mean < 0, t < 2, half 2 negative)
+| book agrees (OBI x side >= 0.2), all | 3,651 | +0.002 | -0.1 | 50% | +0.084 | -0.075 |
+| book neutral (-0.2 .. 0.2) | 6,106 | -0.118 | -4.3 | 42% | -0.100 | -0.139 |
+| book AGAINST (<= -0.2), all | 1,527 | -0.197 | -4.4 | 37% | -0.186 | -0.206 |
+Meaning: the pending-order imbalance does NOT make a break profitable (agreeing breaks only reach break-even before any selection), but a break that goes AGAINST the
+book loses about 0.2R in both halves = a measurable TRAP sign (owner 8 Dec "check traps"). Fading it does not pay either (about -0.06R after costs, estimate).
+Use: a candidate FILTER for any breakout entry (V2-A's own breaks: skip when the book is against). V2-A has too few tick-day trades to test this now; it becomes a
+pre-registered shadow filter on V2-A's live paper trades from the Jan 2027 season. V0.2 hypotheses tried: 19, survivors 1 (V2-A).

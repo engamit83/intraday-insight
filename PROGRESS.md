@@ -40,7 +40,8 @@
 - 10 Dec 19:4x: V0.2 daily session cloud-only again (no laptop folders on the task) -> H5 (V2-A ranked by the stock's OWN reaction, Nifty gap removed) registered + script ready; runs 11 Dec 15:45.
 - 10 Dec 20:3x: Amit attached the laptop folders live -> H5 run: +0.112R t 3.48 (passes the bar) but NOT better than V2-A (+0.121R t 3.90; BUILD 0.080 vs 0.097; the stocks only H5 adds earn 0.00R) -> V2-A unchanged. Live 10 Dec: 1 event (BURNPUR, illiquid), no trades.
 - 11 Dec: V0.2 H6 (last-hour drift) + H7 (volume surge without news) FAIL. Escape rule: minute price/volume shapes exhausted -> next V0.2 work = tick order flow / pre-open book / OI.
-- V0.2 hypotheses tried: 18, survivors 1 (V2-A).
+- 12 Dec: V0.2 H8 (order book confirms the breakout) FAIL; side finding on 24 tick days: breaks AGAINST the pending book lose -0.20R (traps) -> shadow filter for V2-A.
+- V0.2 hypotheses tried: 19, survivors 1 (V2-A).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 
