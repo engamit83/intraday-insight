@@ -292,6 +292,7 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > (range stop, fast drop, stall) and 15:15 square-off unchanged. Evidence [TICK] 20 days (7 Sharekhan + 13 Zerodha): +25,477 vs +8,415 old exits, losing days 8 vs 9, both halves better.
 > Laptop sip-engine.mjs md5 439d4f03 (42,724 b); backup sip-engine-before-step.mjs (2bebbec9); undo = protectAt 0.8, beAt 0, warnLossOnly false, noProfitTight false, trailStart 1, trailSteps [] (or restore the backup).
 > Nightly shadows (exits only): OLD (the exits live until 11 Dec), T07 (0.7R gap), SIMPLE, rule-2 signs, exit-at-once - tools/research/dec2026/rp-exit-variants.mjs.
+> Owner 12 Dec 23:30 (V0): "U do it all dnt ask me, do it now" -> in V0 Claude carries out agreed work and its follow-up steps (tests, installs he has decided, shadows, reports, file copies) without asking for confirmation; it asks only when an instruction is genuinely unclear. Live rule changes still follow his decisions (0x/0p).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
