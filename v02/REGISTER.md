@@ -134,6 +134,20 @@ an H2 catalyst announcement (H2 keyword map, published 15:30 prev day - 09:15) a
 PASS: BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Count becomes 23 (Bonferroni bar ~3.8 reported).
 Also observed (to plan data work, not the pass): Oct-Dec 2026 tick files have NO F&O instruments, so open-interest ideas cannot be tested from V0's feed (oi empty for equities).
 
+## S1 - V2-A SHADOW FILTER: SKIP BREAKS AGAINST THE ORDER BOOK  (registered 12 Dec 2026 14:3x IST by the cloud-only daily session, BEFORE any data look; 1 variant, counted)  [TICK-DAY BOOK SNAPSHOTS, live shadow]
+Why: H8 side finding (24 book days, 1,527 breaks): breaks with the pending book AGAINST the break lost -0.20R (t -4.4, both halves) vs -0.09R for all breaks = a trap sign.
+V2-A trades are breaks too, but results-day stocks may behave differently - so this is a NEW hypothesis on V2-A's own trades, judged only on them.
+Definition: for each V2-A paper trade, OBI = (total_buy_qty - total_sell_qty) / (total_buy_qty + total_sell_qty) from V0's book-DAY.csv, last snapshot of that stock at or
+before the entry time (minute grain, same file and formula as H8); agree = OBI x side (BUY +1 / SELL -1). Shadow rule: SKIP the trade when agree <= -0.2. No book row within
+3 minutes before entry = 'no data' (kept, counted separately). Live V2-A is NOT changed - the filter is computed after the close on the live paper trades (rule 0v style).
+Script: v02/research/s1_book_shadow.py (trades CSVs + book dir). Smoke-tested on synthetic data only before registration was pushed.
+Read-outs: (a) RETRO LOOK, hint only, NOT a decision: the 30 T1 tick trades (22 Oct - 6 Nov 2026, book recorded) as re-created by the E1 replay validation
+(v02/app/data/trades-replay-DAY.csv on the laptop, same format as live) - kept vs skipped R;
+(b) LIVE SHADOW from the Jan 2027 season: every V2-A live paper trade, running table kept / skipped / no-data (n, mean R, t-day), both halves.
+PROMOTE (frozen live rule change for V2-A, decided by V0.2 under the directive) only when ALL hold on LIVE trades (retro trades excluded): >= 20 skipped trades;
+skipped mean R < 0 with day-clustered t <= -2.0; kept mean R > all-trades mean R in BOTH halves; the filter adds no losing day count. Otherwise V2-A stays as it is.
+REJECT early if after >= 20 skipped live trades the skipped mean R is >= 0. V0.2 hypotheses tried becomes 24.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.

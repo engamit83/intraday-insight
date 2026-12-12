@@ -28,4 +28,6 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 
 | H10 other news + strong reaction (V2-A recipe without results) | 12 Dec | -0.040R | FAIL | only RESULTS news carries the edge |
 
-V0.2 hypotheses tried so far: 23 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c, H10), survivors 1 (H0c).
+| S1 V2-A shadow filter: skip breaks against the order book (H8 side finding) | 12 Dec registered | - | LIVE SHADOW from Jan 2027 (retro look on the 30 Oct-Nov tick trades = hint only) | promote only on >= 20 skipped LIVE trades, skipped t <= -2 |
+
+V0.2 hypotheses tried so far: 24 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c, H10, S1), survivors 1 (H0c); S1 open (shadow).

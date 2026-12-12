@@ -43,7 +43,8 @@
 - 12 Dec: V0.2 H8 (order book confirms the breakout) FAIL; side finding on 24 tick days: breaks AGAINST the pending book lose -0.20R (traps) -> shadow filter for V2-A.
 - 12 Dec: V0.2 H9/H9c (pre-open order book 09:00-09:08) FAIL - points the right way 52-56% only. V0.2 now runs under the owner's master directive (v02/DIRECTIVE.md).
 - 12 Dec: V0.2 H10 (other news + strong reaction) FAIL -> only results news carries the V2-A edge. OI data not available in V0's feed (no F&O instruments).
-- V0.2 hypotheses tried: 23, survivors 1 (V2-A).
+- 12 Dec (daily session, cloud-only - task ran without the laptop folders): V0.2 S1 registered = V2-A shadow filter 'skip breaks against the order book' (from H8); live shadow from the Jan 2027 season, script ready.
+- V0.2 hypotheses tried: 24, survivors 1 (V2-A); S1 open as a shadow.
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 
