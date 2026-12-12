@@ -3246,3 +3246,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - PROPOSED (no live change; entry rules frozen 0x): exit shadows from Monday: C, C+breakeven at +1R, new rule 2 (vol>=1.5x hold / low vol+sellers up or sector crash exit now),
   exit-at-once + re-entry (owner idea). Entry candidate for owner's decision: no entry when breadth strongly against / falling since 09:15.
 - Phone login built + laptop part installed 14:03 (see entry above). Scripts: tools/research/dec2026/fastdrop/.
+- 12 Dec 20:3x (owner): breadth DIRECTION since 09:15 at the fast drop (rule 2) - NO EDGE. [TICK] 19 drops (25 Nov excluded, feed started 09:18): breadth moved against us since 09:15 -> 4 of 11 real; with us -> 4 of 8 real.
+  [OLD DATA - hint] 16,031 drops 2022-26: against 68.4% / 67.9% real (build/check), with 67.5% / 68.8%, any size 5-20 pts the same (66.8-69.6%); prev-close breadth the same.
+  -> market direction (level or since-09:15) does not help rule 2; useful for rule 2 so far only: volume / order-book signs + sector-breadth crash (shadow candidates).
