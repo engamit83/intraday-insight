@@ -9,3 +9,11 @@ Scripts: tools/research/v01-trackb/stage1_map.py; numbers: v01/discovery/stage1-
 Known deviation: bhav-compact has no SERIES column (EQ/BE/BZ mixed; BE rows are 100% delivery) - rare in the Rs 25 cr liquid universe.
 S3 read: strongest map so far (8.15 pp new top-mover capture vs Alpha #1's 4.66% total), but its lift collapses where the results day itself was a big move
 (day-after-big-move confound) and inside the engine's own top 20 - so part of it is information the engine already has. No redefinition without Copilot.
+
+## Round 2 (12 Dec ~14:45, pre-registered in S10-S3b-STAGE1-SPEC.md, commit d1b0330) - script stage1_map_b.py (re-runs S2/S3/S5 identically)
+| Source | coverage | capture | lift | incremental vs A#1 | years (23/24/25/26) | strata failing | STAGE 1 |
+| S10 sector wave 09:30 (target 09:30->15:15) | 13.43% | 19.89% | 1.48x | 19.13 pp | 1.91/1.61/1.37/1.27 | 9 of 10 | FAIL |
+| S3b results day+1, quiet results day (<5%) | 3.13% | 8.98% | 2.87x | 6.22 pp | 2.46/2.66/2.94/3.47 | srk<=20 1.42x (9 cells checked; after-big-move cell empty by design) | FAIL |
+Note: sector map parsed from sectors.ts = 465 symbols (stocks without a sector are never flagged).
+Read: the results-day+1 effect (S3/S3b) is consistently ~1.4x inside the engine's own top 20 -> the engine already ranks most of these stocks high; its extra value
+is in stocks the engine ranks lower (srk>50: 2.76-2.84x). One-attempt rule: S3/S3b are not re-tuned.

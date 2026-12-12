@@ -3215,3 +3215,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   S2 delivery shock, S3 results day+1, S5 ex-dates mapped (pre-registered before results, same Copilot pass mark) - ALL FAIL Stage 1. S2 lift 1.40x; S5 1.19x;
   S3 near miss: lift 3.16x, +8.15 pp new top-mover capture, years 2.67-3.56x, but 2 of 10 confound cells < 1.5x (after a >=5% move 1.21x, engine top-20 1.45x).
   S1 block/bulk still data-blocked (history only via the blocked NSE API; history-news\block and \bulk empty). Hypotheses ~110. Report R-019 to Copilot.
+- 12 Dec 14:4x R-019 Copilot: S2/S5 CLOSED, S3 WATCH LIST (one follow-up), V0.1-Data night task APPROVED, S10 in parallel, allocation A50/B35/C15, OPPORTUNITY INVENTORY required.
+  Round 2 (pre-registered d1b0330): S10 sector wave FAIL (lift 1.48x), S3b quiet-results-day+1 FAIL (2.87x, srk<=20 1.42x). Inventory created (v01/discovery/OPPORTUNITY-INVENTORY.md, 23 families).
