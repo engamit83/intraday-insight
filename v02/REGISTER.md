@@ -114,6 +114,18 @@ Read-out: H8a; the same table for ALL breaks (baseline, top 10 by |gap|/ATR20 fo
 PASS (sized for ~25 days, stated before running): H8a mean R > 0 with day-clustered t >= 2.0; positive in BOTH halves (first vs second half of the days);
 mean R above the all-breaks baseline in both halves. A pass = SHADOW on live days (rule 0v), never live paper on this evidence alone. V0.2 count becomes 19.
 
+## H9 - PRE-OPEN ORDER BOOK (09:00-09:08) PREDICTS THE DAY  (registered 12 Dec 2026 14:2x IST, before running; 2 variants counted)  [TICK-DAY PRE-OPEN + BOOK SNAPSHOTS]
+Why (escape-rule level-up, owner rule 0b-8 "pre-open book"): before 09:08 every order for the opening auction is visible as total pending buy vs sell quantity.
+A heavy one-sided pre-open book is information about real demand that no minute bar shows. Tradable every day.
+Data: preopen-DAY.csv (V0 recorder: indicative price, total buy/sell qty, prev close, every few seconds 09:00-09:15) on every day it is complete (>= 300 stocks; from 12 Nov 2026),
+outcome on that day's book-DAY.csv minute snapshots (H8 engine). Universe: liquid (as H8). Snapshot = each stock's last pre-open row at or before 09:08:00.
+PIB = (total buy - total sell) / (total buy + total sell); gap_ind = indicative price / prev close - 1.
+Trade: side = sign(PIB); entry = the 09:15 book snapshot price (first snapshot of the day); stop 0.5 x ATR20, trail 1R from +1.5R, exit 15:14 snapshot (H8 rules); cost 0.195%.
+- H9a: |PIB| >= 0.3, top 10 per day by |PIB|.
+- H9b: as H9a but only where the indicative gap has the same sign as PIB (book and price agree).
+Read-out also: same-sign rate of PIB vs the 09:15 -> 15:14 move for all liquid stocks.
+PASS (each; ~16 days, stated before running): mean R > 0 with day-clustered t >= 2.0, positive in both halves of the days. A pass = shadow only. V0.2 count becomes 21.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
