@@ -3190,3 +3190,21 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   R-017C sent 13:41 -> Copilot ACCEPT: late-poll rule approved, weekend nights REQUIRED (policy b), V-events-3 PASS CLOSED; next packet only on V6 pass / blocker / coverage fail.
   rss-night now writes done-v01 only when tomorrow is a trading day -> laptop stays on Fri+Sat nights and holiday eves (owner told). 11 Dec: events FAILED, list none,
   0 trades; exit shadow KEC simple stop -1,086. Mon 14 Dec fails closed (no Fri 11 Dec 23:59 poll); first possible V6 day Tue 15 Dec.
+
+## 12 Dec 14:00 - laptop link BACK; 11 Dec explained; PHONE LOGIN built + laptop part installed (V0)
+- 11 Dec: the LAPTOP ITSELF stopped at ~09:50:30 (every file - feed log, watchdog, ticks, state - last written 09:50; watchdog's last line 09:50 OK),
+  i.e. it slept / lost power / shut down; the link was down because the laptop was off, not the app. Feed, paper engine and recorders stopped with it.
+  Live trades: KEC +319 (trail), SWIGGY -842 (fast drop -> stop). PATANJALI B, GLAND S, KOTAKBANK B were open and NEVER closed by the engine.
+  Value at 09:50 (last price): PATANJALI -99, GLAND +360, KOTAKBANK -19 -> day at 09:50 about -281 (incomplete). 11 Dec = OUTAGE DAY:
+  not counted in exit shadow (ticks stop at 09:50) and it would restart any live-ready count (criterion 4). Pre-open recorder 11 Dec: 10 trades, -5,377.
+  Late-move recorder: none (starts 10:15). Rule 0r: pull 11 Dec Zerodha 1-min candles (kite-day.mjs 2026-12-11) at the next shell link.
+  Week 7-11 Dec: +873, -3,393, +8,626, -2,614, ~-281 (partial) = about +3,211.
+- PHONE LOGIN (owner 11 Dec 08:19/08:38): repo: supabase/functions/kite-auth (Kite redirect -> swaps request_token with KITE_API_SECRET from Supabase
+  secrets -> token stored encrypted in new table kite_session, migration 20261212090000), feed-gateway action 'kite_token', feed.mjs uses the phone
+  login when no laptop login for today (writes data\kite-token.json, source 'phone'), kite-login.mjs also picks it up from the app (so the .bat still works
+  after the redirect URL changes). Tests: new test-kite-phone.mjs 4/4, test-kite-only 4/4, test-kite 11/11.
+  LAPTOP INSTALL 12 Dec ~14:03 (Saturday, outside market hours): feed.mjs def6369e -> b8188038 (41,221 b), kite-ticks.mjs 887352ea -> e87ec9c8,
+  kite-login.mjs 77b50a10 -> 3e2c27ee, + test-kite-phone.mjs. Backups *-before-phone.mjs. UNDO = copy the three *-before-phone.mjs back.
+  Harmless until the server part is live (gateway answers 'Unknown action' -> feed keeps waiting for a laptop login exactly as before).
+  STILL NEEDED (Amit, one time): deploy kite-auth + migration + gateway (Lovable), add Supabase secrets KITE_API_KEY + KITE_API_SECRET,
+  set the Kite app Redirect URL to https://emxhhxvtbjsjtjacbike.supabase.co/functions/v1/kite-auth ; daily login link = same URL + ?start=1.

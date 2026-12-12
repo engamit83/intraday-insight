@@ -25,6 +25,20 @@ export function kiteLogin(here, now = Date.now()) {
   } catch { return null }
 }
 
+// 12 Dec 2026 (owner 11 Dec: login from the phone): the phone login is saved in the app (kite-auth) and fetched by the feed through
+// feed-gateway ('kite_token'). If it is from today (same validity as above), write it to data\kite-token.json so every laptop tool can use it.
+export function saveCloudKiteLogin(here, info, now = Date.now()) {
+  if (!info || typeof info.accessToken !== 'string' || !info.accessToken) return false
+  const saved = Date.parse(info.savedAt); if (!Number.isFinite(saved)) return false
+  const sixToday = Date.parse(`${istDay(now)}T06:00:00+05:30`)
+  const validFrom = now >= sixToday ? sixToday : sixToday - 24 * 3600_000
+  if (saved < validFrom) return false
+  const file = process.env.KITE_TOKEN_FILE || path.join(here, 'data', 'kite-token.json')
+  fs.mkdirSync(path.dirname(file), { recursive: true })
+  fs.writeFileSync(file, JSON.stringify({ access_token: info.accessToken, user_id: null, saved: new Date(saved).toISOString(), source: 'phone' }))
+  return true
+}
+
 const csvSplit = (l) => { const o = []; let cur = '', q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === ',' && !q) { o.push(cur); cur = '' } else cur += ch } o.push(cur); return o }
 
 // instrument_token -> our symbol, for the wanted stock names (NSE EQ) and the indices. One download per day (cached in data\kite-instruments-DAY.csv).

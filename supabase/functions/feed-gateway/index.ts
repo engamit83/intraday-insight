@@ -9,6 +9,7 @@
 //
 // Actions (POST JSON):
 //   { action: 'token' }                 -> { accessToken, expiresAt, symbols: {SYMBOL: scripCode}, unresolved: [] }
+//   { action: 'kite_token' }            -> { accessToken, savedAt } today's Zerodha login made on the phone (kite-auth, owner 11 Dec); 409 if none
 //   { action: 'candles', rows: [...] }  -> { ok: true, saved: n }
 //   T2 tick-level exits (owner 21 Oct): the laptop runs the exit rules on every tick; the app stays the record keeper.
 //   { action: 'open_trades' }           -> { trades: [today's OPEN paper trades with their current stop/target], ntfyTopic }
@@ -21,6 +22,7 @@
 // over HTTPS, and is never written to logs.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import CryptoJS from 'https://esm.sh/crypto-js@4.1.1'
 import { corsHeaders } from '../_shared/auth.ts'
 import { loadStoredSharekhanToken, resolveScripCodes, fetchCandles, delay } from '../_shared/sharekhan.ts'
 import { settle, type PaperPos } from '../_shared/paper.ts'
@@ -115,6 +117,17 @@ Deno.serve(async (req) => {
       return json({ error: 'NO_SCRIP_CODES', hint: 'The scripcodes table is empty. Run scrip-master-sync first.' }, 409)
     }
     return json({ accessToken: token.accessToken, expiresAt: token.expiresAt, symbols: codes, unresolved })
+  }
+
+  // ---- action: kite_token (owner 11 Dec 2026: Zerodha login from the phone; saved by kite-auth) ----
+  if (body.action === 'kite_token') {
+    const enc = Deno.env.get('AUTH_ENCRYPTION_KEY')
+    if (!enc) return json({ error: 'AUTH_ENCRYPTION_KEY is not configured' }, 500)
+    const { data: ks } = await supabase.from('kite_session').select('access_token_enc, saved_at').eq('id', 1).maybeSingle()
+    if (!ks?.access_token_enc) return json({ error: 'NO_KITE_LOGIN', hint: 'No Zerodha login from the phone yet.' }, 409)
+    const accessToken = CryptoJS.AES.decrypt(ks.access_token_enc, enc).toString(CryptoJS.enc.Utf8)
+    if (!accessToken) return json({ error: 'KITE_TOKEN_UNREADABLE' }, 500)
+    return json({ accessToken, savedAt: ks.saved_at })
   }
 
   // ---- action: candles ----

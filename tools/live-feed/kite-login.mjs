@@ -8,6 +8,7 @@ import http from 'node:http'
 import crypto from 'node:crypto'
 import { exec } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { saveCloudKiteLogin } from './kite-ticks.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const envFile = path.join(here, '.env')
@@ -39,6 +40,17 @@ const server = http.createServer(async (req, res) => {
   } catch (e) { page('Login failed: ' + String(e.message).replace(/[<>]/g, '')); console.log('Login failed:', e.message) }
   setTimeout(() => process.exit(0), 500)
 })
+// 12 Dec 2026 (owner 11 Dec: login from the phone): once the Kite app's Redirect URL points to the app (kite-auth), Zerodha no longer
+// comes back to this laptop. So we also ask the app every 5 s whether today's login has arrived there, and save it here when it has.
+const GW = process.env.GATEWAY_URL, FT = process.env.FEED_TOKEN
+if (GW && FT) setInterval(async () => {
+  try {
+    const r = await fetch(GW, { method: 'POST', headers: { 'content-type': 'application/json', 'x-job-token': FT }, body: JSON.stringify({ action: 'kite_token' }), signal: AbortSignal.timeout(15_000) })
+    if (!r.ok) return
+    if (saveCloudKiteLogin(here, await r.json())) { console.log('Login done (through the app). Token saved on this laptop (data\\kite-token.json, valid until about 6 AM tomorrow).'); setTimeout(() => process.exit(0), 300) }
+  } catch { /* try again in 5 s */ }
+}, 5000)
+
 server.listen(PORT, '127.0.0.1', () => {
   console.log('Opening the Zerodha login page in your browser. Log in there yourself (user ID, password, OTP).')
   exec(`start "" "${loginUrl}"`)

@@ -47,3 +47,6 @@ verify_jwt = false
 
 [functions.paper-trader]
 verify_jwt = false
+
+[functions.kite-auth]
+verify_jwt = false

@@ -20,7 +20,7 @@ import { SipEngine } from './sip-engine.mjs'
 import { dailyReport } from './daily-report.mjs'
 import { DayRecorder } from './recorder.mjs'
 import { spawn } from 'node:child_process'
-import { kiteLogin, kiteInstruments, parseKiteBinary } from './kite-ticks.mjs'
+import { kiteLogin, kiteInstruments, parseKiteBinary, saveCloudKiteLogin } from './kite-ticks.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
@@ -421,9 +421,15 @@ async function runSession() {
   const src = (process.env.FEED_SOURCE || 'auto').toLowerCase()
   if (src !== 'sharekhan') {
     if (Date.now() < kiteBadUntil) throw new Error('Zerodha refused the login - run kite-login.bat (double-click) and log in again. Trying Zerodha again shortly.')
-    const login = kiteLogin(here)
+    let login = kiteLogin(here)
+    if (!login) { // 12 Dec (owner 11 Dec): no laptop login yet -> use the login Amit made on his PHONE (saved in the app by kite-auth)
+      try {
+        const info = await gateway('kite_token')
+        if (saveCloudKiteLogin(here, info)) { login = kiteLogin(here); if (login) say('Using today\'s Zerodha login made on the phone.') }
+      } catch (e) { if (e.status !== 409) say(`! could not fetch the phone login: ${scrub(e.message)}`) }
+    }
     if (login) return runKiteSession(login)
-    throw new Error('No Zerodha login for today on this laptop yet - run kite-login.bat (double-click) and log in. Trying Zerodha again shortly.')
+    throw new Error('No Zerodha login for today yet - log in on the phone (login link) or run kite-login.bat on the laptop. Trying Zerodha again shortly.')
   }
   say('Getting today\'s Sharekhan login from your database...')
   const info = await gateway('token')
