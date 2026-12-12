@@ -78,3 +78,7 @@ S7 data availability > S3 follow-up (pre-registration first).
 Copilot 12 Dec 15:55 (R-020): S10 CLOSED; S3/S3b family CLOSED as standalone alpha (observation kept: engine already captures much of it). Continue S7 (Stage 1) and S6/S8
 (mapping only). NEW: R-021 OPPORTUNITY ENGINE GAP ANALYSIS after S7 - what movers does the engine systematically miss (missed winners/losers, sectors, catalysts,
 liquidity bands, market regimes) - find structural blind spots, not random hypotheses. Allocation A50 / B35 (S7 + gap analysis) / C15.
+Copilot 12 Dec 16:02 (R-021): NO blind spot becomes a hypothesis yet (where != why; converting blind spots into alphas = data mining). NEW R-022 ENGINE BOUNDARY ANALYSIS:
+why a results-day stock lands at rank 1-20 vs 21-50 vs > 50 (ATR, liquidity, gap, range, RVOL, prior move, sector, event type) - explain, not create an alpha.
+Track B question from now: 'does this produce an INDEPENDENT source of edge?' not 'interesting stocks'. Inventory gets an 'Independent? YES/NO/UNKNOWN' field.
+Priorities: A V6 -> Shadow Candidate; B S7 Stage 1; B.1 R-022; C S6/S8 data mapping. 'Do not let rejected ideas create pessimism.'
