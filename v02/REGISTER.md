@@ -321,3 +321,8 @@ A fair test must compare each stock with the day's other stocks (relative PIB). 
 ## H9c - RELATIVE PRE-OPEN IMBALANCE  (registered 12 Dec 2026 14:4x IST, AFTER H9 failed and the skew was found - a NEW idea, counted)  [TICK-DAY PRE-OPEN + BOOK]
 Spec: as H9 (same days, universe, engine, exits, cost) except: rel = PIB - that day's median PIB across the liquid stocks (snapshot at or before 09:08:00);
 long the 5 highest rel, short the 5 lowest rel each day (10 trades/day). PASS: same as H9 (mean R > 0, day t >= 2.0, both halves positive). One variant. Count becomes 22.
+
+### H9c RESULT (run 12 Dec 2026 14:5x IST, spec unchanged, script v02/research/h9c_preopen_rel.py) - FAIL.
+n 140 (14 days x 10) | -0.013R (t -0.15) | half 1 -0.025, half 2 -0.002 | longs +0.019, shorts -0.045 | day's move in the predicted direction 55.7%.
+The relative pre-open book points the right way a little more than half the time, far too weakly to pay the stop and costs. Pre-open book = no edge on its own (14 days).
+V0.2 hypotheses tried: 22, survivors 1 (V2-A).

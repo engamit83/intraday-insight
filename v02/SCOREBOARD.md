@@ -23,4 +23,7 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 
 | H8a breakout confirmed by the order book (24 tick days) | 12 Dec | -0.061R (t -0.7) | FAIL | side finding: breaks AGAINST the book = traps, -0.20R (t -4.4, both halves) -> shadow filter for V2-A |
 
-V0.2 hypotheses tried so far: 19 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a), survivors 1 (H0c). Escape rule triggered 11 Dec: next = tick order flow / pre-open book / OI.
+| H9a/b pre-open book imbalance (14 tick days) | 12 Dec | -0.038R / no trades | FAIL | data facts: pre-open price = prev close until 09:08; sell qty ~3x buy (skew) |
+| H9c relative pre-open imbalance | 12 Dec | -0.013R | FAIL | right direction 56%, too weak |
+
+V0.2 hypotheses tried so far: 22 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c), survivors 1 (H0c).
