@@ -75,3 +75,6 @@ Copilot 12 Dec 14:25 (R-019): S2 + S5 CLOSED = Proven False (Stage 1); S3 = WATC
 V0.1-Data night task APPROVED (archive downloads, S7 F&O OI first); S10 sector wave Stage 1 in parallel. Allocation now A 50 / B 35 / C 15. New artifact: OPPORTUNITY
 INVENTORY (v01/discovery/OPPORTUNITY-INVENTORY.md: source, status, reason, evidence strength, next action) kept current. Next packets: R-017D (V6) > S10 Stage 1 >
 S7 data availability > S3 follow-up (pre-registration first).
+Copilot 12 Dec 15:55 (R-020): S10 CLOSED; S3/S3b family CLOSED as standalone alpha (observation kept: engine already captures much of it). Continue S7 (Stage 1) and S6/S8
+(mapping only). NEW: R-021 OPPORTUNITY ENGINE GAP ANALYSIS after S7 - what movers does the engine systematically miss (missed winners/losers, sectors, catalysts,
+liquidity bands, market regimes) - find structural blind spots, not random hypotheses. Allocation A50 / B35 (S7 + gap analysis) / C15.

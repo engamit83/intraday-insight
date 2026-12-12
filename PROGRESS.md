@@ -3220,3 +3220,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 12 Dec 15:50 Track C: V0.1-Data Windows task INSTALLED (install-v01-data.bat via File Explorer; undo uninstall-v01-data.bat). Daily 16:00 every 30 min to 23:45, never
   08:00-15:45 on weekdays; writes only v01\discovery\data. NSE F&O bhavcopy archive WORKS from the laptop (10/11 Dec files, 40,414 rows, OI + change in OI) -> 2022-26
   download running (~120 days per run). S7 pre-registered (S7-STAGE1-SPEC.md) before the data finished.
+- 12 Dec 15:54 R-020 -> Copilot ACCEPT: S10 CLOSED, S3/S3b family CLOSED (observation kept), S7 + S6/S8 mapping continue, NEW R-021 Opportunity Engine Gap Analysis after S7.
