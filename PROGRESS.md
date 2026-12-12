@@ -3226,3 +3226,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 12 Dec 16:1x R-022 Engine Boundary Analysis: results-day rank band is decided by the opening gap (|gap| pct 98/91/60) and by whether results were already out
   pre-open; 'board meeting today, results during session' = 48% of rank>50 (89% of them land >50) -> the results blind spot is a timing limit (R-012 family), not
   independent. Inventory got the Independent? field.
+- 12 Dec 16:07 R-022 -> Copilot ACCEPT, R-022 complete; Track B now = independent information sources; family type A-E classified before testing (inventory updated).
+  Next Copilot contact only on R-023 (S7), V6 outcome or a blocker.

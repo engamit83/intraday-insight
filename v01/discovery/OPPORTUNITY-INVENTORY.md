@@ -4,7 +4,9 @@ Evidence strength: strong / moderate / weak / none. Hypotheses tested so far: ~1
 
 | # | Opportunity family | Status | Reason (evidence) | Evidence strength | Next action |
 |---|---|---|---|---|---|
-(Independent? field per Copilot R-021 - YES / NO / UNKNOWN - is given as [Ind: ...] at the end of each reason)
+(Independent? field per Copilot R-021 - YES / NO / UNKNOWN - is given as [Ind: ...] at the end of each reason.)
+(Family type per Copilot R-022, classified BEFORE testing: A independent information source | B variant of existing source | C timing variant | D selection variant | E execution variant.
+ Assigned: S1 A, S2 A, S3/S3b C, S4 A, S5 A, S6 A, S7 A, S8 A, S9 A, S10 D, R-011 09:30 engine C, intraday announcements C, order flow A, breadth/market filters D, exits E.)
 | 1 | Alpha #1: results/catalyst event + 09:15 engine rank <= 20, ORB15 | VALIDATED CANDIDATE | R-005..R-009: results+engine t 4.5-4.6 (2023-26), positive skew; live shadow not yet certified (V6 pending: events infra) [Ind: base] | moderate (historical only) | V6 certification Tue 15 Dec -> Shadow Candidate -> live evidence |
 | 2 | 09:15 opportunity engine (size of move predictable) | PROVEN (selection), used inside Alpha #1 | R-003: AUC 0.80 out of sample for top-1% movers; direction not predictable | strong (size) | none - building block |
 | 3 | Follow first-15-min direction on volatile names | PROVEN FALSE | R-003: -0.48%/trade after costs, t -4.6 | strong (negative) | none |

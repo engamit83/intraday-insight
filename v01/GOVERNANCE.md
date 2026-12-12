@@ -82,3 +82,6 @@ Copilot 12 Dec 16:02 (R-021): NO blind spot becomes a hypothesis yet (where != w
 why a results-day stock lands at rank 1-20 vs 21-50 vs > 50 (ATR, liquidity, gap, range, RVOL, prior move, sector, event type) - explain, not create an alpha.
 Track B question from now: 'does this produce an INDEPENDENT source of edge?' not 'interesting stocks'. Inventory gets an 'Independent? YES/NO/UNKNOWN' field.
 Priorities: A V6 -> Shadow Candidate; B S7 Stage 1; B.1 R-022; C S6/S8 data mapping. 'Do not let rejected ideas create pessimism.'
+Copilot 12 Dec 16:07 (R-022): R-022 COMPLETE (results blind spot = information not available at 09:15, not an engine failure). Track B goal now: FIND INDEPENDENT
+INFORMATION SOURCES, not overlooked movers. Every future family is classified BEFORE testing: A independent information source / B variant of existing source /
+C timing variant / D selection variant / E execution variant (S7 = A, S3 = C, S10 = D). Next contact only on R-023 (S7 Stage 1), V6 outcome, or a new blocker.
