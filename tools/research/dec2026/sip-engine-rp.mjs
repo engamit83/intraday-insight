@@ -364,6 +364,10 @@ export class SipEngine {
     if (!w) return ev
     let tightened = false
     if (t.best < 1 && (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0) t.warnLoss = true // 12 Dec test flag
+    if (t.best < 1 && !t.exit && (tick.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0) { // 13 Dec owner tests
+      if (this.r.warnExit) { const B = t.dir === 'BUY', q = B ? (tick.bid > 0 ? Math.min(tick.bid, tick.price) : tick.price) : (tick.ask > 0 ? Math.max(tick.ask, tick.price) : tick.price); return [...ev, this.close(t, q, 'warnexit', ts)] }
+      if (this.r.warnBeExit) t.beExit = true
+    }
     if (t.best < 1 && this.r.lossTightR && !this.r.warnNoTight && !(this.r.stallWarnBoth && !t.stallSeen) && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down)
       const sg = t.dir === 'BUY' ? 1 : -1
       const ns = +(w.price - sg * this.r.lossTightR * t.risk).toFixed(2)
@@ -432,6 +436,7 @@ export class SipEngine {
       return [this.close(t, q, t.best >= 1 ? 'trail' : 'stop', ts)]
     }
     const r = (p - t.entry) * sg / t.risk
+    if (this.r.warnBeExit && t.beExit && r >= 0) return [this.close(t, p, 'warnbe', ts)] // 13 Dec test: after a loss-warning, leave as soon as the price is back at entry
     if (this.r.p8Probe) { // 12 Dec owner: trade had reached +0.9R or more and now breaks back below +0.8R -> record the factors at that moment (exit price if we left now)
       if (t.best >= 0.9 && (t.prevR ?? 0) > 0.8 && r <= 0.8) {
         const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p)

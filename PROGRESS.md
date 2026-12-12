@@ -3283,3 +3283,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 13 Dec 00:3x (owner 23:49 "combine stall + danger warning? make it profitable") [TICK, 20 days, base = new live exit 439d4f03]: LIVE (stall OR warning tighten) +25,477, 8 losing days, 6 losses > 1,000 |
   no stall +23,628 (t -2.35 vs live) | no warning +25,099 | neither +20,120 (23 losses > 1,000) | both required +24,706 | stall 5 min +23,489 | 15 min +24,715 | 20 min +24,078.
   -> current stall (10 min) + warning, each acting alone, is the best; no change. Owner also asked: use the warning to trade the REVERSE direction (entry idea - entries frozen 0x; earlier flip/all-day tests on tick days lost; not tested yet).
+- 13 Dec 01:xx (owner 00:26 "if it goes below buying rate, any price, check the warning and exit") [TICK, 20 days, base = new live exit]: exit at once when the smart warning fires while the trade is below entry:
+  +17,100 vs +25,477 live (-8,377; t -1.83; worse in both halves), losing days 10 vs 8, losing trades 89 vs 73, avg loss -427 vs -537, losses > 1,000: 6 vs 6; 53 warning exits.
+  It cuts losers a bit smaller but also kills trades that recover into big winners (FSL 30 Oct -334 vs +2,787; SUNTV 26 Nov -406 vs +2,278; GODFRYPHLP -151 vs +1,340; VOLTAS -68 vs +1,273; TATAELXSI 7 Dec -214 vs +1,212). REJECTED.
+  Owner: the case ABOVE the entry price is to be discussed later.
