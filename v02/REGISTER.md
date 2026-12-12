@@ -148,6 +148,28 @@ PROMOTE (frozen live rule change for V2-A, decided by V0.2 under the directive) 
 skipped mean R < 0 with day-clustered t <= -2.0; kept mean R > all-trades mean R in BOTH halves; the filter adds no losing day count. Otherwise V2-A stays as it is.
 REJECT early if after >= 20 skipped live trades the skipped mean R is >= 0. V0.2 hypotheses tried becomes 24.
 
+## H11 - RESULTS PUBLISHED DURING MARKET HOURS: TRADE THE SAME-DAY REACTION  (registered 12 Dec 2026 20:0x IST by the daily session, BEFORE any real-data run; 1 variant, counted)  [OLD DATA 1-min + NSE history, CLEANED bars (D1)]
+Why: V2-A only covers results known BEFORE the open (~360 trades/year). C2 (below) shows V2-A alone needs ~1.3-3.8 years of live trades to meet section 8 criterion 2,
+so V0.2 needs MORE independent trades of the same proven kind. H4b showed in-hours results do not carry to the NEXT day; this tests the SAME day, right after publication.
+Events: first results announcement/filing of a stock on day d (same text filter as events.py / h4.py) with NSE timestamp 09:16-13:00 -> minute a (0 = 09:15);
+stock-days that ALSO had results before the open (V2-A events) are excluded. Universe as always (20-day turnover >= Rs 25 cr, price >= Rs 50). Days to 2026-11-09.
+Reaction: react = |close(a+14) / close(a-1) - 1| / ATR20 (first 15 minutes after publication vs the last price before it). Candidates react >= 0.5; top 5 per day by react.
+Trade: range = high/low of minutes a..a+14; entry = first break of that range either side from minute a+15, within 120 minutes and before 14:15; stop 0.5 x ATR20 x entry;
+trail from +1.5R by 1.0R (same as ORB15); exit 15:14 close. Cost 0.195% round trip. Cleaned bars (D1 filter). Script v02/research/h11.py (smoke-tested on synthetic data only).
+PASS: BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit; >= 100 trades in total, else INCONCLUSIVE (not a pass).
+A pass = second candidate "V2-B" (live paper next to V2-A; 2017-21 exam blocked as for V2-A). V0.2 count becomes 25 (Bonferroni 5% bar ~3.9 reported).
+
+## C2 - POWER CHECK: HOW LONG UNTIL V2-A ALONE CAN MEET SECTION 8? (12 Dec 2026, planning arithmetic, not a hypothesis; script v02/research/c2_power.py)
+Inputs = V2-A D1 numbers (n 1,747, +0.121R, t 3.90, 557 trade days 2022-26). Per-trade SD 1.30R; ~360 trades/year on ~115 days (3.1 per trade day, results seasons only).
+| true edge | expected live t = 2 at | 80% sure of t >= 2 at | chance t >= 2 after 200 live trades | chance live mean < 0 after 200 |
+| +0.07R | 1,373 trades (3.8 yr) | 2,768 (7.7 yr) | 11% | 22% |
+| +0.10R | 673 (1.9 yr) | 1,356 (3.8 yr) | 18% | 14% |
+| +0.121R | 459 (1.3 yr) | 926 (2.6 yr) | 25% | 9% |
+PROVEN (arithmetic): section 8 criterion 1 (200 live trades) is reachable in ~7 months, but criterion 2 (live lower 95% bound > 0) with V2-A ALONE would take ~1.3-3.8 years
+for a realistic edge (+0.07..0.12R); day-clustering makes it a little longer. The pass mark is NOT moved. Consequence for the plan: the fastest honest path to Checkpoint 1
+is MORE independent proven trades (more edges -> more trades per year, pooled), not waiting on V2-A; and never judging V2-A live after a few weeks (a true +0.10R system
+is below zero after 200 trades 14% of the time). Discovery work is therefore ranked by "adds results-like event trades" (H11 first).
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
