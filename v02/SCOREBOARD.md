@@ -26,4 +26,6 @@ Status ladder: IDEA -> REGISTERED -> CANDIDATE (passed history) -> LIVE PAPER (f
 | H9a/b pre-open book imbalance (14 tick days) | 12 Dec | -0.038R / no trades | FAIL | data facts: pre-open price = prev close until 09:08; sell qty ~3x buy (skew) |
 | H9c relative pre-open imbalance | 12 Dec | -0.013R | FAIL | right direction 56%, too weak |
 
-V0.2 hypotheses tried so far: 22 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c), survivors 1 (H0c).
+| H10 other news + strong reaction (V2-A recipe without results) | 12 Dec | -0.040R | FAIL | only RESULTS news carries the edge |
+
+V0.2 hypotheses tried so far: 23 (H1a-d, H0a-b, H2a-b, H0c, H3a-c, H4a-b, H5, H6a-b, H7, H8a, H9a-c, H10), survivors 1 (H0c).

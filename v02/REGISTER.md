@@ -334,3 +334,9 @@ long the 5 highest rel, short the 5 lowest rel each day (10 trades/day). PASS: s
 n 140 (14 days x 10) | -0.013R (t -0.15) | half 1 -0.025, half 2 -0.002 | longs +0.019, shorts -0.045 | day's move in the predicted direction 55.7%.
 The relative pre-open book points the right way a little more than half the time, far too weakly to pay the stop and costs. Pre-open book = no edge on its own (14 days).
 V0.2 hypotheses tried: 22, survivors 1 (V2-A).
+
+### H10 RESULT (run 12 Dec 2026 15:1x IST, spec unchanged, script v02/research/h10.py) - FAIL. DISPROVEN.
+n 1,908 on 819 days | -0.040R (t -1.7) | BUILD -0.021 | CHECK -0.070 | years + 1/5 | FAIL.
+Meaning (PROVEN on 5 years): the V2-A recipe (strong opening reaction + breakout) works ONLY with RESULTS news. Mergers, orders, press releases, management changes
+with the same size of reaction lose. Results are scheduled, hard numbers that force re-pricing all day; other announcements are mostly already priced or ambiguous.
+V0.2 hypotheses tried: 23, survivors 1 (V2-A).
