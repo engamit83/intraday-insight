@@ -3186,3 +3186,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   vs LIVE per day: SIMPLE +468 (SE 621, t 0.75); COMBINED +473 (SE 408, t 1.16).
   PROMOTION BAR: >=50 trades OK; >2 SE NO (both); better in both halves NO (both win half 1, lose half 2: COMB +9,061 / -2,916, SIMPLE +11,441 / -5,360); extra losing days: SIMPLE +1, COMB -1. -> NO change; keep collecting. Pattern: the gain comes from letting winners run to 15:15 (19 Nov, 26 Nov, 1 Dec); live P8/trail wins on reversal days (7 Dec, 9 Dec).
 - LOSERS this week (diagnosis): 8 Dec 6 of 8 hit the range stop (BEML, TENNIND, ADANIPOWER x2, TECHM) - market against the picks; 10 Dec 4 sells stopped in a mixed market. Breadth recorder: trades strongly against breadth 18 trades -10,652 (running) = the main loss source; with breadth +1,689. Entry rules frozen (0x) - reported only.
+- 12 Dec 13:4x V0.1: laptop back (off Fri ~09:50 -> no 11 Dec replay). Installed the 23:59 late-poll fix (events.mjs c5a7aabe, rss-night; backups *-before-latepoll.mjs).
+  R-017C sent 13:41 -> Copilot ACCEPT: late-poll rule approved, weekend nights REQUIRED (policy b), V-events-3 PASS CLOSED; next packet only on V6 pass / blocker / coverage fail.
+  rss-night now writes done-v01 only when tomorrow is a trading day -> laptop stays on Fri+Sat nights and holiday eves (owner told). 11 Dec: events FAILED, list none,
+  0 trades; exit shadow KEC simple stop -1,086. Mon 14 Dec fails closed (no Fri 11 Dec 23:59 poll); first possible V6 day Tue 15 Dec.

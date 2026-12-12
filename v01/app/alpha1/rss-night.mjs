@@ -38,5 +38,15 @@ if (hm >= '23:50' && hm < '23:58') {
   const ok = await poll(25_000)
   const t = new Date(Date.now() + 330 * 60_000).toISOString().slice(11, 19)
   say(`late poll ${ok ? 'ok' : 'FAILED'} at ${t} (pre-midnight coverage ${ok ? 'complete' : 'MISSING - tomorrow fails closed'})`)
-  try { const nd = path.join(here, '..', '..', '..', 'night'); fs.mkdirSync(nd, { recursive: true }); fs.writeFileSync(path.join(nd, `done-v01-${DAY}`), ''); say(`night marker done-v01-${DAY} written`) } catch (e) { say(`! marker failed: ${e.message}`) }
+  // Copilot R-017C (12 Dec): weekend/holiday nights must be covered too -> the marker (laptop may shut down) is written ONLY when tomorrow is an
+  // NSE trading day (Amit switches the laptop on before 09:00). Before a weekend/holiday the laptop stays on so the next 23:59 poll can run.
+  let tomorrowTrading = true
+  try {
+    const next = new Date(Date.parse(DAY + 'T00:00:00Z') + 864e5), nd = next.toISOString().slice(0, 10), w = next.getUTCDay()
+    const hf = [path.join(here, '..', '..', '..', '..', 'live-feed', 'nse-holidays.json'), path.join(here, '..', '..', '..', '..', 'live-feed', 'data', 'nse-holidays.json')].find((f) => fs.existsSync(f))
+    const hol = hf ? new Set(JSON.parse(fs.readFileSync(hf, 'utf8'))) : new Set()
+    tomorrowTrading = w !== 0 && w !== 6 && !hol.has(nd)
+  } catch {}
+  if (!tomorrowTrading) say(`no night marker: tomorrow is not a trading day - laptop stays on for the next 23:59 poll (Copilot R-017C weekend coverage)`)
+  else try { const nd = path.join(here, '..', '..', '..', 'night'); fs.mkdirSync(nd, { recursive: true }); fs.writeFileSync(path.join(nd, `done-v01-${DAY}`), ''); say(`night marker done-v01-${DAY} written`) } catch (e) { say(`! marker failed: ${e.message}`) }
 }
