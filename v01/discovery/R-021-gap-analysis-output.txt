@@ -1,0 +1,120 @@
+
+== by dir
+      slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+dir                                                                             
+UP     3043       74.47             74.79               45.05               1.66
+DOWN   1312       58.23             25.21               54.95               0.46
+
+== by catalyst
+                    slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+catalyst                                                                                      
+none                 3243       71.60             76.63               83.06               0.92
+results               564       64.01             11.91                3.66               3.25
+other announcement    548       63.32             11.45               13.28               0.86
+
+== by liq
+         slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+liq                                                                                
+L1 low    1011       79.53             26.53                20.0               1.33
+L2         953       75.45             23.73                20.0               1.19
+L3         819       72.41             19.57                20.0               0.98
+L5 high    796       51.88             13.63                20.0               0.68
+L4         776       64.56             16.53                20.0               0.83
+
+== by regime
+                    slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+regime                                                                                        
+Nifty flat           2775       70.27             64.36               63.51               1.01
+Nifty down <=-0.5%    820       65.61             17.76               18.92               0.94
+Nifty up >=0.5%       760       71.32             17.89               17.57               1.02
+
+== by vixb
+          slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+vixb                                                                                
+VIX low    1497       68.47             33.83               33.33               1.01
+VIX mid    1445       70.73             33.73               33.33               1.01
+VIX high   1413       69.57             32.44               33.33               0.97
+
+== by gapb
+           slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+gapb                                                                                 
+|gap|<0.5   1861       84.31             51.78               60.71               0.85
+0.5-1       1092       75.09             27.06               24.46               1.11
+1-2          736       59.51             14.46               10.59               1.37
+>2           666       30.48              6.70                4.24               1.58
+
+== by sector
+              slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+sector                                                                                  
+capgoods        814       69.90             18.78               11.85               1.58
+finance         564       72.87             13.56               12.66               1.07
+pharma          305       73.77              7.43                9.01               0.82
+auto            289       66.09              6.30                7.67               0.82
+chemicals       225       74.67              5.54                5.14               1.08
+it              224       70.54              5.21                5.97               0.87
+(not in map)    202       73.76              4.92                4.65               1.06
+energy          173       69.94              3.99                3.81               1.05
+infra           160       64.38              3.40                2.74               1.24
+power           158       59.49              3.10                3.01               1.03
+bank            158       72.78              3.80                6.58               0.58
+metal           157       67.52              3.50                3.73               0.94
+telecom         153       64.05              3.23                1.99               1.62
+fmcg            153       77.12              3.89                5.48               0.71
+adani           146       41.78              2.01                1.58               1.27
+services        121       75.21              3.00                2.56               1.17
+consumer        116       66.38              2.54                3.27               0.78
+realty           87       77.01              2.21                2.54               0.87
+media            46       73.91              1.12                0.78               1.44
+insurance        42       59.52              0.83                1.71               0.48
+textiles         31       77.42              0.79                0.85               0.93
+cement           17       88.24              0.50                2.04               0.24
+diversified      12       66.67              0.26                0.13               1.96
+health            2      100.00              0.07                0.27               0.25
+
+== by yr
+      slots  miss_rate%  share_of_missed%  share_of_universe%  overrep_in_missed
+yr                                                                              
+2024   1140       71.93             27.06               27.00               1.00
+2025   1140       69.65             26.20               28.13               0.93
+2023   1125       64.80             24.06               21.07               1.14
+2026    950       72.32             22.67               23.81               0.95
+
+== medians (raw)
+        captured(top20)  missed(>20)
+gap               0.607        0.269
+p1                1.261        0.135
+p5                5.634        1.001
+p20              12.378        3.401
+atr               4.728        3.755
+prng1             6.348        3.388
+rvday1            1.508        0.806
+to20            145.926       85.465
+r15               0.202        0.772
+rng15             4.115        2.488
+rv15              2.298        1.267
+
+== medians (percentile within all stock-days)
+            captured pct  missed pct
+gap_pct             78.0        57.0
+p1_pct              77.0        54.0
+p5_pct              87.0        58.0
+p20_pct             86.0        59.0
+atr_pct             90.0        72.0
+prng1_pct           94.0        66.0
+rvday1_pct          86.0        53.0
+to20_pct            59.0        40.0
+r15_pct             63.0        82.0
+rng15_pct           97.0        86.0
+rv15_pct            92.0        78.0
+
+== share of the day move done by 09:30 (median): {False: 0.32, True: 0.2}
+{
+ "n_top5_slots": 4355,
+ "missed_share_overall": 69.5752009184845,
+ "missed_by_rank_band": {
+  "top20": 30.4,
+  "21-50": 18.8,
+  "51-100": 18.9,
+  ">100": 31.9
+ }
+}

@@ -27,4 +27,4 @@ Evidence strength: strong / moderate / weak / none. Hypotheses tested so far: ~1
 | 21 | S8 short-selling / SLB | UNTESTED | NSE archive route to check | none | Track C data check |
 | 22 | S9 index rebalancing | UNTESTED (low sample) | ~2 events/yr | none | low priority |
 | 23 | Exit refinements on V0 trades (simple stop vs live exits) | RECORD ONLY (V0 shadow) | exit shadow running daily | weak | keep recording |
-| 24 | R-021 Opportunity Engine gap analysis (what movers the engine misses) | ORDERED by Copilot R-020 | structural blind spots: missed winners/losers by sector, catalyst, liquidity band, regime | - | after S7 |
+| 24 | R-021 Opportunity Engine gap analysis | DONE (mapping) | engine top-20 misses 69.6% of top movers; blind spots: UP moves, quiet stocks (small gap), low liquidity, late movers, results-day stocks ranked > 20; regime/VIX not blind spots | descriptive | Copilot to choose which blind spot (if any) becomes a pre-registered hypothesis |

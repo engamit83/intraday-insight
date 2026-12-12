@@ -3221,3 +3221,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   08:00-15:45 on weekdays; writes only v01\discovery\data. NSE F&O bhavcopy archive WORKS from the laptop (10/11 Dec files, 40,414 rows, OI + change in OI) -> 2022-26
   download running (~120 days per run). S7 pre-registered (S7-STAGE1-SPEC.md) before the data finished.
 - 12 Dec 15:54 R-020 -> Copilot ACCEPT: S10 CLOSED, S3/S3b family CLOSED (observation kept), S7 + S6/S8 mapping continue, NEW R-021 Opportunity Engine Gap Analysis after S7.
+- 12 Dec 16:0x R-021 Opportunity Engine Gap Analysis done (mapping only): top-20 misses 69.6% of top-5 movers; blind spots = UP moves (74% missed), quiet stocks
+  (gap<0.5%: 84%), low liquidity (80%), late movers, results-day stocks ranked > 20 (3.25x); regime/VIX not blind spots. Sent to Copilot as R-021.
