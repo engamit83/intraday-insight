@@ -71,3 +71,7 @@ tomorrow is a trading day, so the laptop stays on over weekends/holidays). V-eve
 Next packet R-017D ONLY if V6 passes, a new blocker appears, or overnight coverage fails; otherwise work without review requests. Allocation unchanged 60/25/15.
 Amit 12 Dec 14:10: V0.1 FINAL OPERATING DIRECTIVE (v01/DIRECTIVE.md, verbatim) - supersedes earlier owner wording where it differs; hard constraints unchanged (paper only, V0 untouched,
 safety rules). Copilot drives direction with Claude; Amit = goal, hard constraints, real-money approval only.
+Copilot 12 Dec 14:25 (R-019): S2 + S5 CLOSED = Proven False (Stage 1); S3 = WATCH LIST (one pre-registered follow-up as a NEW hypothesis, one attempt, no tuning).
+V0.1-Data night task APPROVED (archive downloads, S7 F&O OI first); S10 sector wave Stage 1 in parallel. Allocation now A 50 / B 35 / C 15. New artifact: OPPORTUNITY
+INVENTORY (v01/discovery/OPPORTUNITY-INVENTORY.md: source, status, reason, evidence strength, next action) kept current. Next packets: R-017D (V6) > S10 Stage 1 >
+S7 data availability > S3 follow-up (pre-registration first).
