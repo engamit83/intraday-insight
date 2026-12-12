@@ -3209,3 +3209,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   Harmless until the server part is live (gateway answers 'Unknown action' -> feed keeps waiting for a laptop login exactly as before).
   STILL NEEDED (Amit, one time): deploy kite-auth + migration + gateway (Lovable), add Supabase secrets KITE_API_KEY + KITE_API_SECRET,
   set the Kite app Redirect URL to https://emxhhxvtbjsjtjacbike.supabase.co/functions/v1/kite-auth ; daily login link = same URL + ?start=1.
+- 12 Dec 14:1x Amit's V0.1 FINAL OPERATING DIRECTIVE recorded (v01/DIRECTIVE.md, CLAUDE.md, GOVERNANCE). Track B started at once (Alpha #1 waits for Tue 15 Dec):
+  S2 delivery shock, S3 results day+1, S5 ex-dates mapped (pre-registered before results, same Copilot pass mark) - ALL FAIL Stage 1. S2 lift 1.40x; S5 1.19x;
+  S3 near miss: lift 3.16x, +8.15 pp new top-mover capture, years 2.67-3.56x, but 2 of 10 confound cells < 1.5x (after a >=5% move 1.21x, engine top-20 1.45x).
+  S1 block/bulk still data-blocked (history only via the blocked NSE API; history-news\block and \bulk empty). Hypotheses ~110. Report R-019 to Copilot.
