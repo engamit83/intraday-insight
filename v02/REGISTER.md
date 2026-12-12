@@ -307,3 +307,17 @@ Meaning: the pending-order imbalance does NOT make a break profitable (agreeing 
 book loses about 0.2R in both halves = a measurable TRAP sign (owner 8 Dec "check traps"). Fading it does not pay either (about -0.06R after costs, estimate).
 Use: a candidate FILTER for any breakout entry (V2-A's own breaks: skip when the book is against). V2-A has too few tick-day trades to test this now; it becomes a
 pre-registered shadow filter on V2-A's live paper trades from the Jan 2027 season. V0.2 hypotheses tried: 19, survivors 1 (V2-A).
+
+### H9 RESULT (run 12 Dec 2026 14:3x IST, spec unchanged, script v02/research/h9_preopen.py) - FAIL. Two data facts found.
+14 days (12 Nov - 10 Dec; 25 Nov skipped, book started 09:19), 6,832 liquid stock-days.
+| H9a |PIB| >= 0.3, top 10/day | n 140 | -0.038R (t -0.5) | half 1 -0.117, half 2 +0.041 | FAIL |
+| H9b + indicative gap same sign | n 0 | - | cannot be computed (data fact 1) | FAIL (no trades) |
+| all liquid, side = PIB sign | n 6,832 | -0.173R (t -3.4) | PIB sign = day's move sign 52.3% (|PIB| >= 0.5: 52.9%) |
+DATA FACT 1: in V0's pre-open file the price column equals the previous close for ~80% of stocks until 09:08; the auction (equilibrium) price appears only from 09:09.
+So "indicative gap at 09:08" does not exist in this data; any pre-open price idea must use the 09:09-09:14 equilibrium price.
+DATA FACT 2: pending SELL quantity is ~3x BUY quantity for the median stock on every day (PIB mean -0.39) - a structural skew, so the raw sign of PIB mostly says "short".
+A fair test must compare each stock with the day's other stocks (relative PIB). V0.2 hypotheses tried: 21, survivors 1.
+
+## H9c - RELATIVE PRE-OPEN IMBALANCE  (registered 12 Dec 2026 14:4x IST, AFTER H9 failed and the skew was found - a NEW idea, counted)  [TICK-DAY PRE-OPEN + BOOK]
+Spec: as H9 (same days, universe, engine, exits, cost) except: rel = PIB - that day's median PIB across the liquid stocks (snapshot at or before 09:08:00);
+long the 5 highest rel, short the 5 lowest rel each day (10 trades/day). PASS: same as H9 (mean R > 0, day t >= 2.0, both halves positive). One variant. Count becomes 22.
