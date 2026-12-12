@@ -3175,3 +3175,13 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   'late poll ok at 23:59' on every calendar night prevDay..yesterday (weekends included), else FAILED. Weekend nights off -> Mondays fail closed.
   V-EVENTS-3 PASSED: research classifier = production classify.mjs = live fallback file on 11 Dec items (T1 43 = 43, T2 109 = 109, 0 differences;
   scripts tools/alpha1/v-events-3-*.{mjs,py}, result v01/v-events-3-result-2026-12-11.txt). Laptop link down from ~16:15 -> R-017C (drafted) waits for the link.
+
+## 12 Dec (Sat) - WEEKLY REVIEW (V0) - laptop link still DOWN (since 11 Dec 10:15)
+- Week 7-11 Dec: 7 Dec +873, 8 Dec -3,393, 9 Dec +8,626, 10 Dec -2,614, 11 Dec unknown (09:45: KEC +319, SWIGGY -842, 3 open). Known 4 days +3,492; 2 losing days. Streak 0.
+- EXIT SHADOW SCOREBOARD (13 tick days 12 Nov-10 Dec, 79 live trades; 11 Dec pending):
+  LIVE(REF) +3,021 | 7 losing days | worst -3,393 | halves -711 / +3,732 | losing-trade sum -25,241 (46 losers)
+  SIMPLE    +9,102 | 8 losing days | worst -4,757 | halves +10,730 / -1,628 | losing-trade sum -30,868 (39 losers)
+  COMBINED  +9,166 | 6 losing days | worst -3,362 | halves +8,350 / +816 | losing-trade sum -26,883 (50 losers)
+  vs LIVE per day: SIMPLE +468 (SE 621, t 0.75); COMBINED +473 (SE 408, t 1.16).
+  PROMOTION BAR: >=50 trades OK; >2 SE NO (both); better in both halves NO (both win half 1, lose half 2: COMB +9,061 / -2,916, SIMPLE +11,441 / -5,360); extra losing days: SIMPLE +1, COMB -1. -> NO change; keep collecting. Pattern: the gain comes from letting winners run to 15:15 (19 Nov, 26 Nov, 1 Dec); live P8/trail wins on reversal days (7 Dec, 9 Dec).
+- LOSERS this week (diagnosis): 8 Dec 6 of 8 hit the range stop (BEML, TENNIND, ADANIPOWER x2, TECHM) - market against the picks; 10 Dec 4 sells stopped in a mixed market. Breadth recorder: trades strongly against breadth 18 trades -10,652 (running) = the main loss source; with breadth +1,689. Entry rules frozen (0x) - reported only.
