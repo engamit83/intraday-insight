@@ -69,3 +69,5 @@ Copilot 12 Dec 13:42 (R-017C): ACCEPT WITH DECISIONS. Coverage rule = a 23:59 'l
 (the R-017B-1 overlap rule is withdrawn - NSE RSS resets at midnight). Weekend policy (b): Fri, Sat, Sun 23:59 polls REQUIRED (rss-night writes done-v01 only when
 tomorrow is a trading day, so the laptop stays on over weekends/holidays). V-events-3 PASS CLOSED. No changes/research on Alpha #1; focus V6 -> Shadow Candidate.
 Next packet R-017D ONLY if V6 passes, a new blocker appears, or overnight coverage fails; otherwise work without review requests. Allocation unchanged 60/25/15.
+Amit 12 Dec 14:10: V0.1 FINAL OPERATING DIRECTIVE (v01/DIRECTIVE.md, verbatim) - supersedes earlier owner wording where it differs; hard constraints unchanged (paper only, V0 untouched,
+safety rules). Copilot drives direction with Claude; Amit = goal, hard constraints, real-money approval only.

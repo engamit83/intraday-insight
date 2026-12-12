@@ -295,3 +295,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Limit (honest): the link itself is made by the Claude desktop app + this chat; if the tools are not offered in this chat at all, Claude cannot create them -
 > then it tells the owner in one line and keeps trying at every check (16 Nov: tools absent 08:50-21:57 although the app was open).
 > Owner 10 Dec 21:35 (V0.1): "i want u to contact copilot when u are idle and no instruction are there - jsut ask if u guys can work" -> in V0.1, whenever Claude has no open task or instruction, it contacts Copilot and asks for the next work (Copilot accepted, R-017B-2: idle time = data recovery, opportunity mapping, cataloguing sources, research assets, discovery planning).
+> **OWNER 12 Dec 14:10 - V0.1 FINAL OPERATING DIRECTIVE (full text v01/DIRECTIVE.md):** Amit only defines the final goal, hard constraints and approves any future real-money decision;
+> everything else in V0.1 is driven by Copilot (Research Director) + Claude. Mission: first trustworthy money-making-capable system as fast as evidence allows. Max sustainable speed,
+> parallel tracks A (Alpha #1 validation) / B (discovery) / C (infrastructure + research assets), B/C never contaminate A; never idle (A waiting -> B -> data acquisition -> mapping
+> -> research assets -> else find the bottleneck + propose the fastest trustworthy fix). Protect evidence quality, validation, rigor, trustworthiness, honest reporting; nothing else
+> (Alpha #1, assumptions, architecture, directions, past conclusions) is protected. Never wait for or ask Amit for routine decisions; contact Copilot on direction decisions, blockers,
+> milestones, validation pass/fail, promote/suspend/kill, major risks, thesis-changing evidence, or when there has been no meaningful interaction and work remains (status, tracks,
+> blockers, progress, next tasks, questions). Changes to direction/validation standards/risk/goal -> STOP, ask Copilot, restate, proceed. Alpha #1: validate, never optimise or change rules.
