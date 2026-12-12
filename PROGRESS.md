@@ -3217,3 +3217,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   S1 block/bulk still data-blocked (history only via the blocked NSE API; history-news\block and \bulk empty). Hypotheses ~110. Report R-019 to Copilot.
 - 12 Dec 14:4x R-019 Copilot: S2/S5 CLOSED, S3 WATCH LIST (one follow-up), V0.1-Data night task APPROVED, S10 in parallel, allocation A50/B35/C15, OPPORTUNITY INVENTORY required.
   Round 2 (pre-registered d1b0330): S10 sector wave FAIL (lift 1.48x), S3b quiet-results-day+1 FAIL (2.87x, srk<=20 1.42x). Inventory created (v01/discovery/OPPORTUNITY-INVENTORY.md, 23 families).
+- 12 Dec 15:50 Track C: V0.1-Data Windows task INSTALLED (install-v01-data.bat via File Explorer; undo uninstall-v01-data.bat). Daily 16:00 every 30 min to 23:45, never
+  08:00-15:45 on weekdays; writes only v01\discovery\data. NSE F&O bhavcopy archive WORKS from the laptop (10/11 Dec files, 40,414 rows, OI + change in OI) -> 2022-26
+  download running (~120 days per run). S7 pre-registered (S7-STAGE1-SPEC.md) before the data finished.
