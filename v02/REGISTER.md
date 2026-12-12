@@ -100,6 +100,20 @@ the information? It would trade on most days. Selection at 09:30: liquid univers
 H2-catalyst announcement for that day (H0/H2 definitions, so window 2022-01 .. 2026-11-09); top 5 per day by rvol15. Trade = shared ORB15 engine on cleaned bars (V2-A exits).
 PASS: same bar as H6. V0.2 count after H6 + H7 = 18; Bonferroni 5% bar ~3.7 reported next to each t.
 
+## H8 - ORDER BOOK AT THE BREAKOUT: does the book confirm the break?  (registered 12 Dec 2026 13:5x IST, before running; 1 variant counted)  [TICK-DAY BOOK SNAPSHOTS - minute grain]
+Why: escape rule (11 Dec) - minute price/volume shapes are exhausted; next level = information minute bars cannot see. V0's recorder saves a book snapshot of every liquid
+stock every minute (book-DAY.csv: price, best bid/offer, total pending BUY quantity, total pending SELL quantity), on every live day since 19 Oct 2026.
+Idea: a breakout with far more pending buyers than sellers (long) is backed by real demand; one against the book is more likely a trap (owner 8 Dec: check traps).
+Data: every book day with total quantities filled (19 Oct 2026 onward; days with < 300 stocks or a broken feed skipped and listed). Universe: liquid (20-day turnover >= Rs 25 cr,
+price >= 50, from the daily tables; ATR20 = last available value before the day).
+Per stock-day: range = high/low of the snapshot prices 09:15-09:29; break = first snapshot 09:30-12:59 above the range high (long) / below the low (short);
+entry = THAT snapshot's price (not the range level - realistic); OBI = (total buy qty - total sell qty) / (total buy + total sell) at the same snapshot.
+Exit on later snapshots: stop 0.5 x ATR20 (fill at the stop, or at the snapshot price if it gapped beyond), trail 1R behind the best once +1.5R, else the 15:14 snapshot. Cost 0.195%.
+- H8a BOOK-CONFIRMED BREAKS: only breaks with OBI x side >= +0.2; top 10 per day by OBI x side.
+Read-out: H8a; the same table for ALL breaks (baseline, top 10 by |gap|/ATR20 for comparability is NOT used - baseline = all breaks), and for book-AGAINST breaks (OBI x side <= -0.2).
+PASS (sized for ~25 days, stated before running): H8a mean R > 0 with day-clustered t >= 2.0; positive in BOTH halves (first vs second half of the days);
+mean R above the all-breaks baseline in both halves. A pass = SHADOW on live days (rule 0v), never live paper on this evidence alone. V0.2 count becomes 19.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
