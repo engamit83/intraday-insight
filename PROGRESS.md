@@ -3228,3 +3228,20 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   independent. Inventory got the Independent? field.
 - 12 Dec 16:07 R-022 -> Copilot ACCEPT, R-022 complete; Track B now = independent information sources; family type A-E classified before testing (inventory updated).
   Next Copilot contact only on R-023 (S7), V6 outcome or a blocker.
+
+## 12 Dec 14:20-19:30 - OWNER SESSION (V0): exits review + fast-drop factors + market definition (TEST ONLY, nothing live changed)
+- Exits 7-10 Dec: LIVE +3,958 | SIMPLE -676 | COMBINED +287. 13 days: LIVE +3,021 | SIMPLE +9,102 | COMB +9,166; avg loser live -549 / simple -791 / comb -538;
+  avg winner 856 / 1,289 / 1,335; C beats live on 15 trades (+13,721), worse on 17 (-7,576). Owner walked through C rule by rule (rules 1-2 explained).
+- FAST DROP (rule 2) fired 29 times on live days (Sharekhan 7, Zerodha 22). Factors in the SAME 60 s of the drop, 21 judgeable tick drops (9 real / 12 noise; real = went on to the original stop, noise = back to entry):
+  Nifty 50 / Nifty 500 / breadth / sector index: each ~50/50; N50 and N500 agreed at all 22. All of N500+breadth+sector breadth against: 3 of 5 real; none against: 1 of 6 real.
+  5-yr minute data (16,031 drops in picked-like stocks): ~68% real whatever the market did (no edge); sector breadth (our stocks in the industry) falling 20+ pts in the minute: 75.5% real (139).
+  ORDER FLOW (ticks): volume >= 1.5x last 5 min -> 0 of 5 real (one-off seller, comes back); sellers/buyers ratio up >= 0.2 -> 4 of 6 real; low volume + ratio up -> 3 of 4 real;
+  spread, aggressive trades: no edge; news: none before any drop; VIX: not in the tick file.
+- Fast-drop trades vs market at entry (85 live trades): fast drops 26% with and 26% against market; strongly-against: 6 of 18 had fast drops, all 6 lost (-6,239).
+- MARKET DEFINITION for entries (5 yrs, 7,526 rule-made entries; good = +1.5% before stop; base 55% 2022-24, 52% 2025-26):
+  breadth level >50: 56.4/52.2 | 52.6/52.0; breadth rising since 09:15: 55.7/53.1 | 53.0/51.5; breadth (open + prev-close) both rising since 09:15: 56.4/52.5 | 53.3/51.9 (best, steady);
+  Nifty 500 / Nifty 50 above open: FLIP in 2025-26 (worse with). Breadth moved 20+ pts our way: flips (overextended). Strongly against (<40/>60): worse in both periods.
+  -> best market = BREADTH of our 494 stocks; best direction = breadth RISING since 09:15 (moderately). Edge small (1-4 points).
+- PROPOSED (no live change; entry rules frozen 0x): exit shadows from Monday: C, C+breakeven at +1R, new rule 2 (vol>=1.5x hold / low vol+sellers up or sector crash exit now),
+  exit-at-once + re-entry (owner idea). Entry candidate for owner's decision: no entry when breadth strongly against / falling since 09:15.
+- Phone login built + laptop part installed 14:03 (see entry above). Scripts: tools/research/dec2026/fastdrop/.
