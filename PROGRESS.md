@@ -3268,3 +3268,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 12 Dec 22:1x trail-gap test COMPLETE with 10 Dec (13 days, 79 live trades; 10 Dec: live -2,614, every C+BE gap -2,774):
   LIVE +3,021 (7 losing days) | C+BE 1R +10,629 (6) | 0.7R +12,910 (6, worst -2,870) | 0.5R +3,693 | 0.3R +1,000 | STEP +12,067.
   0.7R vs live: +9,889, t 2.0, half 1 (12 Nov-1 Dec) +10,485 / half 2 (3-10 Dec) -596 -> NOT better in both halves yet; keep as the leading shadow candidate.
+- 12 Dec 23:xx (owner rule 22:45: Sharekhan tick days included) trail-gap test on 7 SHAREKHAN days (23 Oct-6 Nov; same picks, today's exit rules = REF; Sharekhan ticks have no total buy/sell):
+  REF +5,394 (2 losing days) | C+BE 1R +11,819 | 0.7R +12,394 (worst -1,847) | 0.5R +10,159 | 0.3R +6,294 | STEP +13,410 (2 losing days).
+  ALL 20 TICK DAYS: REF +8,415 (9 losing days, worst -3,393) | C+BE +22,448 | 0.7R +25,304 (9, worst -2,870; vs REF +16,889, t 2.73, halves +14,260 / +2,629) |
+  STEP (1R gap to +2R, 0.7R to +3R, then 0.5R) +25,477 (8 losing days; vs REF +17,062, t 2.64, halves +15,084 / +1,978). Both pass the 0v bar on 20 days (>50 trades, >2 SE, both halves, no extra losing days).
