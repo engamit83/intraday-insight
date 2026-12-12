@@ -353,6 +353,7 @@ export class SipEngine {
       const mins = (h) => +h.slice(0, 2) * 60 + +h.slice(3, 5)
       let cut = false
       if (this.r.stallMin && mins(m) - mins(inMin) >= this.r.stallMin && t.best < (this.r.stallBest ?? 0.5) && R < 0) cut = true
+      if (cut && this.r.stallWarnBoth) { t.stallSeen = true; if (!t.warnLoss) cut = false } // 12 Dec owner test: stall acts only if a loss-warning was also seen
       if (this.r.absorbX && last && R < 0.3) {
         const pool = x.bars.filter((b) => b.m >= '09:20' && b.m < last.m).map((b) => b.v).sort((a, b) => a - b), normal = pool.length ? pool[Math.floor(pool.length / 2)] : 0
         if (normal > 0 && last.v >= this.r.absorbX * normal && (last.c - last.o) * sg <= 0 && last.m > inMin) cut = true
@@ -362,7 +363,8 @@ export class SipEngine {
     const w = this.sw.evaluate({ sym, dir: t.dir, entry: t.entry, risk: t.risk, inMin, bookAtEntry: t.bookAtEntry ?? null }, m)
     if (!w) return ev
     let tightened = false
-    if (t.best < 1 && this.r.lossTightR && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down)
+    if (t.best < 1 && (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0) t.warnLoss = true // 12 Dec test flag
+    if (t.best < 1 && this.r.lossTightR && !this.r.warnNoTight && !(this.r.stallWarnBoth && !t.stallSeen) && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down)
       const sg = t.dir === 'BUY' ? 1 : -1
       const ns = +(w.price - sg * this.r.lossTightR * t.risk).toFixed(2)
       if ((ns - t.stop) * sg > 0) { t.stop = ns; tightened = true; this.save() }

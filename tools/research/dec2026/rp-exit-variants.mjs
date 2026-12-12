@@ -13,6 +13,8 @@ const OLD = { protectAt: 0.8, beAt: 0, warnLossOnly: false, noProfitTight: false
 const V = { REF: {}, OLD, T07: { trailSteps: [], trailDist: 0.7 }, BT15: { ...SIMPLE, beAt: 0, trailSteps: [] }, R2S: { ...OLD, r2Signs: true, indFile: IND }, FXNOW: { ...OLD, fastExitNow: true } }
 if (process.env.TRAIL_TEST) { const CBE = { ...COMB, beAt: 1 }; for (const k of Object.keys(V)) if (k !== 'REF') delete V[k]
   Object.assign(V, { CBE, T07: { ...CBE, trailDist: 0.7 }, T05: { ...CBE, trailDist: 0.5 }, T03: { ...CBE, trailDist: 0.3 }, STEP: { ...CBE, trailSteps: [[2, 0.7], [3, 0.5]] } }) }
+if (process.env.STALL_TEST) { for (const k of Object.keys(V)) if (k !== 'REF') delete V[k]
+  Object.assign(V, { NOSTALL: { stallMin: 99999 }, NOWARN: { warnNoTight: true }, NONE: { stallMin: 99999, warnNoTight: true }, BOTH: { stallWarnBoth: true }, ST5: { stallMin: 5 }, ST15: { stallMin: 15 }, ST20: { stallMin: 20 } }) }
 const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: false, fadeShadow: false, ...o } })]))
 const base = Date.parse(`${day}T00:00:00+05:30`); let first = true
 const rl = readline.createInterface({ input: fs.createReadStream(tf).pipe(zlib.createGunzip()) })

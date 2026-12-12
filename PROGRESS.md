@@ -3280,3 +3280,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   = the tested rule exactly (9 Dec 7,739 = 7,739; 19 Nov 7,635 = 7,635). Repo tools/live-feed/sip-engine.mjs now = live (old version in git history + sip-engine-before-step.mjs).
 - UNDO: protectAt 0.8, beAt 0, warnLossOnly false, noProfitTight false, trailStart 1, trailSteps [] in SIP_RULES, or copy sip-engine-before-step.mjs back to sip-engine.mjs (outside market hours).
 - Nightly exit shadows from 14 Dec (rp-exit-variants.mjs, checked on 9 Dec): LIVE 7,739 | OLD 8,626 | T07 (0.7R) 8,001 | SIMPLE 8,101 | rule-2 signs 8,975 | exit-at-once 7,091.
+- 13 Dec 00:3x (owner 23:49 "combine stall + danger warning? make it profitable") [TICK, 20 days, base = new live exit 439d4f03]: LIVE (stall OR warning tighten) +25,477, 8 losing days, 6 losses > 1,000 |
+  no stall +23,628 (t -2.35 vs live) | no warning +25,099 | neither +20,120 (23 losses > 1,000) | both required +24,706 | stall 5 min +23,489 | 15 min +24,715 | 20 min +24,078.
+  -> current stall (10 min) + warning, each acting alone, is the best; no change. Owner also asked: use the warning to trade the REVERSE direction (entry idea - entries frozen 0x; earlier flip/all-day tests on tick days lost; not tested yet).
