@@ -3261,3 +3261,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   volume < 1x -10,714 (22) | sellers growing +0.2 -3,070 (4) | sellers > buyers -6,379 (9) | bids halved -9,585 (24); every 2/3-factor combination <= +450 (1 trade).
   -> no factor or combination picks the dips that keep falling; the dips mostly recover. The real leak: 4 trades with best 0.92-1.1R that ended at a loss (JSWENERGY, IPCALAB, BANKINDIA, PTCIL).
   Data: tools/research/dec2026/fastdrop/p8probe-13days.json; replay option p8Probe.
+- 12 Dec 22:xx OWNER TEST "1R trail gap gives back too much" [TICK, 12 days 12 Nov-9 Dec; 10 Dec pending - laptop went offline ~22:10]: base C+BE, trail gap varied:
+  LIVE +5,635 (6 losing days) | C+BE (1R gap) +13,403 (5) | 0.7R gap +15,684 (5, worst -2,870; vs live +10,049, t 2.07, both halves better) |
+  0.5R gap +6,467 | 0.3R gap +3,774 | STEP (1R to +2R, 0.7R to +3R, then 0.5R) +14,841. Tighter than 0.7R cuts the big winners (SWIGGY 9 Dec: 5,550 at 0.7R vs 1,517 at 0.5R;
+  POLYCAB 19 Nov: 3,484 vs 949). Best candidate so far = C + breakeven at +1R + trail 0.7R behind from +1.5R. Not yet promoted: 6 variants tried today -> stricter bar; 10 Dec to add; owner decides.

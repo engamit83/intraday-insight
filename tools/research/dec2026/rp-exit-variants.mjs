@@ -8,6 +8,8 @@ const COMB = { protectAt: 99, noProfitTight: true, warnLossOnly: true, trailStar
 const IND = process.env.IND_FILE || new URL('../../data/nifty500-industry.csv', import.meta.url).pathname
 // 12 Dec (owner): + C with breakeven at +1R, + rule-2 signs, + exit at once on every fast drop (re-entry rule as normal)
 const V = { REF: {}, BT15: SIMPLE, COMB, COMB_BE: { ...COMB, beAt: 1 }, R2S: { r2Signs: true, indFile: IND }, FXNOW: { fastExitNow: true }, P8PROBE: { ...COMB, beAt: 1, p8Probe: true } }
+if (process.env.TRAIL_TEST) { const CBE = { ...COMB, beAt: 1 }; for (const k of Object.keys(V)) if (k !== 'REF') delete V[k]
+  Object.assign(V, { CBE, T07: { ...CBE, trailDist: 0.7 }, T05: { ...CBE, trailDist: 0.5 }, T03: { ...CBE, trailDist: 0.3 }, STEP: { ...CBE, trailSteps: [[2, 0.7], [3, 0.5]] } }) }
 const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: false, fadeShadow: false, ...o } })]))
 const base = Date.parse(`${day}T00:00:00+05:30`); let first = true
 const rl = readline.createInterface({ input: fs.createReadStream(tf).pipe(zlib.createGunzip()) })

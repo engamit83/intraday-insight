@@ -457,7 +457,9 @@ export class SipEngine {
         const ns = +(t.entry + sg * keep * t.risk).toFixed(2); if ((ns - t.stop) * sg > 0) { const first = !t.protected; t.stop = ns; t.protected = true; this.dirty = true; if (first) this.pendingNotes.push(`🔒 PROFIT PROTECT: ${t.dir} ${t.sym} reached +${this.r.protectAt}R - stop moved to ₹${ns} (keeps half the best profit) - stocks in play (paper)`) }
       }
       if (t.best >= (this.r.trailStart ?? 1)) {
-        const ns = +(t.entry + sg * (t.best - (t.tight ? this.r.warnTightR : 1)) * t.risk).toFixed(2)
+        let dist = t.tight ? this.r.warnTightR : (this.r.trailDist ?? 1) // 12 Dec owner: test tighter / stepped trail gaps
+        for (const [b, dd] of (this.r.trailSteps ?? [])) if (t.best >= b) dist = Math.min(dist, dd)
+        const ns = +(t.entry + sg * (t.best - dist) * t.risk).toFixed(2)
         if ((ns - t.stop) * sg > 0) { t.stop = ns; this.dirty = true }
       }
     }
