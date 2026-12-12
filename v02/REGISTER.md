@@ -126,6 +126,14 @@ Trade: side = sign(PIB); entry = the 09:15 book snapshot price (first snapshot o
 Read-out also: same-sign rate of PIB vs the 09:15 -> 15:14 move for all liquid stocks.
 PASS (each; ~16 days, stated before running): mean R > 0 with day-clustered t >= 2.0, positive in both halves of the days. A pass = shadow only. V0.2 count becomes 21.
 
+## H10 - OTHER NEWS + STRONG MARKET REACTION (the V2-A recipe applied to non-results catalysts)  (registered 12 Dec 2026 15:0x IST, before running; 1 variant counted)  [OLD DATA 1-min + NSE history, CLEANED bars]
+Why: H0 (results ranked by ATR) failed but H0c (results ranked by the gap REACTION) passed. H2 (other catalysts) was only ever tested ranked by ATR - the reaction version
+was never tested. H3 (gaps WITHOUT results) mixed catalyst days with no-news days. If catalysts + reaction works, V0.2 gets trades outside results season.
+Spec: = V2-A (H0c) exactly (cleaned bars, ORB15, stop 0.5 ATR20, trail 1R from +1.5R, out 15:15, cost 0.195%, window 2022-01 .. 2026-11-09) except the event:
+an H2 catalyst announcement (H2 keyword map, published 15:30 prev day - 09:15) and NOT a results stock-day; reaction |gap|/ATR20 >= 0.5; top 5 per day by reaction.
+PASS: BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Count becomes 23 (Bonferroni bar ~3.8 reported).
+Also observed (to plan data work, not the pass): Oct-Dec 2026 tick files have NO F&O instruments, so open-interest ideas cannot be tested from V0's feed (oi empty for equities).
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
