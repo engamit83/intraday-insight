@@ -89,3 +89,7 @@ Copilot 13 Dec 13:46 (R-023): order = S7 Stage 1 -> S6 mapping -> S11 mapping ->
 positioning FII/DII/Pro/Client) Stage 1 at MARKET level only: next-day Nifty direction, breadth, market return distribution (stock level only if Stage 1 is interesting).
 NEW R-025 INFORMATION SOURCE MAP (Track C): one table of ALL known sources - family type, data available?, years, independent?, status, evidence quality, next action;
 think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) / C15. Milestones: R-024 S7 -> V6 Tue -> S6 -> S11 -> R-025.
+- R-024 (13 Dec 15:20): S7 = PROVEN FALSE (Stage 1) for "who becomes a big mover tomorrow" only - do not generalize. S12 stock options positioning APPROVED, family A (independent);
+  pre-register first, same pass marks, no optimisation. Direction targets: YES but later, as a separate "Track B.2 Direction Information Families" after the size-target inventory
+  is exhausted. Inventory gets a new field "Why might this work?" (one sentence; no plausible mechanism -> die early). Order: A V6 cert | B S11, S12, S6 | C inventory + data.
+  Next packets: S11 Stage 1, S6 Stage 1, S12 pre-registration, V6 outcome.
