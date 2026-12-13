@@ -190,6 +190,12 @@ stop 0.5 x ATR20, trail 1R from +1.5R, out 15:14, cost 0.195%), but ONLY the fir
 PASS: BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Read-out: the same peers trading the OPPOSITE break.
 V0.2 count becomes 28 (Bonferroni bar ~3.9 reported).
 
+## H15 - RESULTS-DAY STRATEGY ON SMALLER STOCKS (turnover Rs 10-25 cr)  (registered 13 Dec 2026 13:5x IST, before running; 1 variant counted)  [OLD DATA 1-min, CLEANED bars]
+Why (DISCOVERY rank 2): H12 (live) uses only stocks with 20-day turnover >= Rs 25 cr. Smaller results stocks would add trades if the edge survives their wider spread.
+Spec = H12 exactly (results stock-days, react >= 0.5, no cap, ORB15 on cleaned bars, same exits, window 2022-01 .. 2026-11-09) but ONLY stocks with
+10 <= to20 < 25 crore (price >= 50). Cost raised for size: 0.195% + 0.05% extra spread = 0.245% round trip (C1 spread tiers for small stocks ~0.05-0.1%/side - stated).
+PASS: BUILD t >= 2, CHECK t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Count becomes 29.
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
@@ -422,3 +428,8 @@ the V2-A trades (ranked 1-5) and the EXTRA trades (6th and lower). Decision: H12
 52 H12 trades on the 8 tick days, 50 replayed (2 no break on ticks). Same sign 98%, same side 96%, tick R +0.544 vs minute R +0.611 (diff -0.067, median -0.039).
 EXTRA trades (6th+, the new ones): n 19, same sign 95%, tick R +0.444 vs minute R +0.438 (diff +0.006). V2-A trades (1-5): n 31, diff -0.112 (excl. INFY bad print -0.089).
 Entry spread on results days: median 0.052%, p90 0.081% (as T1). Both decision conditions met (>= 80% same sign; diff > -0.15R). 19 extra trades = a sanity check, not proof.
+
+### H14 RESULT (run 13 Dec 2026 13:4x IST, spec unchanged, script v02/research/h14_peers.py) - FAIL. DISPROVEN (with this coarse industry map).
+935 leader day-industries, 1,336 peer trades WITH the leader: -0.116R (t -4.6), BUILD -0.147, CHECK -0.074, 0/5 years positive. Read-out AGAINST the leader: -0.141R.
+Peers of a strongly reacting results stock behave like ordinary no-news breakouts (H3/H8 baselines also lose): the information stays in the reporting company.
+A finer peer map (sub-industry) could differ, but the result is strongly negative every year, so it is not worth a second try now. V0.2 hypotheses tried: 28, survivors 2.
