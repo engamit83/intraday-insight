@@ -179,6 +179,17 @@ Spec = D1 (V2-A on cleaned bars, results events, window 2022-01 .. 2026-11-09, s
 PASS (each): BUILD t >= 2, CHECK t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Read-out also: the extra trades of H12 alone
 (ranked 6th and below each day) - mean R and t, to see if they carry the edge. V0.2 count becomes 27 (Bonferroni bar ~3.9 reported).
 
+## H14 - PEER SPILLOVER: results of one company move its industry peers the same morning  (registered 13 Dec 2026 13:3x IST, before running; 1 variant counted)  [OLD DATA 1-min + NSE history, CLEANED bars]
+Why (DISCOVERY rank 1): results are the only proven information source; a strong results reaction may re-price peers that report later (same demand/margin news),
+which would give results-type trades in more stocks. Industry map: tools/data/nifty500-industry.csv (current Nifty 500 membership - survivorship caveat stated; 20 broad
+NSE industries, e.g. all 101 financials together - a coarse map, so this is a first, cheap test).
+Spec each day (window 2022-01 .. 2026-11-09): LEADERS = results stock-days (H0 definition) in the liquid universe with react = |gap|/ATR20 >= 1.0; leader direction = sign(gap)
+(if a day's leaders in one industry disagree in direction, that industry is skipped that day). PEERS = liquid stocks in the same industry, NOT a results stock-day,
+not a leader; per industry the 3 peers with the highest 20-day turnover. Trade each peer with the shared ORB15 engine on cleaned bars (range 09:15-09:29, entries 09:30-12:59,
+stop 0.5 x ATR20, trail 1R from +1.5R, out 15:14, cost 0.195%), but ONLY the first break IN the leader's direction (a first break the other way = no trade).
+PASS: BUILD 22-24 t >= 2, CHECK 25-26 t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Read-out: the same peers trading the OPPOSITE break.
+V0.2 count becomes 28 (Bonferroni bar ~3.9 reported).
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
