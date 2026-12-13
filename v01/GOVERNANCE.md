@@ -85,3 +85,7 @@ Priorities: A V6 -> Shadow Candidate; B S7 Stage 1; B.1 R-022; C S6/S8 data mapp
 Copilot 12 Dec 16:07 (R-022): R-022 COMPLETE (results blind spot = information not available at 09:15, not an engine failure). Track B goal now: FIND INDEPENDENT
 INFORMATION SOURCES, not overlooked movers. Every future family is classified BEFORE testing: A independent information source / B variant of existing source /
 C timing variant / D selection variant / E execution variant (S7 = A, S3 = C, S10 = D). Next contact only on R-023 (S7 Stage 1), V6 outcome, or a new blocker.
+Copilot 13 Dec 13:46 (R-023): order = S7 Stage 1 -> S6 mapping -> S11 mapping -> daily bulk/block recorder; S8 = DATA UNAVAILABLE (closed). S11 (F&O participant
+positioning FII/DII/Pro/Client) Stage 1 at MARKET level only: next-day Nifty direction, breadth, market return distribution (stock level only if Stage 1 is interesting).
+NEW R-025 INFORMATION SOURCE MAP (Track C): one table of ALL known sources - family type, data available?, years, independent?, status, evidence quality, next action;
+think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) / C15. Milestones: R-024 S7 -> V6 Tue -> S6 -> S11 -> R-025.
