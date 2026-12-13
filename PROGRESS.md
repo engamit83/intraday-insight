@@ -3290,3 +3290,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   +17,100 vs +25,477 live (-8,377; t -1.83; worse in both halves), losing days 10 vs 8, losing trades 89 vs 73, avg loss -427 vs -537, losses > 1,000: 6 vs 6; 53 warning exits.
   It cuts losers a bit smaller but also kills trades that recover into big winners (FSL 30 Oct -334 vs +2,787; SUNTV 26 Nov -406 vs +2,278; GODFRYPHLP -151 vs +1,340; VOLTAS -68 vs +1,273; TATAELXSI 7 Dec -214 vs +1,212). REJECTED.
   Owner: the case ABOVE the entry price is to be discussed later.
+- 13 Dec 13:3x V0.1: F&O history COMPLETE (1,219/1,290 weekdays; 71 = holidays). fo-compact.mjs added to the V0.1-Data task (runs 16:00) -> S7 Stage 1 at 16:20.
+  Route probe: WORKS - price-band changes (S6), MTO delivery, F&O ban, F&O participant OI/volume (FII/DII), index closes, PR zip; today-only - bulk/block, sec_list;
+  NOT available - short selling (S8), ASM list. R-023 (status + routes + proposals S6, S11 participant positioning, bulk/block recorder) could not be delivered:
+  Copilot app stuck on 'Sorting it out' (Amit's own question) and the laptop lock screen blocked input. Retry with S7 result (R-024) this evening.
