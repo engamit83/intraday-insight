@@ -1,0 +1,22 @@
+# APP BUILD - daily tracker (V0)  - owner 13 Dec 2026 20:45: "take up the job ... do 5 credit work daily ... I will track"
+
+Goal: multi-user-ready app (Amit + wife + parents), every screen real and working, phone-friendly,
+per-user broker connect, paper/real switch (OFF = paper, ON = real with extra confirmation - only the user turns it on, never Claude).
+Hard limits: trading rules + live paper trading never stop or change; laptop engine changes only outside 09:00-15:30 with backup + undo;
+max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (free); Amit told every change.
+
+## Steps
+| # | Step | Lovable credits | Status |
+|---|------|-----------------|--------|
+| 1 | Security fix (Lovable "Fix all", 5 findings) | free | scheduled 14 Dec 16:30 |
+| 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | to do |
+| 3 | Fix the Lovable preview build | 1-2 | to do |
+| 4 | Screens one by one with real data, phone-friendly (GitHub Pages, no credits) | 0 | to do |
+| 5 | Zerodha Connect per user + phone login (kite-auth) | 3-4 | to do |
+| 6 | Phone alerts (trade in/out, feed off) | 2-3 | to do |
+| 7 | Paper/Real switch per user + daily limits + one-tap STOP (tested on paper only) | 4-6 | to do |
+| 8 | Real-order connection per broker (built + tested on paper; switch ON = user only, after legal check) | 4-6 | to do |
+| 9 | Engine to a cloud server (later, owner decides) | 0 | later |
+
+## Daily log (newest last)
+- 13 Dec: plan agreed; Lovable read-only audit done; Fix-all tried -> credits used up (upgrade popup cancelled, nothing bought).
