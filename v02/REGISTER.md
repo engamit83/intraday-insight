@@ -170,6 +170,15 @@ for a realistic edge (+0.07..0.12R); day-clustering makes it a little longer. Th
 is MORE independent proven trades (more edges -> more trades per year, pooled), not waiting on V2-A; and never judging V2-A live after a few weeks (a true +0.10R system
 is below zero after 200 trades 14% of the time). Discovery work is therefore ranked by "adds results-like event trades" (H11 first).
 
+## H12 / H13 - V2-A CAPACITY: NO TOP-5 CAP / STRONGER REACTION ONLY  (registered 13 Dec 2026 11:3x IST, before running; 2 variants counted)  [OLD DATA 1-min, CLEANED bars]
+Why (C2): V2-A alone needs 1.3-3.8 years of live trades to meet section 8; more trades of the SAME proven kind shorten that. Does the edge hold for every qualifying
+results stock (not only the top 5 per day), and is it stronger for bigger reactions? V2-A itself is NOT changed by this; a pass would be a new candidate.
+Spec = D1 (V2-A on cleaned bars, results events, window 2022-01 .. 2026-11-09, same engine, exits and cost) except the selection:
+- H12 ALL QUALIFIERS: every results stock-day with react >= 0.5 (no per-day cap).
+- H13 STRONG ONLY: react >= 1.0, top 5 per day.
+PASS (each): BUILD t >= 2, CHECK t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 trades < 50% of profit. Read-out also: the extra trades of H12 alone
+(ranked 6th and below each day) - mean R and t, to see if they carry the edge. V0.2 count becomes 27 (Bonferroni bar ~3.9 reported).
+
 ## RESULTS (appended after each run; spec above is never edited)
 
 ### H1 RESULT (run 8 Dec 2026 00:2x IST, spec unchanged) - FAIL, all 4 variants. DISPROVEN.
@@ -376,3 +385,8 @@ n 1,908 on 819 days | -0.040R (t -1.7) | BUILD -0.021 | CHECK -0.070 | years + 1
 Meaning (PROVEN on 5 years): the V2-A recipe (strong opening reaction + breakout) works ONLY with RESULTS news. Mergers, orders, press releases, management changes
 with the same size of reaction lose. Results are scheduled, hard numbers that force re-pricing all day; other announcements are mostly already priced or ambiguous.
 V0.2 hypotheses tried: 23, survivors 1 (V2-A).
+
+### H11 RESULT (run 13 Dec 2026 11:2x IST by the work block, spec + script unchanged) - INCONCLUSIVE (too few trades, not a pass).
+493 liquid in-hours results stock-days in 2022-01 .. 2026-11-09, only 31 with react >= 0.5, 21 trades: +0.148R (t 0.53), BUILD 18 trades +0.107, CHECK 3 trades +0.395.
+Below the pre-set 100-trade minimum -> INCONCLUSIVE. Indian companies rarely publish results during market hours (median 12:19 when they do), so this cannot add
+meaningful volume even if real. Not pursued further. Count stays 25 (H11 counted when registered).
