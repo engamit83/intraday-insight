@@ -3328,3 +3328,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 13 Dec 20:35 owner: every screen/button/signal must really work (real current data). Today: Dashboard/Paper Trades/Signals show OLD Sep-Oct engine data, Auto Trading = only a flag, Watchlist/Performance/Manual Trades empty, Zerodha connect missing. Added to CLAUDE.md; part of the parked app work.
 
 - 13 Dec 20:45 owner: Claude takes up the APP BUILD job daily (max 5 Lovable credits/day, tracker APP-BUILD.md, daily 16:30 block). Added to CLAUDE.md.
+- 13 Dec 21:26 V0.1: R-026 sent; Copilot ACCEPT: S11/S6/S12 Proven False; size-target inventory practically exhausted; ATR-relative retest rejected; Track B.2 question set; next: V6 cert (Tue), ownership-flow route discovery, R-027 Information Family Exhaustion Report, block/bulk accumulation.

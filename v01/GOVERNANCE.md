@@ -93,3 +93,9 @@ think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) 
   pre-register first, same pass marks, no optimisation. Direction targets: YES but later, as a separate "Track B.2 Direction Information Families" after the size-target inventory
   is exhausted. Inventory gets a new field "Why might this work?" (one sentence; no plausible mechanism -> die early). Order: A V6 cert | B S11, S12, S6 | C inventory + data.
   Next packets: S11 Stage 1, S6 Stage 1, S12 pre-registration, V6 outcome.
+- R-026 (13 Dec 21:26): S11, S6, S12 = PROVEN FALSE (Stage 1), exact tested questions only, closed. Size-target Stage-1 inventory = PRACTICALLY EXHAUSTED
+  (remaining: ownership flows blocked, block/bulk history building, ASM/GSM unavailable, future new sources). ATR-relative retest of S12/S6-tightened REJECTED (forking paths).
+  New Track B.2 question: "Is there evidence that absolute move selection is the wrong objective for some information families?" (only if established -> relative-move
+  testing as a new programme). Track C: 1 ownership-flow route discovery (PIT, SAST, ownership disclosures), 2 block/bulk daily accumulation, 3 new artifact R-027
+  INFORMATION FAMILY EXHAUSTION REPORT (Explored / Blocked / Unavailable / Unknown; is the next breakthrough from new data, new targets, new architecture or deeper
+  exploitation of existing sources?). Priorities: 1 V6 certification, 2 Alpha #1 Shadow Candidate, 3 ownership-flow discovery, 4 R-027, 5 block/bulk accumulation.
