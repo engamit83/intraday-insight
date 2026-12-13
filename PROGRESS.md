@@ -3295,3 +3295,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   NOT available - short selling (S8), ASM list. R-023 (status + routes + proposals S6, S11 participant positioning, bulk/block recorder) could not be delivered:
   Copilot app stuck on 'Sorting it out' (Amit's own question) and the laptop lock screen blocked input. Retry with S7 result (R-024) this evening.
 - 13 Dec 13:46 R-023 -> Copilot ACCEPT: S7 -> S6 -> S11 (market-level) -> bulk/block recorder; S8 data-unavailable; new R-025 Information Source Map; A45/B40/C15.
+- 13 Dec 14:0x V0.1 Track C: archive-fetch.mjs deployed (S6 band-change + S11 participant OI/vol history 2022-26, daily bulk/block recorder) - runs with the 16:00 data
+  task. S6 + S11 pre-registered (f2d0416; S11 market-level pass mark: >=55% direction overall, >=53% every year, quintile t>=3, confound splits, breadth >=5 pp).
+  R-025 Information Source Map written (25 sources; never explored: stock options positioning, participant positioning, surveillance actions, ownership flows).

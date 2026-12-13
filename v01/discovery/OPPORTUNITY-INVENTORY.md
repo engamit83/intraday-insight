@@ -27,8 +27,10 @@ Evidence strength: strong / moderate / weak / none. Hypotheses tested so far: ~1
 | 18 | S7 F&O positioning (stock futures OI change) | PRE-REGISTERED, data downloading | archive route verified 12 Dec 15:50; S7-STAGE1-SPEC.md [Ind: UNKNOWN - new information family] | none yet | Stage 1 when the 2022-26 download completes |
 | 19 | S4 insider / PIT disclosures | DATA-BLOCKED | NSE API only | none | look for archive route |
 | 20 | S6 price-band / ASM-GSM changes | UNTESTED | NSE circular archive, route to check | none | Track C data check |
-| 21 | S8 short-selling / SLB | UNTESTED | NSE archive route to check | none | Track C data check |
+| 21 | S8 short-selling / SLB | DATA UNAVAILABLE (R-023) | archive 404 on both patterns | none | closed |
 | 22 | S9 index rebalancing | UNTESTED (low sample) | ~2 events/yr | none | low priority |
 | 23 | Exit refinements on V0 trades (simple stop vs live exits) | RECORD ONLY (V0 shadow) | exit shadow running daily | weak | keep recording |
 | 24 | R-021 Opportunity Engine gap analysis | DONE (mapping) | engine top-20 misses 69.6% of top movers; blind spots: UP moves, quiet stocks (small gap), low liquidity, late movers, results-day stocks ranked > 20; regime/VIX not blind spots | descriptive | Copilot to choose which blind spot (if any) becomes a pre-registered hypothesis |
 | 25 | R-022 engine boundary (results-day stocks by rank band) | DONE (mapping) | band decided by the opening gap + whether results were already out pre-open; 'missed' results movers = results released during the session (R-012 family, priced within minutes) [Ind: NO] | descriptive | none - explains the R-021 results blind spot |
+| 26 | S11 F&O participant positioning (FII/DII/Pro/Client), market level | PRE-REGISTERED [Ind: UNKNOWN] family A | archive route works; downloading | none yet | Stage 1 after download |
+| 27 | Stock options positioning (option OI per stock) | UNTESTED family A | data already in the F&O files | none | after S7/S11, pre-register first |
