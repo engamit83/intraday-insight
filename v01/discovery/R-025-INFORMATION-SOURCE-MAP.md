@@ -28,7 +28,7 @@ existing source | C timing variant | D selection variant | E execution variant. 
 | 22 | 09:30 opportunity set (post-open strength) | C | YES | 2023-26 | partly | PROVEN FALSE (R-011, monetisation fails) | moderate | closed |
 | 23 | Trade execution: exits, stops, costs | E | YES (tick days) | Oct-Dec 2026 | - | RECORD (exit shadow running) | weak | keep recording |
 | 24 | Index levels all indices (ind_close_all) | A/D | YES (archive) | 2022-26 | partly | UNTESTED (input for sector/regime work) | none | data asset only |
-| 25 | Options data (stock/index option OI, IV, PCR) | A | PARTIAL: option OI in F&O bhavcopy (downloaded), no IV history | 2022-26 (OI only) | UNKNOWN | UNTESTED | none | candidate after S7/S11 (pre-register first) |
+| 25 | Options data (stock/index option OI, IV, PCR) | A | PARTIAL: option OI in F&O bhavcopy (downloaded), no IV history | 2022-26 (OI only) | NO for size target | S12 STAGE 1 FAIL 13 Dec (lift 1.26x; strong only within low-ATR cells) | moderate (negative) | Copilot |
 
 ## WHAT HAS NEVER BEEN EXPLORED (the gaps this map shows)
 1 OPTIONS positioning (stock option OI / put-call structure per stock) - data already on the laptop (same F&O files as S7); family A; untested.

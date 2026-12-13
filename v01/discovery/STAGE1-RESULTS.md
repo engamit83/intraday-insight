@@ -25,3 +25,11 @@ Roll-day rows with no previous near-month close (old format, not flagged): 6,067
 | S7 futures OI build-up (OI +10% & |fut move| >= 1%) | 0.95% (3,128 stock-days) | 1.13% | 1.18x | 0.99 pp | 1.05/0.81/1.55/1.44 | 7 of 10 (after-big-move 0.49, srk<=20 0.83, srk21-50 0.78, ATR Q1 0.92, Q5 0.97 ...) | FAIL (all 4 parts) |
 Read: fresh futures positions built with a price move on D-1 carry almost no information about D's top movers (1.18x, below 1 in 2024 and after big moves).
 Only middle-ATR stocks show ~1.7-2.0x - not a pre-registered cell, no re-tuning (one-attempt rule). Family "stock futures positioning": candidate Proven False (Copilot decides).
+
+## Round 4 (13 Dec 16:42 IST, pre-registered in S12-STAGE1-SPEC.md, commit cb18f97) - script tools/research/v01-trackb/stage1_s12.py
+Data: opt-compact.csv (1,219 files, 242,380 stock-option rows). Coverage 866/871 days = 99.4%. Overlap: 18.1% of S12-flagged stock-days are also S7-flagged.
+| Source | coverage | capture | lift | incremental vs A#1 | years (23/24/25/26) | strata failing (< 1.5x) | STAGE 1 |
+| S12 options activity shock (contracts >= 3x 20-day median & option OI +10%) | 2.27% (7,453) | 2.87% | 1.26x | 2.55 pp (passes) | 1.05/1.20/1.38/1.45 | 6 of 10 (after-big-move 0.46, ATR Q5 1.16, srk<=20 0.96, srk21-50 1.07, srk>50 1.15, no-big-move 1.31) | FAIL (parts 1, 3, 4) |
+Read: unusual option activity is concentrated in low-ATR stocks (within-quintile lift Q1 3.43x, Q2 2.92x), so inside each volatility level it picks above-average movers,
+but those are still smaller moves than the high-ATR stocks that dominate the top-5 -> overall 1.26x. This is a different question (move relative to the stock's own
+volatility) and not the pre-registered target; no re-tuning (one-attempt rule). Noted for Copilot only.

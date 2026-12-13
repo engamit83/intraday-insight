@@ -3312,3 +3312,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 13 Dec 15:20 V0.1: R-024 sent; Copilot ACCEPT: S7 PROVEN FALSE (size target only), S12 options positioning approved (family A), direction targets later as Track B.2, inventory gets 'Why might this work?'. Next: S11, S12 pre-reg, S6, V6.
 
 - 13 Dec 15:22 owner: Claude may read Lovable on the laptop any time (project, DB, credits); Lovable = 5 credits/day (today used up), each prompt must fit 5 credits; every Lovable change needs Amit approval first. Added to CLAUDE.md.
+- 13 Dec 16:42 V0.1 Track B: S12 Stage 1 = FAIL (lift 1.26x, incr 2.55 pp passes, years 1.05/1.20/1.38/1.45, 6/10 strata fail; coverage 99.4%). Within-ATR-quintile lift 3.4x in Q1 (not pre-registered, noted only). S6/S11 downloads 410 days/source at 16:30.
