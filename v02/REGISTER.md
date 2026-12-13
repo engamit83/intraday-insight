@@ -463,3 +463,23 @@ Split (H16a): long build-up -0.241R (gross -0.15%/trade: the stock tends to FALL
 Check without possible bad prints (|move| <= 20%): same result (-0.157R). Fading the long build-up would earn only ~+0.15% gross < 0.195% cost - not worth a new test.
 Meaning: yesterday's fresh futures positioning carries no usable intraday direction for the next day. Note: the F&O file format changed in mid-2024 (expiry date style) -
 the result is negative in every year on both sides of the change, so the format change does not explain it. V0.2 hypotheses tried: 31, survivors 2.
+
+## H17 - CANDLES AND CANDLE STRUCTURE (previous-day candle + key levels)  (registered 13 Dec 2026 20:1x IST after Amit's hint "do u chk candles n candle structures", BEFORE any real-data run; 5 variants = 5 counted)  [OLD DATA 1-min]
+Why: Amit (8 Dec 00:03, 13 Dec 20:0x) - decisions may use previous candles, candle types and structure; always check traps. V0.2 tested opening-range and gap shapes
+(H1, H3, H6) but not the classic daily-candle ideas: yesterday's high/low as levels, false breaks of them (traps), quiet days before expansion (NR7 / inside day),
+reversal candles at a 20-day extreme (hammer / shooting star / engulfing) and strong trend candles (close at the high/low of a wide day).
+Data: Zerodha 1-min bundles 2022-01..2026-12 (extract.py grids, D1 bad-print filter ON = common.clean_bars). Day candle = 09:15-15:29 minutes (open = first minute open).
+Universe: common.universe (20-day turnover >= Rs 25 cr, price >= 50). For every variant: qualifying stock-days ranked by rvol15 (09:15-09:29 volume vs its 10-day average),
+top 10 per day. Entries 09:30-13:00 (minute 15..224). Stop 0.5 x ATR20 from entry, trail 1R from +1.5R, exit 15:14 close (same management as orb15 / H3). Cost 0.195%.
+Previous-day values (known before 09:15): pO pH pL pC (yesterday), ppO ppH ppL ppC (day before), atr20, L20/H20 = lowest low / highest high of the 20 days BEFORE yesterday.
+- H17a PREVIOUS-DAY HIGH/LOW BREAKOUT: today's open strictly inside (pL, pH). First minute in 09:30-13:00 with high > pH -> BUY at pH; with low < pL -> SELL at pL (whichever first).
+- H17b PREVIOUS-DAY HIGH/LOW TRAP: same stock-days as H17a. After a break of pH (minute high > pH) a minute CLOSES back below pH within 15 minutes (break minute included)
+  -> SELL at that close (mirror for pL -> BUY). Entry must be before 13:00. Only the first break of the day is used.
+- H17c QUIET DAY BEFORE EXPANSION: yesterday NR7 (range pH-pL the smallest of the last 7 days) AND inside day (pH <= ppH and pL >= ppL) -> ORB15 either side (common.orb15).
+- H17d REVERSAL CANDLE AT A 20-DAY EXTREME: bullish = pL <= L20 AND (hammer: lower wick >= 2 x body and pC in the top third of the range, OR bullish engulfing:
+  pC > pO, ppC < ppO, pC >= ppO, pO <= ppC) -> BUY-only ORB15 (upside break of 09:15-09:29). Bearish mirror (pH >= H20 and shooting star / bearish engulfing) -> SELL-only.
+- H17e STRONG TREND CANDLE: yesterday's range >= 1.5 x atr20 x pC and pC in the top 10% of the range -> BUY-only ORB15; bottom 10% -> SELL-only.
+PASS (same bar as H1/H16): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; 2022-26 combined day-t >= 3.0; >= 4 of 5 years positive;
+top 5 trades < 50% of profit; n >= 100. Bonferroni note reported (V0.2 count 36 after this). FAIL -> disproven, no tuning.
+Status: script v02/research/h17_candles.py written + smoke-tested on synthetic data only; the real run needs the minute bundles (D:\intraday\live-feed\data\kite, folder
+not attached on 13 Dec - Amit asked to click Allow). V0.2 hypotheses after registering: 36.

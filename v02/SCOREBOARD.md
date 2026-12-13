@@ -48,3 +48,4 @@ V0.2 hypotheses tried so far: 29, survivors 2 (H0c = V2-A, H12 = live rule).
 | H16a/b previous-day futures OI build-up -> same direction 09:30-15:15 (all / 09:30 confirms) | 13 Dec | -0.162R / -0.107R (day-t -6.5 / -3.3) | FAIL (both, 0-1/5 years) | long build-ups even reverse next day; positioning is not direction |
 
 V0.2 hypotheses tried so far: 31, survivors 2 (H0c = V2-A, H12 = live rule).
+| H17a-e candles + candle structure (prev-day high/low break, its trap, NR7+inside day, reversal candle at 20-day extreme, strong trend candle) | 13 Dec registered | - | waiting for the minute data (live-feed folder) | Amit's hint 13 Dec |
