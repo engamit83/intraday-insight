@@ -7,10 +7,12 @@ import {
   Settings, 
   Zap,
   BarChart3,
-  FlaskConical
+  FlaskConical,
+  LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
+import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
@@ -25,6 +27,7 @@ const navItems = [
 
 export function Sidebar() {
   const { marketOpen } = useMarketStatus();
+  const { signOut } = useAuth();
   return (
     <aside className="fixed left-0 top-0 z-40 h-screen w-64 bg-sidebar border-r border-sidebar-border">
       <div className="flex h-full flex-col">
@@ -55,6 +58,14 @@ export function Sidebar() {
               {item.label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => signOut()}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          >
+            <LogOut className="h-5 w-5" />
+            Logout
+          </button>
         </nav>
 
         {/* Market Status */}

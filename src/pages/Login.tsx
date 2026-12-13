@@ -75,9 +75,9 @@ export default function Login() {
         {/* Auth Card */}
         <div className="glass-card rounded-xl p-6">
           <Tabs defaultValue="signin" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-2 bg-secondary/50">
+            {/* Sign Up removed from the screen (owner-only app). */}
+            <TabsList className="grid w-full grid-cols-1 bg-secondary/50">
               <TabsTrigger value="signin">Sign In</TabsTrigger>
-              <TabsTrigger value="signup">Sign Up</TabsTrigger>
             </TabsList>
 
             <TabsContent value="signin">
