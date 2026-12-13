@@ -3310,4 +3310,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   242,380 rows). Lift 1.18x (pass 3x), incremental 0.99 pp (pass 2), years 1.05/0.81/1.55/1.44, 7 of 10 strata < 1.5x; coverage 99.4%. Script stage1_s7.py, results stage1-results-s7.json.
   archive-fetch (S6/S11 history) started in the same run. Next: R-024 to Copilot.
 - 13 Dec 15:20 V0.1: R-024 sent; Copilot ACCEPT: S7 PROVEN FALSE (size target only), S12 options positioning approved (family A), direction targets later as Track B.2, inventory gets 'Why might this work?'. Next: S11, S12 pre-reg, S6, V6.
-- 13 Dec 15:50 V0.1: S12 pre-registered (cb18f97, before data); opt-compact.mjs deployed + added to run-data-hidden.vbs (after archive-fetch); stage1_s12.py ready. S12 Stage 1 after the 16:00 run builds opt-compact.csv.
+
+- 13 Dec 15:22 owner: Claude may read Lovable on the laptop any time (project, DB, credits); Lovable = 5 credits/day (today used up), each prompt must fit 5 credits; every Lovable change needs Amit approval first. Added to CLAUDE.md.
