@@ -3298,3 +3298,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 13 Dec 14:0x V0.1 Track C: archive-fetch.mjs deployed (S6 band-change + S11 participant OI/vol history 2022-26, daily bulk/block recorder) - runs with the 16:00 data
   task. S6 + S11 pre-registered (f2d0416; S11 market-level pass mark: >=55% direction overall, >=53% every year, quintile t>=3, confound splits, breadth >=5 pp).
   R-025 Information Source Map written (25 sources; never explored: stock options positioning, participant positioning, surveillance actions, ownership flows).
+
+- 13 Dec 15:0x (V0, website only): Logout button added to the sidebar, Sign Up hidden on the login page, GitHub Pages build switched npm ci -> npm install (Lovable had added 2 packages without updating the lock file; builds failed since 08:18 UTC). Commit e9dc30f, build OK, login page checked. Undo = git revert e9dc30f. Engine/laptop untouched.
