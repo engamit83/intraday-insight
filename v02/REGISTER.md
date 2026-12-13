@@ -406,3 +406,8 @@ Also from the 13 Dec risk audit (code, no rule change): a stock whose first tick
 Same method and script as T1 (v02/research/t1_ticks.py, unchanged) applied to the H12 trades on the same 8 tick days (22-30 Oct, 6 Nov 2026), split into
 the V2-A trades (ranked 1-5) and the EXTRA trades (6th and lower). Decision: H12 goes live on the laptop if the extra trades keep the same sign as the minute test in
 >= 80% of cases and their tick R is not more than 0.15R below minute R on average (excluding bad-print cases, as in T1); otherwise V2-A stays live.
+
+### T2 RESULT (13 Dec 2026 13:4x IST, method unchanged) - PASS -> H12 goes live on the laptop.
+52 H12 trades on the 8 tick days, 50 replayed (2 no break on ticks). Same sign 98%, same side 96%, tick R +0.544 vs minute R +0.611 (diff -0.067, median -0.039).
+EXTRA trades (6th+, the new ones): n 19, same sign 95%, tick R +0.444 vs minute R +0.438 (diff +0.006). V2-A trades (1-5): n 31, diff -0.112 (excl. INFY bad print -0.089).
+Entry spread on results days: median 0.052%, p90 0.081% (as T1). Both decision conditions met (>= 80% same sign; diff > -0.15R). 19 extra trades = a sanity check, not proof.
