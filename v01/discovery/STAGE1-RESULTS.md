@@ -17,3 +17,11 @@ S3 read: strongest map so far (8.15 pp new top-mover capture vs Alpha #1's 4.66%
 Note: sector map parsed from sectors.ts = 465 symbols (stocks without a sector are never flagged).
 Read: the results-day+1 effect (S3/S3b) is consistently ~1.4x inside the engine's own top 20 -> the engine already ranks most of these stocks high; its extra value
 is in stocks the engine ranks lower (srk>50: 2.76-2.84x). One-attempt rule: S3/S3b are not re-tuned.
+
+## Round 3 (13 Dec ~15:20 IST, pre-registered in S7-STAGE1-SPEC.md, commit f3af62c) - script tools/research/v01-trackb/stage1_s7.py
+Data: fo-compact.csv (1,219 F&O bhavcopy files 2022-01-03..2026-12-11, 242,380 stock-future rows). Coverage: D-1 file present for 866 of 871 universe days = 99.4% (>= 90% -> not DATA-INCOMPLETE).
+Roll-day rows with no previous near-month close (old format, not flagged): 6,067 (incl. all of the first 2022 rows).
+| Source | coverage | capture | lift | incremental vs A#1 | years (23/24/25/26) | strata failing (< 1.5x) | STAGE 1 |
+| S7 futures OI build-up (OI +10% & |fut move| >= 1%) | 0.95% (3,128 stock-days) | 1.13% | 1.18x | 0.99 pp | 1.05/0.81/1.55/1.44 | 7 of 10 (after-big-move 0.49, srk<=20 0.83, srk21-50 0.78, ATR Q1 0.92, Q5 0.97 ...) | FAIL (all 4 parts) |
+Read: fresh futures positions built with a price move on D-1 carry almost no information about D's top movers (1.18x, below 1 in 2024 and after big moves).
+Only middle-ATR stocks show ~1.7-2.0x - not a pre-registered cell, no re-tuning (one-attempt rule). Family "stock futures positioning": candidate Proven False (Copilot decides).

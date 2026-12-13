@@ -24,7 +24,7 @@ Evidence strength: strong / moderate / weak / none. Hypotheses tested so far: ~1
 | 15 | S3b results day+1, quiet results day | PROVEN FALSE (Stage 1) | 12 Dec: lift 2.87x, +6.22 pp, srk<=20 1.42x [Ind: NO] | moderate | family closed (R-020) |
 | 16 | S5 corporate-action ex-dates | PROVEN FALSE (Stage 1) | 12 Dec: lift 1.19x [Ind: YES but no edge] | moderate (negative) | closed (R-019) |
 | 17 | S10 sector wave at 09:30 | PROVEN FALSE (Stage 1) | 12 Dec: lift 1.48x (target 09:30->15:15), years 1.27-1.91, decaying [Ind: YES but no edge] | moderate (negative) | closed (R-020) |
-| 18 | S7 F&O positioning (stock futures OI change) | PRE-REGISTERED, data downloading | archive route verified 12 Dec 15:50; S7-STAGE1-SPEC.md [Ind: UNKNOWN - new information family] | none yet | Stage 1 when the 2022-26 download completes |
+| 18 | S7 F&O positioning (stock futures OI change) | STAGE 1 FAIL (13 Dec) | lift 1.18x, incr 0.99 pp, years 1.05/0.81/1.55/1.44, 7/10 strata fail; coverage 99.4% [Ind: A - new family, no information] | none | Copilot: Proven False? |
 | 19 | S4 insider / PIT disclosures | DATA-BLOCKED | NSE API only | none | look for archive route |
 | 20 | S6 price-band / ASM-GSM changes | UNTESTED | NSE circular archive, route to check | none | Track C data check |
 | 21 | S8 short-selling / SLB | DATA UNAVAILABLE (R-023) | archive 404 on both patterns | none | closed |
