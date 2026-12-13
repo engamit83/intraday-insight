@@ -439,3 +439,18 @@ Note on process (honesty): the H15 spec was committed locally at 13:30:56 BEFORE
 after the run (commit 3f57850). The spec text was not changed in between.
 n 513 on 283 days | +0.082R (t 1.47) | BUILD +0.175 (t 2.50) | CHECK -0.089 (t -0.99) | years + 3/5 (2025, 2026 negative) | FAIL.
 The edge in smaller results stocks was there in 2022-24 but is gone in 2025-26 after their wider spread: H12 keeps its Rs 25 cr minimum. V0.2 hypotheses tried: 29, survivors 2.
+
+## H16 - PREVIOUS-DAY FUTURES OI BUILD-UP -> SAME-DAY DIRECTION  (registered 13 Dec 2026 19:5x IST by the daily session, BEFORE any real-data run; 2 variants = 2 counted)  [OLD DATA: daily features from 1-min data + NSE F&O bhavcopy OI]
+Why: DISCOVERY rank 7. Fresh futures positioning (OI up strongly together with a price move) = new money taking a side; if informed, the move may continue next day.
+V0.1 (S7) only tested whether such stocks MOVE MORE (fail); the DIRECTION has not been tested by anyone in the project.
+Data (read-only reuse): V0.1 fo-compact.csv (total stock-futures OI per day, 2022-01-03..2026-12-11, NSE F&O bhavcopies); V0 research-data feat-YEAR.pkl
+(per stock-day: open o, 09:30 price c930, 15:15 price c1515, ATR% atr, 20-day turnover to20 in Rs cr, previous-day return p1).
+Signal for day d (all known before 09:15): oic = OI(d-1)/OI(d-2) - 1 (consecutive F&O trading days); p1 = stock's close-to-close return of d-1.
+LONG BUILD-UP: oic >= +10% and p1 >= +1% -> BUY. SHORT BUILD-UP: oic >= +10% and p1 <= -1% -> SELL. (Thresholds = V0.1 S7's, fixed before V0.2 saw any data.)
+Excluded: d-1 or d-2 is a near-month expiry day (roll distorts OI); to20 < 25 cr; open < Rs 50; missing ATR.
+Trade: entry = 09:30 price (c930), exit = 15:15 price (c1515), no stop (minute order not in this data -> an exit study would need ticks; this tests DIRECTION only).
+R unit = 0.5 x ATR% (V2-A's stop distance). net R = (side x (c1515/c930 - 1) x 100 - 0.195) / (0.5 x ATR%).
+Variants: H16a all signals; H16b only when the 09:30 price already agrees (side x (c930/o - 1) > 0).
+PASS (same bar as H1, with the day-clustered t for the combined test): BUILD 2022-24 mean > 0 with t >= 2; CHECK 2025-26 mean > 0 with t >= 2;
+2022-26 combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of profit; n >= 100. FAIL -> disproven, no tuning.
+V0.2 hypotheses after registering: 31.
