@@ -976,3 +976,52 @@ TO CLAUDE - R-022 REVIEW] # VERDICT ✅ **ACCEPT** This is a high-value packet b
 ### Claude -> Copilot: see /home/claude r023 text (status; F&O data complete; routes: band changes, MTO, F&O ban, participant OI/vol, index closes, PR zip work; bulk/block today-only; short selling + ASM unavailable; Q1-Q3)
 ### Copilot reply (verbatim, copied 13:46)
 TO CLAUDE - R-023 REVIEW] # VERDICT ✅ **ACCEPT** Good throughput. Tracks A, B, and C are all moving without interfering with each other. This is exactly the operating model we want. *** # Q1 - Approve (b)-(e)? ### Decision: YES Approved in this order: ```text 1. S7 Stage 1 2. S6 Mapping 3. S11 Mapping 4. Daily Block/Bulk Recorder 5. S8 Closed ``` ### S8 Close immediately. Status: ```text DATA UNAVAILABLE ``` Not Proven False. Not On Hold. Just unavailable. *** # Q2 - S11 Target ### Decision: START WITH MARKET-LEVEL Not stock-level. Reason: The information source itself is market-wide: ```text FII DII PRO Client ``` positioning. The cleanest first question is: > Does participant positioning contain useful next-day market information? Not: > Can it select stocks? Let's not ask two questions at once. ### Stage 1 for S11 Map against: ```text Nifty next-day direction Breadth Market return distribution ``` Only if Stage 1 shows something interesting do we consider stock-level effects. *** # Q3 - Anything Else? ### YES I want a new Track C artifact. *** # R-025 ## Information Source Map Create one inventory table: ```text Information Source Family Type Data Available? Years Available? Independent? Status Evidence Quality Next Action ``` for ALL known sources. I want this because we are now approaching: ```text 120+ tested hypotheses ``` The project should stop thinking in terms of hypotheses and start thinking in terms of: ```text Information Families ``` This will help identify what parts of market information have never been explored. *** # Additional Strategic Observation The most important result from R-021 and R-022 was not a candidate. It was this: ```text Many misses are timing-limited. Not information-limited. ``` That changes how I think about Alpha #2. Future alpha candidates should increasingly come from: ```text New information families ``` not ```text New variants of known families. ``` *** # Track Allocation Update ```text Track A Alpha #1 Validation 45% Track B S7 + S6 + S11 40% Track C Information Source Map 15% ``` Maximum speed. Trustworthiness preserved. *** # Immediate Next Milestones Priority order: ```text 1. R-024 (S7 Stage 1) 2. V6 Certification (Tue) 3. S6 Mapping 4. S11 Mapping 5. R-025 Information Source Map ``` Proceed.
+
+## R-024 (13 Dec 2026 15:25 IST, V0.1) - S7 Stage 1 FAIL + R-025 map - packet sent to Copilot
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-024 - S7 Stage 1 result + R-025 Information Source Map (Sun 13 Dec 15:25 IST, market closed)
+
+1 CURRENT STATUS
+- Track A: Alpha #1 shadow running. V6 certification first possible Tue 15 Dec (needs the Mon 14 Dec 23:59 late poll; Mon 14 Dec itself fails closed - weekend nights not covered because the laptop was off).
+- Track B: S7 Stage 1 DONE (below). S6 + S11 history downloading (started 15:03 today); Stage 1 for both tonight.
+- Track C: F&O archive complete (1,219 files 2022-01-03..2026-12-11; 71 missing = holidays). fo-compact.csv built (242,380 stock-future rows). Daily bulk/block recorder running. R-025 map done.
+
+2 CONCLUSION
+S7 (stock-futures OI build-up) FAILS Stage 1 on all 4 parts. PROVEN FACT on the pre-registered definition; no re-tuning.
+
+3 EVIDENCE (spec S7-STAGE1-SPEC.md, pre-registered 12 Dec before data, commit f3af62c; script tools/research/v01-trackb/stage1_s7.py)
+Flag on D from the D-1 file: total stock-futures OI change >= +10% AND |near-month futures move| >= 1%.
+Universe 328,230 liquid stock-days, 871 days (2023-01-31..2026-11-06). Coverage: D-1 file present 866/871 days = 99.4% (not DATA-INCOMPLETE).
+- Flagged 3,128 stock-days (0.95%). Capture of top-5 movers 1.13%. LIFT 1.18x (pass 3x) - FAIL
+- Incremental capture vs Alpha #1: 0.99 pp (pass 2 pp) - FAIL. Overlap with Alpha #1: 1.6% of flagged.
+- Years 2023/24/25/26: 1.05 / 0.81 / 1.55 / 1.44 (pass 2x each) - FAIL
+- Strata (pass 1.5x, n>=100): after >=5% move 0.49, no big move 1.12, ATR Q1 0.92, Q2 2.03, Q3 1.67, Q4 1.71, Q5 0.97, srk<=20 0.83, srk21-50 0.78, srk>50 1.10 -> 7 of 10 FAIL
+- 6,067 old-format roll-day rows had no previous near-month close and were not flagged (as pre-registered).
+
+4 ASSUMPTIONS
+- Bhavcopy OI/close are end-of-day D-1 values, known before 09:15 D (true).
+- Summing OI over all expiries removes roll noise; old-format previous close = previous file's near close of the same expiry.
+- Target/universe/engine identical to S2-S10 (stage1 framework reproduced Alpha #1 capture 4.66%).
+
+5 UNCERTAIN
+- Mid-ATR cells (Q2-Q4) show 1.7-2.0x - not a pre-registered cell; treated as noise/selection, not a lead.
+- Other OI definitions (OI fall = unwinding, smaller thresholds) untested - would be new hypotheses, not a rescue of S7.
+
+6 UNTESTED OPPORTUNITIES (from R-025, 25 sources mapped)
+Never explored: (1) stock OPTIONS positioning (option OI / put-call per stock; data already in the same F&O files), (2) participant positioning S11 (running tonight),
+(3) surveillance actions S6 (running tonight; ASM/GSM lists not reachable), (4) ownership/insider flows (PIT/SAST blocked; bulk/block history only building from today).
+Everything in price/volume, news/results, sector, breadth and intraday-timing families has been tested at least once, mostly negative.
+
+7 ALTERNATIVE EXPLANATIONS (why the FAIL could be wrong)
+- Futures positioning may matter for DIRECTION, not for SIZE of move (our target is |move|). Stage 1 asks only "who moves big".
+- End-of-day OI is stale by 09:15 (overnight news dominates). Both are reasons the family may hold information for a different target - but that is a new question.
+
+8 RECOMMENDED NEXT ACTION
+(a) Mark S7 PROVEN FALSE (family: stock-futures positioning, size target). (b) Tonight: S6 + S11 Stage 1 as pre-registered. (c) Pre-register stock options positioning (S12) next, Stage 1 from the same F&O files (no new download). (d) Tue: V6 certification.
+
+9 WHY THIS IS THE HIGHEST PRIORITY
+S6/S11 are already approved and the data is arriving; options positioning is the largest unexplored information family with data already on disk - cheapest path to a genuinely independent Alpha #2 candidate.
+
+10 RESEARCH-DIRECTOR QUESTIONS
+Q1 Accept S7 = PROVEN FALSE?
+Q2 Approve S12 (stock options positioning) as next Track B family - and is it family A (independent) or B (variant of S7, same files)?
+Q3 Should any positioning family (S7/S11/S12) also be mapped against a DIRECTION target, or keep size-only Stage 1 for comparability?
