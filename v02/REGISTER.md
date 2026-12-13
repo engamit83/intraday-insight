@@ -401,3 +401,8 @@ DECISION (strategy owner, owner directive 12 Dec): V0.2 live paper moves from V2
 trades (Oct-Nov 2026 season, same method as T1) at the next laptop link outside 09:00-15:30; until then the laptop keeps the V2-A program.
 Also from the 13 Dec risk audit (code, no rule change): a stock whose first tick is after 09:16 is not traded (feed-late guard); results events are read at
 09:16 instead of 09:14:30 (filings up to 09:15 included). V0.2 hypotheses tried: 27, survivors 2 (V2-A, H12).
+
+## T2 - H12 TICK CHECK (registered 13 Dec 2026 13:3x IST before computing; a measurement, not counted)  [TICK]
+Same method and script as T1 (v02/research/t1_ticks.py, unchanged) applied to the H12 trades on the same 8 tick days (22-30 Oct, 6 Nov 2026), split into
+the V2-A trades (ranked 1-5) and the EXTRA trades (6th and lower). Decision: H12 goes live on the laptop if the extra trades keep the same sign as the minute test in
+>= 80% of cases and their tick R is not more than 0.15R below minute R on average (excluding bad-print cases, as in T1); otherwise V2-A stays live.
