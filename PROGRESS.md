@@ -3322,3 +3322,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 
 - 13 Dec 19:41 owner: future app multi-user ready (Amit + wife + parents, check only; legal check by Amit before others); build so no prep later. Parked until he says start. Added to CLAUDE.md.
 - 13 Dec 20:5x V0.1 Track B: S6 Stage 1 FAIL (lift 2.10x, incr 0.69 pp; tightened bands 7.9x on 143 stock-days only, descriptive) and S11 Stage 1 FAIL (FII index-futures change vs Nifty day direction 50.1%, t -0.42). Downloads complete 20:00 (1,219 days each). Inventory gets 'Why might this work?' column (R-024). Next: R-026 to Copilot (S11, S6, S12).
+
+- 13 Dec 20:35 owner: every signal/button/number on the GUI must really work (no dummy). Added to CLAUDE.md.
