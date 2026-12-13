@@ -1,6 +1,6 @@
 # APP BUILD - daily tracker (V0)  - owner 13 Dec 2026 20:45: "take up the job ... do 5 credit work daily ... I will track"
 
-Goal: multi-user-ready app (Amit + wife + parents), every screen real and working, phone-friendly,
+Goal: multi-user-ready app, ANY BROKER per user (owner 13 Dec 21:40: one adapter per broker - Zerodha + Sharekhan first, others added one by one) (Amit + wife + parents), every screen real and working, phone-friendly,
 per-user broker connect, paper/real switch (OFF = paper, ON = real with extra confirmation - only the user turns it on, never Claude).
 Hard limits: trading rules + live paper trading never stop or change; laptop engine changes only outside 09:00-15:30 with backup + undo;
 max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (free); Amit told every change.
