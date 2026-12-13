@@ -33,3 +33,13 @@ Data: opt-compact.csv (1,219 files, 242,380 stock-option rows). Coverage 866/871
 Read: unusual option activity is concentrated in low-ATR stocks (within-quintile lift Q1 3.43x, Q2 2.92x), so inside each volatility level it picks above-average movers,
 but those are still smaller moves than the high-ATR stocks that dominate the top-5 -> overall 1.26x. This is a different question (move relative to the stock's own
 volatility) and not the pre-registered target; no re-tuning (one-attempt rule). Noted for Copilot only.
+
+## Round 5 (13 Dec ~20:50 IST, pre-registered in S6-S11-STAGE1-SPEC.md, commit f2d0416) - scripts stage1_s6.py, stage1_s11.py
+Data: band-all.csv (1,196 band-change files with rows, 23,378 rows) and poi-all.csv (1,219 participant-OI files 2022-01-03..2026-12-11).
+| Source | coverage | result | STAGE 1 |
+| S6 price-band change in D-1 file (stock level) | 860/871 days = 98.7%; 1,148 flagged stock-days (0.35%) | capture 0.73%, lift 2.10x (pass 3), incremental 0.69 pp (pass 2), years 3.89/1.91/2.23/2.42 (2024 < 2), strata: ATR Q1 0.00, Q3 1.04, Q4 0.89, srk21-50 0.77, srk<=20 1.34, srk>50 1.26 fail | FAIL (all 4 parts) |
+| S11 FII net index-futures change (market level) | 946/951 days = 99.5% | sign agreement with Nifty 09:15->15:15: 50.1% overall (pass 55), years 51.2/46.3/48.6/55.0; top-bottom quintile Nifty diff -0.03%, Welch t -0.42 (pass 3); cells after-up 47.4 / after-down 53.2 / gap-agrees 49.6 / gap-disagrees 50.7 (pass 53 each); breadth diff +2.6 pp (pass 5, and opposite sign to T1) | FAIL (all 4 parts) |
+S6 descriptive split (reported, not judged, as pre-registered): TIGHTENED bands (To < From) 143 stock-days, lift 7.9x; WIDENED 1,005 stock-days, lift 1.27x.
+The tightened-band effect is strong but tiny (143 days in ~4 years -> it cannot reach 2 pp incremental capture) and most likely reflects stocks already in
+extreme moves (exchange tightens bands after big moves). Not re-tested (one-attempt rule); for Copilot.
+S11 T3 (activity, descriptive): mean |stock move| by S quintile 1.59/1.47/1.51/1.49/1.54% - no relation.

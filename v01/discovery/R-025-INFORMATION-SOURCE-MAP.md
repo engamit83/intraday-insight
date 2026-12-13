@@ -12,8 +12,8 @@ existing source | C timing variant | D selection variant | E execution variant. 
 | 6 | Delivery % / delivery shock (S2) + MTO file | A | YES (bhav full 2019-26; MTO archive) | 2019-26 | YES | PROVEN FALSE Stage 1 | moderate (negative) | closed |
 | 7 | Block / bulk deals (S1) | A | PARTIAL: today-only archive files; recorder started 13 Dec | from 13 Dec 2026 (+14 days 2026) | UNKNOWN | DATA-LIMITED | weak | recorder builds history; revisit at ~250 days |
 | 8 | Stock-futures open interest + price (S7 positioning) | A | YES (F&O bhavcopy archive, 1,219 days) | 2022-26 | NO information found | STAGE 1 FAIL 13 Dec (lift 1.18x, incr 0.99 pp, coverage 99.4%) | moderate (negative) | Copilot: Proven False? |
-| 9 | F&O participant positioning FII/DII/Pro/Client (S11) | A | YES (archive, downloading) | 2022-26 (to verify) | UNKNOWN | PRE-REGISTERED (market level) | none yet | Stage 1 after download |
-| 10 | Price-band changes (S6) | A | YES (archive, downloading) | 2022-26 (to verify) | UNKNOWN | PRE-REGISTERED | none yet | Stage 1 after download |
+| 9 | F&O participant positioning FII/DII/Pro/Client (S11) | A | YES (archive, downloading) | 2022-26 (to verify) | NO information found | S11 STAGE 1 FAIL 13 Dec (FII index-futures change: 50.1% direction agreement) | moderate (negative) | Copilot |
+| 10 | Price-band changes (S6) | A | YES (archive, downloading) | 2022-26 (to verify) | weak overall | S6 STAGE 1 FAIL 13 Dec (lift 2.10x; tightened bands 7.9x on 143 days only) | moderate | Copilot |
 | 11 | F&O ban list | A | YES (archive + V0 history) | 2022-26 | partly | SUPPORT FEATURE only (R-013) | weak | none alone |
 | 12 | Short selling (S8) | A | NO (archive 404) | - | - | DATA UNAVAILABLE | none | closed |
 | 13 | ASM/GSM surveillance lists | A | NO (archive 404; current list via API only) | - | - | DATA UNAVAILABLE | none | look for another route later |
