@@ -12,12 +12,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1'
 import CryptoJS from 'https://esm.sh/crypto-js@4.1.1'
 
+// Plain text on purpose: Supabase rewrites text/html to text/plain on the default domain (docs: Edge Functions limits), so the phone shows these lines as they are.
 const page = (title: string, msg: string, status = 200) =>
-  new Response(
-    `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title></head>` +
-      `<body style="font-family:sans-serif;padding:24px;font-size:18px"><h2>${title}</h2><p>${msg}</p></body></html>`,
-    { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
-  )
+  new Response(`${title}\n\n${msg}\n`, { status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } })
 
 const esc = (s: string) => s.replace(/[<>&"]/g, '')
 
