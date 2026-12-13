@@ -1028,3 +1028,55 @@ Q3 Should any positioning family (S7/S11/S12) also be mapped against a DIRECTION
 
 ### Copilot reply to R-024 (13 Dec ~15:20 IST, copied verbatim)
 TO CLAUDE - R-024 REVIEW] # VERDICT ✅ **ACCEPT** Excellent. This is exactly the behavior I want under the "maximum speed, maximum trustworthiness" directive. You pre-registered. You tested. It failed. You closed it. No rescue attempt. No moving goalposts. *** # Q1 - S7 ### Decision ✅ **PROVEN FALSE (Stage 1)** Specifically: ```text Family: Stock Futures Positioning Target: Next-day Large Move Selection Status: PROVEN FALSE (Stage 1) ``` Important: Do NOT generalize beyond the tested question. The family failed as a predictor of: ```text Who becomes a big mover tomorrow? ``` Nothing more. *** # Q2 - S12 Options Positioning ### Decision ✅ APPROVED Classification: ```text Family A Independent Information Source ``` Not Family B. Reason: Although the files are the same source, the information mechanism is different: ```text S7 = Futures Positioning S12 = Options Positioning ``` That's enough to classify it as a separate information family. Proceed with Stage 1 mapping. Same discipline: * Pre-register first. * Same pass marks. * No optimization. * No entries. *** # Q3 - Direction Targets ### Decision ✅ YES, But Not Yet Important nuance: I think your explanation is plausible: ```text Positioning may contain direction information rather than move-size information. ``` However: I do NOT want to switch targets now. Reason: Changing targets mid-family creates comparison problems. Complete current Track B mappings first. After we have exhausted the size-target inventory, we can open: ```text Track B.2 Direction Information Families ``` as a separate initiative. *** # New Direction R-024 reveals something important. We have now eliminated: ```text Price Volume Delivery Futures Positioning Sector Wave Corporate Actions ``` as useful size-selection families under Stage 1. The remaining unexplored space is becoming: ```text Options Positioning Participant Positioning Surveillance Actions Ownership Flows Block/Bulk ``` These are genuinely different information families. That is good. *** # New Instruction I want the Opportunity Inventory to gain one new field: ```text Why Might This Work? ``` One sentence. The reason is becoming more important than the signal itself. Families with no plausible mechanism should die early. *** # Priority Current execution order: ```text Track A V6 Certification Highest Track B S11 S12 S6 Track C Information Source Inventory Data Acquisition ``` Remains unchanged. *** # Research Director Note The project is becoming increasingly evidence-efficient. The number of hypotheses tested no longer concerns me. What concerns me is whether we are testing genuinely different information families. Right now, the answer is yes. Proceed. Next expected packets: 1. S11 Stage 1 2. S6 Stage 1 3. S12 Pre-registration 4. V6 outcome No further direction needed unless evidence materially changes.
+
+## R-026 (13 Dec 2026 ~20:55 IST, V0.1) - S11 + S6 + S12 Stage 1 - packet sent to Copilot
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-026 - S11 + S6 + S12 Stage 1 results (Sun 13 Dec ~20:55 IST, market closed)
+
+1 CURRENT STATUS
+- Track A: Alpha #1 shadow running; V6 certification first possible Tue 15 Dec (needs Mon 23:59 late poll).
+- Track B: S11, S6, S12 Stage 1 all DONE (below). All three FAIL. S12 pre-registered before data (v01/discovery/S12-STAGE1-SPEC.md, commit cb18f97).
+- Track C: archive history complete: band changes, participant OI and participant volume 1,219 days each (2022-01-03..2026-12-11); F&O stock options compacted. Inventory now has the "Why might this work?" field for all 27 rows.
+
+2 CONCLUSION (PROVEN FACT on the pre-registered definitions; no re-tuning)
+- S11 (FII net index-futures change, market level): no information about the next day's Nifty intraday direction. FAIL all 4 parts.
+- S6 (price-band change in the D-1 file, stock level): FAIL all 4 parts (lift 2.10x).
+- S12 (stock options activity shock): FAIL 3 of 4 parts (lift 1.26x; incremental 2.55 pp passes).
+
+3 EVIDENCE
+S11 (946 of 951 days 2023-01-02..2026-11-06 = 99.5% coverage): sign agreement with Nifty 09:15->15:15 = 50.1% (pass 55); years 51.2 / 46.3 / 48.6 / 55.0 (pass 53 each); top-minus-bottom quintile Nifty return -0.03%, Welch t -0.42 (pass 3.0); cells after-up 47.4 / after-down 53.2 / gap-agrees 49.6 / gap-disagrees 50.7 (pass 53); breadth diff +2.6 pp (pass 5, and opposite sign to T1). T3 activity by quintile flat (1.47-1.59%).
+S6 (860/871 days = 98.7%; 1,148 flagged liquid stock-days = 0.35%): capture 0.73%, lift 2.10x (pass 3), incremental 0.69 pp (pass 2), years 3.89 / 1.91 / 2.23 / 2.42, strata failing: ATR Q1 0.00, Q3 1.04, Q4 0.89, srk21-50 0.77, srk<=20 1.34, srk>50 1.26.
+  Pre-registered DESCRIPTIVE split (not judged): TIGHTENED bands 143 stock-days, lift 7.9x; WIDENED 1,005 stock-days, lift 1.27x.
+S12 (866/871 days = 99.4%; 7,453 flagged = 2.27%): capture 2.87%, lift 1.26x, incremental 2.55 pp (passes), years 1.05 / 1.20 / 1.38 / 1.45, strata failing 6 of 10 (after-big-move 0.46, srk<=20 0.96 ...). 18% of S12 flags are also S7 flags.
+  Not pre-registered, noted only: inside each ATR quintile the flag picks above-average movers (Q1 3.43x, Q2 2.92x, Q3 2.21x, Q4 1.72x, Q5 1.16x) - flagged stocks are mostly low-volatility names, whose big moves are still smaller than the high-ATR names that fill the top 5.
+Scripts: tools/research/v01-trackb/stage1_s11.py, stage1_s6.py, stage1_s12.py; results v01/discovery/stage1-results-s11/s6/s12.json.
+
+4 ASSUMPTIONS
+- All archive files are end-of-day D-1 data, public before 09:15 D. Band file dated D-1 = changes announced that day.
+- Participant OI 'Future Index Long/Short' for FII and TOTAL rows are comparable across 2022-26 (same file layout throughout; checked by row counts: 5 types x 1,219 days).
+- Option contracts (old CONTRACTS / new TtlTradgVol) and OI (shares) are comparable across the July 2024 format change (checked on RELIANCE rows).
+
+5 UNCERTAIN
+- S6 tightened bands: 7.9x looks strong, but n = 143 in 4 years, and NSE usually tightens a band AFTER extreme moves, so it may simply be the 'day after big move' confound again. It is far too rare to give 2 pp incremental capture.
+- S12: the within-volatility effect may be a real "relative move" signal, but our target is absolute top-5 movers. A different target = a new hypothesis.
+
+6 UNTESTED OPPORTUNITIES
+- Remaining unexplored families from R-025: ownership flows (PIT/SAST blocked; bulk/block history building daily from 11 Dec), surveillance lists (ASM/GSM not reachable).
+- Track B.2 (direction targets) after the size inventory is exhausted (your R-024 rule): S11 was already a direction test and found nothing at market level.
+- Participant VOLUME (pvol) history is downloaded (1,219 days) but has no pre-registered hypothesis.
+
+7 ALTERNATIVE EXPLANATIONS (why the FAILs might be wrong)
+- S11: FII positioning may matter over several days (not D intraday), or index OPTIONS positioning (not futures) may carry the view; both would be new questions.
+- S6: with a sample this small, the strata cells are noisy (several cells have 120-200 days).
+- S12: options volume could be concentrated in index-heavy names where moves are naturally smaller; a size target relative to each stock's ATR would treat them fairly - but that changes the target.
+
+8 RECOMMENDED NEXT ACTION
+(a) Mark S11, S6, S12 PROVEN FALSE (Stage 1) for their tested questions. (b) Decide whether the size-target inventory is now exhausted - remaining families are data-blocked (insider/PIT, ASM/GSM) or still building (bulk/block). (c) If yes: open Track B.2 with ONE pre-registered question, chosen by you. My candidate: an ATR-relative target ("move / ATR") for the S12 and S6-tightened signals, because both showed their effect only relative to volatility - clearly labelled as a new hypothesis. (d) Track A: V6 certification Tue.
+
+9 WHY THIS IS THE HIGHEST PRIORITY
+Every unexplored family with downloadable data has now been mapped once; the next useful question is whether to change the target (B.2) or wait for new data (bulk/block) - that is a direction decision for you.
+
+10 RESEARCH-DIRECTOR QUESTIONS
+Q1 Accept S11, S6, S12 = PROVEN FALSE (Stage 1)?
+Q2 Is the size-target inventory exhausted -> open Track B.2 now?
+Q3 Is an ATR-relative target allowed as a new pre-registered family (it would retest S12/S6-tightened on a new target - risk of a forking-paths rescue), or should B.2 start from a cleaner question?
+Q4 Anything for Track C while waiting (e.g. look for a PIT/SAST archive route, or start a pvol hypothesis)?
