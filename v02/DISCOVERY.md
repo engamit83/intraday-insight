@@ -15,3 +15,5 @@ Price shapes, other company news, the live order book, the pre-open book, volume
 Rule: each idea is registered with its pass mark before any run; counted; Bonferroni bar reported.
 
 13 Dec: ranks 1 (peers, H14) and 2 (smaller stocks, H15) tested - both FAIL. Next: rank 7 now unblocked via V0.1's F&O bhavcopy OI data; rank 3 (results calendar); rank 4 (V2-A day filter).
+
+13 Dec 19:4x: rank 7 (OI build-up, H16) tested - FAIL. Remaining: rank 3 (results calendar from board-meeting intimations -> catch filings V2-A misses / pre-position the watch-list), rank 4 (V2-A day filter on global cues), ranks 5-6 (bulk/block deals: V0.1 now downloads bulk/block files daily - check reuse).

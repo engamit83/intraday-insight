@@ -454,3 +454,12 @@ Variants: H16a all signals; H16b only when the 09:30 price already agrees (side 
 PASS (same bar as H1, with the day-clustered t for the combined test): BUILD 2022-24 mean > 0 with t >= 2; CHECK 2025-26 mean > 0 with t >= 2;
 2022-26 combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of profit; n >= 100. FAIL -> disproven, no tuning.
 V0.2 hypotheses after registering: 31.
+
+### H16 RESULT (run 13 Dec 2026 19:5x IST, spec b8ff57c unchanged, script v02/research/h16_oi.py) - FAIL, both variants. DISPROVEN.
+Data window 2022-02-01 .. 2026-11-06 (feature tables end there). Expiry-adjacent days excluded as specified.
+| H16a all build-ups | n 3,496 on 916 days | -0.162R (t -7.45, day-t -6.52) | BUILD -0.182 | CHECK -0.120 | years + 0/5 | FAIL |
+| H16b 09:30 confirms | n 1,758 on 763 days | -0.107R (t -3.64, day-t -3.29) | BUILD -0.121 | CHECK -0.083 | years + 1/5 (2024 +0.014) | FAIL |
+Split (H16a): long build-up -0.241R (gross -0.15%/trade: the stock tends to FALL back the next day), short build-up -0.085R (gross +0.08%, below cost).
+Check without possible bad prints (|move| <= 20%): same result (-0.157R). Fading the long build-up would earn only ~+0.15% gross < 0.195% cost - not worth a new test.
+Meaning: yesterday's fresh futures positioning carries no usable intraday direction for the next day. Note: the F&O file format changed in mid-2024 (expiry date style) -
+the result is negative in every year on both sides of the change, so the format change does not explain it. V0.2 hypotheses tried: 31, survivors 2.

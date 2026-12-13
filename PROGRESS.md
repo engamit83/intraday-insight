@@ -48,7 +48,8 @@
 - 13 Dec: V0.2 H12 (V2-A without the top-5 cap) PASS: +0.105R/trade, t 4.1, 2,496 trades, 5/5 years -> becomes the live paper rule after a tick check (43% more trades). H11 inconclusive, H13 fail. Live program fixes (feed-late guard) waiting for the laptop.
 - 13 Dec 13:5x: V0.2 LIVE PAPER RULE CHANGED to H12 (results-day breakouts, no top-5 cap) after the T2 tick check passed; installed on the laptop (backup v02-live-before-h12.mjs).
 - 13 Dec: V0.2 H14 (industry peers of results stocks) + H15 (results strategy on smaller stocks) FAIL.
-- V0.2 hypotheses tried: 29, survivors 2 (V2-A, H12 = live); S1 open as a shadow.
+- 13 Dec 19:4x: V0.2 H16 (previous-day futures OI build-up -> trade that direction 09:30-15:15) FAIL both variants (-0.162R / -0.107R, every year negative); fresh futures positioning does not tell the next day's direction (long build-ups even reverse). Laptop live-feed folder not granted this run (prompt unanswered) - used V0.1 OI data + V0 feature tables already in the project folder.
+- V0.2 hypotheses tried: 31, survivors 2 (V2-A, H12 = live); S1 open as a shadow.
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 

@@ -44,3 +44,7 @@ Pass mark NOT moved -> the fast path is more independent event edges pooled with
 | H15 results strategy on smaller stocks (Rs 10-25 cr) | 13 Dec | +0.082R (CHECK -0.089) | FAIL | edge gone after 2024 |
 
 V0.2 hypotheses tried so far: 29, survivors 2 (H0c = V2-A, H12 = live rule).
+
+| H16a/b previous-day futures OI build-up -> same direction 09:30-15:15 (all / 09:30 confirms) | 13 Dec | -0.162R / -0.107R (day-t -6.5 / -3.3) | FAIL (both, 0-1/5 years) | long build-ups even reverse next day; positioning is not direction |
+
+V0.2 hypotheses tried so far: 31, survivors 2 (H0c = V2-A, H12 = live rule).
