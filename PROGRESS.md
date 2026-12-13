@@ -3300,3 +3300,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   R-025 Information Source Map written (25 sources; never explored: stock options positioning, participant positioning, surveillance actions, ownership flows).
 
 - 13 Dec 15:0x (V0, website only): Logout button added to the sidebar, Sign Up hidden on the login page, GitHub Pages build switched npm ci -> npm install (Lovable had added 2 packages without updating the lock file; builds failed since 08:18 UTC). Commit e9dc30f, build OK, login page checked. Undo = git revert e9dc30f. Engine/laptop untouched.
+
+- 13 Dec 15:05 owner: "signup u have to keep for new users" -> Sign Up restored on the login page (Logout button and build fix kept).
