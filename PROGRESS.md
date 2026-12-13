@@ -47,7 +47,7 @@
 - 12 Dec 19:4x: V0.2 C2 power check - V2-A alone would need ~1.3-3.8 years of live trades to prove itself (section 8 crit. 2); fast path = more event edges. H11 (results published during market hours, same-day reaction) registered, runs when the laptop folders are attached.
 - 13 Dec: V0.2 H12 (V2-A without the top-5 cap) PASS: +0.105R/trade, t 4.1, 2,496 trades, 5/5 years -> becomes the live paper rule after a tick check (43% more trades). H11 inconclusive, H13 fail. Live program fixes (feed-late guard) waiting for the laptop.
 - 13 Dec 13:5x: V0.2 LIVE PAPER RULE CHANGED to H12 (results-day breakouts, no top-5 cap) after the T2 tick check passed; installed on the laptop (backup v02-live-before-h12.mjs).
-- V0.2 hypotheses tried: 27, survivors 2 (V2-A, H12).
+- V0.2 hypotheses tried: 27, survivors 2 (V2-A, H12); S1 open as a shadow.
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 
