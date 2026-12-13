@@ -3329,3 +3329,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 
 - 13 Dec 20:45 owner: Claude takes up the APP BUILD job daily (max 5 Lovable credits/day, tracker APP-BUILD.md, daily 16:30 block). Added to CLAUDE.md.
 - 13 Dec 21:26 V0.1: R-026 sent; Copilot ACCEPT: S11/S6/S12 Proven False; size-target inventory practically exhausted; ATR-relative retest rejected; Track B.2 question set; next: V6 cert (Tue), ownership-flow route discovery, R-027 Information Family Exhaustion Report, block/bulk accumulation.
+
+- 13 Dec 21:37 owner: both feed lines active (whichever broker is logged in; Zerodha first if both, Sharekhan backup) -> APP-BUILD step 1c; live feed stays Zerodha-only until built+tested. Added to CLAUDE.md.

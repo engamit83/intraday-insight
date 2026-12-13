@@ -11,6 +11,7 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 | 1 | Security fix (Lovable "Fix all", 5 findings) | free | scheduled 14 Dec 16:30 |
 | 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite_session table + kite-auth + updated feed-gateway (code ready since 12 Dec); then Amit adds KITE_API_KEY / KITE_API_SECRET in Lovable secrets + the redirect URL in the Kite developer console; test from the phone | 2-4 | scheduled 14 Dec 16:30 (after step 1) |
 | 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite-auth + kite_session table + feed-gateway (same day as step 1 if credits allow) | 3-4 | 14 Dec 16:30 |
+| 1c | BOTH FEED LINES (owner 13 Dec 21:37): feed uses whichever broker is logged in today (Zerodha first if both, Sharekhan as automatic backup); laptop feed.mjs change, tested on replay, installed outside market hours with backup + undo; Sharekhan login works via the existing Connect Sharekhan (check Amit's Sharekhan API is still active) | 0-1 | to do (after 1b) |
 | 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | to do |
 | 3 | Fix the Lovable preview build | 1-2 | to do |
 | 4 | Screens one by one with real data, phone-friendly (GitHub Pages, no credits) | 0 | to do |
@@ -24,3 +25,4 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 - 13 Dec: plan agreed; Lovable read-only audit done; Fix-all tried -> credits used up (upgrade popup cancelled, nothing bought).
 - 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved to day 1 (14 Dec). Amit's one-time part after deploy: add Lovable secrets KITE_API_KEY + KITE_API_SECRET, set the Kite app redirect URL (Claude gives the exact URL).
 - 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved up, done right after the free security fix on 14 Dec.
+- 13 Dec 21:37: owner wants both feed lines active (Sharekhan or Zerodha, whichever is logged in) -> step 1c added after the phone login.
