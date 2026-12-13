@@ -11,5 +11,7 @@ Price shapes, other company news, the live order book, the pre-open book, volume
 | 4 | DAY FILTER FOR V2-A: global cues (US close, Nifty gap) - do V2-A trades fail on big index-gap days? | cut V2-A's worst days | data/global (have) | low |
 | 5 | BULK / BLOCK DEALS of the previous day (NSE publishes after close) | large informed buyers/sellers | NSE site (blocked for the shell; needs the laptop downloader) | medium |
 | 6 | F&O BAN LIST / index rebalancing days | forced flows | NSE (same as 5) | medium |
-| 7 | OPEN INTEREST (F&O positioning) | positioning info | NOT in V0's feed; V0.2 cannot use the Zerodha token -> parked | blocked |
+| 7 | OPEN INTEREST (F&O positioning, day before) | positioning info | V0.1 built fo-compact (stock-futures OI from NSE F&O bhavcopies, commit b3e5313) - reusable (copy + V0.2 rules) | low-medium |
 Rule: each idea is registered with its pass mark before any run; counted; Bonferroni bar reported.
+
+13 Dec: ranks 1 (peers, H14) and 2 (smaller stocks, H15) tested - both FAIL. Next: rank 7 now unblocked via V0.1's F&O bhavcopy OI data; rank 3 (results calendar); rank 4 (V2-A day filter).

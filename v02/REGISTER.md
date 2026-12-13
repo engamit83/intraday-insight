@@ -433,3 +433,9 @@ Entry spread on results days: median 0.052%, p90 0.081% (as T1). Both decision c
 935 leader day-industries, 1,336 peer trades WITH the leader: -0.116R (t -4.6), BUILD -0.147, CHECK -0.074, 0/5 years positive. Read-out AGAINST the leader: -0.141R.
 Peers of a strongly reacting results stock behave like ordinary no-news breakouts (H3/H8 baselines also lose): the information stays in the reporting company.
 A finer peer map (sub-industry) could differ, but the result is strongly negative every year, so it is not worth a second try now. V0.2 hypotheses tried: 28, survivors 2.
+
+### H15 RESULT (run 13 Dec 2026 13:3x IST, spec unchanged, script v02/research/h15_small.py) - FAIL.
+Note on process (honesty): the H15 spec was committed locally at 13:30:56 BEFORE the run, but the push was rejected (other chats pushed first) and only reached GitHub
+after the run (commit 3f57850). The spec text was not changed in between.
+n 513 on 283 days | +0.082R (t 1.47) | BUILD +0.175 (t 2.50) | CHECK -0.089 (t -0.99) | years + 3/5 (2025, 2026 negative) | FAIL.
+The edge in smaller results stocks was there in 2022-24 but is gone in 2025-26 after their wider spread: H12 keeps its Rs 25 cr minimum. V0.2 hypotheses tried: 29, survivors 2.

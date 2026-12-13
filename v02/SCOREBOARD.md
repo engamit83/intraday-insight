@@ -39,4 +39,8 @@ Pass mark NOT moved -> the fast path is more independent event edges pooled with
 | **H12 V2-A without the top-5 cap** | 13 Dec | **+0.105R, t 4.1, 2,496 trades, 5/5 years** | **PASS** | becomes the live paper rule after a tick check |
 | H13 V2-A reaction >= 1.0 only | 13 Dec | +0.146R | FAIL (BUILD t 1.93) | - |
 
-V0.2 hypotheses tried so far: 27, survivors 2 (H0c = V2-A, H12 = V2-A2).
+| T2 H12 tick check (8 tick days) | 13 Dec | extra trades same sign 95%, tick = minute | PASS | H12 installed live 13 Dec |
+| H14 industry peers of a strong results reaction | 13 Dec | -0.116R | FAIL | information stays in the reporting company |
+| H15 results strategy on smaller stocks (Rs 10-25 cr) | 13 Dec | +0.082R (CHECK -0.089) | FAIL | edge gone after 2024 |
+
+V0.2 hypotheses tried so far: 29, survivors 2 (H0c = V2-A, H12 = live rule).
