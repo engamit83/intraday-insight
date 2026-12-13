@@ -27,6 +27,7 @@ export type Database = {
           winning_trades: number | null
           worst_stock: string | null
         }
+        ComputedFields: never
         Insert: {
           best_stock?: string | null
           created_at?: string
@@ -70,6 +71,7 @@ export type Database = {
           trend_strength: number | null
           vwap: number | null
         }
+        ComputedFields: never
         Insert: {
           atr?: number | null
           computed_at?: string
@@ -110,6 +112,7 @@ export type Database = {
           name: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           name: string
@@ -134,6 +137,7 @@ export type Database = {
           success_rate: number | null
           trade_count: number | null
         }
+        ComputedFields: never
         Insert: {
           adjusted_value?: number | null
           adjustment_reason?: string | null
@@ -171,6 +175,7 @@ export type Database = {
           updated_at: string
           volume: number
         }
+        ComputedFields: never
         Insert: {
           bucket_start: string
           close: number
@@ -209,6 +214,7 @@ export type Database = {
           volatility_level: number | null
           volume_behavior: string | null
         }
+        ComputedFields: never
         Insert: {
           condition: string
           confidence?: number | null
@@ -243,6 +249,7 @@ export type Database = {
           telegram_chat_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           enabled?: boolean
@@ -271,6 +278,7 @@ export type Database = {
           symbol: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           exchange?: string
           id?: string
@@ -307,6 +315,7 @@ export type Database = {
           target_price: number
           timeframe: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence: number
           created_at?: string
@@ -381,6 +390,7 @@ export type Database = {
           target: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           at_breakeven?: boolean | null
           atr?: number | null
@@ -466,6 +476,7 @@ export type Database = {
           symbol: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           last_price?: number | null
@@ -493,6 +504,7 @@ export type Database = {
           metadata: Json | null
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -526,6 +538,7 @@ export type Database = {
           volume_at_exit: number | null
           vwap_position: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           exit_reason: string
@@ -586,6 +599,7 @@ export type Database = {
           trade_type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string | null
           entry_price: number
@@ -653,6 +667,7 @@ export type Database = {
           rule_name: string
           time_multiplier: number | null
         }
+        ComputedFields: never
         Insert: {
           consecutive_loss_limit?: number | null
           id?: string
@@ -697,6 +712,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auto_mode_active?: boolean | null
           consecutive_losses?: number | null
@@ -744,6 +760,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           alpha_vantage_api_key?: string | null
           auto_mode_enabled?: boolean | null
@@ -790,6 +807,7 @@ export type Database = {
           symbol: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           company_name?: string | null
