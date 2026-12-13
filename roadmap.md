@@ -1,0 +1,2 @@
+- [ ] Diagnose and fix only the web-app preview build failure; avoid tools/, supabase/functions/, database, and redesign changes.
+- [ ] Deploy the GitHub kite-auth function, apply migration 20261212090000_kite_session.sql, and deploy updated feed-gateway; do not change code.
