@@ -9,10 +9,11 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 | # | Step | Lovable credits | Status |
 |---|------|-----------------|--------|
 | 1 | Security fix (Lovable "Fix all", 5 findings) | free | scheduled 14 Dec 16:30 |
+| 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite-auth + kite_session table + feed-gateway (same day as step 1 if credits allow) | 3-4 | 14 Dec 16:30 |
 | 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | to do |
 | 3 | Fix the Lovable preview build | 1-2 | to do |
 | 4 | Screens one by one with real data, phone-friendly (GitHub Pages, no credits) | 0 | to do |
-| 5 | Zerodha Connect per user + phone login (kite-auth) | 3-4 | to do |
+| 5 | Zerodha Connect per user (phone login for Amit done in 1b) | 2-3 | to do |
 | 6 | Phone alerts (trade in/out, feed off) | 2-3 | to do |
 | 7 | Paper/Real switch per user + daily limits + one-tap STOP (tested on paper only) | 4-6 | to do |
 | 8 | Real-order connection per broker (built + tested on paper; switch ON = user only, after legal check) | 4-6 | to do |
@@ -20,3 +21,4 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 
 ## Daily log (newest last)
 - 13 Dec: plan agreed; Lovable read-only audit done; Fix-all tried -> credits used up (upgrade popup cancelled, nothing bought).
+- 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved to day 1 (14 Dec). Amit's one-time part after deploy: add Lovable secrets KITE_API_KEY + KITE_API_SECRET, set the Kite app redirect URL (Claude gives the exact URL).
