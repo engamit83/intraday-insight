@@ -45,7 +45,8 @@
 - 12 Dec: V0.2 H10 (other news + strong reaction) FAIL -> only results news carries the V2-A edge. OI data not available in V0's feed (no F&O instruments).
 - 12 Dec (daily session, cloud-only - task ran without the laptop folders): V0.2 S1 registered = V2-A shadow filter 'skip breaks against the order book' (from H8); live shadow from the Jan 2027 season, script ready.
 - 12 Dec 19:4x: V0.2 C2 power check - V2-A alone would need ~1.3-3.8 years of live trades to prove itself (section 8 crit. 2); fast path = more event edges. H11 (results published during market hours, same-day reaction) registered, runs when the laptop folders are attached.
-- V0.2 hypotheses tried: 25, survivors 1 (V2-A); S1 open as a shadow; H11 registered.
+- 13 Dec: V0.2 H12 (V2-A without the top-5 cap) PASS: +0.105R/trade, t 4.1, 2,496 trades, 5/5 years -> becomes the live paper rule after a tick check (43% more trades). H11 inconclusive, H13 fail. Live program fixes (feed-late guard) waiting for the laptop.
+- V0.2 hypotheses tried: 27, survivors 2 (V2-A, H12).
 
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 

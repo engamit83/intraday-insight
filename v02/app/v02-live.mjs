@@ -5,7 +5,7 @@
 //   node v02-live.mjs replay YYYY-MM-DD [--ticks file(.csv|.gz)] [--cands file.json] [--force SYM,SYM]
 //        --cands: JSON {SYM:{atr20,pclose,to20}} = results candidates (skips own events/stats; used to validate vs research)
 //        --force: trade exactly these symbols (skips selection)
-// Rules are FROZEN (v02/REGISTER.md H0c + C1 + T1). Change only with a new register entry.
+// Rules are FROZEN (v02/REGISTER.md H0c + C1 + T1; 13 Dec: no top-5 cap = H12 PASS). Change only with a new register entry.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
 import { fileURLToPath } from 'node:url'
 
@@ -13,7 +13,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const FEED = process.env.V0_FEED_DIR || 'D:\\intraday\\live-feed'          // V0 folder - read only
 const DATA = path.join(FEED, 'data'); const OUT = path.join(HERE, 'data'); const LOGS = path.join(HERE, 'logs')
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(LOGS, { recursive: true })
-const R = { minTurnoverCr: 25, minPrice: 50, atrDays: 20, react: 0.5, topN: 5, stopAtr: 0.5, trailAt: 1.5, trailBy: 1.0,
+const R = { minTurnoverCr: 25, minPrice: 50, atrDays: 20, react: 0.5, topN: Infinity,   // H12 (13 Dec 2026): every qualifying results stock, no per-day cap
+  lateFeed: '09:16:00',          // a stock whose first tick is after this has no true open -> not traded (feed-late guard, 13 Dec audit)
+  stopAtr: 0.5, trailAt: 1.5, trailBy: 1.0,
   risk: 2500, slipSide: 0.00015, rangeEnd: '09:30:00', lastEntry: '13:00:00', squareOff: '15:15:00', finish: '15:35:00' }
 
 const mode = process.argv[2] || 'live'
@@ -105,14 +107,15 @@ function resultsEvents(day) {
 
 // ---------- tick engine (identical in live and replay) ----------
 function makeEngine(cands, force) {
-  const st = new Map(); for (const s of Object.keys(cands)) st.set(s, { open: null, rh: -Infinity, rl: Infinity, lastBid: 0, lastOff: 0, lastPx: 0 })
+  const st = new Map(); for (const s of Object.keys(cands)) st.set(s, { open: null, t0: null, rh: -Infinity, rl: Infinity, lastBid: 0, lastOff: 0, lastPx: 0 })
   let selected = null; const trades = [], pos = new Map()
   function select() {
     if (force) return force.filter((s) => st.has(s))
     const rows = []
     for (const [s, x] of st) { const c = cands[s]; if (!x.open) continue
+      if (x.t0 > R.lateFeed) { log(`SKIP ${s}: first tick ${x.t0} (feed late, no true open)`); continue }
       const react = Math.abs(x.open / c.pclose - 1) / c.atr20; if (react >= R.react) rows.push([s, react]) }
-    rows.sort((a, b) => b[1] - a[1]); return rows.slice(0, R.topN).map((r) => r[0])
+    rows.sort((a, b) => b[1] - a[1]); return rows.slice(0, Number.isFinite(R.topN) ? R.topN : rows.length).map((r) => r[0])
   }
   function close(s, p, px, t, why) {
     const qty = p.qty, gross = p.side * (px - p.e) * qty, value = p.e * qty
@@ -126,7 +129,7 @@ function makeEngine(cands, force) {
       const x = st.get(s); if (!x || !(px > 0)) return
       if (bid > 0) x.lastBid = bid; if (off > 0) x.lastOff = off; x.lastPx = px
       if (t < '09:15:00') return
-      if (t < R.rangeEnd) { if (x.open === null) x.open = px; x.rh = Math.max(x.rh, px); x.rl = Math.min(x.rl, px); return }
+      if (t < R.rangeEnd) { if (x.open === null) { x.open = px; x.t0 = t } x.rh = Math.max(x.rh, px); x.rl = Math.min(x.rl, px); return }
       if (selected === null) { selected = select(); log(`SELECTED (${selected.length}): ${selected.join(', ') || 'none'}`) }
       if (!selected.includes(s)) return
       const p = pos.get(s)
@@ -168,13 +171,13 @@ async function main() {
     fs.writeFileSync(lockF, JSON.stringify({ pid: process.pid, day: DAY, started: istNow() }))
     process.on('exit', () => { try { const l = JSON.parse(fs.readFileSync(lockF, 'utf8')); if (l.pid === process.pid) fs.writeFileSync(lockF, JSON.stringify({ ...l, ended: istNow(), done: istNow().slice(11, 19) >= R.finish || doneToday })) } catch {} })
   }
-  log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A)`)
+  log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A + H12 no cap, feed-late guard)`)
   const hol = JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
   if (mode === 'live' && (hol.includes(DAY) || wd === 0 || wd === 6)) { log('market holiday / weekend - nothing to do'); doneToday = true; return }
   let cands = {}, force = arg('--force') ? arg('--force').split(',') : null
   if (arg('--cands')) cands = JSON.parse(fs.readFileSync(arg('--cands'), 'utf8'))
   else {
-    if (mode === 'live') while (istNow().slice(11, 19) < '09:14:30') await sleep(10000)
+    if (mode === 'live') while (istNow().slice(11, 19) < '09:16:00') await sleep(10000)   // events up to 09:15 are read (ticks are re-read from the file start, nothing is lost)
     const stats = dailyStats(DAY), ev = resultsEvents(DAY)
     for (const [s, why] of ev) { const c = stats[s]; if (c && c.to20 >= R.minTurnoverCr && c.pclose >= R.minPrice) cands[s] = c }
     log(`stats ${Object.keys(stats).length} stocks | results events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'} | tradable candidates ${Object.keys(cands).length}`)

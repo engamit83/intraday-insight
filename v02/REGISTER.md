@@ -390,3 +390,14 @@ V0.2 hypotheses tried: 23, survivors 1 (V2-A).
 493 liquid in-hours results stock-days in 2022-01 .. 2026-11-09, only 31 with react >= 0.5, 21 trades: +0.148R (t 0.53), BUILD 18 trades +0.107, CHECK 3 trades +0.395.
 Below the pre-set 100-trade minimum -> INCONCLUSIVE. Indian companies rarely publish results during market hours (median 12:19 when they do), so this cannot add
 meaningful volume even if real. Not pursued further. Count stays 25 (H11 counted when registered).
+
+### H12 / H13 RESULTS (run 13 Dec 2026 11:4x IST, spec unchanged, script v02/research/h12_h13.py)
+| H12 all qualifiers (no cap) | n 2,496 on 557 days | +0.105R (t 4.10, t-day 3.67) | BUILD +0.086 (t 2.76) | CHECK +0.132 (t 3.03) | years + 5/5 | top-5 trades 17.5% of profit | PASS (also above the Bonferroni bar ~3.9) |
+| H13 react >= 1.0, top 5/day | n 946 | +0.146R (t 3.22) | BUILD +0.103 (t 1.93) | CHECK +0.201 (t 2.60) | years + 4/5 | FAIL (BUILD t < 2) |
+H12 extra trades (6th and lower per day): n 749, +0.067R (t 1.48) - positive but weaker; per qualifying day 4.5 trades on average, at most 22.
+Comparison with V2-A (D1, cleaned): 1,747 trades, +0.121R, total +212R; H12: 2,496 trades, +0.105R, total +262R; worst day -6.7R vs -5.6R.
+DECISION (strategy owner, owner directive 12 Dec): V0.2 live paper moves from V2-A to H12 ("V2-A2" = V2-A without the cap) BEFORE its first live trade:
++43% trades -> section 8 evidence comes ~1.4x faster, total profit higher, per-trade edge a bit lower. Install only after a tick-day replay check of the extra
+trades (Oct-Nov 2026 season, same method as T1) at the next laptop link outside 09:00-15:30; until then the laptop keeps the V2-A program.
+Also from the 13 Dec risk audit (code, no rule change): a stock whose first tick is after 09:16 is not traded (feed-late guard); results events are read at
+09:16 instead of 09:14:30 (filings up to 09:15 included). V0.2 hypotheses tried: 27, survivors 2 (V2-A, H12).
