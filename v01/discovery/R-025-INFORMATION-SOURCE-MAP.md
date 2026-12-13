@@ -11,7 +11,7 @@ existing source | C timing variant | D selection variant | E execution variant. 
 | 5 | Corporate actions ex-dates (S5) | A | YES | 2022-26 | YES | PROVEN FALSE Stage 1 | moderate (negative) | closed |
 | 6 | Delivery % / delivery shock (S2) + MTO file | A | YES (bhav full 2019-26; MTO archive) | 2019-26 | YES | PROVEN FALSE Stage 1 | moderate (negative) | closed |
 | 7 | Block / bulk deals (S1) | A | PARTIAL: today-only archive files; recorder started 13 Dec | from 13 Dec 2026 (+14 days 2026) | UNKNOWN | DATA-LIMITED | weak | recorder builds history; revisit at ~250 days |
-| 8 | Stock-futures open interest + price (S7 positioning) | A | YES (F&O bhavcopy archive, 1,219 days) | 2022-26 | UNKNOWN | PRE-REGISTERED, Stage 1 today | none yet | R-024 |
+| 8 | Stock-futures open interest + price (S7 positioning) | A | YES (F&O bhavcopy archive, 1,219 days) | 2022-26 | NO information found | STAGE 1 FAIL 13 Dec (lift 1.18x, incr 0.99 pp, coverage 99.4%) | moderate (negative) | Copilot: Proven False? |
 | 9 | F&O participant positioning FII/DII/Pro/Client (S11) | A | YES (archive, downloading) | 2022-26 (to verify) | UNKNOWN | PRE-REGISTERED (market level) | none yet | Stage 1 after download |
 | 10 | Price-band changes (S6) | A | YES (archive, downloading) | 2022-26 (to verify) | UNKNOWN | PRE-REGISTERED | none yet | Stage 1 after download |
 | 11 | F&O ban list | A | YES (archive + V0 history) | 2022-26 | partly | SUPPORT FEATURE only (R-013) | weak | none alone |
