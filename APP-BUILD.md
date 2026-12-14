@@ -26,3 +26,4 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 - 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved to day 1 (14 Dec). Amit's one-time part after deploy: add Lovable secrets KITE_API_KEY + KITE_API_SECRET, set the Kite app redirect URL (Claude gives the exact URL).
 - 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved up, done right after the free security fix on 14 Dec.
 - 13 Dec 21:37: owner wants both feed lines active (Sharekhan or Zerodha, whichever is logged in) -> step 1c added after the phone login.
+- 14 Dec 16:30: day-1 block SKIPPED - laptop unreachable from ~14:00 (Lovable runs in the laptop's browser). Catch-up tries 18:00 / 20:00, else 15 Dec 16:30.
