@@ -33,6 +33,7 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 ## ENTRIES (frozen 0x - owner decides)
 - N1 All-day / all-stock entry: -2,687 to -50,024 on tick days -> OFF until a proven "direction right now" (see M3). [TICK]
 - N2 Re-entry blocked when Nifty AND breadth against: +1,290 on 10 re-entries (live since 3 Dec). [LIVE]
+- N3b (14 Dec) Trap filter OFF for SELLS only [TICK 24 days]: +2,018 (t 0.57, noise), losing days 10->9; only 6 days changed (14 sells): +2,193 / +2,030 days vs -1,661 (4 Dec) / -582. Not proven; 5-yr check pending.
 - N3 Trap filter 0.2%: removing it lost Rs 35-70k per period over 5 years. [OLD]
 - N4 Recorders: late-move spikes lose every day (-7.6 lakh, 23 days); pre-open imbalance picks lose (-58,722, 22 days). Not usable as entries. [LIVE]
 - N5 Choppy-market definitions: no clear leader (differences < noise); Nifty 3 crosses kept as reference. [TICK 7 days]
