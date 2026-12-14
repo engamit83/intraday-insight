@@ -1,34 +1,42 @@
-# IMPORTANT FINDINGS (V0) - owner 14 Dec 09:08: "remember important finds so we can use it later"
-Short register of what we discovered. Check this file FIRST before answering any question about past findings. Newest added at the end of each section.
-Evidence tags: [TICK] = live recorded ticks (decides), [OLD] = old minute data (hint / decides only where proven = ticks).
+# FINDINGS - V0 important discoveries (owner 14 Dec 09:09: "u shd remember important finds so we can use it later")
+
+Read this at the start of every session and BEFORE answering any question about rules, market, entries or exits.
+Every new important finding is added here the same day (date, what, numbers, evidence type, status). Short lines only.
+Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hint for tick-only things); [LIVE] = live paper trades.
 
 ## MARKET / DIRECTION
-- Best "market" for our stocks = BREADTH of our 494 liquid stocks (% above their 09:15 open). Same-time 5-min moves vs our stocks: Midcap150 0.96, Nifty500 0.94, Smallcap250 0.94, Nifty 0.84 (12 days, 3 Dec).
-- Nifty 50 / Nifty 500 above their open as direction: FLIPS between 2022-24 and 2025-26 -> not reliable [OLD, 5 y, 7,526 entries, 12 Dec].
-- Breadth rising SINCE 09:15 (now vs 09:15) -> good entries 55.7% vs 53.1% (2022-24), 53.0% vs 51.5% (2025-26); best steady version = breadth rising both vs open and vs prev close (56.4/52.5 | 53.3/51.9). Edge small 1-4 pts [OLD, 12 Dec].
-- Breadth STRONGLY against (<40% for BUY / >60% for SELL): worse in both periods [OLD]; live breadth recorder: strongly against 18 trades -10,652 = biggest loss source; with breadth 65 trades +1,689; against 42 trades -2,509 [TICK, to 10 Dec].
-- Breadth since the open goes STALE after ~10:00 -> a "direction RIGHT NOW" check is needed for any later entry (30 Nov).
-- OWNER'S IDEA (30 Nov): breadth now vs 15 MIN EARLIER + breakout same way: 30 Nov replay +175 (4 trades) vs REF -2,084; 5 min +128, 10 min -253, 30 min -259 [TICK, 1 day only - not proven].
-- Direction at 09:20-10:15 -> our stocks to the close: Midcap150+breadth 54% (2026), 57% (2025); Nifty 50%/54%; next 30-60 min ~50% for every measure (no short-term edge) [OLD, 3 Dec].
-- Market % rules 60/40 + Nifty choppy (live 30 Nov): blocked every entry on 30 Nov (breadth 45-64%) -> removed by owner.
+- M1 (3+12 Dec) BEST "MARKET" FOR OUR STOCKS = BREADTH of our 494 stocks (% above their open). Nifty 50 / Nifty 500 above-open FLIP in 2025-26 (not reliable).
+  Midcap150 moves most like our stocks (0.96 vs Nifty 0.84) but its direction to the close is only 54-57% right; owner reverted it (3 Dec). [OLD]
+- M2 (12 Dec) DIRECTION = breadth NOW vs breadth at 09:15. Entries with breadth rising since 09:15: good entries 55.7% vs 53.1% (2022-24), 53.0% vs 51.5% (2025-26);
+  best/steadiest: breadth rising vs both the open AND yesterday's close (56.4/52.5 | 53.3/51.9). Edge small (1-4 points). [OLD, 7,526 entries]
+- M3 (owner's own idea, 30 Nov) DIRECTION RIGHT NOW = breadth now vs 15 MIN EARLIER + breakout the same way: 30 Nov +175 (4 trades) vs REF -2,084;
+  5 min +128 | 10 min -253 | 30 min -259. ONE day only - not proven. Note: "breadth since the open" goes stale after ~10:00 -> a "right now" check is needed
+  before any all-day entry. [TICK, 1 day] STATUS: open idea, worth testing on all tick days.
+- M4 (live recorder, to 10 Dec) breadth at entry: WITH 65 trades +1,689 | AGAINST 42 trades -2,509 | STRONGLY AGAINST (<40% / >60%) 18 trades -10,652
+  = biggest loss source. Strongly against is worse in BOTH 5-year periods too. Candidate entry rule (owner decides, entries frozen 0x):
+  no entry when breadth strongly against / falling since 09:15. [LIVE + OLD]
+- M5 Market direction does NOT help exits: at sudden drops ~68% real either way (16,031 drops [OLD]); breadth since 09:15 4/11 vs 4/8 real [TICK];
+  breadth falling in last 60 s as exit trigger -6,546 [TICK].
 
-## EXITS
-- New live exits from 14 Dec (STEP): no P8 lock, warnings tighten only in loss, +1R stop to entry, trail 1R from +1.5R / 0.7R from +2R / 0.5R from +3R: +25,477 vs old +8,415, 8 vs 9 losing days, both halves better [TICK 20 days: 7 Sharekhan + 13 Zerodha].
-- 0.7R gap from +1.5R: +25,304 (close second, kept as shadow T07).
-- Sudden drops: breadth direction since 09:15 NO edge (against 4/11 real, with 4/8) [TICK]; ~68% real either way on 16,031 drops [OLD]. Nifty50/500, sector index: no edge.
-- Sudden drops, order flow [TICK 21 drops, small]: volume >= 1.5x -> 0/5 real (one-off seller, hold); sellers ratio +0.2 -> 4/6 real; low volume + sellers up -> 3/4 real. Sector-breadth crash >= 20 pts in the minute -> 75.5% real vs 69% [OLD]. Shadow candidates only.
-- Exit at +0.8R break (with or without any factor): -10,333 vs C+BE; every factor lost -> rejected (dips mostly recover).
-- Warning -> exit at once when below entry: +17,100 vs +25,477, more losing days -> rejected.
-- Stall + danger warning: keep both as they are (no stall +23,628, no warning +25,099, neither +20,120, stall 5/15/20 min all worse).
+## EXITS (live from 14 Dec = STEP)
+- X1 (12 Dec) STEP exit LIVE: no lock at +0.8R; warnings tighten only in loss; +1R stop to entry; trail 1R from +1.5R, 0.7R from +2R, 0.5R from +3R.
+  20 tick days: +25,477 vs old +8,415, losing days 8 vs 9, t 2.64, both halves better. [TICK 7 Sharekhan + 13 Zerodha]
+- X2 0.7R trail gap from +1.5R: +25,304 (shadow, T07). Tighter (0.5R / 0.3R) cuts big winners (SWIGGY 9 Dec 5,550 vs 1,517). [TICK]
+- X3 Stall (10 min) + danger warning, each alone = best: no stall +23,628 | no warning +25,099 | neither +20,120 | both required +24,706 |
+  stall 5/15/20 min +23,489 / +24,715 / +24,078. KEEP AS IS (owner 13 Dec 00:45). [TICK 20 days]
+- X4 Warning -> exit at once when below entry: +17,100 vs +25,477, 10 vs 8 losing days - REJECTED (kills recoveries: FSL, SUNTV, GODFRYPHLP, TATAELXSI). [TICK]
+- X5 Exit at the +0.8R break (with or without a factor): -10,333; every factor/combination loses - REJECTED. Dips mostly recover. [TICK 13 days]
+- X6 Sudden-drop helpers: sector breadth crashing >=20 pts in the minute -> 75.5% real (139) vs 69% [OLD]; volume >=1.5x -> 0/5 real, sellers ratio +0.2 -> 4/6
+  [TICK, small samples] -> shadow only (R2S).
 
-## ENTRY
-- All-day / all-stock entry: -2,687 to -50,024 on tick days -> OFF until a proven "direction right now" check exists (29 Nov).
-- Trap filter 0.2%: removing it lost Rs 35-70k per period on 5 years [OLD]; 2% tried 18 Nov, back to 0.2%.
-- No re-entry against Nifty AND breadth (live from 3 Dec): blocked 2 of 10 re-entries = +1,290.
+## ENTRIES (frozen 0x - owner decides)
+- N1 All-day / all-stock entry: -2,687 to -50,024 on tick days -> OFF until a proven "direction right now" (see M3). [TICK]
+- N2 Re-entry blocked when Nifty AND breadth against: +1,290 on 10 re-entries (live since 3 Dec). [LIVE]
+- N3 Trap filter 0.2%: removing it lost Rs 35-70k per period over 5 years. [OLD]
+- N4 Recorders: late-move spikes lose every day (-7.6 lakh, 23 days); pre-open imbalance picks lose (-58,722, 22 days). Not usable as entries. [LIVE]
+- N5 Choppy-market definitions: no clear leader (differences < noise); Nifty 3 crosses kept as reference. [TICK 7 days]
+- N6 Idea (30 Nov, untested): trade flat >60 min with no progress -> exit near break-even (INDGN). [TICK, 1 case]
 
-## RECORDERS (running totals at 10 Dec)
-- Late-move recorder: 23 days 3,362 trades -7,60,229 (late entries lose). Pre-open recorder: 22 days 220 trades -58,722 (pre-open entries lose).
-
-## APP / INFRA
-- Lovable = backend (DB + functions); website = GitHub Pages; engine + trades = laptop only. live_candles 1.86M rows, ~14 of 20 monthly Cloud credits used (13 Dec).
-- Free Supabase limit 500 MB (read-only above it); free Lovable = 5 build credits/day, max 30/month + 20 Cloud credits/month.
+## SYSTEM
+- S1 (13 Dec) Lovable = storage + messenger only (live prices, logins); engine, rules, paper trades = laptop. Free plan: 30 build credits/month, 20 Cloud credits/month.
+- S2 Free Supabase = 500 MB database limit (then read-only); live_candles 1.86M rows would fill it -> keep only a few days of prices.
