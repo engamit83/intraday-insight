@@ -483,3 +483,17 @@ PASS (same bar as H1/H16): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 m
 top 5 trades < 50% of profit; n >= 100. Bonferroni note reported (V0.2 count 36 after this). FAIL -> disproven, no tuning.
 Status: script v02/research/h17_candles.py written + smoke-tested on synthetic data only; the real run needs the minute bundles (D:\intraday\live-feed\data\kite, folder
 not attached on 13 Dec - Amit asked to click Allow). V0.2 hypotheses after registering: 36.
+
+### H17 RESULTS (run 14 Dec 2026 15:5x IST by the work block on the cloud copy of the minute grids, spec + script unchanged, D1 filter on)
+| H17a prev-day high/low breakout | n 8,996 | +0.535R (t 36) | INVALID - FILL BUG, see below |
+| H17b prev-day high/low TRAP (fade the failed break) | n 3,604 | -0.113R (t -6.6) | BUILD -0.104, CHECK -0.126, 0/5 years | FAIL |
+| H17c NR7 + inside day -> ORB15 | n 9,095 | -0.061R (t -6.2) | 0/5 years | FAIL |
+| H17d reversal candle at a 20-day extreme | n 4,304 | -0.086R (t -6.0) | 0/5 years | FAIL |
+| H17e strong trend candle -> same direction | n 3,895 | -0.090R (t -5.3) | 0/5 years | FAIL |
+H17a IS NOT A RESULT: 72% of its trades "enter" on the 09:30 minute at yesterday's high/low although the price had already crossed that level during 09:15-09:29
+(the spec only looks for the break from 09:30). A stop order at that level could never fill there - those trades show +0.77R of fake profit; trades that really
+broke after 09:30 average -0.057R. The script is not changed; the corrected idea is registered below as a new, counted test.
+
+## H17f - PREVIOUS-DAY HIGH/LOW BREAKOUT, REALISTIC FILL  (registered 14 Dec 2026 16:0x IST after the H17a fill bug was found, before running; counted, V0.2 count 37)
+Same as H17a except: the level is watched from 09:15; if it is crossed before 09:30 (any minute 09:15-09:29 high > pH / low < pL) the stock-day is SKIPPED (no
+honest fill); otherwise entry at max(pH, close of the previous minute) for a BUY (min(pL, ...) for a SELL) on the first break minute 09:30-12:59. Same pass bar as H17.
