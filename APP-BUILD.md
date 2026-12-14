@@ -8,8 +8,8 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 ## Steps
 | # | Step | Lovable credits | Status |
 |---|------|-----------------|--------|
-| 1 | Security fix (Lovable "Fix all", 5 findings) | free | scheduled 14 Dec 16:30 |
-| 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite_session table + kite-auth + updated feed-gateway (code ready since 12 Dec); then Amit adds KITE_API_KEY / KITE_API_SECRET in Lovable secrets + the redirect URL in the Kite developer console; test from the phone | 2-4 | scheduled 14 Dec 16:30 (after step 1) |
+| 1 | Security fix (Lovable "Fix all", 5 findings) | free | DONE 14 Dec 16:55: 4 of 5 fixed; 5th = disable sign-ups -> left open (owner keeps Sign Up) |
+| 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite_session table + kite-auth + updated feed-gateway (code ready since 12 Dec); then Amit adds KITE_API_KEY / KITE_API_SECRET in Lovable secrets + the redirect URL in the Kite developer console; test from the phone | 2-4 | DONE 14 Dec 18:01 (kite_session + kite-auth + feed-gateway deployed, 0 credits shown used); WAITING for Amit: KITE secrets + Kite redirect URL |
 | 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite-auth + kite_session table + feed-gateway (same day as step 1 if credits allow) | 3-4 | 14 Dec 16:30 |
 | 1c | BOTH FEED LINES (owner 13 Dec 21:37): feed uses whichever broker is logged in today (Zerodha first if both, Sharekhan as automatic backup); laptop feed.mjs change, tested on replay, installed outside market hours with backup + undo; Sharekhan login works via the existing Connect Sharekhan (check Amit's Sharekhan API is still active) | 0-1 | to do (after 1b) |
 | 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | to do |
@@ -27,3 +27,4 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 - 13 Dec 21:31: owner asked Zerodha phone login first -> step 1b moved up, done right after the free security fix on 14 Dec.
 - 13 Dec 21:37: owner wants both feed lines active (Sharekhan or Zerodha, whichever is logged in) -> step 1c added after the phone login.
 - 14 Dec 16:30: day-1 block SKIPPED - laptop unreachable from ~14:00 (Lovable runs in the laptop's browser). Catch-up tries 18:00 / 20:00, else 15 Dec 16:30.
+- 14 Dec 18:0x: step 1 done (4/5, sign-up kept), step 1b deployed; Amit's part sent (secrets + redirect URL). Check feed-gateway still works at the 15 Dec 09:17 check (live_candles + no gateway errors).
