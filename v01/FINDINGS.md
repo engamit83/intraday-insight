@@ -1,0 +1,17 @@
+# FINDINGS - V0.1 important discoveries (owner 14 Dec 09:08 rule: register every important finding the same day; read before answering what we found)
+Evidence: [OLD] = 2022-26 daily/minute data; [LIVE] = recorded live days; [TICK] = live ticks. Full detail: v01/discovery/*, REVIEWS.md.
+
+## SELECTION (which stocks move)
+- F1 (R-003) 09:15 engine predicts SIZE of the day's move (AUC 0.80 out of sample, top-1% movers); DIRECTION ~50%. [OLD]
+- F2 (R-005..R-013) Alpha #1 = results event + engine top 20 -> t 4.5-4.6 (2023-26), positive skew. Only validated candidate; live V6 pending. [OLD]
+- F3 (R-021/R-022) engine top 20 misses 69.6% of top movers; misses are mostly TIMING (news during the session), not missing information. [OLD]
+## END-OF-DAY DATA FAMILIES - ALL PROVEN FALSE for picking tomorrow's big movers (Stage 1, pass = 3x lift)
+- F4 S2 delivery shock 1.40x | S3 results day+1 3.16x but engine already has it (1.45x in top 20) | S3b 2.87x | S5 ex-dates 1.19x | S10 sector wave 1.48x. [OLD, 12 Dec]
+- F5 S7 futures OI build-up 1.18x | S12 option activity 1.26x (3.4x only inside low-volatility stocks) | S6 price bands 2.10x (tightened 7.9x, n=143) |
+  S11 FII index futures -> Nifty direction 50.1% (coin flip). [OLD, 13 Dec]
+- F6 (R-026/R-027) the reachable end-of-day data space is practically exhausted; insider/SAST/pledge/short-selling/ASM data blocked or unavailable.
+## TIMING (latency audit v1, 14 Dec)
+- F7 NSE publishes a filing ~24 s (median) after upload; our news recorder sees it ~4 min later (polling) = the biggest controllable delay. [LIVE, 2,450 items]
+- F8 Big-move announcements (>=1% in 30 min, n=17): 7% of the move done at +1 min, 44% at +5 min (random minutes: 4% / 15%); ~37% already done when we see it. [LIVE, small sample]
+## INFRASTRUCTURE
+- F9 NSE RSS holds only today's items -> a 23:59 poll is needed every night; a missed night makes the next day fail closed (13 Dec night: laptop off 23:15 -> 14 Dec no trading). Copilot: keep fail-closed.
