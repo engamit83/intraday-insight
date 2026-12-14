@@ -36,3 +36,13 @@ fill) is a strategy question for later - not tested here.
 1. Same audit on the 11 Dec + 14 Dec + coming days (more samples, esp. results season), and on TICKS (second resolution) for the big-move items.
 2. Measure the poll interval actually used by V0's news recorder vs the RSS refresh rate (what is the fastest safe poll the archive allows?).
 3. Report to Copilot with the daily packet.
+
+## v2 (14 Dec 16:4x) - 14 days (25 Nov - 14 Dec), 4,426 items, 2,607 in market hours
+Chain unchanged: filed -> RSS 25 s median; RSS -> our recorder 240 s median (p90 463 s). Big moves still 17 (none new on 11/14 Dec). Control: random big moves 3% / 15%.
+TICK refinement (lat4.py, 9 big-move items on 30 Nov, 4 Dec, 8 Dec; share of the PUB-60s -> PUB+30min move done):
+| +10 s | +30 s | +60 s | +2 min | +5 min | at our SEEN time |
+|---|---|---|---|---|---|
+| 0% | -2% | -4% | 0% | 60% | 39% |
+[FACT, n=9 - very small] On second-level data almost nothing happens in the first 2 minutes after NSE publishes; the move comes between ~2 and 5 minutes.
+Our recorder saw these items 2-13 minutes after publication. A 15-30 s poll would see them before the move starts in most of these cases.
+[OPINION] The window to act exists (~2 min) but is short; direction of the move is a separate unanswered question.
