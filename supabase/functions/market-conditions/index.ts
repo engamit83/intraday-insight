@@ -2,7 +2,7 @@
 // Classifies market into: TRENDING, RANGE, HIGH_VOLATILITY, NO_TRADE
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { verifyAuth, corsHeaders, isServiceRoleRequest } from '../_shared/auth.ts'
+import { corsHeaders, isTrustedInternalRequest } from '../_shared/auth.ts'
 
 type MarketCondition = 'TRENDING' | 'RANGE' | 'HIGH_VOLATILITY' | 'NO_TRADE'
 
@@ -181,30 +181,18 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
   
-  // Authentication: Allow service role (cron jobs) OR authenticated users
-  const authHeader = req.headers.get('authorization')
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-  
-  // Check if this is a service role request (cron job)
-  const isServiceRole = isServiceRoleRequest(req)
-  
-  if (!isServiceRole) {
-    // If not service role, require JWT authentication
-    const authResult = await verifyAuth(req)
-    if (!authResult.authenticated) {
-      return new Response(
-        JSON.stringify({ error: 'Authentication required. Use service role for cron or JWT for manual triggers.' }),
-        { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      )
-    }
-    console.log(`[MarketConditions] Manual trigger by user: ${authResult.userId}`)
-  } else {
-    console.log('[MarketConditions] Service role request (cron job)')
+  // This writes shared market state, so only trusted internal jobs may run it.
+  if (!(await isTrustedInternalRequest(req))) {
+    return new Response(
+      JSON.stringify({ error: 'Forbidden: trusted internal request required' }),
+      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    )
   }
+  console.log('[MarketConditions] Trusted internal request')
   
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!
-    const supabase = createClient(supabaseUrl, serviceRoleKey)
+    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
     
     console.log('[MarketConditions] Analyzing market conditions')
     

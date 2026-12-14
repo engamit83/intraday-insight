@@ -36,12 +36,6 @@ interface SignalScore {
   rejectionReason: string | null
 }
 
-// Validate UUID format
-function isValidUUID(str: string): boolean {
-  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-  return uuidRegex.test(str)
-}
-
 // Validate stock symbol format
 function isValidSymbol(symbol: string): boolean {
   const symbolRegex = /^[A-Z0-9&-]{1,20}$/
@@ -273,7 +267,7 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseKey)
     
     const body = await req.json().catch(() => ({}))
-    const { action, symbol, signalId } = body
+    const { action, symbol } = body
     
     // Validate action
     if (!action || !ALLOWED_ACTIONS.includes(action)) {
@@ -283,11 +277,12 @@ Deno.serve(async (req) => {
       )
     }
     
-    // Validate signalId if provided
-    if (signalId && !isValidUUID(signalId)) {
+    // Signal scores are shared market data; signed-in users cannot choose a
+    // shared signal row to update with their personal trading state.
+    if (Object.prototype.hasOwnProperty.call(body, 'signalId')) {
       return new Response(
-        JSON.stringify({ error: 'Invalid signalId format' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({ error: 'Updating shared signal scores is restricted to trusted internal processes' }),
+        { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
     
@@ -393,20 +388,6 @@ Deno.serve(async (req) => {
         
         const rawScore = calculateRawScore(indicators)
         const scoreResult = calculateFinalScore(rawScore, marketCondition, state, rules)
-        
-        // Update signal if signalId provided
-        if (signalId) {
-          await supabase
-            .from('signals')
-            .update({
-              raw_score: scoreResult.rawScore,
-              final_score: scoreResult.finalScore,
-              market_condition: marketCondition,
-              is_tradable: scoreResult.isTradable,
-              rejection_reason: scoreResult.rejectionReason
-            })
-            .eq('id', signalId)
-        }
         
         return new Response(
           JSON.stringify({

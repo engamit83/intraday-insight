@@ -32,15 +32,19 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: corsHeaders })
   }
 
-  // Service role (scheduled job) OR a signed-in user.
-  if (!(await isTrustedInternalRequest(req))) {
+  // Trusted jobs may refresh shared tracked symbols. Signed-in users may refresh
+  // only their own watchlist symbols.
+  const isInternalRequest = await isTrustedInternalRequest(req)
+  let userId: string | null = null
+  if (!isInternalRequest) {
     const authResult = await verifyAuth(req)
-    if (!authResult.authenticated) {
+    if (!authResult.authenticated || !authResult.userId) {
       return new Response(
         JSON.stringify({ error: 'Authentication required. Use service role for cron or JWT for manual triggers.' }),
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       )
     }
+    userId = authResult.userId
     console.log(`[Scheduler] Manual trigger by user: ${authResult.userId}`)
   } else {
     console.log('[Scheduler] Service role request (cron job)')
@@ -65,7 +69,10 @@ Deno.serve(async (req) => {
     console.log(`[Scheduler] Sharekhan configured: ${!!sharekhanApiKey && !!accessToken}`)
 
     // Symbols the app already tracks: watchlists + active signals.
-    const { data: watchlistItems } = await supabase.from('watchlist').select('symbol')
+    const watchlistQuery = supabase.from('watchlist').select('symbol')
+    const { data: watchlistItems } = isInternalRequest
+      ? await watchlistQuery
+      : await watchlistQuery.eq('user_id', userId ?? '')
     const { data: activeSignals } = await supabase.from('signals').select('symbol').eq('is_active', true)
 
     const symbolSet = new Set<string>()

@@ -26,12 +26,15 @@ interface ConditionPerformance {
 }
 
 // Analyze trades by market condition
-async function analyzeByCondition(supabase: any): Promise<ConditionPerformance[]> {
-  const { data: trades } = await supabase
+async function analyzeByCondition(supabase: any, userId: string): Promise<ConditionPerformance[]> {
+  const tradesQuery = supabase
     .from('trades')
     .select('*, signals(market_condition)')
     .eq('status', 'CLOSED')
-    .gte('closed_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()) // Last 7 days
+    .gte('closed_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+  const { data: trades } = userId === 'service-role'
+    ? await tradesQuery
+    : await tradesQuery.eq('user_id', userId)
   
   if (!trades || trades.length === 0) return []
   
@@ -61,7 +64,7 @@ async function analyzeByCondition(supabase: any): Promise<ConditionPerformance[]
 }
 
 // Calculate score effectiveness
-async function analyzeScoreEffectiveness(supabase: any): Promise<{ scoreBucket: string; winRate: number }[]> {
+async function analyzeScoreEffectiveness(supabase: any, userId: string): Promise<{ scoreBucket: string; winRate: number }[]> {
   const { data: signals } = await supabase
     .from('signals')
     .select('raw_score, final_score, id')
@@ -84,12 +87,14 @@ async function analyzeScoreEffectiveness(supabase: any): Promise<{ scoreBucket: 
     else if (score >= 40) bucket = '40-60'
     
     // Check if signal resulted in winning trade
-    const { data: trade } = await supabase
+    const tradeQuery = supabase
       .from('trades')
       .select('pnl')
       .eq('signal_id', signal.id)
       .eq('status', 'CLOSED')
-      .maybeSingle()
+    const { data: trade } = userId === 'service-role'
+      ? await tradeQuery.maybeSingle()
+      : await tradeQuery.eq('user_id', userId).maybeSingle()
     
     if (trade) {
       buckets[bucket].total++
@@ -104,11 +109,14 @@ async function analyzeScoreEffectiveness(supabase: any): Promise<{ scoreBucket: 
 }
 
 // Calculate exit reason effectiveness
-async function analyzeExitReasons(supabase: any): Promise<{ exitType: string; count: number; avgPnl: number }[]> {
-  const { data: exits } = await supabase
+async function analyzeExitReasons(supabase: any, userId: string): Promise<{ exitType: string; count: number; avgPnl: number }[]> {
+  const exitsQuery = supabase
     .from('trade_exits')
-    .select('exit_type, pnl_at_exit')
+    .select('exit_type, pnl_at_exit, trades!inner(user_id)')
     .gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+  const { data: exits } = userId === 'service-role'
+    ? await exitsQuery
+    : await exitsQuery.eq('trades.user_id', userId)
   
   if (!exits || exits.length === 0) return []
   
@@ -233,17 +241,20 @@ Deno.serve(async (req) => {
     
     if (action === 'analyze') {
       // Perform comprehensive analysis
-      const conditionPerformance = await analyzeByCondition(supabase)
-      const scoreEffectiveness = await analyzeScoreEffectiveness(supabase)
-      const exitAnalysis = await analyzeExitReasons(supabase)
+      const conditionPerformance = await analyzeByCondition(supabase, userId)
+      const scoreEffectiveness = await analyzeScoreEffectiveness(supabase, userId)
+      const exitAnalysis = await analyzeExitReasons(supabase, userId)
       const suggestedAdjustments = suggestAdjustments(conditionPerformance, scoreEffectiveness)
       
       // Overall stats
-      const { data: allTrades } = await supabase
+      const allTradesQuery = supabase
         .from('trades')
         .select('pnl')
         .eq('status', 'CLOSED')
         .gte('closed_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString())
+      const { data: allTrades } = userId === 'service-role'
+        ? await allTradesQuery
+        : await allTradesQuery.eq('user_id', userId)
       
       const totalTrades = allTrades?.length || 0
       const winningTrades = allTrades?.filter(t => (t.pnl || 0) > 0).length || 0
