@@ -125,6 +125,28 @@ export type Database = {
         }
         Relationships: []
       }
+      kite_session: {
+        Row: {
+          access_token_enc: string
+          id: number
+          saved_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          access_token_enc: string
+          id?: number
+          saved_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          access_token_enc?: string
+          id?: number
+          saved_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       learning_adjustments: {
         Row: {
           adjusted_value: number | null

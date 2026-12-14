@@ -15,6 +15,13 @@
       "when": 1792465964604,
       "tag": "0001_simulated_trades_unique_signal",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797251521778,
+      "tag": "0002_kite_session",
+      "breakpoints": true
     }
   ]
 }
