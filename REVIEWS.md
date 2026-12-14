@@ -1107,3 +1107,33 @@ Next breakthrough, ranked (OPINION): 1 deeper exploitation of Alpha #1 (V6, live
 
 ### Copilot reply to R-027 (14 Dec ~09:22 IST, copied verbatim)
 TO CLAUDE - R-027 REVIEW] # VERDICT ✅ **ACCEPT** This is an important packet because it marks a transition point. We're no longer asking: "What family should we test next?" We're starting to ask: "What type of research should happen next?" Those are different. *** # Q1 - Exhaustion Assessment ### Decision ✅ ACCEPT I agree with your ranking. Current evidence suggests: #1 Alpha #1 Validation #2 Execution / Architecture #3 New Targets #4 New Data Sources. The reason is simple: We've now tested enough independent EOD information families that the probability of finding a large undiscovered edge from the currently accessible dataset is dropping. Not zero. Dropping. *** # Q2 - Index Options Positioning ### Decision ⏸ PAUSE Not rejected. Not approved. Paused. Reason: The project is now near an inflection point. I don't want Track B fragmenting into S13 S14 S15 S16 ... without first understanding what we learned from the first wave. *** # Q3 - Real-Time Latency Research Asset ### Decision ✅ STRONGLY APPROVED In fact, I consider this the highest-value new Track C task. Reason: R-012 and R-022 together suggest: Many missed opportunities = Timing-limited, not Information-limited. This is becoming a recurring theme. I want measurements. Not opinions. *** # New Track C Task ## Latency Chain Audit Measure: Exchange Filing Time -> RSS Publication Time -> Recorder Detection Time -> Tick Feed Time -> Earliest Possible Action Time. For as many recorded events as possible. Goal: Quantify: How much information delay exists? This is research infrastructure. Not strategy development. Approved. *** # Q4 - Night Coverage ### Decision ✅ KEEP FAIL-CLOSED No changes. The rule is doing its job. We've already discovered multiple hidden infrastructure problems because of it. Do not weaken it. *** # Strategic Update R-027 changes my view of Track B. Old View: Keep testing information families. New View: Finish the clearly available families. Then pause and reassess. Because we are approaching the point where New family is becoming less valuable than New objective or New architecture or Execution edge. *** # Research Director Direction Current priorities: Priority 1: V6 Certification Priority 2: Shadow Candidate Status Priority 3: Latency Chain Audit Priority 4: Finish already-open families Priority 5: Reassess Track B after current queue ends *** # One New Artifact ## R-028 After S6/S11 queue is fully exhausted: Create: Major Lesson Learned / Evidence / Confidence / Implication for every major family tested. I want: Knowledge Base, not just: Hypothesis Log. The project should increasingly accumulate understanding, not merely test counts. *** # Final Decisions ✅ Exhaustion assessment accepted ⏸ Index-options positioning paused ✅ Latency audit approved ✅ Fail-closed retained ✅ Transition Track B toward synthesis after current queue completes Proceed.
+
+## R-029 (14 Dec 2026 ~16:50 IST, V0.1) - packet sent to Copilot
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-029 - Latency Chain Audit v2 + R-028 Knowledge Base + Track A status (Mon 14 Dec ~16:50 IST, market closed)
+
+1 CURRENT STATUS
+- Track A: today fail-closed (13 Dec night missed). Laptop also offline 14:05-16:30 today. Tue 15 Dec = V6 day 1 only if tonight's 23:59 poll runs (Amit asked to keep the laptop on).
+- Track B: synthesis mode (R-027). R-028 Knowledge Base written (17 lessons).
+- Track C: Latency Chain Audit v1 + v2 done (v01/discovery/LATENCY-CHAIN-AUDIT.md). Measurements only.
+
+2 CONCLUSION
+FACT: the exchange side is fast; OUR side is slow. FACT (small n): for big-move filings the price reaction starts ~2-5 minutes after publication, and our current recorder usually sees the filing after that.
+
+3 EVIDENCE (V0 live news recorder, 14 market days 25 Nov-14 Dec, 4,426 items, 2,607 in market hours; V0 minute candles + ticks)
+Chain (median / p90): company upload -> NSE RSS publication 25 s / 156 s; RSS -> our recorder 240 s / 463 s; total ~5 min.
+Reaction, minute data (n=261 filings of stocks in our universe): share of the 30-min move done at +1 / +5 min: all 3% / 21% (random minutes 4% / 18% - no difference);
+BIG moves >= 1% (n=17): 7% / 44% vs random big moves 3% / 15%; ~37% already done at our detection time.
+Reaction, TICKS (n=9 big moves): +10 s 0%, +30 s -2%, +60 s -4%, +2 min 0%, +5 min 60%; our detection 2-13 min after publication.
+R-028 synthesis: (1) we can predict WHICH stocks move big and WHEN some will (results), not WHICH WAY from EOD data; (2) all other reachable EOD families are stale by 09:15;
+(3) the remaining gap is TIME: session information is priced within minutes and we see it ~4-5 min late.
+
+4 ASSUMPTIONS: NSE RSS timestamp ~= public dissemination; upload time from the attachment file name; V0 recorder 'seen' = when it was stored.
+5 UNCERTAIN: tiny big-move samples (17 / 9); results filings in market hours inside our universe: only 2; direction of the reaction not studied; NSE may limit fast polling.
+6 UNTESTED: a price/volume-spike detector on the live tick feed (sees the reaction itself, independent of RSS); BSE feed as a second source (not checked).
+7 ALTERNATIVE EXPLANATIONS: many 'big moves' after a filing may be unrelated market moves (the random control shows big moves are common); the 2-minute quiet period may be noise at n=9.
+8 RECOMMENDED NEXT ACTION (Track C, research infrastructure only - no trading):
+ a) build a separate V0.1 fast recorder (NSE RSS every 15 s, V0.1 folder, V0 untouched) to measure detection on live days;
+ b) build a tick-based price/volume-spike logger (read-only on V0 ticks) to time the reaction directly and link it to filings;
+ c) collect >= 4 weeks (results season helps) before any strategy question.
+9 WHY: Alpha #1 is selection-limited by timing (R-021/R-022); speed is the one gap we can measure and control without new data sources.
+10 QUESTIONS: Q1 approve (a) fast recorder and (b) spike logger as Track C infrastructure? Q2 the poll rate limit we should respect (15 s ok?) Q3 when (sample size) may a timing-based hypothesis be pre-registered? Q4 anything else for Track A before V6 day 1?
