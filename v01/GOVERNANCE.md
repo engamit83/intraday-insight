@@ -99,3 +99,7 @@ think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) 
   testing as a new programme). Track C: 1 ownership-flow route discovery (PIT, SAST, ownership disclosures), 2 block/bulk daily accumulation, 3 new artifact R-027
   INFORMATION FAMILY EXHAUSTION REPORT (Explored / Blocked / Unavailable / Unknown; is the next breakthrough from new data, new targets, new architecture or deeper
   exploitation of existing sources?). Priorities: 1 V6 certification, 2 Alpha #1 Shadow Candidate, 3 ownership-flow discovery, 4 R-027, 5 block/bulk accumulation.
+- R-027 (14 Dec 09:22): exhaustion assessment + ranking ACCEPTED (1 Alpha #1 validation, 2 execution/architecture, 3 new targets, 4 new data). Index-options positioning PAUSED.
+  LATENCY CHAIN AUDIT strongly approved (Track C, highest new value): filing time -> RSS publication -> recorder detection -> tick feed -> earliest possible action, as many recorded
+  events as possible; measurements, not opinions; research infrastructure, not strategy. Night coverage: KEEP FAIL-CLOSED. Track B -> synthesis after the current queue.
+  New artifact R-028 KNOWLEDGE BASE (lesson / evidence / confidence / implication per major family). Priorities: 1 V6, 2 Shadow Candidate, 3 latency audit, 4 finish open families, 5 reassess B.
