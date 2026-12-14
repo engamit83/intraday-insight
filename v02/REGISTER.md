@@ -497,3 +497,8 @@ broke after 09:30 average -0.057R. The script is not changed; the corrected idea
 ## H17f - PREVIOUS-DAY HIGH/LOW BREAKOUT, REALISTIC FILL  (registered 14 Dec 2026 16:0x IST after the H17a fill bug was found, before running; counted, V0.2 count 37)
 Same as H17a except: the level is watched from 09:15; if it is crossed before 09:30 (any minute 09:15-09:29 high > pH / low < pL) the stock-day is SKIPPED (no
 honest fill); otherwise entry at max(pH, close of the previous minute) for a BUY (min(pL, ...) for a SELL) on the first break minute 09:30-12:59. Same pass bar as H17.
+
+### H17f RESULT (run 14 Dec 2026 16:0x IST, spec unchanged, script v02/research/h17f.py) - FAIL.
+11,775 candidate stock-days, 8,520 skipped (level already crossed before 09:30). n 1,241 | -0.036R (t -1.2) | BUILD -0.016 | CHECK -0.073 | years + 1/5 | FAIL.
+Daily candle ideas (H17a-f) carry no intraday edge. Same-bug audit of the LIVE rule: H12/V2-A enter at the 09:15-09:29 range, which by definition cannot be crossed
+before 09:30, and the tick checks T1/T2 measured the fill gap at only -0.07R - the live rule is not affected. V0.2 hypotheses tried: 37, survivors 2 (V2-A, H12).

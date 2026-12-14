@@ -43,7 +43,12 @@ Pass mark NOT moved -> the fast path is more independent event edges pooled with
 | H14 industry peers of a strong results reaction | 13 Dec | -0.116R | FAIL | information stays in the reporting company |
 | H15 results strategy on smaller stocks (Rs 10-25 cr) | 13 Dec | +0.082R (CHECK -0.089) | FAIL | edge gone after 2024 |
 
-V0.2 hypotheses tried so far: 29, survivors 2 (H0c = V2-A, H12 = live rule).
+| H16 previous-day futures OI build-up | 13 Dec | -0.162 / -0.107R | FAIL | (19:41 session) |
+| H17a prev-day high/low breakout | 14 Dec | INVALID (fill bug, fake +0.535R) | - | corrected as H17f |
+| H17b-e candle trap / NR7-inside / reversal candles / trend candle | 14 Dec | -0.06 to -0.11R | FAIL (all, 0/5 years) | - |
+| H17f prev-day high/low breakout, realistic fill | 14 Dec | -0.036R | FAIL | - |
+
+V0.2 hypotheses tried so far: 37, survivors 2 (H0c = V2-A, H12 = live rule).
 
 | H16a/b previous-day futures OI build-up -> same direction 09:30-15:15 (all / 09:30 confirms) | 13 Dec | -0.162R / -0.107R (day-t -6.5 / -3.3) | FAIL (both, 0-1/5 years) | long build-ups even reverse next day; positioning is not direction |
 
