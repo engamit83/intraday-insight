@@ -15,6 +15,7 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - M4 (live recorder, to 10 Dec) breadth at entry: WITH 65 trades +1,689 | AGAINST 42 trades -2,509 | STRONGLY AGAINST (<40% / >60%) 18 trades -10,652
   = biggest loss source. Strongly against is worse in BOTH 5-year periods too. Candidate entry rule (owner decides, entries frozen 0x):
   no entry when breadth strongly against / falling since 09:15. [LIVE + OLD]
+- M4b Market % rule 60/40 + Nifty choppy (live 30 Nov): blocked EVERY entry that day (breadth 45-64%) -> removed by owner 30 Nov. Direction at 09:20-10:15 -> our stocks to the close ~50-57%; next 30-60 min ~50% for every measure (no short-term edge) [OLD, 3 Dec].
 - M5 Market direction does NOT help exits: at sudden drops ~68% real either way (16,031 drops [OLD]); breadth since 09:15 4/11 vs 4/8 real [TICK];
   breadth falling in last 60 s as exit trigger -6,546 [TICK].
 
