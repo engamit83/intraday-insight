@@ -20,6 +20,8 @@ Share of the move from the minute before PUB to PUB+30 min that has already happ
 | all announcements | 249 | 6% | 21% | 20% |
 | big moves (30-min move >= 1%) | 17 | 7% | 44% | 37% |
 | results | 2 | (too few) | | |
+CONTROL (random minutes, same stocks/days, lat3.py): all 15,139 samples: 4% at +1 min, 18% at +5 min; random big moves (>=1%, n=627): 4% / 15%.
+-> 'all announcements' (6% / 21%) look like random timing (most filings move nothing); BIG-move announcements (44% done at +5 min vs 15% random) react much faster than normal price drift.
 [FACT, small sample] Price reacts mostly in the first ~5 minutes after publication; at our current detection time about a third of a big move is already done;
 1 minute after publication only ~7% is done.
 [OPINION] A recorder polling every ~10-15 s instead of ~4-5 min would see filings while most of the reaction is still ahead. Whether that is tradeable (direction, costs,
