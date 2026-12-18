@@ -3,7 +3,7 @@
 // Every 3 min: market-wide news (RBI, SEBI, PIB, ET + Moneycontrol market/economy headlines) - added 24 Nov.
 // Each NEW item -> data\news-live-DAY.csv (time seen, symbol, kind, NSE time, subject) + data\news-live-DAY.jsonl (full raw item, all fields)
 // + one line in logs\news-live-DAY.log. Items for stocks in today's paper picks/trades are marked OURS (from data\sip-state-DAY.json).
-// Runs until 15:40 IST, then stops. Separate process: it never touches the price feed. Usage: node news-live.mjs   (or news-live.bat)
+// Runs until 23:59 IST, then stops (18 Dec: after 15:40 only the RSS feeds every 5 min - most results are filed in the evening and NSE's RSS resets at midnight). Separate process: it never touches the price feed. Usage: node news-live.mjs   (or news-live.bat)
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -131,14 +131,21 @@ function holidayToday() {
 }
 if (!globalThis.__newsTest && holidayToday() && !process.env.NEWS_FORCE) { say(`market holiday/weekend ${DAY} - news recorder not needed today.`); process.exit(0) }
 if (!globalThis.__newsTest) {
-  say(`News recorder started for ${DAY} (record only). Announcements every 60 s, block/bulk deals every 10 min, market news (RBI/SEBI/PIB/ET/Moneycontrol) every 3 min, until 15:40.`)
-  let i = 0, lastBeat = 0
+  say(`News recorder started for ${DAY} (record only). Announcements every 60 s, block/bulk deals every 10 min, market news (RBI/SEBI/PIB/ET/Moneycontrol) every 3 min until 15:40; then RSS only every 5 min + a last poll at 23:58, stop 23:59.`)
+  let i = 0, lastBeat = 0, evening = false, lastDone = false
   while (true) {
     const t = ist().toISOString().slice(11, 16)
-    if (t >= '15:40') { say('15:40 - news recorder stopped for today.'); break }
-    const r = await runOnce(i % 10 === 0)
-    if (i % 3 === 0) await runRss()
+    if (t >= '23:59' || lastDone) { say(`${t} - news recorder stopped for today (${seen.size} items).`); break }
+    if (t < '15:40') {
+      await runOnce(i % 10 === 0)
+      if (i % 3 === 0) await runRss()
+    } else {
+      // 18 Dec (owner's request, V0.2 T3 finding): evening = results time. NSE API is blocked from the laptop, so only the RSS feeds (NSE-ANN first).
+      if (!evening) { evening = true; say('15:40 - evening mode: RSS feeds every 5 min until 23:59 (results are filed in the evening).') }
+      if (t >= '23:58') lastDone = true                   // last poll just before NSE's RSS resets at midnight
+      if (i % 5 === 0 || lastDone) await runRss()
+    }
     if (Date.now() - lastBeat > 30 * 60_000) { say(`status: ${seen.size} items recorded today`); lastBeat = Date.now() }
-    i++; await sleep(60_000)
+    i++; if (!lastDone) await sleep(60_000)
   }
 }
