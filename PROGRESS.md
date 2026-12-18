@@ -3354,3 +3354,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   10-26 +41, 10-27 -3, 10-28 -582, 11-09 +2,193 (FINCABLES), 12-04 -1,661 (5 sells, 4 lost), 12-14 +2,030 (SWIGGY +2,617, PATANJALI -587).
   Zerodha 16 d +369 | Sharekhan 8 d +1,649. Trap OFF both sides: +26,761 (+4,985; 11-17 +3,379, 11-12 +487, 12-10 -899).
   -> small plus, NOT proven (needs more blocked days). 5-year old-data check (tools/backtest/replay) still to run. Entry frozen - owner decides.
+- 18 Dec 10:3x: chat stalled 14 Dec ~19:15 -> 17 Dec (weekly usage limit reached, owner saw it in the app). Nothing ran 15-17 Dec (feed checks, reviews, app blocks). New rule in CLAUDE.md: inform the owner before heavy jobs, small parts only, light routine checks. Restart chain scheduled 11:00 / 16:00 today.
