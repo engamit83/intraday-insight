@@ -648,6 +648,8 @@ no cap, ORB15 either side (common.orb15 clean=True: 0.5 ATR stop, trail from 1.5
 PASS (each variant alone; because order/production categories only exist from 2024 the year rule is on years with >= 10 trades): n >= 100; mean R > 0 with t >= 2 overall and
 day-t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; every year with >= 10 trades positive except at most one; top 5 trades < 50% of profit.
 n < 100 -> INCONCLUSIVE (too rare, like H11). FAIL -> disproven, no tuning. A PASS needs the tick check (as T2) before it joins live paper.
+NAME NOTE (18 Dec 20:3x): this spec was pushed as "H27" (13f145d) while the V0.2 chat had registered a different H27 (intraday news, ca38e46, count 50) at the same time;
+it is called H28 from here on (variants H28a/H28b, count 51). Spec text above unchanged; script renamed h28_events.py (logic unchanged).
 
 ## H27 - NEWS DURING MARKET HOURS (normal days; what only an automatic app can trade)  (registered 18 Dec 2026 18:2x IST, BEFORE any run; 1 counted, V0.2 count 50)  [OLD DATA 1-min + NSE announcement times]
 Why: H26 showed information known at 09:30 has no edge on normal days; edges come from NEW information. Announcements filed DURING market hours (orders, deals,
@@ -670,3 +672,9 @@ Seen after H26's single test: H26's results-day picks earned +0.269R (n 228) on 
 The H26 model is frozen as trained (v02/research/h26_model.py settings, 2022-24 data only; saved as v02/research/models/h26.pkl). From the Jan 2027 season the nightly session
 computes, for every live results day, the model's picks (09:30 facts from V0's minute candles) and their R with H26's trade, next to the live H12 trades.
 PROMOTE only if, on >= 100 live results-day trades, S2 beats H12 per trade by more than 2 standard errors, in both halves, with no extra losing days.
+
+### H28 RESULT (= the "H27 NON-RESULTS HARD-NUMBER EVENTS" spec, 13f145d; run 18 Dec 2026 20:1x IST, script unchanged; data check: H12 reproduced exactly, 2,496 trades +0.105R) - FAIL / INCONCLUSIVE.
+| H28a operating numbers (monthly business updates, order wins, commercial production) | n 150 | -0.078R (t -0.90, day-t -0.85) | BUILD +0.161 (n 38) / CHECK -0.159 (n 112) | 2025 -0.251, 2026 -0.092 | FAIL |
+| H28b capital actions (buyback, bonus) | n 14 | -0.283R | - | - | INCONCLUSIVE (too rare), and negative |
+Meaning: monthly sales numbers and order wins do NOT re-price stocks the way quarterly results do; the strong opening reaction after them fades (same as H10 and the other H27).
+V0.2 hypotheses tried: 51, survivors 2 (V2-A, H12).

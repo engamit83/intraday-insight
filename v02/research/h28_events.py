@@ -1,4 +1,4 @@
-# V0.2 H27 - non-results hard-number events (spec frozen in v02/REGISTER.md before this ran). Usage: python3 -I h27_events.py DATA_DIR NEWS_CSV
+# V0.2 H28 (pushed as H27) - non-results hard-number events (spec frozen in v02/REGISTER.md before this ran). Usage: python3 -I h28_events.py DATA_DIR NEWS_CSV
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd
 from common import load_daily, universe, grids, orb15, report
@@ -19,4 +19,4 @@ for lab, k in (('H27a operating numbers (monthly updates / orders / production)'
     Q = U[key.isin(ev2[k]) & ~U.res & (U.react >= 0.5)]
     print(f'\n{lab}: event stock-days in universe {int((key.isin(ev2[k]) & ~U.res).sum())}, qualifiers {len(Q)}')
     T = orb15(Q, G, clean=True); report(lab, T)
-    T.to_csv(f'/home/claude/v02data/H27{k}_trades.csv', index=False)
+    T.to_csv(f'/home/claude/v02data/H28{k}_trades.csv', index=False)
