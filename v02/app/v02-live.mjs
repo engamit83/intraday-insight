@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const FEED = process.env.V0_FEED_DIR || 'D:\\intraday\\live-feed'          // V0 folder - read only
-const DATA = path.join(FEED, 'data'); const OUT = path.join(HERE, 'data'); const LOGS = path.join(HERE, 'logs')
+const DATA = path.join(FEED, 'data'); const V01DATA = process.env.V01_DATA_DIR || path.join(HERE, '..', '..', 'v01', 'app', 'data')   // V0.1 night RSS - read only
+const OUT = path.join(HERE, 'data'); const LOGS = path.join(HERE, 'logs')
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(LOGS, { recursive: true })
 const R = { minTurnoverCr: 25, minPrice: 50, atrDays: 20, react: 0.5, topN: Infinity,   // H12 (13 Dec 2026): every qualifying results stock, no per-day cap
   lateFeed: '09:16:00',          // a stock whose first tick is after this has no true open -> not traded (feed-late guard, 13 Dec audit)
@@ -90,10 +91,13 @@ function prevTradingDay(day) {
 function resultsEvents(day) {
   const { m, syms } = nameMap(); const prev = prevTradingDay(day)
   const from = `${prev} 15:30:00`, to = `${day} 09:15:00`, ev = new Map()
-  const files = fs.readdirSync(DATA).filter((x) => /^news-live-\d{4}-\d{2}-\d{2}\.jsonl$/.test(x) && x.slice(10, 20) <= day).sort()
-  for (const f of files) for (const ln of fs.readFileSync(path.join(DATA, f), 'utf8').split(/\r?\n/)) {
+  // T3 (18 Dec 2026): V0's recorder runs only ~09:04-15:37, but ~85% of H12 events are results filed the previous EVENING. V0.1's night RSS
+  // recorder (v01\app\data\rss-night-DAY.jsonl, every 10 min 15:30-23:59, read only) holds those filings -> read both sources (same NSE-ANN items).
+  const files = fs.readdirSync(DATA).filter((x) => /^news-live-\d{4}-\d{2}-\d{2}\.jsonl$/.test(x) && x.slice(10, 20) <= day).sort().map((x) => path.join(DATA, x))
+  try { files.push(...fs.readdirSync(V01DATA).filter((x) => /^rss-night-\d{4}-\d{2}-\d{2}\.jsonl$/.test(x) && x.slice(10, 20) <= day).sort().map((x) => path.join(V01DATA, x))) } catch {}
+  for (const f of files) for (const ln of fs.readFileSync(f, 'utf8').split(/\r?\n/)) {
     if (!ln.trim()) continue; let j; try { j = JSON.parse(ln) } catch { continue }
-    const it = j.item || {}; if (j.kind !== 'announcement') continue
+    const it = j.item || {}; if (j.kind !== 'announcement' && !(j.kind === undefined && it.src === 'NSE-ANN')) continue
     let sym = m.get(norm(it.title)); const pre = (it.link || '').split('/').pop().split('_')[0].toUpperCase()
     if (!sym && syms.has(pre)) sym = pre
     if (!sym) continue

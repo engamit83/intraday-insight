@@ -544,3 +544,13 @@ Measure: for every H12 trade stock-day 2022-26, the time of the earliest results
 Live-catchable (upper bound) = board-meeting record exists (intimation assumed caught) OR a filing between 00:00 and 09:15 of day d. Report the share of H12 trades and of
 H12 total R that the live program would MISS. Decision: miss share > 10% of trades -> fix the event source before the January season (engineering, no rule change:
 same events as research), otherwise note and go on.
+
+### T3 RESULT (18 Dec 2026 14:2x IST, spec bcdd676, script v02/research/t3_capture.py) - FAIL -> event source FIXED (engineering, rule unchanged)
+H12 trades 2022-26 by when their results were filed: 2,104 of 2,496 (84%) filed ONLY the previous evening 15:30-24:00 (hour peak 16:00-18:00); 27 filed 00:00-09:15;
+365 known only from a board-meeting date. V0's recorder runs ~09:04-15:37 and NSE's RSS resets at midnight, so the live program could see at most ~11% of H12's trades
+(missed upper bound 88.8% of trades, +245.5R of +261.9R). The live paper days 9-18 Dec therefore did NOT run the tested rule (they found 0-1 events a day).
+Check on the live files 10-18 Dec: V0 files alone -> 1 event in 7 days; V0 files + V0.1's night RSS recorder (v01\app\data\rss-night-DAY.jsonl, read only) -> 5-21 events a day
+(e.g. 16 Dec: INFY, NYKAA, ZEEL filings of 15 Dec evening). FIX: v02-live.mjs reads both sources (same NSE-ANN items, same matching rule as before). Replays with the fixed
+detector (candidates from the laptop's daily-cache; 16 Dec 18 of 20 ATR days): 16 Dec 3 tradable (INFY, NYKAA, ZEEL), none reacted >= 0.5 ATR -> 0 trades;
+17 Dec PATANJALI SELL 313.3 -> 314 square-off, -Rs 402 (-0.16R); 18 Dec GABRIEL tradable (replay after the close). Remaining gap: evenings when the laptop is off or
+V0.1's recorder does not run (e.g. 17 Dec its last poll was 18:10) -> V0.2 needs its own evening recorder (next engineering step).
