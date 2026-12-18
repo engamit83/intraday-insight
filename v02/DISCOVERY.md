@@ -17,3 +17,16 @@ Rule: each idea is registered with its pass mark before any run; counted; Bonfer
 13 Dec: ranks 1 (peers, H14) and 2 (smaller stocks, H15) tested - both FAIL. Next: rank 7 now unblocked via V0.1's F&O bhavcopy OI data; rank 3 (results calendar); rank 4 (V2-A day filter).
 
 13 Dec 19:4x: rank 7 (OI build-up, H16) tested - FAIL. Remaining: rank 3 (results calendar from board-meeting intimations -> catch filings V2-A misses / pre-position the watch-list), rank 4 (V2-A day filter on global cues), ranks 5-6 (bulk/block deals: V0.1 now downloads bulk/block files daily - check reuse).
+
+## 18 Dec 2026 - NORMAL-DAY PLAN (owner asked for a plan for non-results days)
+Lesson so far: on days without fresh hard news, price-shape ideas earn ~+0.03R before costs and lose after ~0.13R costs. So normal-day ideas must come from
+FORCED or INFORMED flows (someone must buy/sell regardless of price) or from moves big enough to beat costs. Queue (each registered before running, same bar):
+| order | idea | why it might work | data | when |
+|---|---|---|---|---|
+| N1 | Sector leader -> laggard: when the sector's biggest stock moves strongly by 10:30, trade the same-sector stocks that have not moved yet | information spreads slowly across a sector | minute grids (have) | next session |
+| N2 | Trend day: Nifty one-way move by 11:00 (efficiency ratio) -> trade the strongest / weakest stocks with the market | trend days continue; strongest stocks lead | minute grids (have) | next session |
+| N3 | 52-week high/low break with heavy volume -> same direction | breakouts to new highs attract new buyers (well-known anomaly) | minute grids + daily (have) | after N1-N2 |
+| N4 | F&O expiry-day behaviour (pinning / unwinding) | forced unwinding of positions | minute grids + expiry calendar (have) | after N3 |
+| N5 | Index rebalancing / F&O inclusion days | forced buying/selling by index funds | needs NSE circular dates (collect) | data first |
+| N6 | Previous-day bulk/block deals | large informed buyers | NSE deal history (blocked from laptop now) | data first |
+Count: each idea = 1-2 hypotheses (V0.2 count 44 now) -> stricter bar as the count grows; a pass still needs the tick check and live paper before it trades.
