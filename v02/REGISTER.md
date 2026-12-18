@@ -593,3 +593,7 @@ cleaned bars. Shared exit (same as H12): entry at the CLOSE of the signal minute
   trade WITH the market at the 11:00 close.
 PASS (same bar as H17/H21): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of
 profit; n >= 100. FAIL -> disproven, no tuning.
+
+### H24b RESULT (run 18 Dec 2026 17:2x IST, spec above + script v02/research/h24b.py) - FAIL. DISPROVEN.
+181 trend days of 1,200; n 890 | -0.048R (t -1.4) | BUILD -0.049 / CHECK -0.046 | 2/5 years | FAIL. Strongest stocks on a market trend day do not keep running after 11:00
+enough to beat costs. V0.2 hypotheses tried: 47, survivors 2 (both results-day rules). Normal-day queue next: N3 (52-week high/low break + volume), N4 (expiry day).
