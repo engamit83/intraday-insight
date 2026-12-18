@@ -519,3 +519,12 @@ Run: needs the 2022-26 minute bundles in the cloud (heavy transfer) -> run in an
 | H18b skip trades against a Nifty gap >= 0.30% | skipped n 650 | +0.089R (t +1.87) | BUILD +0.150 / CHECK -0.023 | FAIL (skipped trades make money; kept BUILD t 1.62 < 2) |
 Meaning (PROVEN on 5 years): results-day trades do NOT need the market's help. Big market-gap days and trades against the market's gap earn about as much as the rest,
 so filtering them would only throw away profit. Live rule H12 unchanged. V0.2 hypotheses tried: 39, survivors 2 (V2-A, H12).
+
+## H19 / H20 - TWO REFINEMENTS OF THE LIVE RULE H12 (registered 18 Dec 2026 14:3x IST, BEFORE any run; 2 counted, V0.2 count 41)  [OLD DATA 1-min + NSE history; a PASS still needs a tick check]
+Why: results news re-prices a stock for the whole session (H3/H10: the edge is the news). If so, (H19) the 1.5R trailing stop may cut winners too early, and
+(H20) a shorter opening range enters earlier, while more of the move is still ahead. Same H12 stock-days (results + reaction >= 0.5 ATR20, liquid, no cap), D1 clean, cost 0.195%.
+- H19 HOLD TO CLOSE: as H12 but no trailing stop - only the 0.5 ATR20 stop, else exit at the 15:14 close.
+- H20 ORB5: as H12 but the range is 09:15-09:19 (5 minutes) and entries run 09:20-12:59; stop 0.5 ATR20, same trail and exit.
+PASS (vs H12, paired on the same stock-days, both sides of each pair counted as 0 when no trade): mean R per stock-day higher than H12 in BOTH BUILD 2022-24 and CHECK 2025-26;
+paired difference t >= 2.0 over 2022-26; better in >= 4 of 5 years; the variant alone passes the H12 bar (BUILD t >= 2, CHECK t >= 2, >= 4/5 years positive);
+losing days not more than H12; worst day not worse than H12 by more than 2R. FAIL -> disproven, no tuning. A PASS goes to the Oct-Nov 2026 tick days (T1 method) before live.
