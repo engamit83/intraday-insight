@@ -12,6 +12,10 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - M3 (owner's own idea, 30 Nov) DIRECTION RIGHT NOW = breadth now vs 15 MIN EARLIER + breakout the same way: 30 Nov +175 (4 trades) vs REF -2,084;
   5 min +128 | 10 min -253 | 30 min -259. ONE day only - not proven. Note: "breadth since the open" goes stale after ~10:00 -> a "right now" check is needed
   before any all-day entry. [TICK, 1 day] STATUS: open idea, worth testing on all tick days.
+- M3b (18 Dec, owner asked 5/10/15/30) FILTER TEST on ALL 138 live trades, 25 days (23 Oct-18 Dec, Sharekhan+Zerodha), breadth per minute from recorded candles:
+  live -5,267, 16 losing days | 5 min: kept 85 = +2,241, blocked 53 = -7,508, losing days 13 | 10 min +1,173 / 13 | 15 min +982 / 13 | 30 min +1,512 / 12.
+  Halves (to 19 Nov | from 25 Nov): 5 min -3,549/+5,790 (live -3,831/-1,436) | 30 min +680/+832 = steadiest. Blocked trades mean -116..-142, t 1.05-1.31 = NOT proven (need >2).
+  18 Dec: all 4 block both trades (-504 -> 0). Filter only (new trades it would add not tested; that needs tick replay). [LIVE trades + recorded minute candles]
 - M4 (live recorder, to 10 Dec) breadth at entry: WITH 65 trades +1,689 | AGAINST 42 trades -2,509 | STRONGLY AGAINST (<40% / >60%) 18 trades -10,652
   = biggest loss source. Strongly against is worse in BOTH 5-year periods too. Candidate entry rule (owner decides, entries frozen 0x):
   no entry when breadth strongly against / falling since 09:15. [LIVE + OLD]
