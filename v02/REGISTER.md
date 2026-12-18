@@ -554,3 +554,12 @@ Check on the live files 10-18 Dec: V0 files alone -> 1 event in 7 days; V0 files
 detector (candidates from the laptop's daily-cache; 16 Dec 18 of 20 ATR days): 16 Dec 3 tradable (INFY, NYKAA, ZEEL), none reacted >= 0.5 ATR -> 0 trades;
 17 Dec PATANJALI SELL 313.3 -> 314 square-off, -Rs 402 (-0.16R); 18 Dec GABRIEL tradable (replay after the close). Remaining gap: evenings when the laptop is off or
 V0.1's recorder does not run (e.g. 17 Dec its last poll was 18:10) -> V0.2 needs its own evening recorder (next engineering step).
+
+## H21 - F&O BAN ENTRY / EXIT DAYS (DISCOVERY rank 6)  (registered 18 Dec 2026 14:3x IST, BEFORE any run; 2 variants counted, V0.2 count 43)  [OLD DATA 1-min + NSE secban history]
+Why: a stock enters the F&O ban when open interest passes 95% of the market-wide limit = crowded speculative positioning; in the ban no new F&O positions are allowed,
+so the day is driven by forced unwinding in cash/futures - a known-before-the-open event that is not results news. Data: news-compact kind 'secban' (3,970 stock-days
+2022-2026; assumption: 'date' = the trading day the ban applies, published the evening before).
+- H21a FIRST BAN DAY: stock in the ban on d and NOT on the previous trading day -> ORB15 either side (common.orb15, clean, 0.5 ATR stop, trail 1.5R, cost 0.195%).
+- H21b BAN EXIT DAY: stock in the ban on the previous trading day and NOT on d -> same ORB15.
+Universe = common.universe (turnover >= 25 cr, price >= 50), 2022-01 .. 2026-11-09. PASS (same bar as H1/H16/H17): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 mean R > 0
+with t >= 2; combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of profit; n >= 100. FAIL -> disproven, no tuning.
