@@ -563,3 +563,8 @@ so the day is driven by forced unwinding in cash/futures - a known-before-the-op
 - H21b BAN EXIT DAY: stock in the ban on the previous trading day and NOT on d -> same ORB15.
 Universe = common.universe (turnover >= 25 cr, price >= 50), 2022-01 .. 2026-11-09. PASS (same bar as H1/H16/H17): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 mean R > 0
 with t >= 2; combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of profit; n >= 100. FAIL -> disproven, no tuning.
+
+### H21 RESULT (run 18 Dec 2026 14:4x IST, spec 3ab45f4 + script h21_ban.py unchanged) - FAIL both. DISPROVEN.
+| H21a first F&O-ban day | n 538 | -0.037R (t -0.85) | BUILD -0.019 / CHECK -0.103 | 2/5 years | FAIL |
+| H21b ban exit day | n 523 | -0.052R (t -1.12) | BUILD -0.026 / CHECK -0.143 | 2/5 years | FAIL |
+Meaning: crowded F&O positioning (ban list) gives no intraday breakout edge - again only RESULTS news carries one. V0.2 hypotheses tried: 43, survivors 2 (V2-A, H12).
