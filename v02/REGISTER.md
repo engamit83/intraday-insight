@@ -536,3 +536,11 @@ Meaning: the live H12 settings (15-minute range, trail from 1.5R) are not beaten
 and more losing days - the trail buys safety, keep it. Entering after 5 minutes catches more noise. Live rule unchanged. V0.2 hypotheses tried: 41, survivors 2.
 ESCAPE RULE (0j): H14-H20 = 7 failed rounds in a row (peers, smaller stocks, OI, candles, market filter, exit/entry tweaks). Stop polishing H12; go one level up:
 the bottleneck is EVIDENCE SPEED (C2: H12 alone needs 1+ year live), so the next work = NEW hard-number events with the same economics as results.
+
+## T3 - LIVE EVENT-CAPTURE AUDIT (registered 18 Dec 2026 15:0x IST before computing; a measurement of replay = live, not counted)  [OLD DATA timestamps + live recorder files]
+Why (basics first, 0j/0t): T1/T2 checked fills on ticks but fed the research candidates in (--cands); the live program's OWN event detection was never checked.
+Today's look at V0's live news files shows the recorder only runs ~09:04-15:37 on market days and its RSS backlog at start reaches back only to ~00:30-02:30 the same day.
+Measure: for every H12 trade stock-day 2022-26, the time of the earliest results filing in its window (prev 15:30 -> 09:15) and whether a board-meeting date record exists.
+Live-catchable (upper bound) = board-meeting record exists (intimation assumed caught) OR a filing between 00:00 and 09:15 of day d. Report the share of H12 trades and of
+H12 total R that the live program would MISS. Decision: miss share > 10% of trades -> fix the event source before the January season (engineering, no rule change:
+same events as research), otherwise note and go on.
