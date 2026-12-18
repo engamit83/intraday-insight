@@ -628,3 +628,10 @@ max_leaf_nodes 31, min_samples_leaf 200) predicting long R and short R, trained 
 keep stocks whose predicted R > 0.10, at most 5 per day by predicted R.
 PASS (on 2025-26 ONLY, never used in training): mean R > 0 with t >= 2 AND day-t >= 2; both 2025 and 2026 positive; top 5 trades < 50% of profit; n >= 100; and it must
 add trades on NORMAL (non-results) days with mean R > 0 there. FAIL -> disproven; settings are NOT changed afterwards for this data.
+
+### H26 RESULT (run 18 Dec 2026 18:1x IST, spec 3a11b11 + script h26_model.py, settings unchanged) - FAIL. DISPROVEN for normal days.
+Rows: 219,490 stock-days to learn (2022-24), 181,660 to test (2025-26). IN-SAMPLE (learned years, NOT evidence): +0.91R, 74% win - the classic over-fit picture.
+OUT-OF-SAMPLE 2025-26: n 1,868 | +0.005R (t 0.16) | 2025 +0.015 / 2026 -0.008 | FAIL.
+Split: NORMAL-day picks n 1,640 -0.032R; RESULTS-day picks n 228 +0.269R (t 2.08). The model, given 24 facts on every stock and day, independently found the same thing
+as the one-idea tests: information known at 09:30 has no usable edge on normal days; the only edge is on results days. V0.2 hypotheses tried: 49, survivors 2.
+Lesson recorded: a model that looks like +0.91R and 74% wins on the years it learned from can be worth zero on new years - only unseen-year results count.

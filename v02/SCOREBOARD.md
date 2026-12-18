@@ -62,4 +62,5 @@ V0.2 hypotheses tried so far: 31, survivors 2 (H0c = V2-A, H12 = live rule).
 | H23 sector leader -> laggard (normal days) | 18 Dec | -0.093R, 7,060 trades | FAIL | laggards do not catch up |
 | H24/H24b trend day, strongest stocks with Nifty | 18 Dec | -0.058R (9 days, flaw) / -0.048R (890 trades) | FAIL | |
 | H25 H12 + skip breaks against the opening candle's close | 18 Dec | found on 2022-24 (-0.143R skipped), unseen 2025-26 skipped +0.059R | FAIL | did not repeat; shadow note only |
+| H26 all-stock all-day model (24 facts at 09:30, learned 2022-24) | 18 Dec | in-sample +0.91R (over-fit); unseen 2025-26 +0.005R; normal days -0.032R, results days +0.269R | FAIL | confirms: edge only on results days |
 Live paper H12 (from 14 Dec): 14, 16, 17, 18 Dec ran with a BROKEN event source (T3: evening filings not seen) -> 0 trades logged; replay with the fixed source: 16 Dec 0, 17 Dec PATANJALI -0.16R, 18 Dec 0 (GABRIEL no reaction). Fix installed 18 Dec 15:4x, live from 21 Dec. 15 Dec no run. Next results season ~ 2nd week of Jan 2027.
