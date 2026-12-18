@@ -648,3 +648,13 @@ no cap, ORB15 either side (common.orb15 clean=True: 0.5 ATR stop, trail from 1.5
 PASS (each variant alone; because order/production categories only exist from 2024 the year rule is on years with >= 10 trades): n >= 100; mean R > 0 with t >= 2 overall and
 day-t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; every year with >= 10 trades positive except at most one; top 5 trades < 50% of profit.
 n < 100 -> INCONCLUSIVE (too rare, like H11). FAIL -> disproven, no tuning. A PASS needs the tick check (as T2) before it joins live paper.
+
+## H27 - NEWS DURING MARKET HOURS (normal days; what only an automatic app can trade)  (registered 18 Dec 2026 18:2x IST, BEFORE any run; 1 counted, V0.2 count 50)  [OLD DATA 1-min + NSE announcement times]
+Why: H26 showed information known at 09:30 has no edge on normal days; edges come from NEW information. Announcements filed DURING market hours (orders, deals,
+acquisitions, approvals, management news ...) reach prices within minutes; an app reading the NSE feed can act in ~3 minutes. Question: does the first reaction continue?
+Events: news-compact announcements timed 09:20-14:30 IST on a trading day for a liquid stock-day (common.universe), NOT results ('Financial Result|Outcome of Board Meeting')
+and NOT routine filings (subjects containing: Share Certificate, Newspaper, Trading Window, Certificate under SEBI, Shareholders meeting, Schedule of Analysts, Analysts/Institutional,
+Transcript, ESOP, Record Date, Book Closure, Annual General Meeting, Monitoring Agency, Statement of deviation, Closure of trading window, Investor Presentation).
+Rule: f = minute of filing, detection minute md = f + 3 (realistic delay). Move = close(md) / close(f-1) - 1. If |move| >= 0.25 x ATR20 -> trade in that direction at close(md);
+stop 0.5 x ATR20, trail from +1.5R at 1R behind the best, else exit 15:14 close; cost 0.195%. First qualifying event per stock-day only; md must be <= 14:33.
+PASS (same bar as H17/H21): BUILD 2022-24 R > 0 with t >= 2; CHECK 2025-26 R > 0 with t >= 2; day-t >= 3; >= 4/5 years positive; top 5 < 50% of profit; n >= 100.
