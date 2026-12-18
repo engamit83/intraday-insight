@@ -607,3 +607,9 @@ Other BUILD splits looked at and NOT used (reported for honesty): gap direction 
 H25 RULE: H12 unchanged, but SKIP the trade when the opening candle's close location in the trade direction is < 0.33.
 PASS (judged on CHECK 2025-26 = unseen): skipped trades mean R < 0 AND below kept trades' mean R; kept trades pass the H12 bar on CHECK (mean R > 0, t >= 2); and over all
 5 years kept trades have >= 4/5 years positive and more total R per trade than H12. FAIL -> H12 unchanged. A PASS then needs the tick check (Oct-Nov days) before live.
+
+### H25 RESULT (run 18 Dec 2026 17:5x IST, spec e706360 + script h25_candle.py) - FAIL (did not hold on unseen years).
+BUILD 2022-24 (where it was found): skipped -0.143R (n 144). CHECK 2025-26 (unseen): skipped +0.059R (n 102) - NOT negative -> the trap pattern did not repeat.
+Kept trades: +0.123R all years (H12 +0.105), CHECK +0.141 (t 3.04), 5/5 years; total R +276.5 vs +261.9. Rule says FAIL -> H12 unchanged. Logged as a zero-cost
+live SHADOW only (the live log notes each trade's opening-candle location), never promoted without a new registered test. V0.2 hypotheses tried: 48, survivors 2.
+Lesson: a pattern found on 3 years looked strong (t -1.6) and faded on the next 2 - exactly why every idea is checked on unseen years before it is used.
