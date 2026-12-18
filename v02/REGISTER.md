@@ -576,3 +576,8 @@ H22 = H12 with the results definition extended by 'Integrated Filing- Financial'
 question is only "does adding them harm the rule". PASS: the H22 rule passes the H12 bar (BUILD t >= 2, CHECK t >= 2, >= 4/5 years positive, top 5 < 50% of profit) AND the
 EXTRA trades (new stock-days only) have mean R > 0 (reported with t; n is small, all in 2025-26). PASS -> research + live use the extended definition (live: match the same
 subject in the RSS text). FAIL -> definition unchanged, note kept.
+
+### H22 RESULT (run 18 Dec 2026 15:0x IST, spec 854a8c6 + script h22_intfil.py unchanged) - FAIL (by the spec), and IMMATERIAL.
+378 extra results stock-days, only 4 liquid with reaction >= 0.5, 3 trades, -0.02R. H22 = H12 almost exactly (2,499 vs 2,496 trades, +0.105R). The gap is real but
+almost every company that files 'Integrated Filing- Financial' also files a matching 'Financial Result'/'Outcome of Board Meeting' item, so H12 loses nothing.
+Definition unchanged (research and live). V0.2 hypotheses tried: 44, survivors 2.
