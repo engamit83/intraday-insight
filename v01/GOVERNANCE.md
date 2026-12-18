@@ -103,3 +103,9 @@ think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) 
   LATENCY CHAIN AUDIT strongly approved (Track C, highest new value): filing time -> RSS publication -> recorder detection -> tick feed -> earliest possible action, as many recorded
   events as possible; measurements, not opinions; research infrastructure, not strategy. Night coverage: KEEP FAIL-CLOSED. Track B -> synthesis after the current queue.
   New artifact R-028 KNOWLEDGE BASE (lesson / evidence / confidence / implication per major family). Priorities: 1 V6, 2 Shadow Candidate, 3 latency audit, 4 finish open families, 5 reassess B.
+- R-029 (18 Dec 14:53): ACCEPT WITH CHANGES. A1: REPLACE laptop-dependent overnight capture as primary approach - investigate in order: (1) recover full event lists from
+  official archives at laptop start, (2) NSE's dedicated Board Meetings RSS feed, (3) independent scheduled recorder. Do NOT ask Amit to keep the laptop on as the primary solution.
+  Keep fail-closed until completeness is verified; report missed events, recovered events per alternative, historical equivalence, cost/ops needs, gaps. C1 fast RSS recorder
+  CONDITIONAL (verify permitted access/frequency first, compliant interval, log errors/timestamps/delays). C2 tick-spike logger APPROVED (read-only; acceleration, volume,
+  liquidity, continuation vs reversal, detection->move time; no strategy/shadow contamination). Timing hypothesis threshold = usable independent events + power, not weeks.
+  Always separate DETECTING a move / PREDICTING continuation / EXECUTING profitably after costs. Next packet R-030 (infrastructure recovery + parallel progress).
