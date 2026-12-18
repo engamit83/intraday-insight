@@ -581,3 +581,15 @@ subject in the RSS text). FAIL -> definition unchanged, note kept.
 378 extra results stock-days, only 4 liquid with reaction >= 0.5, 3 trades, -0.02R. H22 = H12 almost exactly (2,499 vs 2,496 trades, +0.105R). The gap is real but
 almost every company that files 'Integrated Filing- Financial' also files a matching 'Financial Result'/'Outcome of Board Meeting' item, so H12 loses nothing.
 Definition unchanged (research and live). V0.2 hypotheses tried: 44, survivors 2.
+
+## H23 / H24 - FIRST NORMAL-DAY TESTS (DISCOVERY N1, N2)  (registered 18 Dec 2026 17:0x IST, BEFORE any run; 1 variant each, V0.2 count 46)  [OLD DATA 1-min]
+Owner 18 Dec: the app should also trade normal days; do it faster. Both use NON-results stock-days only (H12 definition), liquid universe (common.universe), 2022-01..2026-11-09,
+cleaned bars. Shared exit (same as H12): entry at the CLOSE of the signal minute, stop 0.5 x ATR20 from entry, trail from +1.5R at 1R behind the best, else exit 15:14 close; cost 0.195%.
+- H23 SECTOR LEADER -> LAGGARD (N1): industry map tools/data/nifty500-industry.csv (survivorship caveat as H14). Per day and industry the LEADER = the stock with the highest
+  20-day turnover. At 10:30 (minute 75 close) if the leader's move since its open |r_L| >= 0.6 x its ATR20, LAGGARDS = other stocks of that industry whose move since open is
+  <= 0.2 x their ATR20 in absolute size; up to 3 laggards by 20-day turnover; trade them in the leader's direction at the 10:30 close.
+- H24 TREND DAY (N2): Nifty 50 at 11:00 (minute 105 close): move m = close/open - 1, efficiency ER = |close - open| / sum of absolute 1-minute changes 09:15-11:00.
+  Trend day = ER >= 0.35 and |m| >= 0.5%. Then the 5 stocks with the largest move since open in Nifty's direction, measured in ATR20 units (must be > 0 in that direction),
+  trade WITH the market at the 11:00 close.
+PASS (same bar as H17/H21): BUILD 2022-24 mean R > 0 with t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50% of
+profit; n >= 100. FAIL -> disproven, no tuning.
