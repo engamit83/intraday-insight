@@ -568,3 +568,11 @@ with t >= 2; combined day-t >= 3.0; >= 4 of 5 years positive; top 5 trades < 50%
 | H21a first F&O-ban day | n 538 | -0.037R (t -0.85) | BUILD -0.019 / CHECK -0.103 | 2/5 years | FAIL |
 | H21b ban exit day | n 523 | -0.052R (t -1.12) | BUILD -0.026 / CHECK -0.143 | 2/5 years | FAIL |
 Meaning: crowded F&O positioning (ban list) gives no intraday breakout edge - again only RESULTS news carries one. V0.2 hypotheses tried: 43, survivors 2 (V2-A, H12).
+
+## H22 - RESULTS DEFINITION GAP: 'Integrated Filing- Financial'  (registered 18 Dec 2026 14:5x IST, BEFORE any run; 1 counted, V0.2 count 44)  [OLD DATA 1-min + NSE history]
+Found today: since 2025 SEBI's 'Integrated Filing- Financial' subject carries quarterly results, but the results pattern ('Financial Result|Outcome of Board Meeting') used by
+research AND the live program does not match it. In news-compact: 2,121 stock-days with such filings (2025: 2,664 filings, 2026: 249); 472 of them are NOT already results days.
+H22 = H12 with the results definition extended by 'Integrated Filing- Financial' (same timing window, same everything else). These are results filings by law, so the
+question is only "does adding them harm the rule". PASS: the H22 rule passes the H12 bar (BUILD t >= 2, CHECK t >= 2, >= 4/5 years positive, top 5 < 50% of profit) AND the
+EXTRA trades (new stock-days only) have mean R > 0 (reported with t; n is small, all in 2025-26). PASS -> research + live use the extended definition (live: match the same
+subject in the RSS text). FAIL -> definition unchanged, note kept.
