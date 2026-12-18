@@ -15,4 +15,5 @@ Evidence: [OLD] = 2022-26 daily/minute data; [LIVE] = recorded live days; [TICK]
 - F8 Big-move announcements (>=1% in 30 min, n=17): 7% of the move done at +1 min, 44% at +5 min (random minutes: 4% / 15%); ~37% already done when we see it. [LIVE, small sample]
 - F8b (tick check, n=9 big-move filings): ~0% of the move in the first 2 min after publication, 60% by 5 min; our recorder saw them 2-13 min late -> a 15-30 s poll would be early enough. [TICK, tiny sample]
 ## INFRASTRUCTURE
+- F10 (18 Dec) 13-17 Dec: the laptop was off/asleep before 23:59 every night -> 5 days fail-closed in a row, V6 not started. Night coverage depends entirely on the laptop staying on past midnight.
 - F9 NSE RSS holds only today's items -> a 23:59 poll is needed every night; a missed night makes the next day fail closed (13 Dec night: laptop off 23:15 -> 14 Dec no trading). Copilot: keep fail-closed.

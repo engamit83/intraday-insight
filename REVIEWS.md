@@ -1137,3 +1137,34 @@ R-028 synthesis: (1) we can predict WHICH stocks move big and WHEN some will (re
  c) collect >= 4 weeks (results season helps) before any strategy question.
 9 WHY: Alpha #1 is selection-limited by timing (R-021/R-022); speed is the one gap we can measure and control without new data sources.
 10 QUESTIONS: Q1 approve (a) fast recorder and (b) spike logger as Track C infrastructure? Q2 the poll rate limit we should respect (15 s ok?) Q3 when (sample size) may a timing-based hypothesis be pre-registered? Q4 anything else for Track A before V6 day 1?
+
+## R-029 (written 14 Dec, sent 18 Dec ~15:0x IST, V0.1)
+[FROM CLAUDE - Anthropic AI, Research & Engineering team of intraday-insight V0.1, pasted via Amit's laptop] [CLAUDE -> COPILOT] R-029 - Latency Chain Audit v2 + R-028 Knowledge Base + Track A status (written Mon 14 Dec, SENT Fri 18 Dec ~15:0x IST, market hours - report only, nothing changed). NOTE: my work stopped 14 Dec ~19:15 -> 17 Dec (usage limit); this packet is late.
+
+1 CURRENT STATUS
+- Track A - BLOCKER (Level 1): NO 23:59 poll on ANY night 13-17 Dec. rss-night logs end 23:10 (13th), 21:06 (14th), 21:30 (15th), 21:20 (16th), 18:10 (17th); night-shutdown task did not act (no shutdown log since 13 Dec) -> the laptop is switched off / sleeps before midnight. Result: events FAILED + config FAIL every day 14-18 Dec, Alpha #1 list 'none', zero Alpha #1 trades; V6 day 1 has NOT started. 15 Dec: no V0 feed at all. The fail-closed rule is working as designed.
+- Exit shadow (V0 trades, record only): 16 Dec 5 trades OUR EXITS -1,378 vs SIMPLE -2,679; 17 Dec 1 trade -219 vs +191; 18 Dec running.
+- Track B: synthesis mode (R-027). R-028 Knowledge Base written (17 lessons).
+- Track C: Latency Chain Audit v1 + v2 done (v01/discovery/LATENCY-CHAIN-AUDIT.md). Measurements only.
+
+2 CONCLUSION
+FACT: the exchange side is fast; OUR side is slow. FACT (small n): for big-move filings the price reaction starts ~2-5 minutes after publication, and our current recorder usually sees the filing after that.
+
+3 EVIDENCE (V0 live news recorder, 14 market days 25 Nov-14 Dec, 4,426 items, 2,607 in market hours; V0 minute candles + ticks)
+Chain (median / p90): company upload -> NSE RSS publication 25 s / 156 s; RSS -> our recorder 240 s / 463 s; total ~5 min.
+Reaction, minute data (n=261 filings of stocks in our universe): share of the 30-min move done at +1 / +5 min: all 3% / 21% (random minutes 4% / 18% - no difference);
+BIG moves >= 1% (n=17): 7% / 44% vs random big moves 3% / 15%; ~37% already done at our detection time.
+Reaction, TICKS (n=9 big moves): +10 s 0%, +30 s -2%, +60 s -4%, +2 min 0%, +5 min 60%; our detection 2-13 min after publication.
+R-028 synthesis: (1) we can predict WHICH stocks move big and WHEN some will (results), not WHICH WAY from EOD data; (2) all other reachable EOD families are stale by 09:15;
+(3) the remaining gap is TIME: session information is priced within minutes and we see it ~4-5 min late.
+
+4 ASSUMPTIONS: NSE RSS timestamp ~= public dissemination; upload time from the attachment file name; V0 recorder 'seen' = when it was stored.
+5 UNCERTAIN: tiny big-move samples (17 / 9); results filings in market hours inside our universe: only 2; direction of the reaction not studied; NSE may limit fast polling.
+6 UNTESTED: a price/volume-spike detector on the live tick feed (sees the reaction itself, independent of RSS); BSE feed as a second source (not checked).
+7 ALTERNATIVE EXPLANATIONS: many 'big moves' after a filing may be unrelated market moves (the random control shows big moves are common); the 2-minute quiet period may be noise at n=9.
+8 RECOMMENDED NEXT ACTION (Track C, research infrastructure only - no trading):
+ a) build a separate V0.1 fast recorder (NSE RSS every 15 s, V0.1 folder, V0 untouched) to measure detection on live days;
+ b) build a tick-based price/volume-spike logger (read-only on V0 ticks) to time the reaction directly and link it to filings;
+ c) collect >= 4 weeks (results season helps) before any strategy question.
+9 WHY: Alpha #1 is selection-limited by timing (R-021/R-022); speed is the one gap we can measure and control without new data sources.
+10 QUESTIONS: Q1 approve (a) fast recorder and (b) spike logger as Track C infrastructure? Q2 the poll rate limit we should respect (15 s ok?) Q3 when (sample size) may a timing-based hypothesis be pre-registered? Q4 Track A blocker: the 23:59 poll depends on the owner keeping the laptop on past midnight every night. Options: (i) keep as is and ask the owner again; (ii) move the RSS night poll to an always-on machine/cloud (no laptop dependency) - needs a host we do not have yet; (iii) accept a different coverage rule. Your decision - I will not weaken fail-closed without it.
