@@ -98,7 +98,7 @@ export class SipEngine {
     if (this.r.fadeShadow && this.fade === undefined) { try { this.fade = new FadeShadow({ dataDir: this.dataDir, day: this.day, baseline: this.baseline }) } catch { this.fade = null } } // SHADOW R3 (10 Nov, step 2): virtual trades only
     const sec = istSec(ts), p = tick.price
     if (!(p > 0)) return ev
-    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
+    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg || this.r.exBr) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg || this.r.exBr) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
     if (sym === 'NIFTY500') this.n500 = p
     if ((this.r.r2Signs || this.r.p8Probe) && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
@@ -120,6 +120,9 @@ export class SipEngine {
     if (tick.totBuy > 0 && tick.totSell > 0) this.bookNow.set(sym, tick.totBuy / tick.totSell)
     if (tick.upCkt > 0 || tick.loCkt > 0) this.ckt.set(sym, { up: tick.upCkt, lo: tick.loCkt })
     if (this.r.withBreadth) this.updBreadth(sym, p)
+    if (this.r.mtT) { const b = this.breadth(); if (b != null) { // TEST 18 Dec (owner 18:52-19:05): market turn = breadth moves mtT points from its last high/low
+      const m = (this.mt ??= { st: 0, hi: b, lo: b }); if (m.st >= 0) m.hi = Math.max(m.hi, b); if (m.st <= 0) m.lo = Math.min(m.lo, b)
+      if (m.st >= 0 && m.hi - b >= this.r.mtT) { m.st = -1; m.lo = b } else if (m.st <= 0 && b - m.lo >= this.r.mtT) { m.st = 1; m.hi = b } } }
     if (this.r.withBreadth && this.bshadow === undefined) { try { this.bshadow = new BreadthShadow({ dataDir: this.dataDir, sw: this.sw, baseline: this.baseline, day: this.day }) } catch { this.bshadow = null } }
     if (this.bshadow) { try { this.bshadow.onTick(sym, tick, ts, istHM(ts), sec >= this.r.squareOff) } catch { this.bshadow = null } }
     if (this.r.smartExit && sec < this.r.squareOff) ev.push(...this.smart(sym, tick, ts, t))
@@ -318,7 +321,7 @@ export class SipEngine {
     if (this.r.prevMoveMax != null) { const pm = this.baseline.prevMove?.[pk.sym]; if (pm != null && pm * sg >= this.r.prevMoveMax) return [] } // TEST 7 Nov: skip if yesterday already moved >= X% our way
     if (this.r.buyMinRvol && B && pk.rvol < this.r.buyMinRvol) return [] // TEST 7 Nov: stricter buys
     const trapHit = this.r.trapPct && this.mktMove != null && Math.abs(this.mktMove) >= this.r.trapPct && this.mktMove * sg > 0 && ((this.r.trapSide ?? 'SELL') === 'BOTH' || (this.r.trapSide ?? 'SELL') === pk.dir) && !(this.r.trapDirExempt && br != null && (this.r.trapDirExempt === 'BOTH' || this.r.trapDirExempt === pk.dir) && (B ? br > 50 : br < 50)) /* TEST 14 Dec (owner 19:04): no trap when the market direction (breadth) agrees with our side */ // TEST 7 Nov: market already moved hard our way in the first 5 min
-    if (trapHit && this.r.trapMode === 'skip') return this.skipEv(pk, ts, `trap filter: Nifty already ${this.mktMove > 0 ? '+' : ''}${this.mktMove.toFixed(2)}% our way 09:15-09:20 (limit ${this.r.trapPct}%)`)
+    if (process.env.DBG && this.mktMove != null && Math.abs(this.mktMove) >= (this.r.trapPct||9)) console.error("TRAPCHK", pk.sym, pk.dir, istHM(ts), "br", br, "mkt", this.mktMove?.toFixed(2)); if (trapHit && this.r.trapMode === "skip") return this.skipEv(pk, ts, `trap filter: Nifty already ${this.mktMove > 0 ? '+' : ''}${this.mktMove.toFixed(2)}% our way 09:15-09:20 (limit ${this.r.trapPct}%)`)
     if (this.r.gapAgainstMax != null) { const n = this.or.get('NIFTY'), npc = this.prevCloseFor('NIFTY'); if (n?.open > 0 && npc > 0 && (n.open / npc - 1) * 100 * sg <= -this.r.gapAgainstMax) return [] } // TEST 9 Nov (track B, OFF): skip trades against a Nifty gap of >= X%
     if (this.r.sectorRel && this.sectorMove) { const sec = this.r.sectorMap?.[pk.sym] ?? this.sectorOf?.(pk.sym); const sm = sec ? this.sectorMove.get(sec) : null; if (sm != null && this.mktAvg != null && (sm - this.mktAvg) * sg < (this.r.sectorRelMin ?? 0)) return [] } // TEST 7 Nov: sector must be stronger (buy) / weaker (sell) than the market
     const mult2 = mult * (this.r.dirHalf === pk.dir ? 0.5 : 1) * (this.oneSided === pk.dir ? 0.5 : 1) // TEST 31 Oct
@@ -442,6 +445,18 @@ export class SipEngine {
       return [this.close(t, q, t.best >= 1 ? 'trail' : 'stop', ts)]
     }
     const r = (p - t.entry) * sg / t.risk
+    if (this.r.mtT && (this.mt?.st ?? 0) === -sg) { // market going against the trade + stock going against it -> exit at once
+      const mk = Math.floor(sec / 60); (t.mLow ??= new Map()); const cur = t.mLow.get(mk); t.mLow.set(mk, cur == null ? p : (B ? Math.min(cur, p) : Math.max(cur, p)))
+      let hit = false
+      if (this.r.mtR != null) hit = r <= -this.r.mtR
+      else { const prev = [...t.mLow.entries()].filter(([k]) => k < mk && k >= mk - 5).map(([, v]) => v); if (prev.length) hit = B ? p < Math.min(...prev) : p > Math.max(...prev) }
+      if (hit) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); return [this.close(t, q, 'mktexit', ts)] }
+    } else if (this.r.mtT) { const mk = Math.floor(sec / 60); (t.mLow ??= new Map()); const cur = t.mLow.get(mk); t.mLow.set(mk, cur == null ? p : (B ? Math.min(cur, p) : Math.max(cur, p))) }
+    if (this.r.exBr) { // TEST 18 Dec (owner 16:49): EXIT when breadth now vs exBr min ago moves AGAINST the trade by more than exBrPts points
+      const br = this.breadth(), m = istHM(ts), [hh, mm] = m.split(':').map(Number), tL = hh * 60 + mm - this.r.exBr, kL = `${String(Math.floor(tL / 60)).padStart(2, '0')}:${String(tL % 60).padStart(2, '0')}`
+      let bL = this.bHist?.get(kL); if (bL == null && this.bHist?.size) bL = this.bHist.values().next().value
+      if (br != null && bL != null && (br - bL) * sg < -(this.r.exBrPts ?? 0)) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); return [this.close(t, q, 'brexit', ts)] }
+    }
     if (this.r.warnBeExit && t.beExit && r >= 0) return [this.close(t, p, 'warnbe', ts)] // 13 Dec test: after a loss-warning, leave as soon as the price is back at entry
     if (this.r.p8Probe) { // 12 Dec owner: trade had reached +0.9R or more and now breaks back below +0.8R -> record the factors at that moment (exit price if we left now)
       if (t.best >= 0.9 && (t.prevR ?? 0) > 0.8 && r <= 0.8) {

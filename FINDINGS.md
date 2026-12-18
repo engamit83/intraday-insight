@@ -29,6 +29,10 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
   breadth falling in last 60 s as exit trigger -6,546 [TICK].
 
 ## EXITS (live from 14 Dec = STEP)
+- X7 (18 Dec, owner's MARKET-TURN EXIT, full live replay 28 tick days, entries unchanged) BUY exits at once when the market turns DOWN (breadth falls T points from its high)
+  AND the stock is down mtR from entry (SELL mirror); else live exits. REF (live) +17,699 / 14 losing days. M5 0.1R -893 / 19 | M5 0.3R +4,146 / 15 | M5 0.5R +12,300 / 14 |
+  M5 breaks last 5-min low -11,632 / 22 | M3 0.1R -1,331 / 20 | M8 0.1R -560 / 17. ALL WORSE (second half too). The exit is right 2 of 3 times (M5 0.1R: 64 of 96 exits
+  saved 20,356) but the 1 in 3 trades that recover are the big winners (32 trades, -33,832 given up; 19 Nov 7,216 -> 1,160, 1 Dec 2,639 -> -1,926); re-entries after the exit add cost. [TICK] NOT adopted.
 - X1 (12 Dec) STEP exit LIVE: no lock at +0.8R; warnings tighten only in loss; +1R stop to entry; trail 1R from +1.5R, 0.7R from +2R, 0.5R from +3R.
   20 tick days: +25,477 vs old +8,415, losing days 8 vs 9, t 2.64, both halves better. [TICK 7 Sharekhan + 13 Zerodha]
 - X2 0.7R trail gap from +1.5R: +25,304 (shadow, T07). Tighter (0.5R / 0.3R) cuts big winners (SWIGGY 9 Dec 5,550 vs 1,517). [TICK]

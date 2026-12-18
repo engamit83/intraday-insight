@@ -3376,3 +3376,6 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   BREADTH at entry: with 70 trades +311 | against 45 -3,232 | strongly against 23 -12,063 (17-18 Dec: 3 more strongly-against BUYs, all lost).
   APP block skipped today (usage already heavy); 0 Lovable credits used. Scheduled: Sat 19 Dec 10:00 weekly review (exists), Mon 21 Dec 08:50 feed check, Mon 16:00 review + app block.
 - 18 Dec 16:3x V0.1 A1: rss-probe result: all NSE archive RSS feeds are today-only; Board_Meetings.xml exists (today's intimations with meeting date, forward-looking); Financial_Results/Insider_Trading stale. A1-NIGHT-COVERAGE.md: options = split coverage rule (Tier 1 from intimations up to D-2) / GitHub Actions night poll / paid server. Exit shadow 18 Dec: 2 trades OUR -504 vs SIMPLE -64.
+- 18 Dec 19:0x-20:1x OWNER'S MARKET-TURN EXIT (agreed 18:34-19:05: market going against the trade = breadth turns T points from its last high/low; stock down 0.1R -> exit; news exception later)
+  full live replay 28 days (engine mtT/mtR, rp.mjs MKT_TEST, 7 engines per day): REF +17,699 vs M5R01 -893, M5R03 +4,146, M5R05 +12,300, M5BRK -11,632, M3R01 -1,331, M8R01 -560 -> all worse (FINDINGS X7).
+  News exception not testable yet (news not linked to stocks; V0.2's fix only extended recording to 23:59). Laptop offline 19:10-19:16. ~3 GB staged.
