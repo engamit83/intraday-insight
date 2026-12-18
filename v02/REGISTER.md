@@ -597,3 +597,13 @@ profit; n >= 100. FAIL -> disproven, no tuning.
 ### H24b RESULT (run 18 Dec 2026 17:2x IST, spec above + script v02/research/h24b.py) - FAIL. DISPROVEN.
 181 trend days of 1,200; n 890 | -0.048R (t -1.4) | BUILD -0.049 / CHECK -0.046 | 2/5 years | FAIL. Strongest stocks on a market trend day do not keep running after 11:00
 enough to beat costs. V0.2 hypotheses tried: 47, survivors 2 (both results-day rules). Normal-day queue next: N3 (52-week high/low break + volume), N4 (expiry day).
+
+## H25 - OPENING-CANDLE FILTER FOR H12 (candle structure)  (registered 18 Dec 2026 17:4x IST, BEFORE looking at 2025-26; 1 counted, V0.2 count 48)  [OLD DATA 1-min]
+How found (disclosed): an exploration of WHY H12 trades lose, run on BUILD 2022-24 ONLY (CHECK 2025-26 not looked at). The 09:15-09:29 opening candle's CLOSE location,
+measured in the trade direction (0 = closed at the end opposite to the later break, 1 = closed at the end the price later breaks), split BUILD trades:
+location < 0.33: n 144, -0.143R; 0.33-0.67: n 387, +0.036R; >= 0.67: n 934, +0.141R. Market logic: a break of the opening range AGAINST the way the opening candle closed
+is a trap (sellers/buyers controlled the open and the break fails); a break in the direction the candle closed is follow-through.
+Other BUILD splits looked at and NOT used (reported for honesty): gap direction (+0.093 / +0.080), opening-range size, open beyond previous day's range (+0.116 / +0.071), entry time.
+H25 RULE: H12 unchanged, but SKIP the trade when the opening candle's close location in the trade direction is < 0.33.
+PASS (judged on CHECK 2025-26 = unseen): skipped trades mean R < 0 AND below kept trades' mean R; kept trades pass the H12 bar on CHECK (mean R > 0, t >= 2); and over all
+5 years kept trades have >= 4/5 years positive and more total R per trade than H12. FAIL -> H12 unchanged. A PASS then needs the tick check (Oct-Nov days) before live.
