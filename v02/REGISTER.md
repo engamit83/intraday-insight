@@ -613,3 +613,18 @@ BUILD 2022-24 (where it was found): skipped -0.143R (n 144). CHECK 2025-26 (unse
 Kept trades: +0.123R all years (H12 +0.105), CHECK +0.141 (t 3.04), 5/5 years; total R +276.5 vs +261.9. Rule says FAIL -> H12 unchanged. Logged as a zero-cost
 live SHADOW only (the live log notes each trade's opening-candle location), never promoted without a new registered test. V0.2 hypotheses tried: 48, survivors 2.
 Lesson: a pattern found on 3 years looked strong (t -1.6) and faded on the next 2 - exactly why every idea is checked on unseen years before it is used.
+
+## H26 - ALL-STOCK, ALL-DAY MODEL ("what an AI can do that a human analyst cannot")  (registered 18 Dec 2026 18:0x IST, BEFORE any model is trained; ONE final test counted, V0.2 count 49)  [OLD DATA 1-min]
+Why: one-idea-at-a-time tests (47 so far) each look at one pattern. A market expert reads many things together: gap, the first 15-minute candle, volume, yesterday's
+candle and range, where price sits vs recent highs/lows, the trend, the market and news. H26 puts ~25 such facts, known at 09:30, for EVERY liquid stock on EVERY day
+(normal days and news days) into one model, learned ONLY on 2022-24, and tests it ONCE on 2025-26. Only the single final CHECK result counts (one hypothesis, not 25).
+Rows: every liquid stock-day (common.universe), 2022-01 .. 2026-11-09. Features at 09:30 (all known by then): gap, gap/ATR, first-15-min return and /ATR, opening-range
+size/ATR, 15-min candle close location, rvol of the first 15 min, previous day return/ATR, previous day range/ATR, previous day close location, 5-day and 20-day return/ATR,
+distance from 20-day high and low in ATR, open above prev high / below prev low, ATR percent rank, 20-day turnover (log), Nifty gap, Nifty first-15-min return, stock
+first-15-min return minus Nifty's, results-news flag, other-news flag, weekday.
+Trade (identical for learning and testing, simple and vectorised): enter at the 09:30 close (minute 14) long or short, stop 0.5 x ATR20, else exit 15:14 close, cost 0.195%,
+R per trade = net move / stop distance. Model: two gradient-boosted regressors (sklearn HistGradientBoosting, fixed settings: max_iter 300, learning_rate 0.05,
+max_leaf_nodes 31, min_samples_leaf 200) predicting long R and short R, trained on 2022-24 only. Daily rule: take the side with the higher prediction for each stock,
+keep stocks whose predicted R > 0.10, at most 5 per day by predicted R.
+PASS (on 2025-26 ONLY, never used in training): mean R > 0 with t >= 2 AND day-t >= 2; both 2025 and 2026 positive; top 5 trades < 50% of profit; n >= 100; and it must
+add trades on NORMAL (non-results) days with mean R > 0 there. FAIL -> disproven; settings are NOT changed afterwards for this data.
