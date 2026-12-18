@@ -513,3 +513,9 @@ PASS (filter bar, fixed now): skipped trades n >= 100 (else INCONCLUSIVE); skipp
 BUILD 2022-24 and CHECK 2025-26; kept set still passes the H12 bar (BUILD and CHECK t >= 2, >= 4/5 years positive); kept set has no more losing days than H12 per 100 days.
 FAIL -> disproven, no tuning of the 0.75 / 0.30 levels. A PASS goes to the tick days (Oct-Nov 2026) as a check and then to live paper only by the V0.2 promotion rule.
 Run: needs the 2022-26 minute bundles in the cloud (heavy transfer) -> run in an EVENING block only (owner 18 Dec usage rule), never during market hours.
+
+### H18 RESULT (run 18 Dec 2026 14:1x IST, spec cdf4592 + script h18.py unchanged; H12 base reproduced exactly: 2,496 trades, +0.105R, t 4.10) - FAIL both. DISPROVEN.
+| H18a skip big Nifty-gap days (>= 0.75%) | skipped n 317 | +0.063R (t +0.95) | BUILD +0.076 / CHECK +0.044 | FAIL (skipped trades make money, not t <= -2) |
+| H18b skip trades against a Nifty gap >= 0.30% | skipped n 650 | +0.089R (t +1.87) | BUILD +0.150 / CHECK -0.023 | FAIL (skipped trades make money; kept BUILD t 1.62 < 2) |
+Meaning (PROVEN on 5 years): results-day trades do NOT need the market's help. Big market-gap days and trades against the market's gap earn about as much as the rest,
+so filtering them would only throw away profit. Live rule H12 unchanged. V0.2 hypotheses tried: 39, survivors 2 (V2-A, H12).
