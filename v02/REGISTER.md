@@ -502,3 +502,14 @@ honest fill); otherwise entry at max(pH, close of the previous minute) for a BUY
 11,775 candidate stock-days, 8,520 skipped (level already crossed before 09:30). n 1,241 | -0.036R (t -1.2) | BUILD -0.016 | CHECK -0.073 | years + 1/5 | FAIL.
 Daily candle ideas (H17a-f) carry no intraday edge. Same-bug audit of the LIVE rule: H12/V2-A enter at the 09:15-09:29 range, which by definition cannot be crossed
 before 09:30, and the tick checks T1/T2 measured the fill gap at only -0.07R - the live rule is not affected. V0.2 hypotheses tried: 37, survivors 2 (V2-A, H12).
+
+## H18 - DAY/MARKET FILTER FOR THE LIVE RULE H12 (Nifty's opening gap)  (registered 18 Dec 2026 11:2x IST by the delayed daily session, BEFORE any run; 2 variants = 2 counted, V0.2 count 39)  [OLD DATA 1-min + NSE history]
+Why (DISCOVERY rank 4): H12 is the only live rule. If its losing trades cluster on days the whole market gaps hard, or on trades that fight the market's gap, a simple
+filter could cut losing days without new events. H5 showed the market part of a gap is not noise, so this is a separate question (filter, not ranking).
+Base = the exact H12 trade list (v02/research/h12_h13.py, D1 clean, cost 0.195%, 2022-01 .. 2026-11-09). Nifty gap = Nifty 50 open 09:15 / previous close - 1 (as H5).
+- H18a BIG MARKET GAP DAY: skip ALL H12 trades on days with |Nifty gap| >= 0.75%.
+- H18b AGAINST THE MARKET: skip an H12 trade when |Nifty gap| >= 0.30% and the trade side is opposite to the Nifty gap (BUY on a gap-down day, SELL on a gap-up day).
+PASS (filter bar, fixed now): skipped trades n >= 100 (else INCONCLUSIVE); skipped trades mean R < 0 with t <= -2.0 over 2022-26; skipped mean R < kept mean R in BOTH
+BUILD 2022-24 and CHECK 2025-26; kept set still passes the H12 bar (BUILD and CHECK t >= 2, >= 4/5 years positive); kept set has no more losing days than H12 per 100 days.
+FAIL -> disproven, no tuning of the 0.75 / 0.30 levels. A PASS goes to the tick days (Oct-Nov 2026) as a check and then to live paper only by the V0.2 promotion rule.
+Run: needs the 2022-26 minute bundles in the cloud (heavy transfer) -> run in an EVENING block only (owner 18 Dec usage rule), never during market hours.
