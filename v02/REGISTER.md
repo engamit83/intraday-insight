@@ -658,3 +658,15 @@ Transcript, ESOP, Record Date, Book Closure, Annual General Meeting, Monitoring 
 Rule: f = minute of filing, detection minute md = f + 3 (realistic delay). Move = close(md) / close(f-1) - 1. If |move| >= 0.25 x ATR20 -> trade in that direction at close(md);
 stop 0.5 x ATR20, trail from +1.5R at 1R behind the best, else exit 15:14 close; cost 0.195%. First qualifying event per stock-day only; md must be <= 14:33.
 PASS (same bar as H17/H21): BUILD 2022-24 R > 0 with t >= 2; CHECK 2025-26 R > 0 with t >= 2; day-t >= 3; >= 4/5 years positive; top 5 < 50% of profit; n >= 100.
+
+### H27 RESULT (run 18 Dec 2026 18:3x IST, spec ca38e46 + script h27_intraday_news.py) - FAIL. DISPROVEN.
+17,461 intraday non-routine announcements on liquid stock-days; 761 with a first move >= 0.25 ATR in 3 minutes. Following that move: -0.184R (t -4.5), BUILD -0.127,
+CHECK -0.255, 0/5 years. By subject: press releases -0.199 (n 255), dividends -0.134, updates -0.154. Meaning: the first jump after intraday news is mostly OVER-reaction;
+chasing it after a 3-minute delay loses. (The opposite trade is not free money: after costs it is about -0.08R by arithmetic - not registered, not pursued.)
+V0.2 hypotheses tried: 50, survivors 2.
+
+## S2 - SHADOW: H26 MODEL RANKING ON RESULTS DAYS (registered 18 Dec 2026 18:3x IST; a live SHADOW, never traded until promoted)
+Seen after H26's single test: H26's results-day picks earned +0.269R (n 228) on 2025-26 vs H12's +0.132R there. This was spotted AFTER the test, so it is NOT evidence.
+The H26 model is frozen as trained (v02/research/h26_model.py settings, 2022-24 data only; saved as v02/research/models/h26.pkl). From the Jan 2027 season the nightly session
+computes, for every live results day, the model's picks (09:30 facts from V0's minute candles) and their R with H26's trade, next to the live H12 trades.
+PROMOTE only if, on >= 100 live results-day trades, S2 beats H12 per trade by more than 2 standard errors, in both halves, with no extra losing days.
