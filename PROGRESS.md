@@ -3368,3 +3368,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   the full tick replay of 28 days (engine switch brChg in tools/research/dec2026/sip-engine-rp.mjs, rp.mjs BR_TEST) says all 4 are WORSE: REF +17,699 / 14 losing days vs B5 +11,301,
   B10 +7,965, B15 +12,862, B30 +9,525 (15 losing days each), worse in both halves. Rejected. Lesson: quick filters mislead - decide only on full replay.
 - Downloads: ~3.4 GB of tick files staged 15:05-15:50 (owner's "do it now", warned before).
+- 18 Dec 16:0x V0 REVIEW (light, after the 3.4 GB breadth test): week 14-18 Dec: 14 Dec -688 | 15 Dec NO FEED | 16 Dec -1,378 (5 BUY, breadth 63-65 = WITH) | 17 Dec -219 (CRISIL BUY breadth 37) |
+  18 Dec -504 (ANANDRATHI BUY -268 breadth 25, YESBANK BUY -236 breadth 32, reached +0.95R). Week -2,789; streak 0 days without a losing day.
+  EXIT SHADOW 18 Dec [TICK, REF = live]: LIVE -504 | OLD -67 (YESBANK +201: old +0.8R profit lock) | T07 -504 | SIMPLE -82 | R2S +54 | FXNOW +76. 16/17 Dec shadows pending (Saturday review).
+  RECORDERS to 18 Dec: LATE 27 days 3,897 trades -8,31,557 (16 Dec -33,266, 17 +2,998, 18 -8,692) | PRE-OPEN 26 days 260 trades -54,955 (16 +2,447, 17 +3,693, 18 -3,143) |
+  BREADTH at entry: with 70 trades +311 | against 45 -3,232 | strongly against 23 -12,063 (17-18 Dec: 3 more strongly-against BUYs, all lost).
+  APP block skipped today (usage already heavy); 0 Lovable credits used. Scheduled: Sat 19 Dec 10:00 weekly review (exists), Mon 21 Dec 08:50 feed check, Mon 16:00 review + app block.
