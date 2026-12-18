@@ -3362,3 +3362,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 18 Dec 14:53 V0.1: R-029 sent; Copilot ACCEPT WITH CHANGES: replace laptop-dependent night capture (archives at start / Board Meetings RSS / independent recorder), keep fail-closed, fast recorder conditional (compliance first), tick-spike logger approved. Next R-030.
 - 18 Dec 15:0x V0.1 A1: rss-probe.mjs written (NSE ARCHIVE RSS feeds: Online_announcements, Board_Meetings, Financial_Results, Corporate_action, ... - same route as rss-night, no API/cookies); deploy after 15:30, runs in the 16:00 data task.
 - 18 Dec 15:4x V0.1 A1: rss-probe.mjs deployed + added to run-data-hidden.vbs (runs in the 16:00 V0.1-Data task; undo = remove ' & node discovery\fetch\rss-probe.mjs').
+
+### 18 Dec 15:52 - breadth-direction idea (owner M3), full live simulation [TICK]
+- Owner asked 5/10/15/30 min, "do it now", and (15:02) that every test must be a full live simulation (CLAUDE.md). Minute-data filter on past trades first said +982..+2,241 (M3b);
+  the full tick replay of 28 days (engine switch brChg in tools/research/dec2026/sip-engine-rp.mjs, rp.mjs BR_TEST) says all 4 are WORSE: REF +17,699 / 14 losing days vs B5 +11,301,
+  B10 +7,965, B15 +12,862, B30 +9,525 (15 losing days each), worse in both halves. Rejected. Lesson: quick filters mislead - decide only on full replay.
+- Downloads: ~3.4 GB of tick files staged 15:05-15:50 (owner's "do it now", warned before).

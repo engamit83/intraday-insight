@@ -16,6 +16,11 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
   live -5,267, 16 losing days | 5 min: kept 85 = +2,241, blocked 53 = -7,508, losing days 13 | 10 min +1,173 / 13 | 15 min +982 / 13 | 30 min +1,512 / 12.
   Halves (to 19 Nov | from 25 Nov): 5 min -3,549/+5,790 (live -3,831/-1,436) | 30 min +680/+832 = steadiest. Blocked trades mean -116..-142, t 1.05-1.31 = NOT proven (need >2).
   18 Dec: all 4 block both trades (-504 -> 0). Filter only (new trades it would add not tested; that needs tick replay). [LIVE trades + recorded minute candles]
+- M3c (18 Dec, FULL LIVE SIMULATION, owner 15:02 rule) breadth now vs L min ago must move our way at every entry/re-entry (blocked = wait, may enter later until 10:15).
+  28 tick days 23 Oct-18 Dec, current live rules as REF (REF = live on 14/16/17/18 Dec): REF +17,699, 142 trades, 14 losing days |
+  B5 +11,301 / 15 ld | B10 +7,965 / 15 | B15 +12,862 / 15 | B30 +9,525 / 15. Halves (to 23 Nov | from 25 Nov): REF +20,161 | -2,462; B5 +16,055 | -4,754; B30 +15,456 | -5,931.
+  ALL WORSE in both halves. Why: a blocked entry usually goes in seconds/minutes later when breadth ticks our way, at a worse price (18 Dec ANANDRATHI -268 -> -380),
+  and some good trades are delayed or missed (9 Dec SWIGGY-day -2,040). The minute filter (M3b) was wrong - it could not see the later entries. REJECTED as entry rule. [TICK]
 - M4 (live recorder, to 10 Dec) breadth at entry: WITH 65 trades +1,689 | AGAINST 42 trades -2,509 | STRONGLY AGAINST (<40% / >60%) 18 trades -10,652
   = biggest loss source. Strongly against is worse in BOTH 5-year periods too. Candidate entry rule (owner decides, entries frozen 0x):
   no entry when breadth strongly against / falling since 09:15. [LIVE + OLD]

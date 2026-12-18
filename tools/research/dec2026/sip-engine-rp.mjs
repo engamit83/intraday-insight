@@ -98,7 +98,7 @@ export class SipEngine {
     if (this.r.fadeShadow && this.fade === undefined) { try { this.fade = new FadeShadow({ dataDir: this.dataDir, day: this.day, baseline: this.baseline }) } catch { this.fade = null } } // SHADOW R3 (10 Nov, step 2): virtual trades only
     const sec = istSec(ts), p = tick.price
     if (!(p > 0)) return ev
-    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
+    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
     if (sym === 'NIFTY500') this.n500 = p
     if ((this.r.r2Signs || this.r.p8Probe) && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
@@ -299,6 +299,12 @@ export class SipEngine {
         if (br == null || ch == null) return []
         if (B ? !(br >= this.r.breadthRise && ch > 0) : !(br <= 100 - this.r.breadthRise && ch < 0)) return []
       }
+    }
+    if (this.r.brChg) { // TEST 18 Dec (owner M3): breadth now vs L min ago must move our way (BUY up, SELL down); not passing = wait until lastEntry
+      const m = istHM(ts), [hh, mm] = m.split(':').map(Number), tL = hh * 60 + mm - this.r.brChg, kL = `${String(Math.floor(tL / 60)).padStart(2, '0')}:${String(tL % 60).padStart(2, '0')}`
+      let bL = this.bHist?.get(kL); if (bL == null && this.bHist?.size) bL = this.bHist.values().next().value
+      const ch = br != null && bL != null ? br - bL : null
+      if (ch == null || (B ? !(ch > 0) : !(ch < 0))) return []
     }
     const againstBreadth = this.r.withBreadth && br != null && (B ? br < this.r.breadthBuyMin : br > this.r.breadthSellMax)
     const entry = +(quote * (1 + sg * this.r.slipPct / 100)).toFixed(2)
