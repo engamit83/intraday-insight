@@ -528,3 +528,11 @@ Why: results news re-prices a stock for the whole session (H3/H10: the edge is t
 PASS (vs H12, paired on the same stock-days, both sides of each pair counted as 0 when no trade): mean R per stock-day higher than H12 in BOTH BUILD 2022-24 and CHECK 2025-26;
 paired difference t >= 2.0 over 2022-26; better in >= 4 of 5 years; the variant alone passes the H12 bar (BUILD t >= 2, CHECK t >= 2, >= 4/5 years positive);
 losing days not more than H12; worst day not worse than H12 by more than 2R. FAIL -> disproven, no tuning. A PASS goes to the Oct-Nov 2026 tick days (T1 method) before live.
+
+### H19 / H20 RESULTS (run 18 Dec 2026 14:4x IST, spec 6ee67c3 + script h19_h20.py unchanged; engine copy checked identical to common.orb15 on H12) - FAIL both.
+| H19 hold to close | per stock-day +0.102R vs H12 +0.092R | paired diff t +0.77 | years better 3/5 | losing days 264 vs 260 | worst day -10.0R vs -6.7R | FAIL |
+| H20 ORB5 | per stock-day +0.066R vs +0.092R | paired diff t -1.41 | years better 1/5 | worst day -13.2R | FAIL |
+Meaning: the live H12 settings (15-minute range, trail from 1.5R) are not beaten. Holding to the close earns a little more on average but with a deeper worst day
+and more losing days - the trail buys safety, keep it. Entering after 5 minutes catches more noise. Live rule unchanged. V0.2 hypotheses tried: 41, survivors 2.
+ESCAPE RULE (0j): H14-H20 = 7 failed rounds in a row (peers, smaller stocks, OI, candles, market filter, exit/entry tweaks). Stop polishing H12; go one level up:
+the bottleneck is EVIDENCE SPEED (C2: H12 alone needs 1+ year live), so the next work = NEW hard-number events with the same economics as results.
