@@ -635,3 +635,16 @@ OUT-OF-SAMPLE 2025-26: n 1,868 | +0.005R (t 0.16) | 2025 +0.015 / 2026 -0.008 | 
 Split: NORMAL-day picks n 1,640 -0.032R; RESULTS-day picks n 228 +0.269R (t 2.08). The model, given 24 facts on every stock and day, independently found the same thing
 as the one-idea tests: information known at 09:30 has no usable edge on normal days; the only edge is on results days. V0.2 hypotheses tried: 49, survivors 2.
 Lesson recorded: a model that looks like +0.91R and 74% wins on the years it learned from can be worth zero on new years - only unseen-year results count.
+
+## H27 - NON-RESULTS HARD-NUMBER EVENTS (escape rule of 18 Dec: new event types, not more tuning)  (registered 18 Dec 2026 19:5x IST, BEFORE any minute data is loaded; 2 variants counted, V0.2 count 51)  [OLD DATA 1-min + NSE announcements]
+Why: results work because they are HARD NUMBERS the market must re-price. Other filings that also carry hard business numbers were never tested (H10 used acquisitions,
+takeovers, press releases, analyst meets, management changes). Only the category text exists in news-compact (no subject), so events are chosen by category:
+- H27a OPERATING NUMBERS: announcement category contains 'Monthly Business Updates' (monthly sales/volumes: EICHERMOT, TVSMOTOR, ASHOKLEY, ESCORTS, NMDC, M&M ...),
+  'Bagging/Receiving of orders/contracts' (order wins, 2024+) or 'Commencement of commercial production/operations' (2024+).
+- H27b CAPITAL ACTIONS: category contains 'Buyback' or 'Bonus'.
+Event day = first trading day whose 09:15 open comes after the filing (filed after the previous close, before 09:15; events.build timing rule). Stock-days that are also
+RESULTS days (H12 definition) are removed (they belong to H12). Trade = the exact H12 recipe: common.universe (turnover >= 25 cr, price >= 50), reaction |gap| / ATR20 >= 0.5,
+no cap, ORB15 either side (common.orb15 clean=True: 0.5 ATR stop, trail from 1.5R at 1R, last entry 13:00, exit 15:14, cost 0.195%). Period 2022-01 .. 2026-11-09.
+PASS (each variant alone; because order/production categories only exist from 2024 the year rule is on years with >= 10 trades): n >= 100; mean R > 0 with t >= 2 overall and
+day-t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; every year with >= 10 trades positive except at most one; top 5 trades < 50% of profit.
+n < 100 -> INCONCLUSIVE (too rare, like H11). FAIL -> disproven, no tuning. A PASS needs the tick check (as T2) before it joins live paper.
