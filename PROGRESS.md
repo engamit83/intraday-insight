@@ -3374,3 +3374,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   RECORDERS to 18 Dec: LATE 27 days 3,897 trades -8,31,557 (16 Dec -33,266, 17 +2,998, 18 -8,692) | PRE-OPEN 26 days 260 trades -54,955 (16 +2,447, 17 +3,693, 18 -3,143) |
   BREADTH at entry: with 70 trades +311 | against 45 -3,232 | strongly against 23 -12,063 (17-18 Dec: 3 more strongly-against BUYs, all lost).
   APP block skipped today (usage already heavy); 0 Lovable credits used. Scheduled: Sat 19 Dec 10:00 weekly review (exists), Mon 21 Dec 08:50 feed check, Mon 16:00 review + app block.
+- 18 Dec 16:3x V0.1 A1: rss-probe result: all NSE archive RSS feeds are today-only; Board_Meetings.xml exists (today's intimations with meeting date, forward-looking); Financial_Results/Insider_Trading stale. A1-NIGHT-COVERAGE.md: options = split coverage rule (Tier 1 from intimations up to D-2) / GitHub Actions night poll / paid server. Exit shadow 18 Dec: 2 trades OUR -504 vs SIMPLE -64.
