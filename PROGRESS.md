@@ -3390,3 +3390,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   Scheduled: Sat 26 Dec review, Kite renewal reminder 6 Jan; Mon 21 Dec 08:50 feed check + 16:00 review already set.
 - 19 Dec 18:1x-20:0x MARKET-EXIT FOLLOW-UPS (owner): X7b why the 1-in-3 came back (early false turns, stock's own strength, no news); X7c 5-point turns before 09:50 85% fake, after 11:00 7%;
   X7d stock state at 96 exits (VWAP, volume, buyers/sellers, strength): no factor separates; X7e 0.3R + unlimited re-entry +1,776 vs live +17,699 (29 days, ticks). Live exits unchanged. ~6 GB staged today.
+- 19 Dec 21:4x V0.1: Copilot 15-min handshake order received (via Amit); R-030 = automation proposal (mailbox + 3 fixed windows now; Azure API only if Amit pays) - nothing installed.
