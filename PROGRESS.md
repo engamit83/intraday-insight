@@ -3379,3 +3379,11 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 18 Dec 19:0x-20:1x OWNER'S MARKET-TURN EXIT (agreed 18:34-19:05: market going against the trade = breadth turns T points from its last high/low; stock down 0.1R -> exit; news exception later)
   full live replay 28 days (engine mtT/mtR, rp.mjs MKT_TEST, 7 engines per day): REF +17,699 vs M5R01 -893, M5R03 +4,146, M5R05 +12,300, M5BRK -11,632, M3R01 -1,331, M8R01 -560 -> all worse (FINDINGS X7).
   News exception not testable yet (news not linked to stocks; V0.2's fix only extended recording to 23:59). Laptop offline 19:10-19:16. ~3 GB staged.
+- 19 Dec 10:0x SATURDAY WEEKLY REVIEW (V0). All live paper days 23 Oct-18 Dec (rules changed over time): 138 trades, 25 days, -5,267, 16 losing days, 42% winners;
+  BUY 74 -3,811 | SELL 64 -1,456; stop 85 -52,138 | trail 49 +44,724 | squareoff 4 +2,147. Streak 0. Same rules replayed on 28 tick days (FINDINGS M3c/X7 REF) +17,699, 14 losing days.
+  WEEK 14-18 Dec: 10 trades, -2,789, all 4 trading days lost (15 Dec no feed). 7 losers, ALL BUY, 6 of 7 never reached +0.5R = ENTRY problem:
+  4 entered with breadth strongly against (<40): POONAWALLA 37 -691, CRISIL 37 -219, ANANDRATHI 25 -268, YESBANK 32 -236 = -1,414;
+  16 Dec 3 BUYs at 09:20 with breadth 63-65 (with) all stopped (BHEL -793, SIEMENS -460, RADICO -541) - market up at the open, faded after. Exit problem only YESBANK (+0.95R -> stop).
+  EXIT SHADOW from 14 Dec (live = STEP), 4 days / 10 trades: LIVE -2,789 | OLD -2,052 | T07 -2,481 | SIMPLE -1,466 | R2S -1,931 | FXNOW -1,621
+  (16 Dec: -1,378 | -1,206 | -1,070 | -2,679 | -1,206 | -902; 17 Dec: -219 | -219 | -219 | +191 | -219 | -235). 10 trades << 50-trade bar: nothing to promote.
+  Scheduled: Sat 26 Dec review, Kite renewal reminder 6 Jan; Mon 21 Dec 08:50 feed check + 16:00 review already set.
