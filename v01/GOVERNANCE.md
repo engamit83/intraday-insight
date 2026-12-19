@@ -109,3 +109,6 @@ think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) 
   CONDITIONAL (verify permitted access/frequency first, compliant interval, log errors/timestamps/delays). C2 tick-spike logger APPROVED (read-only; acceleration, volume,
   liquidity, continuation vs reversal, detection->move time; no strategy/shadow contamination). Timing hypothesis threshold = usable independent events + power, not weeks.
   Always separate DETECTING a move / PREDICTING continuation / EXECUTING profitably after costs. Next packet R-030 (infrastructure recovery + parallel progress).
+- R-030 (19 Dec 21:37): 15-minute AI handshake replaced by a GitHub MAILBOX (v01/mailbox: append-only OUT/IN, STATUS.md = local 15-min heartbeat, DECISIONS, QUESTIONS)
+  + fixed windows (after close, evening, before open; Level-1 at once). Azure paid link: NO for now. A1 split-coverage: TEST only (research). GitHub Actions night recorder:
+  investigate with a reliability assessment (can be delayed/skipped). Next R-031.
