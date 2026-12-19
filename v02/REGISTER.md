@@ -678,3 +678,14 @@ PROMOTE only if, on >= 100 live results-day trades, S2 beats H12 per trade by mo
 | H28b capital actions (buyback, bonus) | n 14 | -0.283R | - | - | INCONCLUSIVE (too rare), and negative |
 Meaning: monthly sales numbers and order wins do NOT re-price stocks the way quarterly results do; the strong opening reaction after them fades (same as H10 and the other H27).
 V0.2 hypotheses tried: 51, survivors 2 (V2-A, H12).
+
+## H29 - RESULTS CALENDAR AS AN EVENT SOURCE (DISCOVERY rank 3; live robustness)  (registered 19 Dec 2026 20:0x IST, BEFORE any minute data is loaded; 1 counted, V0.2 count 52)  [OLD DATA 1-min + NSE board-meeting history]
+Why: H12's live event source needs the laptop on in the EVENING (18 Dec measurement: laptop off at 18:00 loses ~33% of H12 trades; on 17 Dec 2026 V0.1's night recorder
+stopped at 18:10 IST). Board-meeting dates for results are announced DAYS AHEAD (intimations, recorded during market hours). If "the results board meeting day + the next
+trading day" carries the same edge, the live program can find its events without any evening recording.
+Events P = {(sym, bm_date)} U {(sym, first trading day AFTER bm_date)} for every NSE board meeting whose purpose contains 'Financial Result' (news-compact kind 'board').
+No filing times used at all. Trade = the exact H12 recipe (common.universe, |gap|/ATR20 >= 0.5, no cap, common.orb15 clean=True, cost 0.195%). Period 2022-01 .. 2026-11-09.
+PASS (H12 bar): n >= 100; mean R > 0 with t >= 2 and day-t >= 2; CHECK 2025-26 mean R > 0 with t >= 2; >= 4/5 years positive; top 5 trades < 50% of profit.
+Reported alongside (descriptive, not pass criteria): share of H12 trades also in P (recall), R of P-trades not in H12, R of H12 trades not in P.
+USE if PASS: the live program may add P-events ONLY as a fallback on days whose previous evening was not fully recorded (live rule H12 itself unchanged); installed after a
+replay check. FAIL -> the evening recorder stays the only source; laptop-on-in-the-evening stays a stated requirement for results seasons.
