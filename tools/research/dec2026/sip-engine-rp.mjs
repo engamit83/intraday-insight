@@ -100,6 +100,12 @@ export class SipEngine {
     if (!(p > 0)) return ev
     if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg || this.r.exBr) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg || this.r.exBr) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
+    if (this.r.mxLog) { // TEST 19 Dec: stock-state tracking for the market-exit factor study
+      const z = (this.zs ??= new Map()); let o = z.get(sym); if (!o) { o = { pv: 0, v: 0, lc: null, hi: p, lo: p, cm: new Map() }; z.set(sym, o) }
+      if (Number.isFinite(tick.cum)) { if (o.lc != null && tick.cum > o.lc) { const dv = tick.cum - o.lc; o.pv += p * dv; o.v += dv } o.lc = tick.cum; o.cm.set(Math.floor(sec / 60), tick.cum); if (o.c915 == null && sec >= 9 * 3600 + 15 * 60) { o.c915 = tick.cum; o.m915 = Math.floor(sec / 60) } }
+      o.hi = Math.max(o.hi, p); o.lo = Math.min(o.lo, p); o.last = p; if (o.first == null && sec >= 9 * 3600 + 15 * 60) o.first = p
+      if (Number.isFinite(tick.totBuy) && Number.isFinite(tick.totSell)) { o.tb = tick.totBuy; o.ts = tick.totSell }
+    }
     if (sym === 'NIFTY500') this.n500 = p
     if ((this.r.r2Signs || this.r.p8Probe) && sec >= 9 * 3600 + 15 * 60) { (this.sOpen ??= new Map()); if (!this.sOpen.has(sym)) this.sOpen.set(sym, p); (this.sLast ??= new Map()).set(sym, p) }
     if (sym === 'NIFTY' && p > 0) this.niftyPx = p // re-entry vs market rule (2 Dec): latest Nifty price, index ticks carry no volume
@@ -445,12 +451,19 @@ export class SipEngine {
       return [this.close(t, q, t.best >= 1 ? 'trail' : 'stop', ts)]
     }
     const r = (p - t.entry) * sg / t.risk
-    if (this.r.mtT && (this.mt?.st ?? 0) === -sg) { // market going against the trade + stock going against it -> exit at once
+    if (this.r.mtT && (this.mt?.st ?? 0) === -sg && sec >= (this.r.mtFrom ?? 0)) { // market going against the trade + stock going against it -> exit at once
       const mk = Math.floor(sec / 60); (t.mLow ??= new Map()); const cur = t.mLow.get(mk); t.mLow.set(mk, cur == null ? p : (B ? Math.min(cur, p) : Math.max(cur, p)))
       let hit = false
       if (this.r.mtR != null) hit = r <= -this.r.mtR
       else { const prev = [...t.mLow.entries()].filter(([k]) => k < mk && k >= mk - 5).map(([, v]) => v); if (prev.length) hit = B ? p < Math.min(...prev) : p > Math.max(...prev) }
-      if (hit) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); return [this.close(t, q, 'mktexit', ts)] }
+      if (hit) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p)
+        if (this.r.mxLog) { const o = this.zs?.get(t.sym), n5 = this.zs?.get('NIFTY500'), mk = Math.floor(sec / 60), cv = (k) => { for (let i = k; i >= k - 3; i--) if (o?.cm.has(i)) return o.cm.get(i); return null }
+          const c0 = cv(mk), c5 = cv(mk - 5), c10 = cv(mk - 10), op = this.or.get(t.sym)?.open, nOp = this.or.get('NIFTY500')?.open
+          ;(this.mxl ??= []).push({ sym: t.sym, dir: t.dir, inTs: t.inTs, time: istClock(ts), r: +r.toFixed(2), best: +t.best.toFixed(2), breadth: this.breadth(),
+            vwapPct: o?.v ? +((p / (o.pv / o.v) - 1) * 100 * sg).toFixed(2) : null, vol5: (() => { const c3 = cv(mk - 3); if (c0 == null || c3 == null || o?.c915 == null || mk - 3 - o.m915 < 2 || c3 <= o.c915) return null; return +(((c0 - c3) / 3) / ((c3 - o.c915) / (mk - 3 - o.m915))).toFixed(2) })(),
+            bs: o?.tb && o?.ts ? +(B ? o.tb / o.ts : o.ts / o.tb).toFixed(2) : null, stockPct: op ? +((p / op - 1) * 100 * sg).toFixed(2) : null,
+            n500Pct: nOp && n5?.last ? +((n5.last / nOp - 1) * 100 * sg).toFixed(2) : null, fromExt: o ? +(B ? (o.hi - p) / p * 100 : (p - o.lo) / p * 100).toFixed(2) : null }) }
+        return [this.close(t, q, 'mktexit', ts)] }
     } else if (this.r.mtT) { const mk = Math.floor(sec / 60); (t.mLow ??= new Map()); const cur = t.mLow.get(mk); t.mLow.set(mk, cur == null ? p : (B ? Math.min(cur, p) : Math.max(cur, p))) }
     if (this.r.exBr) { // TEST 18 Dec (owner 16:49): EXIT when breadth now vs exBr min ago moves AGAINST the trade by more than exBrPts points
       const br = this.breadth(), m = istHM(ts), [hh, mm] = m.split(':').map(Number), tL = hh * 60 + mm - this.r.exBr, kL = `${String(Math.floor(tL / 60)).padStart(2, '0')}:${String(tL % 60).padStart(2, '0')}`
