@@ -45,6 +45,10 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
   B tight exit only for trades entered against the market (BUY breadth <40 / SELL >60: exit at first warning in loss or -0.3R) +22,403 / 14 (+4,704, 2.1 SE), both halves better (21,553 vs 20,161; +850 vs -2,462), no new losing day;
   C no entry against the market (breadth <40 BUY / >60 SELL) +30,162 / 10 losing days / 111 trades (+12,463, 2.9 SE), both halves better (22,004 vs 20,161; +8,158 vs -2,462); skipped 31 trades = -12,463 (26 lost; best skipped SWIGGY 26 Oct +3,230); 5 losing days -> 0, 1 new (26 Oct +2 -> -636).
   C passes the promotion bar (>2 SE, both halves, losing days down) - ENTRY change = owner's "do it" (0x). B is the exit-only alternative.
+- X9 (19-20 Dec, owner: keep strong stocks against the market?) full tick replay 29 days, one pass, specs fixed before the run [TICK]: C +30,162 / 10 losing days (= X8, replay consistent).
+  vs C: C2 late entry when breadth reaches 40/60 (<=1% / <=0.5% past the break level; both gave the same trades) +23,376 / 12 (-6,786; let 15 back in, 2 won);
+  E1 breadth rising 10 min +27,825 / 13 (-2,337); E2 Nifty500 not against +28,664 / 10 (-1,498; 2 back, 0 won); E3 gapped against +22,402 / 12 (-7,760);
+  E4 buyers/sellers >=1.5 +25,219 / 11 (-4,943); E5 stock 2x Nifty500 +20,347 / 14 (-9,815; 27 back, 5 won). NO exception beats plain C; the against-market trades it lets back in lose. Keep C as is.
 - X1 (12 Dec) STEP exit LIVE: no lock at +0.8R; warnings tighten only in loss; +1R stop to entry; trail 1R from +1.5R, 0.7R from +2R, 0.5R from +3R.
   20 tick days: +25,477 vs old +8,415, losing days 8 vs 9, t 2.64, both halves better. [TICK 7 Sharekhan + 13 Zerodha]
 - X2 0.7R trail gap from +1.5R: +25,304 (shadow, T07). Tighter (0.5R / 0.3R) cuts big winners (SWIGGY 9 Dec 5,550 vs 1,517). [TICK]

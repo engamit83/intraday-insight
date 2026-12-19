@@ -98,7 +98,7 @@ export class SipEngine {
     if (this.r.fadeShadow && this.fade === undefined) { try { this.fade = new FadeShadow({ dataDir: this.dataDir, day: this.day, baseline: this.baseline }) } catch { this.fade = null } } // SHADOW R3 (10 Nov, step 2): virtual trades only
     const sec = istSec(ts), p = tick.price
     if (!(p > 0)) return ev
-    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg || this.r.exBr) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg || this.r.exBr) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
+    if (this.r.proveRs != null || this.r.noChase || this.r.breadthRise || this.r.brChg || this.r.exBr || this.r.exc) { (this.lastPx ??= new Map()).set(sym, p); if (this.bSeeded || this.r.brChg || this.r.exBr || this.r.exc) { const b = this.breadth(); if (b != null) (this.bHist ??= new Map()).set(istHM(ts), b) } } // TEST 1 Nov (off)
     if (Number.isFinite(tick.cum)) this.cum.set(sym, { cum: tick.cum, price: p })
     if (this.r.mxLog) { // TEST 19 Dec: stock-state tracking for the market-exit factor study
       const z = (this.zs ??= new Map()); let o = z.get(sym); if (!o) { o = { pv: 0, v: 0, lc: null, hi: p, lo: p, cm: new Map() }; z.set(sym, o) }
@@ -355,7 +355,19 @@ export class SipEngine {
     const t = { sym: pk.sym, dir: pk.dir, rvol: pk.rvol, gapWith: pk.gapWith ?? null, riskRs, sizeMult: mult, signsAtEntry, reRuleOk, slowVolume: fs6 ? fs6.slowVolume : null, entrySigns: pk.entrySigns ?? null, waitedTicks: pk.waited ?? 0, bookAtEntry: this.bookNow.get(pk.sym) ?? null, entry, stop: +(entry - sg * risk).toFixed(2), stop0: +(entry - sg * risk).toFixed(2), risk, riskPct: +riskPct.toFixed(2), qty, best: 0, inTs: ts, lastPrice: tick.price }
     t.breadth = br
     t.weak = br != null && (B ? br < 40 : br > 60) // TEST 19 Dec B: entered strongly against the market
-    if (againstBreadth) { // E6: not taken. First entry -> virtual trade for the monitoring list; re-entry attempt -> simply not taken now
+    let agB = againstBreadth
+    if (agB && !confirmed && this.r.exc) { // TEST 19 Dec (owner 22:38): exceptions that let a strong stock in against the market
+      const nO = this.or.get('NIFTY500')?.open, nP = this.n500, n5 = nO > 0 && nP > 0 ? (nP / nO - 1) * 100 * sg : null
+      const so = this.or.get(pk.sym)?.open, stM = so > 0 ? (tick.price / so - 1) * 100 * sg : null
+      const m = istHM(ts), [hh, mm] = m.split(':').map(Number), tL = hh * 60 + mm - 10, kL = `${String(Math.floor(tL / 60)).padStart(2, '0')}:${String(tL % 60).padStart(2, '0')}`
+      let b10 = this.bHist?.get(kL); if (b10 == null && this.bHist?.size) b10 = this.bHist.values().next().value
+      const ok = { E1: br != null && b10 != null && (br - b10) * sg > 0, E2: n5 != null && n5 >= 0, E3: pk.gapWith != null && pk.gapWith < 0,
+        E4: tick.totBuy > 0 && tick.totSell > 0 && (B ? tick.totBuy / tick.totSell : tick.totSell / tick.totBuy) >= 1.5, E5: stM != null && n5 != null && stM > 0 && stM >= 2 * Math.abs(n5) }[this.r.exc]
+      if (ok) agB = false
+    }
+    if (agB && !confirmed && this.r.c2Max != null) { pk.c2wait = true; return [] } // C2: wait for the market (pick stays until lastEntry)
+    if (!agB && !confirmed && this.r.c2Max != null && pk.c2wait && (quote - lvl) * sg / lvl * 100 > this.r.c2Max) return [] // C2: too far past the break level
+    if (agB) { // E6: not taken. First entry -> virtual trade for the monitoring list; re-entry attempt -> simply not taken now
       if (!confirmed) { pk.breadthSkip = true; try { this.bshadow?.add(t, br, ts) } catch {} this.save(); return [{ kind: 'note', text: `SIP: ${pk.dir} ${pk.sym} broke its level but NOT taken - against market breadth (${br}% of stocks up; rule: buy only >= ${this.r.breadthBuyMin}%, sell only <= ${this.r.breadthSellMax}%). Recorded as virtual trade.` }] }
       return []
     }
