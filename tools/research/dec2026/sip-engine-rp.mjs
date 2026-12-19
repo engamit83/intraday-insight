@@ -126,6 +126,17 @@ export class SipEngine {
     if (tick.totBuy > 0 && tick.totSell > 0) this.bookNow.set(sym, tick.totBuy / tick.totSell)
     if (tick.upCkt > 0 || tick.loCkt > 0) this.ckt.set(sym, { up: tick.upCkt, lo: tick.loCkt })
     if (this.r.withBreadth) this.updBreadth(sym, p)
+    if (this.r.m6) { const b = this.breadth(); if (b != null && sec >= 9 * 3600 + 15 * 60) { // TEST 19 Dec A (owner 20:17-20:21): fall/rise of >= 5 pts within 6 min of its start; decide at the end of minute 6
+      const h = (this.m6h ??= []); if (!h.length || sec > h[h.length - 1][0]) h.push([sec, b]); else h[h.length - 1][1] = b; while (h.length && h[0][0] < sec - 360) h.shift()
+      if (!this.m6ev) { let mx = h[0], mn = h[0]; for (const x of h) { if (x[1] > mx[1]) mx = x; if (x[1] < mn[1]) mn = x }
+        if (mx[1] - b >= 5) this.m6ev = { dir: -1, start: mx[0], ref: mx[1] }; else if (b - mn[1] >= 5) this.m6ev = { dir: 1, start: mn[0], ref: mn[1] } }
+      else if (sec >= this.m6ev.start + 360) { const e = this.m6ev; this.m6ev = null
+        const still = e.dir < 0 ? e.ref - b >= 5 : b - e.ref >= 5
+        if (still) for (const t of this.trades.values()) { if (t.exit || t.m6Exit) continue; const tg = t.dir === 'BUY' ? 1 : -1; if (tg !== -e.dir) continue
+          const ph = t.ph ?? []; let p0 = null, pn = t.lastPrice; for (const x of ph) { if (x[0] <= e.start) p0 = x[1] } if (p0 == null) p0 = t.entry
+          const rN = pn != null ? (pn - t.entry) * tg / t.risk : 0, fall = pn != null && (pn - p0) * tg < 0
+          if (this.r.m6 === 'A1' ? fall : rN <= -0.3) t.m6Exit = true }
+        this.m6h = h.filter((x) => x[0] >= sec) } } }
     if (this.r.mtT) { const b = this.breadth(); if (b != null) { // TEST 18 Dec (owner 18:52-19:05): market turn = breadth moves mtT points from its last high/low
       const m = (this.mt ??= { st: 0, hi: b, lo: b }); if (m.st >= 0) m.hi = Math.max(m.hi, b); if (m.st <= 0) m.lo = Math.min(m.lo, b)
       if (m.st >= 0 && m.hi - b >= this.r.mtT) { m.st = -1; m.lo = b } else if (m.st <= 0 && b - m.lo >= this.r.mtT) { m.st = 1; m.hi = b } } }
@@ -136,7 +147,7 @@ export class SipEngine {
     else if (this.picks && sec < this.r.lastEntry) {
       const pk = this.picks.find((x) => x.sym === sym)
       if (pk && !t && !pk.breadthSkip) ev.push(...this.tryEntry(pk, tick, ts))
-      else if (pk && t && t.exit && t.best < 1 && (t.re ?? 0) < this.r.reentries) { // RE-ENTRY with base-sign confirmation
+      else if (pk && t && t.exit && t.best < 1 && (t.re ?? 0) < (t.reason === 'mktexit' && this.r.reMkt ? this.r.reMkt : this.r.reentries)) { // RE-ENTRY with base-sign confirmation
         const B = pk.dir === 'BUY', lvl = B ? pk.high : pk.low
         if (!t.rearmed) { if (B ? tick.price <= lvl : tick.price >= lvl) { t.rearmed = true; this.save() } }
         else if (B ? tick.price > lvl : tick.price < lvl) {
@@ -343,6 +354,7 @@ export class SipEngine {
     const reRuleOk = !!(fs6 && fs6.signs.volume && fs6.score - 1 >= this.r.reMinSigns)
     const t = { sym: pk.sym, dir: pk.dir, rvol: pk.rvol, gapWith: pk.gapWith ?? null, riskRs, sizeMult: mult, signsAtEntry, reRuleOk, slowVolume: fs6 ? fs6.slowVolume : null, entrySigns: pk.entrySigns ?? null, waitedTicks: pk.waited ?? 0, bookAtEntry: this.bookNow.get(pk.sym) ?? null, entry, stop: +(entry - sg * risk).toFixed(2), stop0: +(entry - sg * risk).toFixed(2), risk, riskPct: +riskPct.toFixed(2), qty, best: 0, inTs: ts, lastPrice: tick.price }
     t.breadth = br
+    t.weak = br != null && (B ? br < 40 : br > 60) // TEST 19 Dec B: entered strongly against the market
     if (againstBreadth) { // E6: not taken. First entry -> virtual trade for the monitoring list; re-entry attempt -> simply not taken now
       if (!confirmed) { pk.breadthSkip = true; try { this.bshadow?.add(t, br, ts) } catch {} this.save(); return [{ kind: 'note', text: `SIP: ${pk.dir} ${pk.sym} broke its level but NOT taken - against market breadth (${br}% of stocks up; rule: buy only >= ${this.r.breadthBuyMin}%, sell only <= ${this.r.breadthSellMax}%). Recorded as virtual trade.` }] }
       return []
@@ -380,7 +392,7 @@ export class SipEngine {
     let tightened = false
     if (t.best < 1 && (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0) t.warnLoss = true // 12 Dec test flag
     if (t.best < 1 && !t.exit && (tick.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0) { // 13 Dec owner tests
-      if (this.r.warnExit) { const B = t.dir === 'BUY', q = B ? (tick.bid > 0 ? Math.min(tick.bid, tick.price) : tick.price) : (tick.ask > 0 ? Math.max(tick.ask, tick.price) : tick.price); return [...ev, this.close(t, q, 'warnexit', ts)] }
+      if (this.r.warnExit || (this.r.weakTight && t.weak)) { const B = t.dir === 'BUY', q = B ? (tick.bid > 0 ? Math.min(tick.bid, tick.price) : tick.price) : (tick.ask > 0 ? Math.max(tick.ask, tick.price) : tick.price); return [...ev, this.close(t, q, 'warnexit', ts)] }
       if (this.r.warnBeExit) t.beExit = true
     }
     if (t.best < 1 && this.r.lossTightR && !this.r.warnNoTight && !(this.r.stallWarnBoth && !t.stallSeen) && (!this.r.warnLossOnly || (w.price - t.entry) * (t.dir === 'BUY' ? 1 : -1) < 0)) { // rule 8: warning before +1R -> stop 0.3R from the current price (never down)
@@ -451,6 +463,9 @@ export class SipEngine {
       return [this.close(t, q, t.best >= 1 ? 'trail' : 'stop', ts)]
     }
     const r = (p - t.entry) * sg / t.risk
+    if (this.r.weakTight && t.weak && r <= -0.3) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); return [this.close(t, q, 'weakcut', ts)] }
+    if (this.r.m6) { (t.ph ??= []).push([sec, p]); if (t.ph.length > 4000) t.ph.splice(0, 2000)
+      if (t.m6Exit) { const q = B ? (tick.bid > 0 ? Math.min(tick.bid, p) : p) : (tick.ask > 0 ? Math.max(tick.ask, p) : p); return [this.close(t, q, 'mkt6', ts)] } }
     if (this.r.mtT && (this.mt?.st ?? 0) === -sg && sec >= (this.r.mtFrom ?? 0)) { // market going against the trade + stock going against it -> exit at once
       const mk = Math.floor(sec / 60); (t.mLow ??= new Map()); const cur = t.mLow.get(mk); t.mLow.set(mk, cur == null ? p : (B ? Math.min(cur, p) : Math.max(cur, p)))
       let hit = false
