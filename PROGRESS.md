@@ -3388,3 +3388,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   EXIT SHADOW from 14 Dec (live = STEP), 4 days / 10 trades: LIVE -2,789 | OLD -2,052 | T07 -2,481 | SIMPLE -1,466 | R2S -1,931 | FXNOW -1,621
   (16 Dec: -1,378 | -1,206 | -1,070 | -2,679 | -1,206 | -902; 17 Dec: -219 | -219 | -219 | +191 | -219 | -235). 10 trades << 50-trade bar: nothing to promote.
   Scheduled: Sat 26 Dec review, Kite renewal reminder 6 Jan; Mon 21 Dec 08:50 feed check + 16:00 review already set.
+- 19 Dec 18:1x-20:0x MARKET-EXIT FOLLOW-UPS (owner): X7b why the 1-in-3 came back (early false turns, stock's own strength, no news); X7c 5-point turns before 09:50 85% fake, after 11:00 7%;
+  X7d stock state at 96 exits (VWAP, volume, buyers/sellers, strength): no factor separates; X7e 0.3R + unlimited re-entry +1,776 vs live +17,699 (29 days, ticks). Live exits unchanged. ~6 GB staged today.
