@@ -689,3 +689,13 @@ PASS (H12 bar): n >= 100; mean R > 0 with t >= 2 and day-t >= 2; CHECK 2025-26 m
 Reported alongside (descriptive, not pass criteria): share of H12 trades also in P (recall), R of P-trades not in H12, R of H12 trades not in P.
 USE if PASS: the live program may add P-events ONLY as a fallback on days whose previous evening was not fully recorded (live rule H12 itself unchanged); installed after a
 replay check. FAIL -> the evening recorder stays the only source; laptop-on-in-the-evening stays a stated requirement for results seasons.
+
+### H29 RESULT (run 19 Dec 2026 20:0x IST, spec f58a25e, script h29_calendar.py; data check: H12 reproduced exactly, 2,496 trades +0.105R) - PASS.
+| set | n | R/trade | t | day-t | BUILD 22-24 | CHECK 25-26 | years | top 5 |
+|---|---|---|---|---|---|---|---|---|
+| H29 calendar events P | 2,441 | +0.095 | 3.61 | 3.33 | +0.080 (t 2.24) | +0.109 (t 2.84) | 2022 -0.136 (n 44, board history sparse), 2023 +0.095, 2024 +0.084, 2025 +0.081, 2026 +0.134 -> 4/5 | 0.20 |
+Descriptive: 83% of H12 trades (2,077) are also calendar trades (+0.108R); calendar-only trades (n 364) +0.023R (t 0.37, near zero = dilution); H12-only trades (n 419) +0.092R.
+Use (as registered): the live program adds calendar events ONLY on days after an evening-recording gap; H12 unchanged. Gap = V0.1's night recorder log has no successful poll
+at or after 23:30 IST for a calendar date between the previous trading day and yesterday (the NSE RSS holds the whole day's items, so only the time after the last poll is lost).
+Events-only check on the real files 11-21 Dec: non-gap logic identical to the old program; gaps found on 10 (last poll 22:00), 11 (laptop off), 14 (21:06), 15 (21:30), 16 (21:20), 17 Dec (18:10)
+-> the laptop is being switched off around 21:00 most weeknights. V0.2 hypotheses tried: 52, survivors 3 (V2-A, H12 = live, H29 = fallback event source).

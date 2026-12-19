@@ -30,3 +30,5 @@ FORCED or INFORMED flows (someone must buy/sell regardless of price) or from mov
 | N5 | Index rebalancing / F&O inclusion days | forced buying/selling by index funds | needs NSE circular dates (collect) | data first |
 | N6 | Previous-day bulk/block deals | large informed buyers | NSE deal history (blocked from laptop now) | data first |
 Count: each idea = 1-2 hypotheses (V0.2 count 44 now) -> stricter bar as the count grows; a pass still needs the tick check and live paper before it trades.
+
+19 Dec: rank 3 (results calendar, H29) tested - PASS as a source; used as the live fallback when evening recordings have gaps. Remaining open: N3 (52-week high/low break), N4 (expiry days), N5-N6 (data first).

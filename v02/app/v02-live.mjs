@@ -5,6 +5,7 @@
 //   node v02-live.mjs replay YYYY-MM-DD [--ticks file(.csv|.gz)] [--cands file.json] [--force SYM,SYM]
 //        --cands: JSON {SYM:{atr20,pclose,to20}} = results candidates (skips own events/stats; used to validate vs research)
 //        --force: trade exactly these symbols (skips selection)
+//   node v02-live.mjs events YYYY-MM-DD                -> only prints that day's results events (check mode, no trading)
 // Rules are FROZEN (v02/REGISTER.md H0c + C1 + T1; 13 Dec: no top-5 cap = H12 PASS). Change only with a new register entry.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
 import { fileURLToPath } from 'node:url'
@@ -22,11 +23,15 @@ const R = { minTurnoverCr: 25, minPrice: 50, atrDays: 20, react: 0.5, topN: Infi
 const mode = process.argv[2] || 'live'
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null }
 const istNow = () => new Date(Date.now() + 330 * 60000).toISOString()
-const DAY = mode === 'replay' ? process.argv[3] : istNow().slice(0, 10)
+const DAY = mode === 'replay' || mode === 'events' ? process.argv[3] : istNow().slice(0, 10)
 const logFile = path.join(LOGS, `v02-${mode}-${DAY}.log`)
 const log = (s) => { const l = `[${istNow().slice(11, 19)}] ${s}`; console.log(l); fs.appendFileSync(logFile, l + '\n') }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let doneToday = false
+// Holidays = V0's list (read only) + V0.2's own list for years V0's file does not cover yet (19 Dec 2026: V0's list ends 2026; nse-holidays-v02.json, near-certain 2027 dates only)
+function holidays() { let a = []; try { a = JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')) } catch {}
+  try { a = a.concat(JSON.parse(fs.readFileSync(path.join(HERE, 'nse-holidays-v02.json'), 'utf8')).dates || []) } catch {}
+  return [...new Set(a)] }
 
 function statutory(P) {   // Zerodha intraday equity, round trip on position value P (checked 8 Dec 2026)
   const brok = 2 * Math.min(20, 0.0003 * P), stt = 0.00025 * P, txn = 2 * 0.0000322 * P, sebi = 2 * 1e-6 * P, stamp = 0.00003 * P
@@ -36,7 +41,7 @@ function statutory(P) {   // Zerodha intraday equity, round trip on position val
 // ---------- daily stats from V0's Zerodha minute candles (data\kite\day\DATE\SYM.csv) ----------
 function dailyStats(day) {
   const dir = path.join(DATA, 'kite', 'day'); if (!fs.existsSync(dir)) return {}
-  const hol = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')))
+  const hol = new Set(holidays())
   const days = fs.readdirSync(dir).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day && !hol.has(d) && ![0, 6].includes(new Date(d + 'T00:00:00Z').getUTCDay())
     && fs.readdirSync(path.join(dir, d)).some((f) => f.endsWith('.csv'))).sort().slice(-R.atrDays)   // skip holidays / empty folders (10 Nov bug)
   const cacheF = path.join(OUT, 'daily-cache.json'); let cache = {}
@@ -83,14 +88,14 @@ function nameMap() {
   return { m, syms }
 }
 function prevTradingDay(day) {
-  const hol = new Set(JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')))
+  const hol = new Set(holidays())
   let d = new Date(day + 'T00:00:00Z')
   do { d = new Date(d.getTime() - 86400000) } while ([0, 6].includes(d.getUTCDay()) || hol.has(d.toISOString().slice(0, 10)))
   return d.toISOString().slice(0, 10)
 }
 function resultsEvents(day) {
   const { m, syms } = nameMap(); const prev = prevTradingDay(day)
-  const from = `${prev} 15:30:00`, to = `${day} 09:15:00`, ev = new Map()
+  const from = `${prev} 15:30:00`, to = `${day} 09:15:00`, ev = new Map(), cal = new Map()
   // T3 (18 Dec 2026): V0's recorder runs only ~09:04-15:37, but ~85% of H12 events are results filed the previous EVENING. V0.1's night RSS
   // recorder (v01\app\data\rss-night-DAY.jsonl, every 10 min 15:30-23:59, read only) holds those filings -> read both sources (same NSE-ANN items).
   const files = fs.readdirSync(DATA).filter((x) => /^news-live-\d{4}-\d{2}-\d{2}\.jsonl$/.test(x) && x.slice(10, 20) <= day).sort().map((x) => path.join(DATA, x))
@@ -105,8 +110,26 @@ function resultsEvents(day) {
     if (ts && ts >= from && ts < to && /Financial Result|Outcome of Board Meeting/i.test(desc)) ev.set(sym, 'filing ' + ts)
     const bm = /Board Meeting to be held on (\d{1,2}-[A-Za-z]{3}-\d{4})[^|]*Financial Result/i.exec(desc)
     if (bm && dmy(bm[1]) === day) ev.set(sym, 'board meeting today')
+    if (bm && dmy(bm[1]) >= prev && dmy(bm[1]) < day) cal.set(sym, 'board meeting ' + dmy(bm[1]))
   }
+  // H29 (19 Dec 2026, PASS): if the evening(s) since the previous close were NOT fully recorded, add 'first trading day after a results board meeting'
+  // as a fallback event (+0.095R on 2,441 history trades; recovers 83% of H12 trades). Only on gap days - H12 itself is unchanged.
+  const gap = eveningGap(prev, day)
+  if (gap) { let n = 0; for (const [s, w] of cal) if (!ev.has(s)) { ev.set(s, 'H29 fallback: ' + w); n++ }
+    log(`evening recording gap (${gap}) -> H29 calendar fallback added ${n} events`) }
   return ev
+}
+// A gap = for some calendar date from the previous trading day up to yesterday, V0.1's night RSS recorder made no successful poll at or after 23:30 IST
+// (its log v01\app\logs\rss-night-DATE.log, read only). The NSE RSS holds the whole day's items, so a late poll recovers the day; only the stretch after the
+// last poll until midnight is lost (the feed resets each morning).
+function eveningGap(prev, day) {
+  const bad = [], LG = path.join(V01DATA, '..', 'logs')
+  for (let d = new Date(prev + 'T00:00:00Z'); d.toISOString().slice(0, 10) < day; d = new Date(d.getTime() + 86400000)) {
+    const c = d.toISOString().slice(0, 10); let last = ''
+    try { for (const ln of fs.readFileSync(path.join(LG, `rss-night-${c}.log`), 'utf8').split(/\r?\n/)) { const m = /^\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}):\d{2}\] poll ok/.exec(ln); if (m && m[1].startsWith(c)) last = m[1].slice(11) } } catch {}
+    if (!last) bad.push(c + ' no poll'); else if (last < '23:30') bad.push(c + ' last poll ' + last)
+  }
+  return bad.join(', ')
 }
 
 // ---------- tick engine (identical in live and replay) ----------
@@ -176,8 +199,9 @@ async function main() {
     process.on('exit', () => { try { const l = JSON.parse(fs.readFileSync(lockF, 'utf8')); if (l.pid === process.pid) fs.writeFileSync(lockF, JSON.stringify({ ...l, ended: istNow(), done: istNow().slice(11, 19) >= R.finish || doneToday })) } catch {} })
   }
   log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A + H12 no cap, feed-late guard)`)
-  const hol = JSON.parse(fs.readFileSync(path.join(DATA, 'nse-holidays.json'), 'utf8')), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
+  const hol = holidays(), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
   if (mode === 'live' && (hol.includes(DAY) || wd === 0 || wd === 6)) { log('market holiday / weekend - nothing to do'); doneToday = true; return }
+  if (mode === 'events') { const ev = resultsEvents(DAY); log(`events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'}`); return }   // check mode, no trading
   let cands = {}, force = arg('--force') ? arg('--force').split(',') : null
   if (arg('--cands')) cands = JSON.parse(fs.readFileSync(arg('--cands'), 'utf8'))
   else {
@@ -197,7 +221,9 @@ async function main() {
     eng.finish(); writeOut(eng, true)
   } else {
     const tf = path.join(DATA, `ticks-${DAY}.csv`); let off = 0, rest = '', header = true, lastT = ''
-    while (!fs.existsSync(tf)) { log('waiting for V0 ticks file ...'); await sleep(15000) }
+    while (!fs.existsSync(tf)) {   // 19 Dec 2026: stop at the finish time instead of waiting forever (unlisted holiday / feed never started)
+      if (istNow().slice(11, 19) >= R.finish) { log('no V0 ticks file today until the finish time - no trades (holiday or feed off)'); writeOut(eng, true); doneToday = true; return }
+      log('waiting for V0 ticks file ...'); await sleep(15000) }
     for (;;) {
       const size = fs.statSync(tf).size
       if (size > off) {
