@@ -324,6 +324,13 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > of any kind (only a real bug fix, told at once); every idea goes to the evening shadows. (2) 5-year old-data check of C, one year per evening (old data may decide market filters, 0w).
 > (3) Entry research: what the big winners looked like at the moment of entry vs the losers (29 tick days, then 5 years where valid). (4) News linked to our stocks by an evening tagger
 > (no live code change during the freeze). Results to the owner as each part finishes.
+> **RULE 0z - HOW A RULE IS TESTED AND ACCEPTED (owner 20 Dec 17:20, "add this 4 rules for testing and accepting rules"):** every candidate rule (entry or exit) must pass ALL four before it can go live:
+> (1) FULL LIVE REPLAY on ALL tick days (Sharekhan + Zerodha rows), spec + pass mark written before the run, compared with the live rule on the same days (REF = live), better after costs by > 2 SE,
+>     better in BOTH halves, no extra losing days; the number of ideas tried is counted (more tries -> stricter bar).
+> (2) 5-YEAR OLD-DATA CHECK wherever old minute data is valid (0k/0w): the rule must not lose on the years (2021-2025), year by year.
+> (3) SHADOW FIRST: it runs as an evening shadow next to live until the period is complete (0v: ~20 live days / 100 trades), then the owner decides ("do it").
+> (4) FREEZE AFTER EVERY LIVE CHANGE: once installed, no further live change for 20 trading days (clean live record, V1 criterion 3); only a real bug fix, told at once.
+> Every report says which of the four a rule has passed and what was NOT tested.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.

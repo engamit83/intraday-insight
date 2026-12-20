@@ -28,6 +28,10 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - M5 Market direction does NOT help exits: at sudden drops ~68% real either way (16,031 drops [OLD]); breadth since 09:15 4/11 vs 4/8 real [TICK];
   breadth falling in last 60 s as exit trigger -6,546 [TICK].
 
+- M6 (20 Dec, plan point 4) NEWS LINKED TO OUR STOCKS (evening tagger tools/research/dec2026/news-tag.py, no live change): 25 Nov-18 Dec 1,027 items on 256 of our stocks.
+  74 live trades since 25 Nov: 13 had news that day, but almost all of it came AFTER our entry (10:38-14:59, routine filings); before 09:20 only 2 (POWERGRID price-history item, PATANJALI '52-week low' article).
+  SWIGGY 9 Dec (+5,758): NSE 'sought clarification' at 10:46 = the exchange asking about the big move, i.e. news FOLLOWED the move. So far news cannot pick our trades before entry. [LIVE + news files]
+
 ## EXITS (live from 14 Dec = STEP)
 - X7 (18 Dec, owner's MARKET-TURN EXIT, full live replay 28 tick days, entries unchanged) BUY exits at once when the market turns DOWN (breadth falls T points from its high)
   AND the stock is down mtR from entry (SELL mirror); else live exits. REF (live) +17,699 / 14 losing days. M5 0.1R -893 / 19 | M5 0.3R +4,146 / 15 | M5 0.5R +12,300 / 14 |
