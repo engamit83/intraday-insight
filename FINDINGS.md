@@ -53,6 +53,9 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
   vs C: C2 late entry when breadth reaches 40/60 (<=1% / <=0.5% past the break level; both gave the same trades) +23,376 / 12 (-6,786; let 15 back in, 2 won);
   E1 breadth rising 10 min +27,825 / 13 (-2,337); E2 Nifty500 not against +28,664 / 10 (-1,498; 2 back, 0 won); E3 gapped against +22,402 / 12 (-7,760);
   E4 buyers/sellers >=1.5 +25,219 / 11 (-4,943); E5 stock 2x Nifty500 +20,347 / 14 (-9,815; 27 back, 5 won). NO exception beats plain C; the against-market trades it lets back in lose. Keep C as is. -> C LIVE from 21 Dec (owner 'do it' 20 Dec 00:03), shadows NOC / C2 / E2.
+- X10 (20 Dec, rule 0z step 2) 5-YEAR CHECK OF C, year 2025 [OLD minute data; entries/market filter valid, exits = hint]: real live engine replayed on 246 days (zmulti2.py + rebuilt rpm.mjs), own 09:20 picks.
+  Without C: 1,368 trades -73,909, 148 losing days | WITH C: 1,031 trades -45,917, 129 losing days -> C +27,992 (1.8 SE), better in both halves (H1 -54,386 -> -31,345; H2 -19,523 -> -14,572).
+  C helps in 2025 too, BUT the whole system LOSES on 2025 old data (with or without C) -> V1 criterion 7 not met; the entry/edge itself is the open problem (plan point 3).
 - X1 (12 Dec) STEP exit LIVE: no lock at +0.8R; warnings tighten only in loss; +1R stop to entry; trail 1R from +1.5R, 0.7R from +2R, 0.5R from +3R.
   20 tick days: +25,477 vs old +8,415, losing days 8 vs 9, t 2.64, both halves better. [TICK 7 Sharekhan + 13 Zerodha]
 - X2 0.7R trail gap from +1.5R: +25,304 (shadow, T07). Tighter (0.5R / 0.3R) cuts big winners (SWIGGY 9 Dec 5,550 vs 1,517). [TICK]
