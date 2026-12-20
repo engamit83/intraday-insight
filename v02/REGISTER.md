@@ -699,3 +699,16 @@ Use (as registered): the live program adds calendar events ONLY on days after an
 at or after 23:30 IST for a calendar date between the previous trading day and yesterday (the NSE RSS holds the whole day's items, so only the time after the last poll is lost).
 Events-only check on the real files 11-21 Dec: non-gap logic identical to the old program; gaps found on 10 (last poll 22:00), 11 (laptop off), 14 (21:06), 15 (21:30), 16 (21:20), 17 Dec (18:10)
 -> the laptop is being switched off around 21:00 most weeknights. V0.2 hypotheses tried: 52, survivors 3 (V2-A, H12 = live, H29 = fallback event source).
+
+## H30 - 52-WEEK HIGH / LOW BREAK WITH HEAVY VOLUME (DISCOVERY N3; normal days)  (registered 20 Dec 2026 19:5x IST by the daily session, BEFORE any data is loaded; 2 variants = 2 counted, V0.2 count 54)  [OLD DATA 1-min + NSE history]
+Why: the 52-week-high effect is one of the few price anomalies with wide academic support (anchoring: holders sell near the old extreme, so a real break meets new buyers
+with no overhead supply). All V0.2 normal-day price-shape ideas failed after costs (H17, H23, H24, H26); this is the last well-known shape on the N-list and needs a
+forced-flow story (stops of short sellers above the 52-week high, breakout funds) to beat ~0.13R of costs.
+Level: H250 = max of the previous 250 daily CLOSES of the stock, L250 = min of them (closes, not highs: minute highs carry bad prints; >= 240 prior days required; 2021 minute data
+used ONLY as warm-up history, no 2021 trades). Universe = common.universe (turnover >= 25 cr, price >= 50), heavy volume = rvol15 >= 2.0 (first 15 minutes vs its 10-day average),
+NOT a results day (events.build 'results' set - those belong to H12). Period 2022-01 .. 2026-11-09, D1 clean bars, cost 0.195%, no cap per day.
+- H30a INTRADAY BREAK: open strictly between L250 and H250 and the level not crossed 09:15-09:29 (else skipped - no honest fill); first minute 09:30-12:59 with high > H250 -> BUY
+  at max(H250, previous minute close), or low < L250 -> SELL at min(L250, previous minute close). Stop 0.5 x ATR20, trail from +1.5R at 1R behind the best, exit 15:14 (h17_candles.manage).
+- H30b GAP BEYOND THE EXTREME: open > H250 (BUY side only) or open < L250 (SELL side only) -> common.orb15 (clean) taken only in that direction.
+PASS (each variant alone, same bar as H17/H27): n >= 100; mean R > 0 with t >= 2 and day-t >= 3 overall; BUILD 2022-24 R > 0 with t >= 2; CHECK 2025-26 R > 0 with t >= 2;
+>= 4/5 years positive; top 5 trades < 50% of profit. n < 100 -> INCONCLUSIVE. FAIL -> disproven, no tuning. A PASS needs a tick check (T2-style) + live shadow before it trades.
