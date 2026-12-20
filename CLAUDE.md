@@ -320,6 +320,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > This also changes the 7 Dec 'only shadow is for exits' rule: V0 now also runs 3 ENTRY SHADOWS every evening (rp-exit-variants.mjs default run): NOC = old rule without C, C2 = owner's late entry
 > (wait at the break; enter when breadth reaches 40/60 if <= 1% past the break level), E2 = against-market entry allowed when Nifty500 is not against us. After ~20 live days: switch only if one beats C
 > clearly (> 2 SE, both halves); if NOC beats C, go back.
+> **OWNER 20 Dec 16:56 (V0) - FREEZE + 4-POINT PLAN ('can u do now'):** (1) LIVE RULES FROZEN from Mon 21 Dec for 20 trading days (to ~16 Jan): rule C + current exits/entries, no live change
+> of any kind (only a real bug fix, told at once); every idea goes to the evening shadows. (2) 5-year old-data check of C, one year per evening (old data may decide market filters, 0w).
+> (3) Entry research: what the big winners looked like at the moment of entry vs the losers (29 tick days, then 5 years where valid). (4) News linked to our stocks by an evening tagger
+> (no live code change during the freeze). Results to the owner as each part finishes.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
