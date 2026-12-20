@@ -25,7 +25,15 @@ which belong to later days. The miss becomes MEASURABLE and SMALL instead of a f
 Proposed (research) coverage measure: for each trading day D, Tier 1 completeness = share of the evening hours of each publication day (D-k) that were polled,
 weighted by the publication-time distribution above. E.g. laptop polled until 22:00 every day incl. weekends -> expected completeness ~97.2%.
 
-## Q3 Reconstructed lists vs research list, effect on Alpha #1 trades - NOT YET DONE
+## CORRECTION (20 Dec 20:1x, after reading the live event files) - THE SPLIT RULE PREMISE IS MOSTLY WRONG [PROVEN FACT]
+Alpha #1 Tier 1 (events.mjs) is built from announcements published between the previous trading day and today. On 18 Dec the fallback Tier 1 had 36 stocks:
+35 'ann_res' (results ANNOUNCED, mostly in the evening/night of D-1), 3 management, 1 analyst meet, only 1 'bm_today' (board meeting today).
+So ~97% of Tier 1 are evening/night results publications that CANNOT be known at D-2. The 99.8% lead-time fact is true but covers only the ~3% 'meeting today' part.
+=> Split coverage does NOT replace the night poll. Night coverage up to 23:59 stays REQUIRED (fail-closed is right). The only real fixes are: keep the laptop polling until
+23:59 every night incl. weekends/holidays (works: 18 + 19 Dec 'late poll ok at 23:59'), or an independent recorder (GitHub Actions test, Q4).
+Good news: 18 Dec and 19 Dec nights were fully covered (late poll ok 23:59 both). If tonight (20 Dec) also completes, Mon 21 Dec is the FIRST admissible Alpha #1 day.
+
+## Q3 Reconstructed lists vs research list, effect on Alpha #1 trades - superseded by the correction above (no longer needed)
 Needs the laptop (rss-night logs, fallback Tier 1 lists 16-18 Dec, V0 news-live NSE-ANN). Laptop not reachable 20 Dec 11:00 (Sunday). Next laptop session:
 rebuild Tier 1 for 14-18 Dec from intimations seen by D-2 only vs the fallback lists; and on 2023-26 history, how many Alpha #1 research trades came from the
 0.2% late events (expected: almost none -> performance effect ~nil; to be shown with numbers).
