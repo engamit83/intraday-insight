@@ -712,3 +712,15 @@ NOT a results day (events.build 'results' set - those belong to H12). Period 202
 - H30b GAP BEYOND THE EXTREME: open > H250 (BUY side only) or open < L250 (SELL side only) -> common.orb15 (clean) taken only in that direction.
 PASS (each variant alone, same bar as H17/H27): n >= 100; mean R > 0 with t >= 2 and day-t >= 3 overall; BUILD 2022-24 R > 0 with t >= 2; CHECK 2025-26 R > 0 with t >= 2;
 >= 4/5 years positive; top 5 trades < 50% of profit. n < 100 -> INCONCLUSIVE. FAIL -> disproven, no tuning. A PASS needs a tick check (T2-style) + live shadow before it trades.
+
+### H30 RESULT (run 20 Dec 2026 20:0x IST, spec 84ded91, script h30_52week.py; data check: H12 reproduced exactly, 2,496 trades +0.105R) - FAIL (both). DISPROVEN.
+35,686 candidate stock-days (universe, rvol15 >= 2, 52-week history, not results days).
+| variant | n | R/trade | t | day-t | BUILD 22-24 | CHECK 25-26 | years + | verdict |
+|---|---|---|---|---|---|---|---|---|
+| H30a intraday break of the 52-week closing high/low (2,940 skipped: crossed before 09:30) | 909 | -0.050 | -1.37 | -1.35 | -0.010 (t -0.19) | -0.109 (t -2.15) | 2/5 (2022 +0.02, 2023 +0.02) | FAIL |
+| H30b gap beyond the extreme, ORB15 that way | 2,139 | -0.043 | -1.66 | -1.48 | -0.031 (t -1.0) | -0.075 (t -1.64) | 1/5 (2023 +0.06) | FAIL |
+Sides: H30a BUY -0.043 (n 742) / SELL -0.085 (n 167); H30b BUY -0.041 (n 1,926) / SELL -0.063 (n 213). Win rate 43-44%.
+Meaning: on Indian liquid stocks the 52-week-high break does not continue intraday enough to pay ~0.13R of costs, even with heavy early volume; the well-known effect
+works over weeks/months (and partly in small caps), not within one session. Escape rule (0j): every normal-day PRICE-SHAPE idea has now failed (H1, H3, H6, H7, H17a-f,
+H23, H24, H26, H27, H30) -> no more price-shape tests; normal-day work only with NEW information or forced flows (N5 index rebalancing, N6 bulk/block deals - data first).
+V0.2 hypotheses tried: 54, survivors 3 (V2-A, H12 = live, H29 = fallback event source).
