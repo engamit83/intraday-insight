@@ -3402,3 +3402,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 20 Dec 17:2x-18:0x PLAN WORK: rule 0z added (4 rules for testing/accepting); news tagger M6 (1,027 items on our stocks, news comes after our entries); 5-year C check 2025 X10:
   C -45,917 vs without C -73,909 (+27,992, both halves) but the system loses on 2025 minute data. rpm.mjs rebuilt (was lost) -> tools/backtest/replay/rpm.mjs.
 - 20 Dec 20:1x V0.1: CORRECTION - Alpha #1 Tier 1 = 97% results announced D-1 evening (18 Dec: 35/36 ann_res) -> split-coverage idea withdrawn; night poll to 23:59 stays required. Late poll OK on 18 + 19 Dec nights -> Mon 21 Dec may be the first admissible Alpha #1 day. .md files copied to laptop.
+- 20 Dec 19:1x-20:5x 5-YEAR CHECK of C, C2, E2 (FINDINGS X11): C better than the old rule every year (+1,03,578 / 5 y, 3.5 SE); C2 and E2 not better than C. System loses over 5 y. ~2.3 GB bundles staged.

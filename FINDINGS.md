@@ -56,6 +56,16 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - X10 (20 Dec, rule 0z step 2) 5-YEAR CHECK OF C, year 2025 [OLD minute data; entries/market filter valid, exits = hint]: real live engine replayed on 246 days (zmulti2.py + rebuilt rpm.mjs), own 09:20 picks.
   Without C: 1,368 trades -73,909, 148 losing days | WITH C: 1,031 trades -45,917, 129 losing days -> C +27,992 (1.8 SE), better in both halves (H1 -54,386 -> -31,345; H2 -19,523 -> -14,572).
   C helps in 2025 too, BUT the whole system LOSES on 2025 old data (with or without C) -> V1 criterion 7 not met; the entry/edge itself is the open problem (plan point 3).
+- X11 (20 Dec, owner: test C2 and E2 on past years too) 5 YEARS 2021-2025, real engine on minute data (zmulti3.py = zmulti2 + NIFTY500 + engine switch; test engine = live engine on sample days) [OLD DATA, entry filters valid, exits hint]:
+  year      old rule   C          C2         E2
+  2025      -73,909   -45,917   -65,520   -53,993
+  2024      -29,733   -13,348   -18,758   -14,246
+  2023      -73,276   -50,682   -68,938   -46,461
+  2022       -6,189   +15,135   -16,489   +10,925
+  2021      -11,021    +4,262    -9,949    +4,043
+  5 years -1,94,128  -90,550  -1,79,654  -99,732 ; losing days 723 / 606 / 663 / 608 (of 1,222).
+  C beats the old rule EVERY year, +1,03,578 over 5 years (3.5 SE) -> rule 0z step 2 PASSED for C. C2 worse than C every year. E2 close to C but worse overall (-9,182).
+  The whole system still loses over 5 years (profit only in 2021-22 with C) -> the core entry is the problem (plan point 3).
 - X1 (12 Dec) STEP exit LIVE: no lock at +0.8R; warnings tighten only in loss; +1R stop to entry; trail 1R from +1.5R, 0.7R from +2R, 0.5R from +3R.
   20 tick days: +25,477 vs old +8,415, losing days 8 vs 9, t 2.64, both halves better. [TICK 7 Sharekhan + 13 Zerodha]
 - X2 0.7R trail gap from +1.5R: +25,304 (shadow, T07). Tighter (0.5R / 0.3R) cuts big winners (SWIGGY 9 Dec 5,550 vs 1,517). [TICK]
