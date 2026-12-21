@@ -4,3 +4,9 @@
 - Split-coverage idea: WITHDRAWN (Tier 1 = ~97% D-1 evening results announcements).
 - Track C: mailbox provisionally operational (R-031 OUT + IN stored); tick-spike logger next.
 - Next packet: R-032.
+## NEXT (planned 21 Dec 08:5x for the 15:50 block)
+- P1 root cause 20 Dec: rss-night run 23:55:15 logged its poll but never the 23:59 late poll; night-shutdown.log ends 23:45 with 'waiting - v01' (no done-v01 marker,
+  so NOT our shutdown task); no 00:00 entry -> the laptop slept / was switched off between ~23:56 and 00:00. Fix idea (no reliance on Amit): rss-night holds a
+  'system required' request until its 23:59 poll + the V0.1 RSS task set to 'wake the computer to run'. Build in repo, install after 15:30, backup + undo, tell Amit.
+- P2 GitHub Actions TEST recorder (approved): workflow with 4 runs/night (21:47/22:47/23:17/23:41 IST) + manual run, raw RSS snapshots to v01/night-gh/DATE/, no secrets.
+- Side note: on 20 Dec 00:10-00:40 the NSE RSS returned 0 items (empty right after midnight).
