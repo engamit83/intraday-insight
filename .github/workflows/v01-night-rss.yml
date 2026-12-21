@@ -1,0 +1,41 @@
+# v01-night-rss.yml - V0.1 TEST night recorder (Copilot R-031 approved 21 Dec 2026; read-only, records only, touches no trading code).
+# Polls NSE's public archive RSS (same files the laptop reads) 4x a night and commits raw snapshots + HTTP status + timing to v01/night-gh/DATE/.
+# Purpose: measure reliability (delayed / dropped runs, NSE answer to cloud IPs) for >= 10 nights next to the laptop recorder. No secrets used.
+name: v01-night-rss
+on:
+  schedule:
+    - cron: '17 16 * * *'   # 21:47 IST
+    - cron: '17 17 * * *'   # 22:47 IST
+    - cron: '47 17 * * *'   # 23:17 IST
+    - cron: '11 18 * * *'   # 23:41 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v01-night-rss
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch NSE archive RSS
+        run: |
+          set +e
+          IST_DAY=$(TZ=Asia/Kolkata date +%F); IST_T=$(TZ=Asia/Kolkata date +%H%M%S)
+          D=v01/night-gh/$IST_DAY; mkdir -p $D
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
+          for F in Online_announcements Board_Meetings; do
+            CODE=$(curl -s -m 40 -A "$UA" -H 'Accept: */*' -o $D/$F-$IST_T.xml -w '%{http_code}' https://nsearchives.nseindia.com/content/RSS/$F.xml)
+            N=$(grep -o '<item>' $D/$F-$IST_T.xml 2>/dev/null | wc -l)
+            echo "{\"ist\":\"$IST_DAY $IST_T\",\"utc\":\"$(date -u +%FT%TZ)\",\"event\":\"$GITHUB_EVENT_NAME\",\"schedule\":\"${{ github.event.schedule }}\",\"run_id\":\"$GITHUB_RUN_ID\",\"file\":\"$F\",\"http\":\"$CODE\",\"items\":$N,\"bytes\":$(stat -c %s $D/$F-$IST_T.xml 2>/dev/null || echo 0)}" >> $D/runs.jsonl
+          done
+          cat $D/runs.jsonl | tail -2
+      - name: Commit snapshot
+        run: |
+          git config user.name 'v01-night-rss'; git config user.email 'actions@users.noreply.github.com'
+          git add v01/night-gh
+          git commit -m "v01 night-gh snapshot $(TZ=Asia/Kolkata date '+%F %H:%M') [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((i*7)); done
+          exit 1

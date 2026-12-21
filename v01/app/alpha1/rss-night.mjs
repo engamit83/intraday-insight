@@ -26,6 +26,22 @@ async function poll(timeoutMs) {
     return true
   } catch (e) { say(`! poll failed: ${e.message}`); return false }
 }
+// 21 Dec (Copilot R-031 P1): on 20 Dec the laptop went down ~23:56 (after the 23:55 poll, before the 23:59 late poll; not our shutdown task).
+// Each evening run (19:00-23:58 IST) starts a hidden PowerShell that asks Windows to stay awake (SetThreadExecutionState ES_CONTINUOUS|ES_SYSTEM_REQUIRED)
+// for 11 min and then exits; runs every 10 min overlap, so idle-sleep cannot start before the 23:59 poll. It changes no power setting; the request ends
+// with the process. Undo: copy rss-night-before-awake.mjs back. It cannot stop a manual shutdown, lid close or battery-out.
+{
+  const hm0 = ist.toISOString().slice(11, 16)
+  if (hm0 >= '19:00' && hm0 < '23:58') {
+    try {
+      const { spawn } = await import('node:child_process')
+      const ps = "$s='[DllImport(\"kernel32.dll\")] public static extern uint SetThreadExecutionState(uint e);';" +
+        "$t=Add-Type -MemberDefinition $s -Name P -Namespace W -PassThru; [void]$t::SetThreadExecutionState([uint32]2147483649); Start-Sleep -Seconds 660"
+      const c = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden', '-Command', ps], { detached: true, stdio: 'ignore', windowsHide: true })
+      c.unref(); say(`awake hold started (11 min, pid ${c.pid})`)
+    } catch (e) { say(`! awake hold failed: ${e.message}`) }
+  }
+}
 await poll(40_000)
 // 11 Dec (Level 1 finding): NSE's RSS holds only TODAY's items - it restarts at midnight. So the evening's last items survive only if we poll just
 // before midnight. The run that starts 23:50-23:57 IST waits and polls once more at 23:59:00 IST (task limit 10 min: wait <= 9 min + 25 s fetch).
