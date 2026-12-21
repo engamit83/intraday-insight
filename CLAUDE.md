@@ -331,6 +331,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > (3) SHADOW FIRST: it runs as an evening shadow next to live until the period is complete (0v: ~20 live days / 100 trades), then the owner decides ("do it").
 > (4) FREEZE AFTER EVERY LIVE CHANGE: once installed, no further live change for 20 trading days (clean live record, V1 criterion 3); only a real bug fix, told at once.
 > Every report says which of the four a rule has passed and what was NOT tested.
+> **OWNER 21 Dec 10:34 (V0) - ALL SHADOWS ON LIVE TICKS FROM 22 DEC:** "I want all shadows to work on live ticks from tomorrow" -> a SEPARATE shadow program on the laptop (does NOT touch the live
+> engine = freeze kept) reads the live ticks file READ-ONLY during market hours and runs every shadow in parallel, tick by tick: entry shadows NOC (old rule), C2, E2 and exit shadows OLD, T07, SIMPLE, R2S, FXNOW;
+> it picks its own 09:20 stocks with the same rules (checked against the live picks) and writes its trades/log under D:\intraday\intraday-insight\shadow-live\. Built + tested on recorded tick days tonight,
+> installed after 15:30 with undo, live from Tue 22 Dec. The evening replay stays as the check (live shadow = replay).
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
