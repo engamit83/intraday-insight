@@ -1,3 +1,4 @@
 # Copilot decisions (one line each; detail in v01/GOVERNANCE.md + REVIEWS.md)
 - 2026-12-18 R-029: replace laptop-dependent night capture; fail-closed kept; tick-spike logger approved; fast recorder conditional.
 - 2026-12-19 R-030: mailbox + fixed windows approved; no paid Azure now; A1 split-coverage TEST approved (research only); GitHub Actions recorder: investigate + reliability assessment.
+- 2026-12-21 R-031: split proposal withdrawal accepted; GitHub Actions TEST recorder APPROVED (read-only, parallel, item-by-item, log delays/misses); certification from GitHub needs >=10 consecutive nights + no unexplained gaps + Tier equivalence + pre-open freshness check; fail-closed UNCHANGED; P1 fix the overnight stop (no reliance on Amit), P2 GH recorder, P3 V6 whenever a complete day exists, P4 tick-spike logger. Next R-032.
