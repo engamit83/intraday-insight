@@ -71,3 +71,6 @@ Live paper H12 (from 14 Dec): 14, 16, 17, 18 Dec ran with a BROKEN event source 
 V0.2 hypotheses tried: 52, survivors 3 (V2-A, H12 = live rule, H29 = fallback event source).
 | H30a/b 52-week high/low break with heavy volume (intraday break / gap beyond, non-results days) | 20 Dec | -0.050R (n 909) / -0.043R (n 2,139); CHECK -0.109 / -0.075 | FAIL (both, 1-2/5 years) | last price-shape idea on the list; normal-day price shapes closed |
 V0.2 hypotheses tried: 54, survivors 3 (V2-A, H12 = live rule, H29 = fallback event source).
+| H31 slow reactors: results day, |gap| < 0.5 ATR, enter when the move from the previous close reaches 0.5 ATR (09:29-12:59) | 21 Dec | -0.108R, t -7.5, n 5,996, CHECK -0.128 | FAIL (0/5 years) | results edge lives only in the opening gap reaction |
+Live paper H12: 21 Dec = first live trade: BELRISE BUY 780 @261.76 (results filed Sat 19 Dec 16:59), trail exit @267.87 at 10:02, +1.84R, Rs +4,584 (27 results events seen incl. the weekend filings, 4 tradable, 2 selected, 1 broke out). Live total: 1 trade, +1.84R.
+V0.2 hypotheses tried: 55, survivors 3 (V2-A, H12 = live rule, H29 = fallback event source).

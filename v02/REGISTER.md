@@ -737,3 +737,12 @@ PASS (H30 bar, stricter than H12's because the count is 55): n >= 100; mean R > 
 t >= 2; >= 4/5 years positive; top 5 trades < 50% of profit. n < 100 -> INCONCLUSIVE. FAIL -> disproven, no tuning (no other thresholds or times tried).
 Descriptive only (not pass criteria): BUY/SELL split; signal before/after 10:30; data check = H12 reproduced exactly (2,496 trades, +0.105R).
 USE if PASS: a tick check (T2-style on the Oct-Nov 2026 tick days) + live SHADOW next to H12 before it can join the live rule. Script v02/research/h31_slow.py.
+
+### H31 RESULT (run 21 Dec 2026 20:2x IST, spec 6fb28b3, script h31_slow.py; data check: H12 reproduced exactly, 2,496 trades +0.105R) - FAIL. DISPROVEN.
+8,488 small-gap results stock-days (|gap| < 0.5 ATR20), 5,996 reached a 0.5 ATR move from the previous close by 12:59.
+| n | R/trade | t | day-t | BUILD 22-24 | CHECK 25-26 | years + | win % |
+|---|---|---|---|---|---|---|---|
+| 5,996 | -0.108 | -7.45 | -6.49 | -0.090 (t -4.5) | -0.128 (t -6.1) | 0/5 (2022 -0.14, 2023 -0.11, 2024 -0.06, 2025 -0.13, 2026 -0.13) | 42.4 |
+Descriptive: BUY -0.139 (n 2,971) / SELL -0.077 (n 3,025); signal by 10:30 -0.104 (n 4,582) / later -0.119 (n 1,414).
+Meaning: costs are ~0.13R per trade, so before costs these late moves are worth about +0.02R - no follow-through and no useful reversal either. The results edge sits
+ONLY in the OPENING reaction (the gap, H12); results stocks that open quietly and move later are ordinary noise. No tuning (rule). V0.2 hypotheses tried: 55, survivors 3.

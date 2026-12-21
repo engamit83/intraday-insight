@@ -35,3 +35,6 @@ Count: each idea = 1-2 hypotheses (V0.2 count 44 now) -> stricter bar as the cou
 
 20 Dec: N3 (52-week high/low break + heavy volume, H30) tested - FAIL both variants. All normal-day price-shape ideas are now closed (escape rule). Open: N5 index
 rebalancing / F&O inclusion days and N6 bulk/block deals (both need data collected first); N4 expiry days only with a forced-flow definition (not a price shape).
+
+21 Dec: H31 (results stocks with a small gap, later reaction) FAIL -0.108R - the results edge is only the opening gap reaction. Results-family extensions tried and failed:
+H4 (next day), H11 (in-hours, too rare), H13, H14 (peers), H15 (small stocks), H22, H31. Open: N5 index rebalancing, N6 bulk/block deals (V0.1 records them daily only since 11 Dec - no history yet).
