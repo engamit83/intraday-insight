@@ -1,4 +1,4 @@
-# V0.1 STATUS (updated 2026-12-21 08:5x IST by Claude)
+# V0.1 STATUS (updated 2026-12-21 15:5x IST by Claude)
 - Track A: night 20 Dec NOT covered (last poll 23:55:15, no 23:59 late poll) -> Mon 21 Dec FAILED again. Confirmed 09:20: events-21 FAILED, fallback tier1 58 / tier2 154 record only. 18 + 19 Dec were covered. V6 not started.
   Copilot R-031: P1 find + fix why the laptop stops before 23:59 (no reliance on Amit); P2 GitHub Actions TEST recorder (approved, read-only); P3 V6 on the first complete day.
 - Split-coverage idea: WITHDRAWN (Tier 1 = ~97% D-1 evening results announcements).
@@ -10,3 +10,8 @@
   'system required' request until its 23:59 poll + the V0.1 RSS task set to 'wake the computer to run'. Build in repo, install after 15:30, backup + undo, tell Amit.
 - P2 GitHub Actions TEST recorder (approved): workflow with 4 runs/night (21:47/22:47/23:17/23:41 IST) + manual run, raw RSS snapshots to v01/night-gh/DATE/, no secrets.
 - Side note: on 20 Dec 00:10-00:40 the NSE RSS returned 0 items (empty right after midnight).
+## DONE 21 Dec 15:5x
+- P1 installed: rss-night.mjs 'awake hold' (laptop md5 e506630f; backup rss-night-before-awake.mjs 4ab5613e; undo = copy back). Evening runs 19:00-23:58 hold
+  Windows awake 11 min each (no power setting changed). First proof tonight: log line 'awake hold started' + 'late poll ok at 23:59'.
+- P2 live: .github/workflows/v01-night-rss.yml (21:47/22:47/23:17/23:41 IST + manual). Manual test 15:52 IST: NSE answered GitHub's IP - HTTP 200,
+  Online_announcements 619 items, Board_Meetings 5 items -> v01/night-gh/2026-12-21/. Reliability count starts tonight (need >= 10 consecutive nights).
