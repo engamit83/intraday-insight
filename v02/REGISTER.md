@@ -724,3 +724,16 @@ Meaning: on Indian liquid stocks the 52-week-high break does not continue intrad
 works over weeks/months (and partly in small caps), not within one session. Escape rule (0j): every normal-day PRICE-SHAPE idea has now failed (H1, H3, H6, H7, H17a-f,
 H23, H24, H26, H27, H30) -> no more price-shape tests; normal-day work only with NEW information or forced flows (N5 index rebalancing, N6 bulk/block deals - data first).
 V0.2 hypotheses tried: 54, survivors 3 (V2-A, H12 = live, H29 = fallback event source).
+
+## H31 - SLOW REACTORS: RESULTS DAYS WITH A SMALL GAP, LATER REACTION  (registered 21 Dec 2026 20:0x IST by the daily session, BEFORE any minute data is loaded; 1 variant counted, V0.2 count 55)  [OLD DATA 1-min + NSE history]
+Why: H12 trades only results stocks that gap >= 0.5 x ATR20 at the open; most results stocks open quietly (|gap| < 0.5 ATR) and are never traded. Investors digest the numbers
+during the morning (analyst notes, conference calls), so part of the re-pricing may come LATER in the session (intraday post-results drift). This would add results-family
+trades without touching H12. Risk: H0a/b (results + ORB15 without a gap filter) failed, and H27 showed first intraday jumps overshoot - the idea may simply be noise.
+Set: the H12 results event set (events.build 'results'), common.universe, day <= 2026-11-09, |gap|/ATR20 < 0.5 (exactly the results stocks H12 does NOT take). D1 clean bars.
+Signal: the first minute m from 09:29 to 12:59 (index 14..224) whose CLOSE is >= 0.5 x ATR20 away from the previous close (|cl[m]/pclose - 1| >= 0.5 x ATR20);
+side = the sign of that move. Entry = cl[m] (the price at the moment the threshold is crossed; no better-than-touch fill), managed from minute m+1 with
+h17_candles.manage: stop 0.5 x ATR20, trail from +1.5R at 1R behind the best, exit 15:14. Cost 0.195% round trip. One trade per stock-day, no cap per day.
+PASS (H30 bar, stricter than H12's because the count is 55): n >= 100; mean R > 0 with t >= 2 and day-t >= 3; BUILD 2022-24 R > 0 with t >= 2; CHECK 2025-26 R > 0 with
+t >= 2; >= 4/5 years positive; top 5 trades < 50% of profit. n < 100 -> INCONCLUSIVE. FAIL -> disproven, no tuning (no other thresholds or times tried).
+Descriptive only (not pass criteria): BUY/SELL split; signal before/after 10:30; data check = H12 reproduced exactly (2,496 trades, +0.105R).
+USE if PASS: a tick check (T2-style on the Oct-Nov 2026 tick days) + live SHADOW next to H12 before it can join the live rule. Script v02/research/h31_slow.py.
