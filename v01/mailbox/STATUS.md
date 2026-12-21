@@ -15,3 +15,4 @@
   Windows awake 11 min each (no power setting changed). First proof tonight: log line 'awake hold started' + 'late poll ok at 23:59'.
 - P2 live: .github/workflows/v01-night-rss.yml (21:47/22:47/23:17/23:41 IST + manual). Manual test 15:52 IST: NSE answered GitHub's IP - HTTP 200,
   Online_announcements 619 items, Board_Meetings 5 items -> v01/night-gh/2026-12-21/. Reliability count starts tonight (need >= 10 consecutive nights).
+- 21 Dec 19:15 check: awake hold running (19:00 pid 16884, 19:10 pid 15768), polls ok. Proof that matters = tonight's 'late poll ok at 23:59' (checked Tue 08:50).
