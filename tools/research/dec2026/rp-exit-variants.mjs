@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
 import { SipEngine, SIP_RULES } from './sip-engine-rp.mjs'
 const [day, tf, sf, bf] = process.argv.slice(2)
-const st = JSON.parse(fs.readFileSync(sf, 'utf8')); const fp = (st.picks ?? []).map(({ book0, brokeAt, ...p }) => p)
+const st = JSON.parse(fs.readFileSync(sf, 'utf8')); const fp = (st.picks ?? []).map(({ book0, brokeAt, breadthSkip, skipWhy, ...p }) => p) // 21 Dec: live-only flags (C skip) must not leak into replays
 const SIMPLE = { smartExit: false, fastDropR: 99, stallMin: 99999, protectAt: 99, trailStart: 1.5 }
 const COMB = { protectAt: 99, noProfitTight: true, warnLossOnly: true, trailStart: 1.5 }
 const IND = process.env.IND_FILE || new URL('../../data/nifty500-industry.csv', import.meta.url).pathname

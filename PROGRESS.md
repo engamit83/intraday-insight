@@ -3406,3 +3406,12 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 21 Dec 08:4x V0.1: R-031 sent to Copilot (Amit asked) - ACCEPT WITH CHANGES: split proposal withdrawal accepted; GitHub Actions TEST recorder approved (read-only, parallel, 10+ nights, strict certification rules); fail-closed unchanged; P1 fix laptop stop before 23:59 (20 Dec night ended 23:55:15 -> 21 Dec FAILED). Next R-032.
 - 21 Dec 09:20 V0.1: events 21 Dec FAILED as expected (night 20 Dec missing: no 23:59 late poll); fallback recorded tier1 58 / tier2 154 (record only, not counted). Laptop first poll today 07:25.
 - 21 Dec 15:5x V0.1 (Copilot R-031 P1+P2): rss-night awake hold installed on the laptop (md5 e506630f, backup rss-night-before-awake.mjs, undo = copy back); GitHub Actions TEST recorder v01-night-rss.yml live (4 runs/night); manual test: NSE answered GitHub IP (HTTP 200, 619 items).
+
+### 21 Dec 2026 (Mon) - DAILY REVIEW, FIRST DAY OF RULE C
+- Live: 0 trades, net 0. C blocked 3 BUY breaks (breadth 21-23%): PATANJALI 09:20, DALBHARAT 09:47, BPCL 09:49. The other 5 picks were SELLs, blocked by the trap filter (Nifty -0.41% 09:15-09:20); SHYAMMETL never broke.
+- Breadth-recorder what-if for the 3 skipped trades (simple exits): -1,160 / +659 / -625 = -1,126.
+- FULL REPLAY (rp-exit-variants.mjs): REF 0 = live (OK). Exit shadows OLD/T07/BT15/R2S/FXNOW 0 (no trades). Entry shadows: NOC (old rule without C) 3 trades -407 (PATANJALI -444, DALBHARAT +440, BPCL -403); C2 0 (breadth never reached 40%); E2 0 (Nifty500 against too). => C vs NOC today +407 (full replay = the number that counts; the recorder's -1,126 uses simplified exits).
+- BUG FIXED (replay only, live untouched): the runner copied the live picks including the new live-only flag breadthSkip, so every shadow skipped those picks (first run gave NOC 0). Now breadthSkip/skipWhy are stripped. Earlier days are unaffected (no such flag before 21 Dec).
+- Running from 21 Dec: REF 0 | NOC -407 | C2 0 | E2 0 | OLD 0 | T07 0 | BT15 0 | R2S 0 | FXNOW 0.
+- RECORDERS: LATE 21 Dec 132 trades -29,519 -> 28 days 4,029 trades -8,61,076 | PRE-OPEN 21 Dec 10 trades -52 -> 27 days 270 trades -55,007 | BREADTH (live trades) unchanged (no trades).
+- APP-BUILD block skipped today: tonight's priority = live-shadow program (owner 21 Dec 10:34).
