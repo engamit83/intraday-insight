@@ -3422,3 +3422,13 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   Task NOT yet created: the laptop link dropped in the evening (no computer use / shell). Retry 22:15; else at the 08:50 check Tue (program catches up from the file start, so a late start gives the same result).
 - 21 Dec 22:47: V0-ShadowLive Windows task INSTALLED (install-result.txt: "V0-ShadowLive task installed (weekdays 09:05)"), via File Explorer double-click (computer use). Laptop end-to-end test: shadow-live-start.bat run once on today's file -> NOC -444 / +440 / -403 = -407, same as the evening replay. Undo = uninstall-shadow-live.bat. Live from Tue 22 Dec 09:05.
 - 22 Dec 08:5x V0.1 MILESTONE: 22 Dec = FIRST admissible Alpha #1 day (laptop awake hold worked, late poll ok 23:59, events FALLBACK USED, night coverage OK, tier1 51 / tier2 95). GitHub recorder night 1 FAIL: runs 6h+ late, after midnight. Extra probe crons added (test).
+
+### 22 Dec 2026 (Tue) - DAILY REVIEW (C day 2, FIRST DAY OF LIVE SHADOWS)
+- HQ mailbox V0: empty (no open items).
+- Live: 0 trades, net 0. C blocked 4 BUYs (breadth 17-22%: ADANIENSOL, SCI, CUB 09:20, BELRISE 09:30); trap filter blocked 3 SELLs (Nifty -0.27% 09:15-09:20); 3 picks never broke.
+- LIVE SHADOWS (shadow-live, 09:05-15:20, no stop): REF 0 (= live), NOC -1,895 (SCI -790, CUB -289, ADANIENSOL -722, BELRISE -94), C2 0, E2 0, exit shadows 0.
+- Evening replay: IDENTICAL to the live shadows, every trade (LIVE==REPLAY True).
+- Running from 21 Dec: REF 0 | NOC -2,302 | C2 0 | E2 0 | exits 0 -> C ahead of the old rule by +2,302 in 2 days.
+- Breadth 10:15-15:30 (owner asked 11:55): 10-27% all afternoon (low 10.0% 10:16, high 26.7% 15:18); never >= 40% -> never favourable for BUY; <= 60% all day -> SELLs allowed by C all day (today's SELL picks were stopped by the trap filter at 09:20, not by C).
+- RECORDERS: LATE 22 Dec 144 trades -28,894 -> 29 days 4,173 trades -8,89,970 | PRE-OPEN 22 Dec 10 trades -765 -> 28 days 280 trades -55,772 | BREADTH unchanged (no live trades).
+- APP-BUILD skipped (usage).
