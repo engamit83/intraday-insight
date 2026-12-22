@@ -1,2 +1,3 @@
 # HQ log
 - 2026-12-22 13:1x: HQ set up by the V0 chat on Amit's request (13:07-13:11). Amit's chat "nazdaq" becomes HQ. Files: hq/START-HERE.md, hq/NEW-VERSION.md, hq/mailbox/V0.md, V01.md, V02.md.
+- 2026-12-22 13:4x: HQ took over in the "nazdaq" chat (Amit: "read hq/START-HERE.md ... act as HQ from now on"). Read CLAUDE.md, PROGRESS.md (latest V0/V0.1 entries), hq/*, v01 STATUS/START-HERE, v02 START-HERE/SCOREBOARD/LOG. Mailboxes V0/V01/V02 empty - no open instructions. Earlier nazdaq context kept: Nasdaq/US-stock paper-trading idea (Alpaca paper account) - possible future version, nothing created. | all | none
