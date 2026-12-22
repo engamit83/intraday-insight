@@ -16,3 +16,7 @@
 - P2 live: .github/workflows/v01-night-rss.yml (21:47/22:47/23:17/23:41 IST + manual). Manual test 15:52 IST: NSE answered GitHub's IP - HTTP 200,
   Online_announcements 619 items, Board_Meetings 5 items -> v01/night-gh/2026-12-21/. Reliability count starts tonight (need >= 10 consecutive nights).
 - 21 Dec 19:15 check: awake hold running (19:00 pid 16884, 19:10 pid 15768), polls ok. Proof that matters = tonight's 'late poll ok at 23:59' (checked Tue 08:50).
+## 22 Dec 08:5x - MILESTONE: FIRST ADMISSIBLE ALPHA #1 DAY
+- Laptop night 21 Dec: awake hold ran 23x, 'late poll ok at 23:59', marker written. events 22 Dec: FALLBACK USED as the event list, night coverage OK, tier1 51 / tier2 95.
+  => Tue 22 Dec = first day the Alpha #1 shadow is admissible (V6 can start on it).
+- GitHub recorder night 1: FAIL - all 4 runs 6h03m-6h42m late (ran 04:29-05:54 IST, after midnight; only 5 new-day items). Extra hourly probes added for the delay curve.

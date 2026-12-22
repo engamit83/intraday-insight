@@ -8,6 +8,11 @@ on:
     - cron: '17 17 * * *'   # 22:47 IST
     - cron: '47 17 * * *'   # 23:17 IST
     - cron: '11 18 * * *'   # 23:41 IST
+    # 22 Dec: night 1 runs came 6h13m-6h43m late (after midnight IST). Extra hourly probes 17:53-21:53 IST to measure the delay curve (test only).
+    - cron: '23 12 * * *'   # 17:53 IST
+    - cron: '23 13 * * *'   # 18:53 IST
+    - cron: '23 14 * * *'   # 19:53 IST
+    - cron: '23 15 * * *'   # 20:53 IST
   workflow_dispatch:
 permissions:
   contents: write
