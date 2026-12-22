@@ -760,3 +760,12 @@ Gap per side in % of price and in R (divided by 1.25%). Also: the two live trade
 Decision (fixed now): the conservative fill becomes the live program's convention regardless (paper must never be better than reality - engineering, no strategy change),
 installed only outside 09:00-15:30 with a backup. If the mean total gap (entry + exit) is > 0.03R, the SCOREBOARD 'realistic' H12 line is lowered by that amount and the
 C2 power estimate is noted as more demanding. Not tested here: Sharekhan days (older feed), trail exits (only stop exits measured), queue position / partial fills.
+
+### T4 RESULT (22 Dec 2026 19:4x IST, spec ae49890 unchanged, script v02/research/t4_fill.py) - the live fills WERE optimistic; conservative fill INSTALLED
+1,333 first ORB15 breaks of liquid stocks on 4 Zerodha tick days (23 Nov, 30 Nov, 21 Dec, 22 Dec). At the break tick the quote was better than the traded price in 51% of cases.
+Entry gap (quote fill vs conservative fill): mean 0.0435% of price = 0.035R (median 0.004R, p90 0.092R). Stop exits (423): quote better in 60%, mean 0.075% = 0.060R.
+Per trade: 0.054R (stop share 32% here); worst case (every exit a stop or trail stop) 0.095R. Steady on every day (entry 0.025-0.047R, exit 0.055-0.069R).
+Entry spread median 0.04%. Decision rule met (> 0.03R): the SCOREBOARD 'realistic H12' line is lowered by ~0.05-0.09R; T1/T2 tick R were optimistic by the same amount.
+Live trades re-priced (replay with the new code; the old code reproduces the live log exactly): BELRISE 21 Dec entry 261.98 not 261.76 -> +1.77R (Rs +4,412) instead of +1.84R;
+TARIL 22 Dec entry 270.50 not 270.90 -> -0.65R (Rs -1,618) instead of -0.53R. Exits of both unchanged (BELRISE bid was already below the trade price; TARIL offer above it).
+Not tested: Sharekhan days, queue position / partial fills. Code: v02-live.mjs entry = max(offer, price) BUY / min(bid, price) SELL; exits = min(bid, price) / max(offer, price).

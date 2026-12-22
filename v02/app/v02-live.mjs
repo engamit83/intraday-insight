@@ -160,21 +160,22 @@ function makeEngine(cands, force) {
       if (selected === null) { selected = select(); log(`SELECTED (${selected.length}): ${selected.join(', ') || 'none'}`) }
       if (!selected.includes(s)) return
       const p = pos.get(s)
-      if (t >= R.squareOff) { if (p) close(s, p, (p.side > 0 ? x.lastBid : x.lastOff) || x.lastPx, t, 'square-off'); return }
+      if (t >= R.squareOff) { if (p) close(s, p, consX(p.side, x.lastBid, x.lastOff, x.lastPx), t, 'square-off'); return }
       if (p) {
-        if ((p.side > 0 && px <= p.stop) || (p.side < 0 && px >= p.stop)) { close(s, p, (p.side > 0 ? bid : off) || px, t, p.trail ? 'trail' : 'stop'); return }
+        if ((p.side > 0 && px <= p.stop) || (p.side < 0 && px >= p.stop)) { close(s, p, consX(p.side, bid, off, px), t, p.trail ? 'trail' : 'stop'); return }
         p.best = p.side > 0 ? Math.max(p.best, px) : Math.min(p.best, px)
         if (p.side * (p.best - p.e) >= R.trailAt * p.d) { p.trail = true; p.stop = p.side > 0 ? Math.max(p.stop, p.best - R.trailBy * p.d) : Math.min(p.stop, p.best + R.trailBy * p.d) }
         return
       }
       if (x.done || t >= R.lastEntry || x.open === null) return
       const side = px > x.rh ? 1 : px < x.rl ? -1 : 0; if (!side) return
-      x.done = true; const e = (side > 0 ? off : bid) || px, d = R.stopAtr * cands[s].atr20 * e, qty = Math.floor(R.risk / d)
+      x.done = true; const e = side > 0 ? Math.max(off || px, px) : Math.min(bid || px, px),   // T4 (22 Dec 2026): never better than the price that traded
+        d = R.stopAtr * cands[s].atr20 * e, qty = Math.floor(R.risk / d)
       if (qty < 1) { log(`SKIP ${s}: qty 0`); return }
       pos.set(s, { side, e, d, qty, stop: e - side * d, stop0: e - side * d, best: e, t, trail: false })
       log(`ENTRY ${s} ${side > 0 ? 'BUY' : 'SELL'} ${qty} @${e} stop ${(e - side * d).toFixed(2)} (range ${x.rl}-${x.rh})`)
     },
-    finish(t) { for (const [s, p] of [...pos]) { const x = st.get(s); close(s, p, (p.side > 0 ? x.lastBid : x.lastOff) || x.lastPx, t || R.squareOff, 'square-off (end)') } },
+    finish(t) { for (const [s, p] of [...pos]) { const x = st.get(s); close(s, p, consX(p.side, x.lastBid, x.lastOff, x.lastPx), t || R.squareOff, 'square-off (end)') } },
     trades, pos, get selected() { return selected },
   }
 }
@@ -186,6 +187,8 @@ function writeOut(eng, final) {
     open: Object.fromEntries(eng.pos), net: eng.trades.reduce((a, t) => a + t.net, 0) }, null, 1))
 }
 
+// T4 (22 Dec 2026): conservative exit fill - the feed's bid/offer lags the trade price, so a sell never fills above the last trade, a cover never below it
+function consX(side, bid, off, px) { return side > 0 ? Math.min(bid || px, px || bid) : Math.max(off || px, px || off) }
 function parseLine(ln) { const c = ln.split(','); return [c[0], c[1], +c[2], +c[4], +c[6]] }   // time,symbol,price,day_volume,bid,bid_qty,offer,...
 
 function pidAlive(pid) { try { process.kill(pid, 0); return true } catch (e) { return e.code === 'EPERM' } }
