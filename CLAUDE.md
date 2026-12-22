@@ -335,6 +335,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > engine = freeze kept) reads the live ticks file READ-ONLY during market hours and runs every shadow in parallel, tick by tick: entry shadows NOC (old rule), C2, E2 and exit shadows OLD, T07, SIMPLE, R2S, FXNOW;
 > it picks its own 09:20 stocks with the same rules (checked against the live picks) and writes its trades/log under D:\intraday\intraday-insight\shadow-live\. Built + tested on recorded tick days tonight,
 > installed after 15:30 with undo, live from Tue 22 Dec. The evening replay stays as the check (live shadow = replay).
+> **OWNER 22 Dec 13:07-13:11 (ALL VERSIONS) - HQ:** "create a session which would know everything about all our versions ... help create another version ... instruct" / "There is a session called nazdaq - make it the HQ" -> Amit's chat "nazdaq" = HQ (start file hq/START-HERE.md).
+> HQ knows all versions from the files (CLAUDE.md, PROGRESS.md, FINDINGS.md, v01/, v02/), creates new versions (hq/NEW-VERSION.md) and instructs version chats through hq/mailbox/<VERSION>.md.
+> EVERY version chat (V0, V0.1, V0.2, later ones) reads its own hq/mailbox file at the start of every session / scheduled check / review, acts on OPEN items within its own rules and writes its reply (DONE / REFUSED + why / QUESTION) under the same id.
+> Amit wins over HQ; HQ instructions never bypass a version's rules (V0 live changes still need Amit's "do it" + 0z + freeze; V0.1 follows Copilot; V0.2 its own directive); paper only, no real money, for all.
 > **RULE 0i - STAY CONNECTED TO THE LAPTOP (owner 10 Nov 09:47):** every session, every scheduled review and every work block starts with a laptop-link check
 > (a device call, e.g. list D:\intraday\live-feed\logs). If it works, keep using it all day. If it fails: retry once, then tell the owner at once in one line
 > ("laptop not linked - please open the Claude desktop app / wake the laptop") and keep retrying at each next step; never silently work without the laptop.
