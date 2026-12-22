@@ -746,3 +746,17 @@ USE if PASS: a tick check (T2-style on the Oct-Nov 2026 tick days) + live SHADOW
 Descriptive: BUY -0.139 (n 2,971) / SELL -0.077 (n 3,025); signal by 10:30 -0.104 (n 4,582) / later -0.119 (n 1,414).
 Meaning: costs are ~0.13R per trade, so before costs these late moves are worth about +0.02R - no follow-through and no useful reversal either. The results edge sits
 ONLY in the OPENING reaction (the gap, H12); results stocks that open quietly and move later are ordinary noise. No tuning (rule). V0.2 hypotheses tried: 55, survivors 3.
+
+## T4 - CONSERVATIVE FILL CHECK (registered 22 Dec 2026 19:5x IST by the daily session, BEFORE any tick file is loaded; a measurement of replay = reality, not counted)  [TICK, Zerodha]
+Why (basics first): on 21 Dec the live BELRISE BUY filled at the tick's offer 261.76, BELOW the trade price 261.81 that triggered the break; on 22 Dec TARIL SELL filled at the
+bid 270.90, ABOVE the break level 270.60. A real stop order cannot fill better than the price that just traded: the feed's bid/offer lags the trade price by a moment.
+So the live program (and T1/T2) may be slightly optimistic on fills.
+Data: Zerodha tick days 23 Nov, 30 Nov, 21 Dec, 22 Dec 2026 (data\ticks-DAY.csv.gz, read only). Population = every stock with tick turnover 09:15-15:30 >= Rs 25 cr and price >= 50
+(a feed property, so all liquid stocks are used, not only results stocks - larger sample).
+Measure per stock-day: ORB15 range = traded high/low 09:15:00-09:29:59; first tick 09:30-12:59 beyond it -> side. Quote fill (as live now) = offer (BUY) / bid (SELL), else price.
+Conservative fill = max(offer, price) for BUY / min(bid, price) for SELL. Exit side: a stop placed 0.5 x ATR-proxy away (proxy = 1.25% of the entry, the typical H12 stop
+distance on the two live trades); at the first tick through it: quote exit = bid (BUY) / offer (SELL), conservative = min(bid, price) / max(offer, price).
+Gap per side in % of price and in R (divided by 1.25%). Also: the two live trades re-priced with conservative fills.
+Decision (fixed now): the conservative fill becomes the live program's convention regardless (paper must never be better than reality - engineering, no strategy change),
+installed only outside 09:00-15:30 with a backup. If the mean total gap (entry + exit) is > 0.03R, the SCOREBOARD 'realistic' H12 line is lowered by that amount and the
+C2 power estimate is noted as more demanding. Not tested here: Sharekhan days (older feed), trail exits (only stop exits measured), queue position / partial fills.
