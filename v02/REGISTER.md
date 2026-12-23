@@ -769,3 +769,18 @@ Entry spread median 0.04%. Decision rule met (> 0.03R): the SCOREBOARD 'realisti
 Live trades re-priced (replay with the new code; the old code reproduces the live log exactly): BELRISE 21 Dec entry 261.98 not 261.76 -> +1.77R (Rs +4,412) instead of +1.84R;
 TARIL 22 Dec entry 270.50 not 270.90 -> -0.65R (Rs -1,618) instead of -0.53R. Exits of both unchanged (BELRISE bid was already below the trade price; TARIL offer above it).
 Not tested: Sharekhan days, queue position / partial fills. Code: v02-live.mjs entry = max(offer, price) BUY / min(bid, price) SELL; exits = min(bid, price) / max(offer, price).
+
+## H32 - H12 UNDER REALISTIC COSTS + COST-SIZE FILTER (registered 23 Dec 2026 19:5x IST by the daily session, BEFORE any data is loaded in this container)  [OLD DATA - minute]
+Why (expert diagnosis, cost reduction study): T4 showed live fills cost ~0.054-0.095R more than the research assumed, so H12 is now thin (~+0.00..+0.07R realistic).
+Costs are a fixed % of price, but R = 0.5 x ATR20 of price: a stock with a small daily range pays the same % cost on a much smaller stop, so its cost in R is large
+(ATR20 2% -> stop 1% -> 0.195% cost = 0.20R; ATR20 5% -> 0.08R). Cutting the trades where cost eats most of the risk is the cheapest cost reduction there is.
+Data: 2022-26 minute bundles (D1 clean bars), H12 set exactly (events.build 'results', common.universe, day <= 2026-11-09, |gap|/ATR20 >= 0.5, no cap, orb15 clean=True).
+REALISTIC COST (fixed from T4, not tuned): 0.195% round trip + 0.07% slippage (T4 entry 0.0435% + stop-exit 0.075% x ~1/3 stop share, rounded up) = 0.265% of the entry price.
+Filter (ONE threshold, fixed now = T4's typical live stop distance, not searched): keep a trade only if the stop distance 0.5 x ATR20 >= 1.25% of price (ATR20 >= 2.5%),
+i.e. realistic cost <= 0.212R.
+PASS (all, H31 bar): kept set n >= 100; mean R (realistic cost) > 0 with t >= 2 and day-t >= 3; BUILD 2022-24 R > 0 t >= 2; CHECK 2025-26 R > 0 t >= 2; >= 4/5 years positive;
+top 5 trades < 50% of profit; AND the SKIPPED trades (ATR20 < 2.5%) have mean R (realistic cost) < 0 in BOTH BUILD and CHECK (otherwise the filter throws away profit -> FAIL).
+n < 100 -> INCONCLUSIVE. FAIL -> disproven, no other thresholds tried.
+Descriptive only: H12 at realistic cost (all trades); data check = H12 at 0.195% reproduced exactly (2,496 trades, +0.105R); R by ATR20 bands (< 2.5, 2.5-4, >= 4%).
+USE if PASS: the filter joins the live program (outside 09:00-15:30, backup + undo, Amit told) - it only removes trades, no new code path; the live record keeps H12 + filter frozen.
+Count: hypothesis 56. Script v02/research/h32_costfilter.py.
