@@ -351,6 +351,8 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > Check first: the live-rule engine picked this way must reproduce the live picks and trades of that day (0z0); only then do the candidates' own picks/trades count.
 > Owner 24 Dec 00:26-00:29 (confirmed "yes, each rule behaves as a separate app"): every combination = a SEPARATE APP for the whole day - own 09:20 picks, entries, re-entries, exits, P&L, from that day's ticks
 > + that morning's baseline only; 24 combinations = 24 independent runs of the same day. A skipped pick leaves its slot empty (same as live). Only days where the live-rule app reproduces the real live day count.
+> Owner 24 Dec 00:26-00:29 (confirmed "yes, each rule combination behaves as a separate app"): in every test each combination = a SEPARATE APP for the whole day (own 09:20 picks, entries, re-entries, exits, P&L), same inputs for all (that day's ticks +
+> that morning's baseline); a skipped pick leaves its slot empty as live does (no 11th stock); the live combination must reproduce the real live day first; results per combination over the exact days only.
 > **RULE 0z1 - NEVER ASSUME, ASK (owner 24 Dec 00:20, "you should not assume anything, make this a rule, ask and make yourself clear if you are not sure"):** before starting any task or test,
 > Claude writes back in 1-3 lines what it understood (what, which data, which days, how judged). Any point Claude is not sure of -> ask the owner a short question FIRST and wait for the answer;
 > never fill a gap with its own assumption. After the answer, restate the final understanding, then start.
