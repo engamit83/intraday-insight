@@ -324,6 +324,10 @@ analyse every trading day with ALL the data we have, self-improve towards this g
 > of any kind (only a real bug fix, told at once); every idea goes to the evening shadows. (2) 5-year old-data check of C, one year per evening (old data may decide market filters, 0w).
 > (3) Entry research: what the big winners looked like at the moment of entry vs the losers (29 tick days, then 5 years where valid). (4) News linked to our stocks by an evening tagger
 > (no live code change during the freeze). Results to the owner as each part finishes.
+> **RULE 0z0 - EXACT-DAY CHECK BEFORE EVERY REPLAY RESULT (owner 24 Dec 00:06-00:11, after the 23 Dec grid used the 23 Dec baseline for all days):** before any multi-day number is reported:
+> (1) list EVERY input the live engine reads that morning (ticks, sip-state picks, sip-baseline, holidays, index/industry files...) and use THAT DAY's version of each - never a later copy;
+> (2) prove replay = live on EVERY day used (REF trades and breadth_at_entry equal the live trade file); a day that fails is left out and named; (3) the report states which days are exact.
+> No result goes to the owner without (1)-(3) done and written in it.
 > **RULE 0z - HOW A RULE IS TESTED AND ACCEPTED (owner 20 Dec 17:20, "add this 4 rules for testing and accepting rules"):** every candidate rule (entry or exit) must pass ALL four before it can go live:
 > (1) FULL LIVE REPLAY on ALL tick days (Sharekhan + Zerodha rows), spec + pass mark written before the run, compared with the live rule on the same days (REF = live), better after costs by > 2 SE,
 >     better in BOTH halves, no extra losing days; the number of ideas tried is counted (more tries -> stricter bar).
