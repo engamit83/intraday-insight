@@ -3445,3 +3445,12 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Running from 21 Dec (3 days): REF -837 | NOC -4,081 (C ahead +3,244) | C2 -339 (+498 vs C) | E2 -837 | OLD -1,041 | T07 -207 (+630 vs live) | BT15 -2,091 | R2S -898 | FXNOW -1,691. Far too few trades for any decision (0v/0z).
 - RECORDERS: LATE 23 Dec 135 trades -24,469 -> 30 days 4,308 trades -9,14,439 | PRE-OPEN 10 trades -5,254 -> 29 days 290 trades -61,026 | BREADTH: today 6 BUYs with the market (-1,623), FSL SELL at 57.5% (+786).
 - APP-BUILD skipped (usage).
+- 23 Dec 16:2x-17:2x (owner 16:21-16:23 "test all rules in combinations"): ENTRY x EXIT GRID built.
+  Replay (COMBO=1) 21-23 Dec, 4 entries x 6 exits; C.STEP = live (0, 0, -837 OK). 3-day totals:
+            STEP    OLD    T07  SIMPLE    R2S  FXNOW
+    C       -837  -1041   -207   -2091   -898  -1691
+    NOC    -4081  -3112  -3136   -4238  -2830  -2614
+    C2      -339   -543    291   -1593   -400  -1193
+    E2      -837  -1041   -207   -2091   -898  -1691
+  Best = C2 + 0.7R trail +291 (8 trades) vs live -837. 3 days / 8 trades = far too few to decide (0v/0z); the grid now runs every day.
+  shadow-live.mjs = 24-engine grid (json 'grid' table + GRID lines in the log); test on 23 Dec fed as live = replay on all 24, trade by trade. Installed on the laptop 17:2x (same task V0-ShadowLive; live engine untouched). Undo = shadow-live.mjs from 4eb40b5.
