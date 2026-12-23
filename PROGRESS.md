@@ -3434,3 +3434,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - RECORDERS: LATE 22 Dec 144 trades -28,894 -> 29 days 4,173 trades -8,89,970 | PRE-OPEN 22 Dec 10 trades -765 -> 28 days 280 trades -55,772 | BREADTH unchanged (no live trades).
 - APP-BUILD skipped (usage).
 - 23 Dec 08:3x V0.1: GH recorder night 2 FAIL (8 runs 4.6-7h late, all after midnight IST, 0 items). Laptop not reachable at 08:30 -> night 22 Dec / config check 23 Dec unchecked; Copilot app tools not available in this session -> R-032 still unsent.
+- 23 Dec 15:5x V0.1: 22 Dec night FAILED again (laptop down 23:30-23:40 despite awake hold, likely switched off by hand) -> 23 Dec not admissible, 0 trades. Config check OK apart from events status (MANIFEST fix worked). Copilot app not running -> R-032 (with addenda) still unsent.

@@ -3,3 +3,4 @@
 |---|---|---|---|---|---|---|---|---|
 | 22 Dec | FALLBACK (T1 51, T2 97) | OK (late poll 23:59 on 21 Dec) | FAIL - rss-night.mjs md5 changed (my 21 Dec awake-hold fix; MANIFEST not updated) | YES (3 = 3, identical CSV) | 0 | 3: CGCL SELL +2.08R (trail), POLYMED BUY +2.02R (square-off), LUPIN SELL -0.23R (square-off) | 0 / +3.87 | PENDING Copilot ruling (R-032) - model/logic/events unchanged; only the recorder file differed |
 MANIFEST updated 22 Dec 15:5x (rss-night.mjs e506630f, backup MANIFEST-before-awake.json) -> from 23 Dec the config check should be OK.
+| 23 Dec | FAILED (fallback T1 32 / T2 92, record only) | MISSING - 22 Dec night: last poll 23:30 (awake hold running), laptop down between 23:30 and 23:40, back 09:00 | FAIL only because events FAILED (MANIFEST md5 now OK) | - | 0 | 0 | - | NO (not admissible) |
