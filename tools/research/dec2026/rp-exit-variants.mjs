@@ -29,6 +29,10 @@ if (process.env.C2_TEST) { for (const k of Object.keys(V)) if (k !== 'REF') dele
 // 20 Dec (owner 00:03 'do it'): DAILY ENTRY SHADOWS next to the exit shadows - NOC = old rule without C, C2 = late entry when breadth reaches 40/60 (<=1% past the break), E2 = Nifty500 exception
 if (!process.env.TRAP_TEST && !process.env.BR_TEST && !process.env.EXBR_TEST && !process.env.MKT_TEST && !process.env.MKT2_TEST && !process.env.MXF_TEST && !process.env.MRE_TEST && !process.env.ABC_TEST && !process.env.C2_TEST && !process.env.TRAIL_TEST && !process.env.STALL_TEST && !process.env.WARN_TEST)
   Object.assign(V, { NOC: { breadthBuyMin: 0, breadthSellMax: 100 }, C2: { c2Max: 1.0 }, E2: { exc: 'E2' } })
+// 23 Dec (owner 16:21): COMBO=1 -> every ENTRY x every EXIT (4 x 6 = 24), names ENTRY.EXIT (C = live entry, STEP = live exit)
+export const ENTRIES = { C: {}, NOC: { breadthBuyMin: 0, breadthSellMax: 100 }, C2: { c2Max: 1.0 }, E2: { exc: 'E2' } }
+export const EXITS = { STEP: {}, OLD, T07: { trailSteps: [], trailDist: 0.7 }, SIMPLE: { ...SIMPLE, beAt: 0, trailSteps: [] }, R2S: { ...OLD, r2Signs: true, indFile: IND }, FXNOW: { ...OLD, fastExitNow: true } }
+if (process.env.COMBO) { for (const k of Object.keys(V)) delete V[k]; for (const [en, eo] of Object.entries(ENTRIES)) for (const [xn, xo] of Object.entries(EXITS)) V[`${en}.${xn}`] = { ...xo, ...eo } }
 const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: true /* 20 Dec: rule C needs breadth in every replay */, fadeShadow: false, ...o } })]))
 const base = Date.parse(`${day}T00:00:00+05:30`); let first = true
 const rl = readline.createInterface({ input: fs.createReadStream(tf).pipe(zlib.createGunzip()) })
