@@ -3433,3 +3433,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Breadth 10:15-15:30 (owner asked 11:55): 10-27% all afternoon (low 10.0% 10:16, high 26.7% 15:18); never >= 40% -> never favourable for BUY; <= 60% all day -> SELLs allowed by C all day (today's SELL picks were stopped by the trap filter at 09:20, not by C).
 - RECORDERS: LATE 22 Dec 144 trades -28,894 -> 29 days 4,173 trades -8,89,970 | PRE-OPEN 22 Dec 10 trades -765 -> 28 days 280 trades -55,772 | BREADTH unchanged (no live trades).
 - APP-BUILD skipped (usage).
+- 23 Dec 08:3x V0.1: GH recorder night 2 FAIL (8 runs 4.6-7h late, all after midnight IST, 0 items). Laptop not reachable at 08:30 -> night 22 Dec / config check 23 Dec unchecked; Copilot app tools not available in this session -> R-032 still unsent.
