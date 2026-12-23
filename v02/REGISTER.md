@@ -784,3 +784,16 @@ n < 100 -> INCONCLUSIVE. FAIL -> disproven, no other thresholds tried.
 Descriptive only: H12 at realistic cost (all trades); data check = H12 at 0.195% reproduced exactly (2,496 trades, +0.105R); R by ATR20 bands (< 2.5, 2.5-4, >= 4%).
 USE if PASS: the filter joins the live program (outside 09:00-15:30, backup + undo, Amit told) - it only removes trades, no new code path; the live record keeps H12 + filter frozen.
 Count: hypothesis 56. Script v02/research/h32_costfilter.py.
+
+### H32 RESULT (run 23 Dec 2026 20:1x IST, spec 26c490c unchanged, script h32_costfilter.py; data check: H12 @0.195% reproduced exactly, 2,496 trades +0.105R) - FAIL. Filter not adopted.
+| set (cost 0.265%) | n | R/trade | t | day-t | BUILD 22-24 | CHECK 25-26 | years + |
+|---|---|---|---|---|---|---|---|
+| H12 all (descriptive) | 2,496 | +0.055 | 2.13 | 1.92 | +0.035 (t 1.13) | +0.083 (t 1.89) | 5/5 (2022 +0.002) |
+| H32 kept ATR20 >= 2.5% | 1,686 | +0.086 | 2.78 | 2.50 | +0.078 (t 2.09) | +0.097 (t 1.85) | 5/5 |
+| skipped ATR20 < 2.5% | 810 | -0.011 | -0.25 | -0.24 | -0.050 | +0.049 | 2/5 |
+Bar: day-t 2.50 < 3, CHECK t 1.85 < 2, skipped CHECK +0.049 > 0 -> FAIL on three criteria. By band: ATR20 < 2.5% -0.011R, 2.5-4% +0.076R, >= 4% +0.116R (descriptive, not tuned).
+Meaning: the cost-in-R logic points the right way (small-range stocks earn least after costs) but the split is not strong enough on unseen years to justify a rule; no other threshold tried.
+IMPORTANT side fact (descriptive, honest): at the stressed 0.265% cost the LIVE rule H12 itself no longer meets its own bar (t 2.13, day-t 1.92, BUILD t 1.13). Caveat: 0.265% may
+double-count part of the spread (C1 measured statutory + spread + slippage at 0.11-0.17% for these stocks, and 0.195% already had a buffer), so the truth lies between +0.055R
+and +0.105R. This is the most important open number for V0.2 -> next measurement T5 (registered before running): minute-research fill vs conservative tick fill on the SAME
+trades of all Zerodha tick days, to fix the realistic cost of H12 once. V0.2 hypotheses tried: 56, survivors 3 (live rule unchanged).
