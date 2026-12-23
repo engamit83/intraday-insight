@@ -31,9 +31,13 @@ const secIst = () => { const d = nowIst(); return d.getUTCHours() * 3600 + d.get
 // ---- the shadows: SAME settings as rp-exit-variants.mjs default run (keep in sync) ----
 const SIMPLE = { smartExit: false, fastDropR: 99, stallMin: 99999, protectAt: 99, trailStart: 1.5 }
 const OLD = { protectAt: 0.8, beAt: 0, warnLossOnly: false, noProfitTight: false, trailStart: 1, trailSteps: [] }
-const V = { REF: {}, OLD, T07: { trailSteps: [], trailDist: 0.7 }, BT15: { ...SIMPLE, beAt: 0, trailSteps: [] }, R2S: { ...OLD, r2Signs: true, indFile: IND }, FXNOW: { ...OLD, fastExitNow: true },
-  NOC: { breadthBuyMin: 0, breadthSellMax: 100 }, C2: { c2Max: 1.0 }, E2: { exc: 'E2' } }
-const NAME = { REF: 'live rules (check)', OLD: 'old exits', T07: '0.7R trail', BT15: 'simple stop', R2S: 'rule-2 signs exit', FXNOW: 'exit at once on fast drop', NOC: 'old rule without C', C2: 'C2 late entry', E2: 'E2 Nifty500 exception' }
+// 23 Dec (owner 16:22): GRID = every ENTRY rule x every EXIT rule (4 x 6 = 24 engines), names ENTRY.EXIT; C.STEP = the live rules (must equal live)
+const ENTRIES = { C: {}, NOC: { breadthBuyMin: 0, breadthSellMax: 100 }, C2: { c2Max: 1.0 }, E2: { exc: 'E2' } }
+const EXITS = { STEP: {}, OLD, T07: { trailSteps: [], trailDist: 0.7 }, SIMPLE: { ...SIMPLE, beAt: 0, trailSteps: [] }, R2S: { ...OLD, r2Signs: true, indFile: IND }, FXNOW: { ...OLD, fastExitNow: true } }
+const EN = { C: 'C (live entry)', NOC: 'old rule without C', C2: 'C2 late entry', E2: 'E2 Nifty500 exception' }
+const XN = { STEP: 'live exits', OLD: 'old exits', T07: '0.7R trail', SIMPLE: 'simple stop', R2S: 'rule-2 signs exit', FXNOW: 'exit at once on fast drop' }
+const V = {}, NAME = {}
+for (const [en, eo] of Object.entries(ENTRIES)) for (const [xn, xo] of Object.entries(EXITS)) { V[`${en}.${xn}`] = { ...xo, ...eo }; NAME[`${en}.${xn}`] = `${EN[en]} + ${XN[xn]}` }
 
 async function main() {
   log(`shadow-live start day ${DAY}${TEST ? ' (TEST)' : ''} - reads ${TICKS} (read-only)`)
@@ -70,12 +74,13 @@ async function main() {
     nTicks++; lastT = p[0]
   }
   const events = () => { for (const [k, e] of Object.entries(engs)) { const s = seen[k]
-    for (const t of e.trades.values()) { const id = `${t.sym}@${t.inTs}`; if (t && t.inTs && !t.exit && !s.open.has(id)) { s.open.add(id); log(`${k.padEnd(5)} ENTER ${t.dir} ${t.sym} @ ${t.entry ?? ''} (${new Date((t.inTs ?? 0) + 5.5 * 3600e3).toISOString().slice(11, 19)})`) } }
-    while (s.closed < (e.closed ?? []).length) { const t = e.closed[s.closed++]; log(`${k.padEnd(5)} EXIT  ${t.dir} ${t.sym} ${t.reason} net ${Math.round(t.netRs)}  | ${k} day net ${Math.round(e.closed.reduce((a, x) => a + (x.netRs ?? 0), 0))}`) } } }
+    for (const t of e.trades.values()) { const id = `${t.sym}@${t.inTs}`; if (t && t.inTs && !t.exit && !s.open.has(id)) { s.open.add(id); log(`${k.padEnd(9)} ENTER ${t.dir} ${t.sym} @ ${t.entry ?? ''} (${new Date((t.inTs ?? 0) + 5.5 * 3600e3).toISOString().slice(11, 19)})`) } }
+    while (s.closed < (e.closed ?? []).length) { const t = e.closed[s.closed++]; log(`${k.padEnd(9)} EXIT  ${t.dir} ${t.sym} ${t.reason} net ${Math.round(t.netRs)}  | ${k} day net ${Math.round(e.closed.reduce((a, x) => a + (x.netRs ?? 0), 0))}`) } } }
   const summary = (status) => { const sh = {}
     for (const [k, e] of Object.entries(engs)) sh[k] = { name: NAME[k], net: Math.round((e.closed ?? []).reduce((a, t) => a + (t.netRs ?? 0), 0)), n: (e.closed ?? []).length,
       trades: (e.closed ?? []).map((t) => [t.sym, t.dir, t.reason, Math.round(t.netRs), t.inTs]), open: [...e.trades.values()].filter((t) => t && t.inTs && !t.exit).map((t) => [t.sym, t.dir, t.entry]) }
-    write({ status, ticks: nTicks, lastTick: lastT, picks: fp.map((p) => [p.sym, p.dir]), shadows: sh }) }
+    const grid = Object.fromEntries(Object.keys(ENTRIES).map((en) => [en, Object.fromEntries(Object.keys(EXITS).map((xn) => [xn, sh[`${en}.${xn}`].net]))]))
+    write({ status, ticks: nTicks, lastTick: lastT, picks: fp.map((p) => [p.sym, p.dir]), grid, shadows: sh }) }
   for (;;) {
     let size = 0; try { size = fs.statSync(TICKS).size } catch {}
     if (size > off) {
@@ -94,7 +99,9 @@ async function main() {
   // 3) close of day exactly like the evening replay: square-off at 15:15
   for (const e of Object.values(engs)) e.onTimer(base + (15 * 3600 + 15 * 60) * 1000)
   events(); summary('final')
-  for (const [k, e] of Object.entries(engs)) log(`FINAL ${k.padEnd(5)} ${String(Math.round((e.closed ?? []).reduce((a, t) => a + (t.netRs ?? 0), 0))).padStart(7)}  trades ${(e.closed ?? []).length}  (${NAME[k]})`)
+  for (const [k, e] of Object.entries(engs)) log(`FINAL ${k.padEnd(9)} ${String(Math.round((e.closed ?? []).reduce((a, t) => a + (t.netRs ?? 0), 0))).padStart(7)}  trades ${(e.closed ?? []).length}  (${NAME[k]})`)
+  log('GRID (entry down, exit across): ' + Object.keys(EXITS).join(' | '))
+  for (const en of Object.keys(ENTRIES)) log(`  ${en.padEnd(4)} ` + Object.keys(EXITS).map((xn) => String(Math.round(engs[`${en}.${xn}`].closed.reduce((a, t) => a + (t.netRs ?? 0), 0))).padStart(7)).join(' '))
   log('shadow-live done')
 }
 function write(o) { try { fs.writeFileSync(SUM + '.tmp', JSON.stringify({ day: DAY, updated: nowIst().toISOString().slice(0, 19).replace('T', ' '), ...o }, null, 1)); fs.renameSync(SUM + '.tmp', SUM) } catch (e) { log('write failed ' + e.message) } }
