@@ -3435,3 +3435,13 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - APP-BUILD skipped (usage).
 - 23 Dec 08:3x V0.1: GH recorder night 2 FAIL (8 runs 4.6-7h late, all after midnight IST, 0 items). Laptop not reachable at 08:30 -> night 22 Dec / config check 23 Dec unchecked; Copilot app tools not available in this session -> R-032 still unsent.
 - 23 Dec 15:5x V0.1: 22 Dec night FAILED again (laptop down 23:30-23:40 despite awake hold, likely switched off by hand) -> 23 Dec not admissible, 0 trades. Config check OK apart from events status (MANIFEST fix worked). Copilot app not running -> R-032 (with addenda) still unsent.
+
+### 23 Dec 2026 (Wed) - DAILY REVIEW (C day 3)
+- HQ mailbox V0: empty.
+- Live: 7 trades, net -837 (LOSING DAY; streak of non-losing days reset - 21/22 Dec were 0). BUYs WAAREEENER -338, FIRSTCRY -489, DMART -649, IREDA -601, FIRSTCRY re-entry -202 (all stops 5-30 min after entry), ANURAS +656 (trail), FSL SELL +786 (square-off).
+  Breadth at the BUY entries 57-69% (C allowed them correctly); diagnosis: weak breakouts that failed fast -> entry problem, not exit (plan point 3 = entry research).
+- C skipped 1: SRF SELL (breadth 62.6%); old rule -942 -> C +942 today.
+- LIVE SHADOWS = EVENING REPLAY on every trade (all 9 equal). Day: REF -837 | OLD -1,041 | T07 -207 | BT15 -2,091 | R2S -898 | FXNOW -1,691 | NOC -1,779 | C2 -339 | E2 -837.
+- Running from 21 Dec (3 days): REF -837 | NOC -4,081 (C ahead +3,244) | C2 -339 (+498 vs C) | E2 -837 | OLD -1,041 | T07 -207 (+630 vs live) | BT15 -2,091 | R2S -898 | FXNOW -1,691. Far too few trades for any decision (0v/0z).
+- RECORDERS: LATE 23 Dec 135 trades -24,469 -> 30 days 4,308 trades -9,14,439 | PRE-OPEN 10 trades -5,254 -> 29 days 290 trades -61,026 | BREADTH: today 6 BUYs with the market (-1,623), FSL SELL at 57.5% (+786).
+- APP-BUILD skipped (usage).
