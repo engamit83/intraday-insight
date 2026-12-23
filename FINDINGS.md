@@ -76,7 +76,7 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - X6 Sudden-drop helpers: sector breadth crashing >=20 pts in the minute -> 75.5% real (139) vs 69% [OLD]; volume >=1.5x -> 0/5 real, sellers ratio +0.2 -> 4/6
   [TICK, small samples] -> shadow only (R2S).
 
-- **X12 (23 Dec, [TICK] 32 days = 7 Sharekhan + 25 Zerodha incl. 21-23 Dec, full live replay, owner 16:21-17:18): ENTRY x EXIT GRID, 24 combinations.**
+- **X12 (23 Dec) - NOT EXACT, DO NOT DECIDE ON IT (owner 24 Dec 00:04: every input must be that day's live input): breadth liquid-list came from the 23 Dec baseline, not each day's. Exact rerun with rebuilt per-day baselines pending. [TICK] 32 days = 7 Sharekhan + 25 Zerodha incl. 21-23 Dec, full live replay, owner 16:21-17:18): ENTRY x EXIT GRID, 24 combinations.**
   Net (32 d):        STEP     OLD     T07  SIMPLE     R2S   FXNOW
              C      26,515  13,452  27,464  20,900  14,941     763
              NOC    12,610  -2,706  13,690   9,419    -916 -13,449
