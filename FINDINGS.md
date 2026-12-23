@@ -76,6 +76,16 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - X6 Sudden-drop helpers: sector breadth crashing >=20 pts in the minute -> 75.5% real (139) vs 69% [OLD]; volume >=1.5x -> 0/5 real, sellers ratio +0.2 -> 4/6
   [TICK, small samples] -> shadow only (R2S).
 
+- **X12 (23 Dec, [TICK] 32 days = 7 Sharekhan + 25 Zerodha incl. 21-23 Dec, full live replay, owner 16:21-17:18): ENTRY x EXIT GRID, 24 combinations.**
+  Net (32 d):        STEP     OLD     T07  SIMPLE     R2S   FXNOW
+             C      26,515  13,452  27,464  20,900  14,941     763
+             NOC    12,610  -2,706  13,690   9,419    -916 -13,449
+             C2     19,612   7,529  20,857  15,799   9,674  -5,964
+             E2     25,017  11,954  25,966  22,334  13,443     158
+  Best = C + 0.7R trail +27,464 vs live C + STEP +26,515: +949, t = 0.9, worse in the 1st half (-640), better in the 2nd -> FAILS 0z(1). Live pair (C + STEP) is in effect the best.
+  Entry: C best in every exit column; C2 -6,903 vs C (t -2.7, worse), E2 -1,498, NOC -13,905. Exit: T07 ~ STEP; SIMPLE, R2S, OLD, FXNOW clearly worse with every entry.
+  Losing days: C rows 12 of 32; NOC 17-20. CAVEAT: replays use today's sip-baseline.json (no daily baseline history), so 7 days differ a little from the 19-20 Dec runs (C 29-day was +30,162 then, +27,352 now).
+
 ## ENTRIES (frozen 0x - owner decides)
 - N1 All-day / all-stock entry: -2,687 to -50,024 on tick days -> OFF until a proven "direction right now" (see M3). [TICK]
 - N2 Re-entry blocked when Nifty AND breadth against: +1,290 on 10 re-entries (live since 3 Dec). [LIVE]

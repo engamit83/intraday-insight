@@ -3455,3 +3455,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
     E2      -837  -1041   -207   -2091   -898  -1691
   Best = C2 + 0.7R trail +291 (8 trades) vs live -837. 3 days / 8 trades = far too few to decide (0v/0z); the grid now runs every day.
   shadow-live.mjs = 24-engine grid (json 'grid' table + GRID lines in the log); test on 23 Dec fed as live = replay on all 24, trade by trade. Installed on the laptop 17:2x (same task V0-ShadowLive; live engine untouched). Undo = shadow-live.mjs from 4eb40b5.
+- 23 Dec 18:1x-21:0x: ENTRY x EXIT GRID on ALL 32 tick days (owner 17:18; FINDINGS X12). Best C+T07 +27,464 vs live C+STEP +26,515 (+949, t 0.9, worse in 1st half) -> nothing passes 0z(1); live pair stays. C beats C2/E2/NOC in every column; T07 ~ STEP, other exits worse. Note: background jobs stop when a reply ends - the run was kept alive by staying in the turn (restart at 18:16 lost the first 40 min).
