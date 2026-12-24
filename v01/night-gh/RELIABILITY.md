@@ -8,3 +8,5 @@ Laptop the same night: awake hold ran 23x, 'late poll ok at 23:59', done-v01-202
 | 22 Dec | 8 runs: probes 17:53, 18:53, 19:53, 20:53 + 21:47, 22:47, 23:17, 23:41 | 00:57, 01:26, 01:58, 02:22, 02:56, 03:25, 03:59, 04:27 (23 Dec) | +7h04m, +6h33m, +6h05m, +5h29m, +5h09m, +4h38m, +4h42m, +4h46m | 200 all | NO (0 of 8) | FAIL - all after midnight, 0 items each |
 Night 2 conclusion [FACT, 2 nights, 12 runs]: every scheduled run on this repo starts ~4.5-7h late and lands after midnight IST, whatever the cron hour (17:53 probe -> 00:57).
 Runs also come ~30 min apart in order (queue). As scheduled, GitHub Actions cannot capture the IST evening. Next: report to Copilot (R-032 addendum); options = stop the test, or keep it 10 nights only to see if delays shrink as the repo matures.
+| 23 Dec | same 8 runs (17:53 ... 23:41 IST) | 00:38, 01:07, 01:32, 02:14, 02:49, 03:25, 03:45, 04:20 (24 Dec) | +6h45m ... +4h39m | 200 all | NO (0 of 8) | FAIL - all after midnight, 2-4 items each |
+After 3 nights / 20 scheduled runs: 0 runs before midnight IST; delays 4.6-7.1h, no sign of improvement.
