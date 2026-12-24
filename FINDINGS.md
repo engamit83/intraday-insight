@@ -76,6 +76,11 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - X6 Sudden-drop helpers: sector breadth crashing >=20 pts in the minute -> 75.5% real (139) vs 69% [OLD]; volume >=1.5x -> 0/5 real, sellers ratio +0.2 -> 4/6
   [TICK, small samples] -> shadow only (R2S).
 
+- **X12b (24 Dec evening) - EXACT GRID, replaces X12 [TICK, exact days only]:** each of the 24 combos = a separate app (own 09:20 picks, own trades), that morning's baseline rebuilt day by day like updateBaseline (chain from 3 Dec), feed previous close taken from that day's 09:20 record (not in the tick file). Check: live-rule app = live picks + trades + breadth_at_entry.
+  EXACT days = 22, 23, 24 Dec only (Zerodha). NOT exact: 3-21 Dec (morning baseline needs 2 Dec / Nov days with no tick file), all Sharekhan days, all of Oct/Nov -> left out.
+  Picks: all 24 apps chose the live picks (same picking rules; entry rules differ only after 09:20). C.STEP = live (0 / -837 / -463).
+  3-day totals: C2.T07 -172 (best), C.T07 -670, C2.STEP -802, C.STEP (live) -1,300, NOC.STEP -4,137 (worst; rule C saved +2,837 on these days). 9-15 trades per combo.
+  0z: nothing passes - 3 days / ~10 trades is far too few (need ~20 days / 100 trades). X8/X9 (C evidence) and X12 used inexact baselines: treat them as hints only.
 - **X12 (23 Dec) - NOT EXACT, DO NOT DECIDE ON IT (owner 24 Dec 00:04: every input must be that day's live input): breadth liquid-list came from the 23 Dec baseline, not each day's. Exact rerun with rebuilt per-day baselines pending. [TICK] 32 days = 7 Sharekhan + 25 Zerodha incl. 21-23 Dec, full live replay, owner 16:21-17:18): ENTRY x EXIT GRID, 24 combinations.**
   Net (32 d):        STEP     OLD     T07  SIMPLE     R2S   FXNOW
              C      26,515  13,452  27,464  20,900  14,941     763

@@ -3467,3 +3467,10 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Note: the live shadow program still uses the live 09:20 picks; owner 24 Dec 00:18 wants each combination to pick its own -> change in the 17:00 exact-rerun work (outside market hours).
 - RECORDERS: LATE 24 Dec 105 trades -23,266 -> 31 days 4,413 trades -9,37,705 | PRE-OPEN 10 trades +1,128 -> 30 days 300 trades -59,898.
 - Fri 25 Dec NSE holiday. Mon 28 Dec checks + review scheduled.
+
+### 24 Dec 17:00-18:10 - EXACT GRID RERUN (owner 24 Dec 00:04-00:33, rules 0z0/0z1)
+- New tools/research/dec2026/chain.mjs: rebuilds each morning baseline by replaying days in order + updateBaseline; checks own picks + trades + breadth vs live.
+- Found: the tick file lacks the feed's 09:15 previous close (live used it for 9 stocks on 24 Dec) -> gap check differed. Fix: take it from that day's 09:20 live record (gapWith of picks + gap-skipped). With it the archived 24 Dec morning baseline reproduces live exactly.
+- Rebuilt chain from 3 Dec equals the archived AFTER-12-23 (except ICICIPRULI, no ticks any more). Exact days: 22, 23, 24 Dec. 21 Dec and earlier fail (2 Dec / Nov have no tick file).
+- rp-exit-variants.mjs: OWN=1 = own picks (no forcePicks). Grid on the 3 exact days -> FINDINGS X12b. Rebuilt baselines + results in tools/data/baselines/rebuilt/.
+- Next: rebuild 2 Dec (and needed Nov days) from Kite minute candles, keep only days that then reproduce live; live shadow program -> own picks before Mon 28 Dec 09:05.

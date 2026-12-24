@@ -33,7 +33,11 @@ if (!process.env.TRAP_TEST && !process.env.BR_TEST && !process.env.EXBR_TEST && 
 export const ENTRIES = { C: {}, NOC: { breadthBuyMin: 0, breadthSellMax: 100 }, C2: { c2Max: 1.0 }, E2: { exc: 'E2' } }
 export const EXITS = { STEP: {}, OLD, T07: { trailSteps: [], trailDist: 0.7 }, SIMPLE: { ...SIMPLE, beAt: 0, trailSteps: [] }, R2S: { ...OLD, r2Signs: true, indFile: IND }, FXNOW: { ...OLD, fastExitNow: true } }
 if (process.env.COMBO) { for (const k of Object.keys(V)) delete V[k]; for (const [en, eo] of Object.entries(ENTRIES)) for (const [xn, xo] of Object.entries(EXITS)) V[`${en}.${xn}`] = { ...xo, ...eo } }
-const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: true /* 20 Dec: rule C needs breadth in every replay */, fadeShadow: false, ...o } })]))
+const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => [k, new SipEngine({ dataDir: fs.mkdtempSync(path.join(os.tmpdir(), 'rpm-')), baseline: JSON.parse(fs.readFileSync(bf, 'utf8')), day, rules: { ...SIP_RULES, forcePicks: process.env.OWN ? null : fp, lateShadow: false, preopenShadow: false, withBreadth: true /* 20 Dec: rule C needs breadth in every replay */, fadeShadow: false, ...o } })]))
+// 24 Dec (owner 00:18-00:33): OWN=1 -> every app picks its own stocks. The feed's 09:15 previous close is not in the tick file, so it is taken from
+// that day's 09:20 live record (gapWith of picks + gap-skipped) - information live had at 09:20, nothing later.
+if (process.env.OWN) { const lg = new Map(); for (const c of [...(st.picks ?? []), ...(st.gapSkipped ?? [])]) if (c.gapWith != null) lg.set(c.sym, c)
+  for (const e of Object.values(engs)) { const orig = e.prevCloseFor.bind(e); e.prevCloseFor = (sym) => { const c = lg.get(sym), o = e.or.get(sym); return c && o?.open > 0 ? o.open / (1 + c.gapWith * (c.dir === 'BUY' ? 1 : -1) / 100) : orig(sym) } } }
 const base = Date.parse(`${day}T00:00:00+05:30`); let first = true
 const rl = readline.createInterface({ input: fs.createReadStream(tf).pipe(zlib.createGunzip()) })
 for await (const line of rl) { if (first) { first = false; continue }
@@ -41,5 +45,5 @@ for await (const line of rl) { if (first) { first = false; continue }
   const tick = { price: +p[2], cum: p[3] ? +p[3] : undefined, bid: p[4] ? +p[4] : undefined, bidQty: p[5] ? +p[5] : undefined, ask: p[6] ? +p[6] : undefined, askQty: p[7] ? +p[7] : undefined, totBuy: p[8] ? +p[8] : undefined, totSell: p[9] ? +p[9] : undefined }
   for (const e of Object.values(engs)) e.onTick(p[1], tick, ts) }
 const out = {}
-for (const [k, e] of Object.entries(engs)) { e.onTimer(base + (15 * 3600 + 15 * 60) * 1000); out[k] = { net: Math.round(e.closed.reduce((a, t) => a + (t.netRs ?? 0), 0)), n: e.closed.length, trades: e.closed.map((t) => [t.sym, t.dir, t.reason, Math.round(t.netRs), t.inTs]), p8ev: e.p8ev ?? [], mxl: e.mxl ?? [] } }
+for (const [k, e] of Object.entries(engs)) { e.onTimer(base + (15 * 3600 + 15 * 60) * 1000); out[k] = { picks: (e.picks ?? []).map((p) => p.sym + ' ' + p.dir).join(';'), net: Math.round(e.closed.reduce((a, t) => a + (t.netRs ?? 0), 0)), n: e.closed.length, trades: e.closed.map((t) => [t.sym, t.dir, t.reason, Math.round(t.netRs), t.inTs]), p8ev: e.p8ev ?? [], mxl: e.mxl ?? [] } }
 console.log(JSON.stringify({ day, ...out }))
