@@ -3458,3 +3458,12 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 23 Dec 18:1x-21:0x: ENTRY x EXIT GRID on ALL 32 tick days (owner 17:18; FINDINGS X12). Best C+T07 +27,464 vs live C+STEP +26,515 (+949, t 0.9, worse in 1st half) -> nothing passes 0z(1); live pair stays. C beats C2/E2/NOC in every column; T07 ~ STEP, other exits worse. Note: background jobs stop when a reply ends - the run was kept alive by staying in the turn (restart at 18:16 lost the first 40 min).
 - 24 Dec 08:4x V0.1: GH night 3 FAIL (0/8 before midnight). Laptop not reachable at 08:45 (2 tries) -> 23 Dec night / 24 Dec events unchecked; no computer-use tools in this session -> R-032 still unsent.
 - 24 Dec 15:5x V0.1: 23 Dec night FAILED (laptop down 23:50-23:59) -> 24 Dec not admissible, 0 trades. 1 of 4 nights covered so far. Copilot app not running -> R-032 still unsent.
+
+### 24 Dec 2026 (Thu) - DAILY REVIEW (C day 4)
+- HQ mailbox V0: empty. Baseline archived: tools/data/baselines/sip-baseline-AFTER-2026-12-24.json (this morning's = AFTER-2026-12-23).
+- Live: 2 trades, net -463 (LOSING DAY; 2 losing days in 4 since C). COROMANDEL BUY 09:20 -277 (stop 09:32, breadth 41%); re-entry 09:41 -186 (stall exit 10:30, breadth 50.6%). C skipped nothing.
+- LIVE SHADOWS (24 combos, live picks + this morning's baseline) = evening replay with the MORNING baseline: equal on all 24, trade by trade; C.STEP = live.
+  Day grid: every entry row identical (one signal); exits STEP/OLD/T07/R2S -463, SIMPLE +343 (wider stop survived, trail exit), FXNOW -329.
+- Note: the live shadow program still uses the live 09:20 picks; owner 24 Dec 00:18 wants each combination to pick its own -> change in the 17:00 exact-rerun work (outside market hours).
+- RECORDERS: LATE 24 Dec 105 trades -23,266 -> 31 days 4,413 trades -9,37,705 | PRE-OPEN 10 trades +1,128 -> 30 days 300 trades -59,898.
+- Fri 25 Dec NSE holiday. Mon 28 Dec checks + review scheduled.
