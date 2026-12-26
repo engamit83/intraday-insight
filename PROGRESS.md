@@ -3474,3 +3474,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Rebuilt chain from 3 Dec equals the archived AFTER-12-23 (except ICICIPRULI, no ticks any more). Exact days: 22, 23, 24 Dec. 21 Dec and earlier fail (2 Dec / Nov have no tick file).
 - rp-exit-variants.mjs: OWN=1 = own picks (no forcePicks). Grid on the 3 exact days -> FINDINGS X12b. Rebuilt baselines + results in tools/data/baselines/rebuilt/.
 - Next: rebuild 2 Dec (and needed Nov days) from Kite minute candles, keep only days that then reproduce live; live shadow program -> own picks before Mon 28 Dec 09:05.
+- 26 Dec (Sat) 08:4x V0.1: GH nights 4-5 FAIL (0/16 before midnight; 0/36 overall). Laptop not reachable (2 tries) -> nights 24/25 Dec unchecked. Next trading day Mon 28 Dec (my earlier note 'Fri 26 Dec' was wrong: 26 Dec is Saturday).

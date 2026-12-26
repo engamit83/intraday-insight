@@ -10,3 +10,6 @@ Night 2 conclusion [FACT, 2 nights, 12 runs]: every scheduled run on this repo s
 Runs also come ~30 min apart in order (queue). As scheduled, GitHub Actions cannot capture the IST evening. Next: report to Copilot (R-032 addendum); options = stop the test, or keep it 10 nights only to see if delays shrink as the repo matures.
 | 23 Dec | same 8 runs (17:53 ... 23:41 IST) | 00:38, 01:07, 01:32, 02:14, 02:49, 03:25, 03:45, 04:20 (24 Dec) | +6h45m ... +4h39m | 200 all | NO (0 of 8) | FAIL - all after midnight, 2-4 items each |
 After 3 nights / 20 scheduled runs: 0 runs before midnight IST; delays 4.6-7.1h, no sign of improvement.
+| 24 Dec | 8 runs | 00:26-04:16 (25 Dec) | ~+4.6h to +7h | 200 all | NO (0 of 8) | FAIL |
+| 25 Dec | 8 runs | 00:20-04:15 (26 Dec) | ~+4.5h to +7h | 200 all | NO (0 of 8) | FAIL |
+After 5 nights / 36 scheduled runs: 0 before midnight IST. Delays steady at 4.5-7h; no improvement.
