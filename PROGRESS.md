@@ -3475,3 +3475,14 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - rp-exit-variants.mjs: OWN=1 = own picks (no forcePicks). Grid on the 3 exact days -> FINDINGS X12b. Rebuilt baselines + results in tools/data/baselines/rebuilt/.
 - Next: rebuild 2 Dec (and needed Nov days) from Kite minute candles, keep only days that then reproduce live; live shadow program -> own picks before Mon 28 Dec 09:05.
 - 26 Dec (Sat) 08:4x V0.1: GH nights 4-5 FAIL (0/16 before midnight; 0/36 overall). Laptop not reachable (2 tries) -> nights 24/25 Dec unchecked. Next trading day Mon 28 Dec (my earlier note 'Fri 26 Dec' was wrong: 26 Dec is Saturday).
+
+### 26 Dec (Sat) WEEKLY REVIEW - V0
+- Laptop not reachable (bridge offline, 2 tries) -> .md copy to the laptop pending (rule 0c: at next link).
+- Live paper all days: 147 trades, -6,567, losing days 18 of 27 trade days, worst -5,508.
+- From 14 Dec (STEP exits): 19 trades -4,089, all 6 trade days lost (21, 22 Dec no trades). BUY 18 -4,875 | SELL 1 +786. Stops 14 -5,950, trail 4 +1,075, squareoff 1 +786.
+  Breadth at entry: BUY >60% 10 trades -2,352 | BUY 40-60 3 -1,112 | BUY <40 5 -1,411 (14-18 Dec, before C) | SELL 40-60 1 +786.
+- Week 21-24 Dec (rule C live): 9 trades -1,300 (23 Dec -837, 24 Dec -463); 21-22 Dec no trade (C skipped everything).
+- EXIT BOARD from 14 Dec on the same entries (STEP = live -4,089, replay = live): OLD -3,556 | T07 -3,151 | SIMPLE -3,214 | R2S -3,292 | FXNOW -3,641.
+  vs live: T07 +938 (t 1.4, both halves better), R2S +797 (t 1.4, 2nd half worse), SIMPLE +875 (t 0.3, losing days 3 vs 6, 2nd half worse), OLD +533, FXNOW +448. 19 trades - none meets the bar (>= 50 trades, > 2 SE). 14-21 rows old baseline, 22-24 exact.
+- Diagnosis: losses are BUY trades stopped out early (best R mostly 0.1-0.5) - entries at the 09:20 break into a rising market that faded (23 Dec: 5 BUY stops at breadth 57-69%). The exits are not the main loss; the entries' first move is weak.
+- Next Saturday review scheduled 2 Jan (trig_01VNLG6SnxCZrWR68ZJTTtxp). Mon 28 Dec 08:50 checks + 16:00 review scheduled. Kite reminder 6 Jan.
