@@ -1,5 +1,5 @@
 # V0.4 "STRATEGIES" - start here (owner Amit, created by HQ 28 Dec 2026 00:34 IST)
-New V0.4 chat: Amit types `read v04/START-HERE.md in engamit83/intraday-insight`. Read this file fully, then CLAUDE.md (rules 0, 0c, 0f, 0i, 0q, 0z1, usage rule 18 Dec, the V0.4 owner line), then v04/STRATEGIES.md, v04/S1-SOURCE-NOTES.md, v04/LOG.md and hq/mailbox/V04.md (act on OPEN items).
+New V0.4 chat: Amit types `read v04/START-HERE.md in engamit83/intraday-insight`. Read this file fully, then CLAUDE.md (rules 0, 0c, 0f, 0i, 0q, 0z1, 0z2, usage rule 18 Dec, the V0.4 owner lines), then v04/STRATEGIES.md, v04/S1-SOURCE-NOTES.md, v04/LOG.md and hq/mailbox/V04.md (act on OPEN items).
 
 ## 1. What V0.4 is
 V0.4 "Strategies" tests trading STRATEGIES that Amit brings from outside (videos, podcasts, books), one by one, honestly, on paper.
@@ -15,6 +15,7 @@ First strategy = S1: the "09:15 first 30-second candle, stock options" strategy 
 - RULE 0z1 applies fully: before any task, write back in 1-3 lines what you understood; anything unclear -> ask Amit first.
 - Usage rule (18 Dec): warn Amit before heavy jobs; heavy work in parts, evenings.
 - Tell Amit every change (0f); log in v04/LOG.md.
+- RULE 0z2: when a step needs Amit's hands, say in ONE line what Claude cannot do + the exact action for him; keep 'WAITING FOR AMIT' items in v04/LOG.md.
 
 ## 3. How every strategy is tested (honest testing)
 1. Spec + pass mark written in v04/STRATEGIES.md BEFORE any result is seen; assumptions marked as assumptions; every variant counted.
@@ -32,3 +33,18 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 3. Run the 1-minute past check of S1 (hint only) -> report.
 4. [Amit's decision] Live recording of option ticks 09:14-09:35 (ATM +/- 2 strikes, CE+PE, of the S1 stocks; full depth): either added to V0's Zerodha feed or a separate recorder. Build 30-second candles from them.
 5. Live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
+
+## 6. CURRENT STATE (HQ, 28 Dec 01:20 IST) - read this before step 1
+- Step 2 STARTED by HQ (one-time exception, Amit 00:46): December contracts (expiry Tue 29 Dec) downloading on the laptop since 01:08,
+  ALL 218 F&O stocks (not top 20), ATM +/-3 strikes CE+PE, 1-min candles + OI for 09:14-09:40, and the stocks' day + 09:14-09:40 minute candles,
+  ~3 months back. Folder: D:\intraday\intraday-insight\v04\data\s1\2026-12-29\ (progress.log, manifest.json, ranking.csv, stocks\, options\).
+  Tool: v04\tools\s1-download.bat (double-click; skips files already saved, safe to re-run; --expiry=YYYY-MM-DD for Jan/Feb). HQ checks it ~02:40.
+- Step 4 DECIDED (Amit 00:41): a SEPARATE V0.4 recorder (V0 feed untouched). Not built yet; first check the Kite WebSocket connection limit.
+- FINDINGS tonight: (1) at night Zerodha quote volume = 0, so the "top 20 by option volume" list (A2) cannot be made at night -> all stocks downloaded;
+  (2) many stock options are illiquid (e.g. 360ONE: flat candles, 0 volume most minutes). So A2 must be RE-DEFINED with Amit: choose the S1 stocks from
+  the downloaded data itself (real option volume at 09:15-09:16 on EARLIER days only - no look-ahead).
+- ZERODHA LOGIN that works from Amit's phone: run D:\intraday\live-feed\kite-login.bat on the laptop (it waits 10 min); Amit logs in with
+  https://kite.zerodha.com/connect/login?v=3&api_key=cvowbuc7chh6ajz2 ; the phone then shows "cannot reach 127.0.0.1" - Amit pastes that address in
+  the chat and Claude opens it in the laptop's built-in browser -> "Login done". (Login lasts until ~6 AM next day.)
+- STILL OPEN: Amit's OK on spec v1 + the new A2; pass mark; Jan + Feb downloads (after the next login); the 1-min past check; the recorder.
+- WAITING FOR AMIT: laptop on until the December download finishes (~02:30).
