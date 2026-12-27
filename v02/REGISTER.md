@@ -810,3 +810,18 @@ DECISION (fixed now): mean diff >= -0.03R -> 0.195% stays the realistic research
 diff < -0.07R -> the stressed cost is the truth: H12 marked 'LIVE PAPER ON PROBATION' in the SCOREBOARD (live paper continues unchanged - the live record is the real test),
 and the next research priority becomes cost reduction (entry mechanics). Also reported: median, SE, 95% band, same sign %. n ~50 = a measurement with a wide band, stated.
 Not tested: Zerodha tick days (no H12 research trades there - minute data ends 9 Nov), queue position / partial fills. Script v02/research/t5_truecost.py.
+RESULT T5 (run 27 Dec 2026 11:1x IST, spec above unchanged; H12 trades rebuilt from the 2026 minute bundle only - all features are trailing windows, so the Oct-Nov trades are identical: 52 trades, as the spec expected).
+| | n | research R (0.195%) | tick R (conservative fills + statutory) | paired diff |
+|---|---|---|---|---|
+| all 52 | 52 | | | 2 no break (M&MFIN 22 Oct, LT 28 Oct), 2 other side (PGEL 28 Oct, BHARTIARTL 6 Nov) - left out as the spec says |
+| used (same side) | 48 | +0.635 | +0.595 | mean -0.041, median +0.012, SE 0.043, 95% [-0.125, +0.043]; same sign 48/48 (100%) |
+Bad-print check: the script flagged one |diff| > 1R case, HINDALCO 6 Nov (research +2.09R, tick +0.92R). Inspected: largest deviation of any tick from its 21-tick median = 0.50% (the 09:15:04
+opening print 923.60) - NOT a bad print. The gap is real mechanics: the tick range includes that opening print, so the breakout came later and the trail ran differently. It stays in
+the mean (spec). Descriptive only: without it n 47, mean -0.017R.
+Where the gap comes from (descriptive): 30 of 48 trades within 0.07R (stop-outs and square-offs are nearly identical); the cost sits in trailing exits on ticks (KEI, INFY,
+HINDALCO, MPHASIS, TORNTPHARM -0.3 to -1.2R) partly offset by better tick exits (CASTROLIND +0.9, INDUSTOWER +0.4).
+DECISION (by the frozen rule): -0.07 <= -0.041 < -0.03 -> REALISTIC H12 = +0.105R - 0.041R = +0.064R per trade (SCOREBOARD line set to it). Not 'on probation'.
+Honest limits: n 48 on 8 days, band width +-0.08R -> the realistic H12 lies roughly between -0.02R and +0.15R; Sharekhan ticks only (Zerodha days have no H12 research trades);
+queue position / partial fills not modelled. Live paper keeps measuring the real number. Rough t at +0.064R over 2,496 trades ~ 2.5 (day-t lower) - a thin edge, so C2's conclusion
+stands even stronger: V0.2 needs more independent event edges and/or cheaper exits. Next cost lever to study = the TRAIL on ticks (where the gap is), not entries.
+T5 = measurement, not counted. V0.2 hypotheses tried: 56, survivors 3 (live rule unchanged).
