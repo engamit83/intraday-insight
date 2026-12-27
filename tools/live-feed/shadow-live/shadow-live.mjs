@@ -16,6 +16,7 @@ import { SipEngine, SIP_RULES } from './sip-engine-rp.mjs'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d }
 const TEST = process.argv.includes('--test')
+const OWNP = !process.argv.includes('--forced-picks') // 27 Dec: own picks by default; --forced-picks = old way (undo)
 const LIVE = arg('--live', 'D:\\intraday\\live-feed'); const OUT = arg('--out', HERE)
 const nowIst = () => new Date(Date.now() + 5.5 * 3600e3)
 const DAY = arg('--day', nowIst().toISOString().slice(0, 10))
@@ -46,20 +47,25 @@ async function main() {
   // a second copy (task fired twice / double-click) must not run next to a running one
   try { const st = fs.statSync(SUM); const j = JSON.parse(fs.readFileSync(SUM, 'utf8')); if (!TEST && j.status === 'running' && Date.now() - st.mtimeMs < 90000) { log('another shadow-live is already running - this copy stops'); return } } catch {}
   // 1) wait for the live 09:20 picks (the live engine writes them into sip-state-DAY.json)
-  let picks = null
+  let picks = null, gapSk = []
   for (;;) {
-    try { const s = JSON.parse(fs.readFileSync(STATE, 'utf8')); if (Array.isArray(s.picks) && s.picks.length) picks = s.picks } catch {}
+    try { const s = JSON.parse(fs.readFileSync(STATE, 'utf8')); if (Array.isArray(s.picks) && s.picks.length) { picks = s.picks; gapSk = s.gapSkipped ?? [] } } catch {}
     if (picks) break
     if (!TEST && secIst() > 11 * 3600) { log('no live picks by 11:00 - stopping (feed or engine did not run?)'); write({ status: 'no picks' }); return }
     await sleep(5000)
   }
   // same cleaning as the evening replay: live-only fields never leak into a shadow
   const fp = picks.map(({ book0, brokeAt, breadthSkip, skipWhy, ...p }) => p)
-  log(`picks: ${fp.map((p) => `${p.sym} ${p.dir}`).join(', ')}`)
+  log(`live picks: ${fp.map((p) => `${p.sym} ${p.dir}`).join(', ')}`)
+  // 27 Dec (owner 24 Dec 00:18-00:33): every shadow app picks its OWN stocks (no forced picks). The feed's 09:15 previous close is not in the
+  // ticks file, so it is taken from the live 09:20 record (gapWith of picks + gap-skipped) = what live knew at 09:20 - same as rp-exit-variants OWN=1.
+  const lg = new Map(); for (const c of [...picks, ...gapSk]) if (c.gapWith != null) lg.set(c.sym, c)
   const baseline = JSON.parse(fs.readFileSync(BASE, 'utf8'))
   const work = path.join(OUT, 'work', DAY, 'run-' + Date.now()) // fresh folder each start: the engine would reload an old saved state; we always re-read the ticks from the start
   const engs = Object.fromEntries(Object.entries(V).map(([k, o]) => { const dd = path.join(work, k); fs.mkdirSync(dd, { recursive: true })
-    return [k, new SipEngine({ dataDir: dd, baseline, day: DAY, rules: { ...SIP_RULES, forcePicks: fp, lateShadow: false, preopenShadow: false, withBreadth: true, fadeShadow: false, ...o } })] }))
+    return [k, new SipEngine({ dataDir: dd, baseline, day: DAY, rules: { ...SIP_RULES, forcePicks: OWNP ? null : fp, lateShadow: false, preopenShadow: false, withBreadth: true, fadeShadow: false, ...o } })] }))
+  if (OWNP) for (const e of Object.values(engs)) { const orig = e.prevCloseFor.bind(e); e.prevCloseFor = (sym) => { const c = lg.get(sym), o = e.or.get(sym); return c && o?.open > 0 ? o.open / (1 + c.gapWith * (c.dir === 'BUY' ? 1 : -1) / 100) : orig(sym) } }
+  let pickChecked = false
   const base = Date.parse(`${DAY}T00:00:00+05:30`)
   // 2) tail the live ticks file from its start (catch-up), then follow it as it grows
   let off = 0, rest = '', first = true, nTicks = 0, lastT = '', ended = false, lastSum = 0
@@ -72,6 +78,8 @@ async function main() {
     const tick = { price: +p[2], cum: p[3] ? +p[3] : undefined, bid: p[4] ? +p[4] : undefined, bidQty: p[5] ? +p[5] : undefined, ask: p[6] ? +p[6] : undefined, askQty: p[7] ? +p[7] : undefined, totBuy: p[8] ? +p[8] : undefined, totSell: p[9] ? +p[9] : undefined }
     for (const e of Object.values(engs)) e.onTick(p[1], tick, ts)
     nTicks++; lastT = p[0]
+    if (OWNP && !pickChecked && engs['C.STEP'].picks) { pickChecked = true; const own = engs['C.STEP'].picks.map((x) => `${x.sym} ${x.dir}`).sort().join(', '), lv = fp.map((x) => `${x.sym} ${x.dir}`).sort().join(', ')
+      log(`own picks ${own === lv ? '= live picks (check OK)' : '!= live picks - CHECK FAILED: ' + own}`) }
   }
   const events = () => { for (const [k, e] of Object.entries(engs)) { const s = seen[k]
     for (const t of e.trades.values()) { const id = `${t.sym}@${t.inTs}`; if (t && t.inTs && !t.exit && !s.open.has(id)) { s.open.add(id); log(`${k.padEnd(9)} ENTER ${t.dir} ${t.sym} @ ${t.entry ?? ''} (${new Date((t.inTs ?? 0) + 5.5 * 3600e3).toISOString().slice(11, 19)})`) } }
@@ -80,7 +88,7 @@ async function main() {
     for (const [k, e] of Object.entries(engs)) sh[k] = { name: NAME[k], net: Math.round((e.closed ?? []).reduce((a, t) => a + (t.netRs ?? 0), 0)), n: (e.closed ?? []).length,
       trades: (e.closed ?? []).map((t) => [t.sym, t.dir, t.reason, Math.round(t.netRs), t.inTs]), open: [...e.trades.values()].filter((t) => t && t.inTs && !t.exit).map((t) => [t.sym, t.dir, t.entry]) }
     const grid = Object.fromEntries(Object.keys(ENTRIES).map((en) => [en, Object.fromEntries(Object.keys(EXITS).map((xn) => [xn, sh[`${en}.${xn}`].net]))]))
-    write({ status, ticks: nTicks, lastTick: lastT, picks: fp.map((p) => [p.sym, p.dir]), grid, shadows: sh }) }
+    write({ status, ticks: nTicks, lastTick: lastT, picks: fp.map((p) => [p.sym, p.dir]), ownPicks: OWNP ? (engs['C.STEP'].picks ?? []).map((p) => [p.sym, p.dir]) : null, grid, shadows: sh }) }
   for (;;) {
     let size = 0; try { size = fs.statSync(TICKS).size } catch {}
     if (size > off) {
