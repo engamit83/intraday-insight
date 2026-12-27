@@ -31,3 +31,8 @@ Pros: done by 09:30; a trade setup every day; no indicators.
 - Smallest Kite candle = 1 minute (HQ's understanding) -> 30-s candles must be built from live ticks.
 - Active (current) option contracts may have candles for their short life - NOT confirmed, testable with our API.
 - Honest test path: record option ticks live from now (our Zerodha feed) and paper-trade forward, or buy past data from an NSE-registered vendor (Amit's decision).
+
+## Amit's notes (27 Dec 22:48-23:21)
+- "Bigger question we need to test" - does it make money after real spreads + costs. Amit: "we will go step by step" - nothing started; HQ's test outline (record option ticks 09:14-09:35, replay each variant as its own app, pass mark first, ~20-30 days) waits for his steps. Open questions for him: who runs it (new version / HQ idea test), recording via V0 feed vs separate recorder (Zerodha login rule), stock list, test all U1-U5 variants or fix them first.
+- Confirmed: trade options of SEVERAL stocks at the same time (each stock's own first candle decides its call/put; each trade small).
+- Liquidity handling to include: trade only when bid-ask gap is small and enough quantity waits at the best prices (Zerodha 5-level depth); paper fills at the real bid/ask; size chosen so the order fills near the best price (speaker: 1-2 lots).
