@@ -4,3 +4,4 @@
 - 28 Dec 01:09 (HQ) S1 December (expiry 29 Dec) download running on the laptop: all 218 stocks, ATM +/-3 strikes, 09:14-09:40 minutes, 1-min candles + OI. Finding: illiquid stock options show flat candles with 0 volume -> S1 universe must be picked by real option volume in these files.
 - 28 Dec 01:42 (HQ) Stock selection talk with Amit recorded in STRATEGIES.md: podcast top gainers/losers = main candidate; SKIP SLOW STOCKS (Concor example) - cut-off to be measured from data and confirmed; count (5+5?) and choice 1/2/3 still open.
 - 28 Dec 01:47 (HQ) Podcast no-entry filter P4: test with + without, decide on data (Amit). Podcast-version test suggested, not yet decided.
+- 28 Dec 01:49 (HQ) Working method (Amit): test as given first, then fix flaws one by one on unseen days towards 95-100%. In START-HERE 3b.

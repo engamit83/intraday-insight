@@ -24,6 +24,10 @@ First strategy = S1: the "09:15 first 30-second candle, stock options" strategy 
 4. Results: trades, win %, average win/loss, net after costs, losing days, worst day; what was NOT tested.
 5. Change a rule only with Amit's OK; a change = new variant id, judged on fresh data.
 
+## 3b. WORKING METHOD (Amit 28 Dec 01:49)
+First test every strategy EXACTLY AS GIVEN (baseline). Then study every losing trade (why it lost), fix ONE flaw at a time, check each fix on UNSEEN days
+(and live paper) and keep only what holds -> step by step towards 95-100% (Rule 0 direction). Never tune on the same days until it looks perfect (that gives a fake 100%).
+
 ## 4. Reports to Amit
 Short, simple English: done / result (numbers) / next step + one real example trade. No long tables.
 
