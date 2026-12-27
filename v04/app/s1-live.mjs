@@ -258,7 +258,8 @@ async function main() {
   const engine = new S1Engine(stocks, optsSub)
 
   // recorder file
-  const tickF = path.join(OUT, `ticks-${DAY}.csv.gz`), gz = zlib.createGzip(), fout = fs.createWriteStream(tickF, { flags: 'a' }); gz.pipe(fout)
+  let tickF = path.join(OUT, TEST ? `ticks-test-${DAY}.csv.gz` : `ticks-${DAY}.csv.gz`); for (let i = 2; fs.existsSync(tickF); i++) tickF = path.join(OUT, `ticks-${TEST ? 'test-' : ''}${DAY}-${i}.csv.gz`) // never append to an older file
+  const gz = zlib.createGzip(), fout = fs.createWriteStream(tickF, { flags: 'a' }); gz.pipe(fout)
   gz.write('recv_ms,token,symbol,ltp,ltq,atp,vol,tot_buy,tot_sell,open,high,low,prev_close,ltt,oi,oi_high,oi_low,ex_ts,' +
     Array.from({ length: 5 }, (_, i) => `b${i + 1}q,b${i + 1}p,b${i + 1}n`).join(',') + ',' + Array.from({ length: 5 }, (_, i) => `a${i + 1}q,a${i + 1}p,a${i + 1}n`).join(',') + '\n')
   const symOf = (tok) => stocks.get(tok)?.name || optsSub.get(tok)?.ts || String(tok)
