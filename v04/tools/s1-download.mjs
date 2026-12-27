@@ -87,7 +87,7 @@ say(`S1 download start: expiry ${EXP}, ${names.length} stocks with options, ${op
 // 1) rank stocks by option volume of the last session (Zerodha quote, 1 request/s, 200 per request)
 let ranking
 const rankFile = path.join(dir, 'ranking.csv')
-if (fs.existsSync(rankFile)) ranking = fs.readFileSync(rankFile, 'utf8').trim().split('\n').slice(1).map((l) => { const p = l.split(','); return { name: p[0], vol: +p[1], oi: +p[2] } })
+if (fs.existsSync(rankFile)) ranking = fs.readFileSync(rankFile, 'utf8').trim().split('\n').slice(1).map((l) => { const p = l.split(','); return { name: p[0], vol: +p[1], oi: +p[2] } }).sort((a, b) => (b.vol - a.vol) || (b.oi - a.oi))
 else {
   const vol = new Map(), oi = new Map()
   for (let i = 0; i < opts.length; i += 200) {
@@ -96,7 +96,7 @@ else {
     for (const o of part) { const d = q.data?.['NFO:' + o.ts]; if (!d) continue; vol.set(o.name, (vol.get(o.name) || 0) + (d.volume || 0) * 1); oi.set(o.name, (oi.get(o.name) || 0) + (d.oi || 0)) }
     await sleep(1100)
   }
-  ranking = names.map((n) => ({ name: n, vol: vol.get(n) || 0, oi: oi.get(n) || 0 })).sort((a, b) => b.vol - a.vol)
+  ranking = names.map((n) => ({ name: n, vol: vol.get(n) || 0, oi: oi.get(n) || 0 })).sort((a, b) => (b.vol - a.vol) || (b.oi - a.oi)) // at night Zerodha quote volume is 0 -> open interest decides the order
   fs.writeFileSync(rankFile, 'name,option_volume_last_session,option_oi\n' + ranking.map((r) => `${r.name},${r.vol},${r.oi}`).join('\n') + '\n')
   say(`ranking saved (${ranking.length} stocks); top ${TOP}: ${ranking.slice(0, TOP).map((r) => r.name).join(' ')}`)
 }
