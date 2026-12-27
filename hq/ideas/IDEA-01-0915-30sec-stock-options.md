@@ -63,3 +63,20 @@ Unverified CLAIMS in the podcast (marketing, no data shown): "10% every day", "c
 - It is a ~26-min CLIP of the same Rajesh Jain podcast (word-for-word the podcast's 12:32-51:03 part: Power India, Bajaj Fin, WAAREE, ATM only, 30-s wait, exit 09:25-09:30). NO new rules.
 - It contains NONE of the review's examples (Reliance, KEI, LIC). Those were the REVIEWER'S own live tests ("let's check in the live market"), so the review is most likely built on this podcast/clip - matching: "first red candle usually stays red for 15 min", "enter ~09:16, good night at 09:30", ATM, stock options not index.
 - Review-only additions (not said by Rajesh in either transcript): 30-second chart, fixed +10% target order, stop = low of the first candle.
+
+## RE-READ ALL 3 TRANSCRIPTS LINE BY LINE (28 Dec 00:2x) - FINAL UNDERSTANDING, REVIEW (first-transcript) VERSION - DRAFT TEST SPEC v1 (NOT run)
+Amit 28 Dec 00:14-00:22: test the FIRST-transcript version; past data 1-minute is OK (only option available); live must be 30-second; "what is not clear we assume first, then refine on data"; entry happens by 09:16.
+Confirmed on re-read (line refs = review transcript):
+ R1 Stock options of liquid stocks, several at once; not index (L12-13). Review also says stocks are "identified within 30 seconds" (L74).
+ R2 Two 30-s charts: stock and option (L9-11).
+ R3 Side = colour of the STOCK's first 30-s candle 09:15:00-09:15:30: green -> CALL, red -> PUT (L18, L31). The OPTION candle's colour does not matter (LIC L38-41).
+ R4 Strike = ATM at the CLOSE of that stock candle (L20-21).
+ R5 Entry = first tick where the OPTION's price breaks the HIGH of the OPTION's first 30-s candle (L23, L33 KEI high ~220 -> entry ~220); position made between 09:15 and 09:16 (L24) -> LAST ENTRY 09:16, else no trade (LIC L39-42).
+ R6 STOP = low of the same OPTION first candle - NOW CLEAR from the KEI context (L32-34: "30-s candle of the 5300 call ... its high ~220 ... this candle's low is our stop loss"). (Earlier marked unclear U1 - resolved.)
+ R7 Target = "FIRST target 10% of the option value" (L25-26); examples exit at +10% as the full return (L28, L33). Nothing said about a second target -> assume full exit at +10%.
+ R8 Done by 09:30 (L4 "good night at 09:30 with targets"; pros L62-65) -> assume sell at 09:30 if neither target nor stop.
+ R9 Size 1-2 lots (L58-60).
+Still not in any transcript -> ASSUMPTIONS for v1 (Amit asked HQ to choose): doji first candle -> no trade; stocks = 20 F&O stocks with the most option volume; expiry = current month, next month in the final expiry week; one trade per stock per day, 1 lot; stop and target in the same 1-minute candle -> count the stop; fills live = buy at ask / sell at bid, past = candle prices + a spread/cost allowance.
+1-MINUTE MAPPING (past data, approximation only): stock + option first candle = 09:15:00-09:15:59; entry only if the 09:16 candle breaks the option's first-candle high (fill = that high, or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
+Data: past = Kite 1-min candles of ACTIVE option contracts only (Dec expiry data is lost after expiry - download first); live = record option ticks 09:14-09:35 and build 30-s candles.
+Open before running: Amit's OK on this spec, the Dec download, and how live option ticks are recorded (V0 feed vs separate recorder).

@@ -6,3 +6,4 @@
 - 2026-12-27 14:0x: Amit "do it" -> ADDENDUM 1 appended to v02/DIRECTIVE.md (6 guard rails, original unchanged), mailbox HQ-20261227-2 to V02 (confirm per point), CLAUDE.md owner line added. | V0.2 | remove the addendum block + CLAUDE.md line
 - 2026-12-27 22:3x: Amit asked to note the YouTube 9:15 30-second stock-options strategy -> hq/ideas/IDEA-01-0915-30sec-stock-options.md (clear points, 5 unclear points U1-U5, data facts). Note only, nothing built. | none (idea) | none
 - 2026-12-27 23:5x: IDEA-01 updated from the full Rajesh Jain podcast (P1-P10, U1-U7, unverified claims). Note only. | none (idea) | none
+- 2026-12-28 00:2x: IDEA-01 - all 3 transcripts re-read; draft test spec v1 (review version) written: stop = option first-candle low now clear (KEI), "first target 10%", entry by 09:16, 1-min mapping for past data. Not run. | none (idea) | none
