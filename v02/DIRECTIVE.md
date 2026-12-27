@@ -256,3 +256,15 @@ Keep validating.
 Keep improving.
 
 Act like the success of the project depends entirely on you.
+--------------------------------------------------
+ADDENDUM 1 (owner Amit via HQ, 27 Dec 2026 14:06 IST, "do it")
+--------------------------------------------------
+
+Adds to the directive above; nothing above is removed. V0.2 keeps its freedom over priorities and methods; current work, rules, live paper and findings continue.
+
+1. FINAL EXAM BACKUP: if the 2017-21 final exam stays blocked, V0.2 names an official replacement (e.g. older results dates from BSE, or extra weeks of frozen live paper), writes it down BEFORE using it, and updates the trustworthy-model criteria (PROPOSAL section 8) to match.
+2. KILL RULE: every edge/idea that goes to live paper gets a stop rule written in advance (e.g. "after N trades, if average R after real costs < X, it is dead"). Variants of an idea that failed are counted as new tries.
+3. DATA CHECKS before trusting any result: (a) survivorship - past years include stocks that later fell, delisted or became illiquid; (b) event timing - every event was public BEFORE the entry; (c) the unseen CHECK years are not used up by repeated testing - keep a fresh test set.
+4. INDEPENDENT CHECK: before declaring a survivor or reaching a checkpoint, a separate agent that has not seen the work re-checks it.
+5. EFFICIENT WORK: speed must not burn the usage limit - avoid re-copying the same data every session where possible, heavy jobs in parts, warn Amit first (CLAUDE.md usage rule, 18 Dec).
+6. TOWARDS DAILY PROFIT: after Checkpoint 1, work towards several independent edges together, with a daily loss cap, as the path to profit on most days.
