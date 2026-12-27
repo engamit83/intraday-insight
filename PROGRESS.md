@@ -3488,3 +3488,9 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Diagnosis: losses are BUY trades stopped out early (best R mostly 0.1-0.5) - entries at the 09:20 break into a rising market that faded (23 Dec: 5 BUY stops at breadth 57-69%). The exits are not the main loss; the entries' first move is weak.
 - Next Saturday review scheduled 2 Jan (trig_01VNLG6SnxCZrWR68ZJTTtxp). Mon 28 Dec 08:50 checks + 16:00 review scheduled. Kite reminder 6 Jan.
 - 27 Dec 10:5x V0.1 (Amit: 'laptop is connected do the pending work'): nights 24/25/26 Dec MISSED (recorder stopped 18:00/17:00/23:25) -> Mon 28 Dec cannot be admissible. Coverage 1 of 7 nights. Copilot app (copilotapp.exe) not running - only the Office 'Copilot' hub resolves -> R-032 (with 4 addenda) still unsent.
+
+### 27 Dec (Sun, owner 10:46 "laptop is connected do the pending work")
+- Laptop .md copy done (CLAUDE, PROGRESS, FINDINGS).
+- LIVE SHADOW PROGRAM -> OWN PICKS: D:\intraday\intraday-insight\shadow-live\shadow-live.mjs md5 e5353b6f (11,481 b); every shadow app picks its own 09:20 stocks; feed previous close from the live 09:20 record; logs 'own picks = live picks (check OK)'.
+  Tested on 24 Dec in --test mode: all 24 = exact replay. Backup shadow-live-before-own.mjs (0deefd18); undo = copy the backup back (or start with --forced-picks). Live from Mon 28 Dec 09:05.
+- Exact chain rebuilt from 12 Nov: 2 Dec / 11 Nov feed never logged in -> not in the live baseline. 9 exact days (10-24 Dec, not 11 Dec). Grid -> FINDINGS X12c: rule C +6,964 vs no C, t 2.84; best exit C.T07 +938 (t 1.4, no pass).

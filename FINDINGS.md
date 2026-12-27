@@ -76,6 +76,10 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - X6 Sudden-drop helpers: sector breadth crashing >=20 pts in the minute -> 75.5% real (139) vs 69% [OLD]; volume >=1.5x -> 0/5 real, sellers ratio +0.2 -> 4/6
   [TICK, small samples] -> shadow only (R2S).
 
+- **X12c (27 Dec) - EXACT GRID ON 9 DAYS, replaces X12b [TICK, exact]:** chain rebuilt from 12 Nov (2 Dec and 11 Nov had no Zerodha login -> never in the live baseline). EXACT = 10, 14, 16, 17, 18, 21, 22, 23, 24 Dec: every day the live-rule app gave exactly the live picks and live net (10 Dec NOC.OLD -2,614, 14-18 NOC.STEP, 21-24 C.STEP); all 24 apps picked the live picks. Not exact: 12 Nov-9 Dec (picks differ), 11 Dec (partial day), Sharekhan days.
+  Totals (9 days): C.T07 -2,205 (best, +938 vs live, t 1.4, both halves better) | C.R2S -3,032 | C.STEP (live) -3,143, 4 losing days | C.FXNOW -3,387 | C2.STEP -4,939 | C.SIMPLE -5,515 | NOC.STEP -10,107, 9 losing days.
+  RULE C vs no C (same exits STEP): +6,964, t 2.84, better in both halves, losing days 9 -> 4 = passes the > 2 SE test on exact days (only 9 days / 32 vs 15 trades - still short of the 20-day bar). E2 = C on every day (never differed). C2 worse than C (-1,796).
+  Exit rows: nothing passes (T07 t 1.4). Days 14-18 replay with today's rules; live then had no C.
 - **X12b (24 Dec evening) - EXACT GRID, replaces X12 [TICK, exact days only]:** each of the 24 combos = a separate app (own 09:20 picks, own trades), that morning's baseline rebuilt day by day like updateBaseline (chain from 3 Dec), feed previous close taken from that day's 09:20 record (not in the tick file). Check: live-rule app = live picks + trades + breadth_at_entry.
   EXACT days = 22, 23, 24 Dec only (Zerodha). NOT exact: 3-21 Dec (morning baseline needs 2 Dec / Nov days with no tick file), all Sharekhan days, all of Oct/Nov -> left out.
   Picks: all 24 apps chose the live picks (same picking rules; entry rules differ only after 09:20). C.STEP = live (0 / -837 / -463).
