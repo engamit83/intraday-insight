@@ -3,7 +3,7 @@ Every strategy: id, source, spec (rules + assumptions), pass mark (written befor
 
 ## S1 - "09:15 first 30-second candle, stock options" (review version)
 Source: YouTube review of Rajesh Jain's 09:15-09:30 method (Hindi), checked against the full podcast + clip (notes: v04/S1-SOURCE-NOTES.md). Amit chose the REVIEW version (28 Dec 00:14).
-Status: SPEC v1 DRAFT - waiting for Amit's OK. Nothing run.
+Status (28 Dec 02:35): SPEC v1 - LIVE PAPER RUNNING from Mon 28 Dec with PROVISIONAL selection (top 5+5, slow cut 1.5%) - Amit still to confirm the 6 open points (START-HERE section 6). December past data downloading. Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
 Rules (from the review):
  1. Liquid STOCK options, several stocks at once; not index options.
  2. Side = colour of the STOCK's first candle (live 09:15:00-09:15:30): green -> CALL, red -> PUT. Option candle colour does not matter.

@@ -38,7 +38,7 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 2. STARTED 28 Dec 01:08 (December, see section 6) - Download 1-minute candles of the ACTIVE stock option contracts (December expiry first - its data is lost at expiry) + the stocks, for the S1 stock list. Zerodha keeps no data for expired options.
 3. Run the 1-minute past check of S1 (hint only) -> report.
 4. DECIDED (Amit 00:41): a SEPARATE V0.4 recorder for live option ticks 09:14-09:35 (all F&O stocks + ATM CE/PE +/-2 strikes, full depth). Build 30-second candles from them.
-5. Live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
+5. STARTED Mon 28 Dec (section 7): live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
 
 ## 6. CURRENT STATE (HQ, 28 Dec 01:20 IST) - read this before step 1
 - Step 2 STARTED by HQ (one-time exception, Amit 00:46): December contracts (expiry Tue 29 Dec) downloading on the laptop since 01:08,
