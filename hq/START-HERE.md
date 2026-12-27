@@ -17,6 +17,7 @@ You cannot see the other chats' conversations - only what they wrote in these fi
 - **V0** - the main paper-trading app (Zerodha live feed on the laptop, sip-engine, rule C live since 21 Dec, 20-day freeze to ~16 Jan, live shadows since 22 Dec). Chat: Amit + Claude only ("V0 chat"). Daily checks 08:50-15:25 + 16:00 review.
 - **V0.1** - separate app; Microsoft Copilot = Research Director (Alpha #1 validation, discovery). Claude obeys Copilot, Amit not involved. Own chat.
 - **V0.2** - Claude = Research Director/quant/engineer, fully independent, intraday only, paper only. Own chat + daily 19:41 scheduled session.
+- **V0.4 "Strategies"** - tests strategies Amit brings from outside (S1 = 09:15 first-30-s stock-options). Amit + Claude partners. Own chat (v04/START-HERE.md). Created 28 Dec.
 Fixed for ALL versions: paper only - never real orders or money; never read .env / kite-token files; no deletes on the laptop; laptop code changes outside 09:00-15:30; tell Amit every change (0f); usage rule (heavy jobs evenings, warn first).
 
 ## 3. What HQ does
