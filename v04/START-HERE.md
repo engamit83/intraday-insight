@@ -73,3 +73,9 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 - Tested 28 Dec 02:15: connection test OK (2,383 instruments, snapshot ticks parsed + recorded); engine selftest OK (entry at ask, target/stop at bid, no entry after 09:16).
 - Known limits: strikes added at 09:15:20 (big gaps) may miss part of their first candle (counted in the report); laptop must be on at 08:50; no login by 09:20 = no day.
 - Daily: the V0.4 chat (or HQ until it is opened) reads s1-report-DAY.txt after 09:45 and reports to Amit; reviews at 15 + 30 live days (3b).
+
+## 8. PAST-DATA TEST (built by HQ 28 Dec 02:4x, Amit 02:37) - HINT ONLY
+- v04\tools\s1-past.mjs / s1-past.bat (no network, no orders): S1 on the downloaded 1-minute candles, same rules mapped to 1 minute (entry only in the 09:16 candle,
+  stop first if stop+target in one minute, entry minute = stop only), slippage 0.5% and 1% each side + full costs; BASE + F2 + top 1/3/10 + no-slow + all + RANK CUT-OFF table.
+- Days: only where the contract is the CURRENT month (Dec contract: 25 Nov - 21 Dec = 19 days); final-week days separate. P4 not testable yet (needs 15:29 candles), F1 live only.
+- Checked: selftest OK; real-data check on DLF (19 days, 8 trades) runs correctly. Full run after the December download finishes.

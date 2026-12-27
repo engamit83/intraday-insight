@@ -11,3 +11,4 @@
 - 28 Dec 02:01 (HQ) F1/F2 tested past + live then tailored (Amit); F1 spread = live only (no bid/ask in past data).
 - 28 Dec 02:20 (HQ) S1 LIVE paper recorder built + installed (task V04-S1-Live Mon-Fri 08:50, first run today). Connection test OK. START-HERE section 7. WAITING FOR AMIT: Zerodha login after 06:00 (before 09:15), laptop on.
 - 28 Dec 02:32 (HQ) Rank cut-off study (Amit): background trades of all qualifying stocks -> find the rank where stocks stop earning; decide at 15/30 days.
+- 28 Dec 02:45 (HQ) Past-test program built (v04/tools/s1-past.mjs), checked on DLF; full run after the download. START-HERE section 8.
