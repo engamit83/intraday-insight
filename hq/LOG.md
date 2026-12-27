@@ -16,3 +16,4 @@
 - 28 Dec 02:20 HQ: V0.4 S1 live recorder/paper trader built (v04/app/s1-live.mjs), connection test OK, Windows task V04-S1-Live installed (Mon-Fri 08:50, undo uninstall-v04-live.bat). WAITING FOR AMIT: Zerodha login after 06:00 today, laptop on + awake from 08:50. December download still running (84/218 at 02:12, ETA ~03:45).
 - 28 Dec 02:40 HQ check: December download 117/218 stocks, no errors, still running (ETA ~03:50). 04:00 + 04:05 checks scheduled.
 - 28 Dec 04:00 HQ check: December download 216/218 stocks, 0 errors, ~10,700 option files saved; finishing in ~2 min. Past test run at 04:05.
+- 28 Dec 04:06 HQ: December download DONE 04:02 (218 stocks, 22,114 requests, 0 errors). Past test NOT run - laptop screen locked; retry 08:35. WAITING FOR AMIT: unlock + Zerodha login before 09:15.

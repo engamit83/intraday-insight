@@ -13,3 +13,4 @@
 - 28 Dec 02:32 (HQ) Rank cut-off study (Amit): background trades of all qualifying stocks -> find the rank where stocks stop earning; decide at 15/30 days.
 - 28 Dec 02:45 (HQ) Past-test program built (v04/tools/s1-past.mjs), checked on DLF; full run after the download. START-HERE section 8.
 - 28 Dec 04:00 HQ check: December download 216/218 stocks, 0 errors, ~10,700 option files saved; finishing in ~2 min. Past test run at 04:05.
+- 28 Dec 04:06 HQ: December download DONE 04:02 (218 stocks, 22,114 requests, 0 errors). Past test NOT run - laptop screen locked; retry 08:35. WAITING FOR AMIT: unlock + Zerodha login before 09:15.
