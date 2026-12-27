@@ -26,7 +26,9 @@ First strategy = S1: the "09:15 first 30-second candle, stock options" strategy 
 
 ## 3b. WORKING METHOD (Amit 28 Dec 01:49)
 First test every strategy EXACTLY AS GIVEN (baseline). Then study every losing trade (why it lost), fix ONE flaw at a time, check each fix on UNSEEN days
-(and live paper) and keep only what holds -> step by step towards 95-100% (Rule 0 direction). Never tune on the same days until it looks perfect (that gives a fake 100%).
+(and live paper) and keep only what holds.
+LIVE REVIEW POINTS (Amit 01:53): review S1 live paper at 15 trading days and at 30 trading days (full numbers + flaws + side-by-side fixes); then Amit decides
+whether more days are needed before changing rules. Fixes run side by side (shadow) meanwhile; S1 itself unchanged until a review decides; one change at a time -> -> step by step towards 95-100% (Rule 0 direction). Never tune on the same days until it looks perfect (that gives a fake 100%).
 
 ## 4. Reports to Amit
 Short, simple English: done / result (numbers) / next step + one real example trade. No long tables.
