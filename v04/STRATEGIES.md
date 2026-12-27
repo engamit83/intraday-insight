@@ -21,6 +21,8 @@ STOCK SELECTION - discussed with Amit 28 Dec 01:26-01:42 (HQ chat):
  - Podcast way (P1) = the main candidate: after 09:15, % change vs previous close of all F&O stocks -> top gainers / top losers (same as NSE "Securities in F&O"
    list; adjust previous close on dividend/bonus/split days). Past: 09:15 minute vs previous close; live: 09:15:30 ticks. A2 (top 20 by option volume) kept
    only as a comparison. Amit has NOT yet chosen 1 / 2 / 3 (podcast / A2 / both) nor the count (HQ suggested top 5 gainers + top 5 losers) - ask him.
+ - Amit 01:54: the slow-stock rule is PART OF THE STRATEGY AS GIVEN (podcast) -> settled in the PAST-DATA test (what Rajesh meant by 'slow', Concor as the anchor),
+   slow stocks removed BEFORE live paper starts; live uses the filter from day 1 (not a later fix).
  - SKIP SLOW STOCKS (Amit 01:42 "remember to find such stocks and skip"): podcast gives only one example (Concor = "slow"), no definition. TODO: measure
    Concor's usual daily range + 09:15-09:30 move vs fast stocks in the downloaded data, propose a cut-off (e.g. 10-day average high-low range < ~1.5% -> skip),
    chosen with EARLIER days only, marked as OUR rule; confirm with Amit before the test.

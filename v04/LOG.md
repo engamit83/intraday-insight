@@ -6,3 +6,4 @@
 - 28 Dec 01:47 (HQ) Podcast no-entry filter P4: test with + without, decide on data (Amit). Podcast-version test suggested, not yet decided.
 - 28 Dec 01:49 (HQ) Working method (Amit): test as given first, then fix flaws one by one on unseen days towards 95-100%. In START-HERE 3b.
 - 28 Dec 01:53 (HQ) Live review points: 15 and 30 trading days, then Amit decides on more days (START-HERE 3b).
+- 28 Dec 01:54 (HQ) Slow-stock rule settled in past-data test, active from live day 1 (Amit).
