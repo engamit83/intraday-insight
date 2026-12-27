@@ -5,3 +5,4 @@
 - 2026-12-27 14:0x: HQ-20261227-1 sent to V02 mailbox (suggestions only, V0.2 keeps its freedom): weak spots W1-W4, improvements S1-S6 (data checks survivorship + event timing, live-paper pass/kill mark for Jan season, BSE for 2017-21 exam, cost lever, new edge families incl. peers of reporting companies). Amit asked. | V0.2 | none
 - 2026-12-27 14:0x: Amit "do it" -> ADDENDUM 1 appended to v02/DIRECTIVE.md (6 guard rails, original unchanged), mailbox HQ-20261227-2 to V02 (confirm per point), CLAUDE.md owner line added. | V0.2 | remove the addendum block + CLAUDE.md line
 - 2026-12-27 22:3x: Amit asked to note the YouTube 9:15 30-second stock-options strategy -> hq/ideas/IDEA-01-0915-30sec-stock-options.md (clear points, 5 unclear points U1-U5, data facts). Note only, nothing built. | none (idea) | none
+- 2026-12-27 23:5x: IDEA-01 updated from the full Rajesh Jain podcast (P1-P10, U1-U7, unverified claims). Note only. | none (idea) | none

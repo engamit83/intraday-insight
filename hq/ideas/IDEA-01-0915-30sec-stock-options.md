@@ -36,3 +36,25 @@ Pros: done by 09:30; a trade setup every day; no indicators.
 - "Bigger question we need to test" - does it make money after real spreads + costs. Amit: "we will go step by step" - nothing started; HQ's test outline (record option ticks 09:14-09:35, replay each variant as its own app, pass mark first, ~20-30 days) waits for his steps. Open questions for him: who runs it (new version / HQ idea test), recording via V0 feed vs separate recorder (Zerodha login rule), stock list, test all U1-U5 variants or fix them first.
 - Confirmed: trade options of SEVERAL stocks at the same time (each stock's own first candle decides its call/put; each trade small).
 - Liquidity handling to include: trade only when bid-ask gap is small and enough quantity waits at the best prices (Zerodha 5-level depth); paper fills at the real bid/ask; size chosen so the order fills near the best price (speaker: 1-2 lots).
+
+## FULL PODCAST (Rajesh Jain, ~1 h 14 min, Hindi transcript pasted by Amit 27 Dec 23:52) - what HE says
+NEW / DIFFERENT from the review video:
+P1. STOCK SELECTION: NSE India website -> Market data -> Gainers/Losers -> "Securities in F&O" (not Nifty 50). "After 9:15, whichever script comes first, pick it" (he prefers selling -> Losers list). Avoid slow stocks (his example: Concor "slow"). Then check the option's depth/liquidity (WAAREE 3000 strike had no depth -> used 3100).
+P2. WAIT 30 SECONDS after 09:15 - "fixed, no bravery before 30 s". He does NOT use a 30-s chart ("we don't get 30-s candles, minimum 1 minute; we watch the clock seconds"). Entry typically 09:15:40-09:16 ("40th-50th second").
+P3. DIRECTION TRIGGER (Power India example): opened 35,435, made high 35,500, then broke the OPEN price downward -> "confirmed it won't go up" -> sell side = buy PUT. Also: "if the first candle is red, most of the time it stays red for 15 minutes" (green -> call).
+P4. NO-ENTRY FILTER (Bajaj Finance / other examples, HQ's reading, not 100% clear in the Hindi): if today opens INSIDE the previous day's last (15:30) candle -> no entry; if it opens BREAKING it (gap) -> valid.
+P5. STRIKE: ATM ONLY, never OTM ("forget ITM/OTM"); nearest strike to spot (34,885 -> 34,900; if not listed, 35,000 or 35,500); liquidity checked in market depth.
+P6. OPTION ENTRY: WAAREE example - option open ~= low, entry above the option's first-minute high (56; filled 65 because no depth). Same as the review.
+P7. EXIT: book profit and "say good night" by about 09:25-09:30, even if the top was missed (example: close at 73 after a high of 100 - still book and leave). He mentions "10% a day" as the idea, not a fixed target order.
+P8. SIZE: single lot ("work with a single lot"); capital ~Rs 40-70k for stock options.
+P9. STOP LOSS: "there is a stop loss, exit at the stop loss" - the LEVEL IS NOT GIVEN.
+P10. Also says it works on Nifty "very little"; claims gold/silver/crude too. Course (paid) adds pivot points for entry/exit - not explained.
+Unclear points after the podcast:
+ U1 stop level - STILL OPEN (podcast gives no level; review said "low of this candle").
+ U2 last entry time - partly answered: usually 09:15:40-09:16; WAAREE entry "by the 4th minute" -> no fixed cutoff stated.
+ U3 time exit - ANSWERED: close by ~09:25-09:30 whatever happens.
+ U4 doji first candle - STILL OPEN.
+ U5 stocks/expiry - ANSWERED for stocks (F&O top gainer/loser after 09:15, not slow ones); expiry not stated (his example was an expiry day; near expiry options decay).
+ NEW U6 - direction rule: candle colour (review) vs break of the open price (podcast) - are both required, or the open-price break alone?
+ NEW U7 - the no-entry filter P4 (open inside the previous day's last candle) - confirm the meaning.
+Unverified CLAIMS in the podcast (marketing, no data shown): "10% every day", "capital doubles in 5 days", "max 3 stop-loss days in 20, zero when I trade". Examples shown: Power India, WAAREE, Bajaj Fin, Nifty 24000 CE - all chosen after the fact.
