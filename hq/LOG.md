@@ -14,3 +14,4 @@
 - 28 Dec 01:16 HQ: RULE 0z2 added to CLAUDE.md (say exactly what Claude cannot do + prompt Amit with the exact action). WAITING FOR AMIT: open the V0.4 chat (paste: read v04/START-HERE.md in engamit83/intraday-insight); keep laptop on till ~02:30.
 - 28 Dec 01:17 HQ: rule 0z2 made ALL-VERSION (CLAUDE.md) + HQ-20261228-2 sent to mailboxes V0, V01, V02, V04.
 - 28 Dec 02:20 HQ: V0.4 S1 live recorder/paper trader built (v04/app/s1-live.mjs), connection test OK, Windows task V04-S1-Live installed (Mon-Fri 08:50, undo uninstall-v04-live.bat). WAITING FOR AMIT: Zerodha login after 06:00 today, laptop on + awake from 08:50. December download still running (84/218 at 02:12, ETA ~03:45).
+- 28 Dec 02:40 HQ check: December download 117/218 stocks, no errors, still running (ETA ~03:50). 04:00 + 04:05 checks scheduled.
