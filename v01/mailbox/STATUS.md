@@ -22,3 +22,4 @@
 - GitHub recorder night 1: FAIL - all 4 runs 6h03m-6h42m late (ran 04:29-05:54 IST, after midnight; only 5 new-day items). Extra hourly probes added for the delay curve.
 - 23 Dec 15:5x: night 22 Dec FAILED (laptop down 23:30-23:40 despite awake hold; likely manual off). 23 Dec not admissible. R-032 waits for the Copilot app.
 - 24 Dec 15:5x: night 23 Dec FAILED (down 23:50-23:59). Nights covered 1/4. R-032 unsent (Copilot app closed).
+- 27 Dec: nights 24-26 MISSED; 28 Dec cannot count. Coverage 1/7 nights. R-032 waiting for the Copilot app.
