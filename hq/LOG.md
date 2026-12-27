@@ -9,3 +9,4 @@
 - 2026-12-28 00:2x: IDEA-01 - all 3 transcripts re-read; draft test spec v1 (review version) written: stop = option first-candle low now clear (KEI), "first target 10%", entry by 09:16, 1-min mapping for past data. Not run. | none (idea) | none
 - 2026-12-28 00:3x: Created V0.4 "Strategies" (Amit asked): v04/START-HERE.md, STRATEGIES.md (S1 spec v1 draft), S1-SOURCE-NOTES.md, LOG.md; hq/mailbox/V04.md; CLAUDE.md owner line; hq/START-HERE.md map. Nothing built/run. | V0.4 | delete v04/ + mailbox + CLAUDE.md line
 - 2026-12-28 00:4x: Amit: S1 recording = separate V0.4 recorder; download past option data now -> mailbox HQ-20261228-1 to V04 + CLAUDE.md line. | V0.4 | remove mailbox item + line
+- 2026-12-28 00:5x: Amit one-time exception: HQ starts V0.4 itself - wrote v04/tools/s1-download.mjs/.bat (self-test OK), CLAUDE.md line, v04/LOG.md. | V0.4 | delete the tools files
