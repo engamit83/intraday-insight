@@ -39,6 +39,11 @@ FIX CANDIDATES (from the review's warnings) - tested on PAST DATA and run SIDE B
  F1 spread filter: skip if the option bid-ask gap > ~1-2% of its price (level chosen on past/live data before judging);
  F2 stop-size filter: skip if the stop distance (entry - option first-candle low) is bigger than the +10% target (e.g. entry 100, stop 85, target 110 -> skip).
  Amit 02:01: F1 + F2 tested on past data AND live (15/30-day reviews), then tailored. NOTE: F1 needs bid/ask -> NOT in past 1-min candles -> F1 = LIVE ONLY; F2 = past (hint) + live.
+WHERE EACH ITEM IS TESTED (agreed with Amit 28 Dec 02:02):
+ main S1 rules: past = hint (1-min) | live = DECIDES (30-s) ; stock picking (top gainers/losers): past + live ;
+ slow stocks: DECIDED on past data, applied from live day 1 ; illiquid options: past partly (volume/OI) | live fully (depth) ;
+ no entry before 09:15:30: past approx | live exact ; P4 gap filter: past + live, with and without ;
+ F2 stop-size: past hint + live (15/30-day reviews) ; F1 spread: LIVE ONLY ; costs: past estimated | live real.
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).

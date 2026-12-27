@@ -35,9 +35,9 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 
 ## 5. First steps for S1 (in order; each needs Amit's go where marked)
 1. Confirm S1 spec v1 with Amit (v04/STRATEGIES.md).
-2. [Amit's go] Download 1-minute candles of the ACTIVE stock option contracts (December expiry first - its data is lost at expiry) + the stocks, for the S1 stock list. Zerodha keeps no data for expired options.
+2. STARTED 28 Dec 01:08 (December, see section 6) - Download 1-minute candles of the ACTIVE stock option contracts (December expiry first - its data is lost at expiry) + the stocks, for the S1 stock list. Zerodha keeps no data for expired options.
 3. Run the 1-minute past check of S1 (hint only) -> report.
-4. [Amit's decision] Live recording of option ticks 09:14-09:35 (ATM +/- 2 strikes, CE+PE, of the S1 stocks; full depth): either added to V0's Zerodha feed or a separate recorder. Build 30-second candles from them.
+4. DECIDED (Amit 00:41): a SEPARATE V0.4 recorder for live option ticks 09:14-09:35 (all F&O stocks + ATM CE/PE +/-2 strikes, full depth). Build 30-second candles from them.
 5. Live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
 
 ## 6. CURRENT STATE (HQ, 28 Dec 01:20 IST) - read this before step 1
@@ -52,5 +52,10 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 - ZERODHA LOGIN that works from Amit's phone: run D:\intraday\live-feed\kite-login.bat on the laptop (it waits 10 min); Amit logs in with
   https://kite.zerodha.com/connect/login?v=3&api_key=cvowbuc7chh6ajz2 ; the phone then shows "cannot reach 127.0.0.1" - Amit pastes that address in
   the chat and Claude opens it in the laptop's built-in browser -> "Login done". (Login lasts until ~6 AM next day.)
-- STILL OPEN: Amit's OK on spec v1 + the new A2; pass mark; Jan + Feb downloads (after the next login); the 1-min past check; the recorder.
+- DECIDED WITH AMIT 28 Dec 01:26-02:03 (details in v04/STRATEGIES.md): podcast stock picking (top gainers/losers) = main candidate; from live day 1:
+  skip slow stocks (Concor anchor, cut-off set on past data), skip illiquid options (nearest liquid strike), no entry before 09:15:30, stock options only;
+  P4 gap filter tested with + without; fixes F1 spread (live only) + F2 stop-size (past + live) side by side; reviews at 15 + 30 live days; working method 3b.
+- STILL OPEN - ASK AMIT FIRST (rule 0z1): (1) stock picking: podcast / busiest options / both; (2) how many a day (HQ: top 5 gainers + 5 losers);
+  (3) also test the full podcast version next to S1?; (4) confirm the P4 definition; (5) pass mark; (6) OK on spec v1 as now written.
+  Then: Jan + Feb downloads (next login), the 1-min past check, the separate recorder (check WebSocket limit first).
 - WAITING FOR AMIT: laptop on until the December download finishes (~02:30).
