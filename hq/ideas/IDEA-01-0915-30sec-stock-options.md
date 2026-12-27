@@ -58,3 +58,8 @@ Unclear points after the podcast:
  NEW U6 - direction rule: candle colour (review) vs break of the open price (podcast) - are both required, or the open-price break alone?
  NEW U7 - the no-entry filter P4 (open inside the previous day's last candle) - confirm the meaning.
 Unverified CLAIMS in the podcast (marketing, no data shown): "10% every day", "capital doubles in 5 days", "max 3 stop-loss days in 20, zero when I trade". Examples shown: Power India, WAAREE, Bajaj Fin, Nifty 24000 CE - all chosen after the fact.
+
+## Third transcript (Amit 27 Dec 23:59) - relation check
+- It is a ~26-min CLIP of the same Rajesh Jain podcast (word-for-word the podcast's 12:32-51:03 part: Power India, Bajaj Fin, WAAREE, ATM only, 30-s wait, exit 09:25-09:30). NO new rules.
+- It contains NONE of the review's examples (Reliance, KEI, LIC). Those were the REVIEWER'S own live tests ("let's check in the live market"), so the review is most likely built on this podcast/clip - matching: "first red candle usually stays red for 15 min", "enter ~09:16, good night at 09:30", ATM, stock options not index.
+- Review-only additions (not said by Rajesh in either transcript): 30-second chart, fixed +10% target order, stop = low of the first candle.
