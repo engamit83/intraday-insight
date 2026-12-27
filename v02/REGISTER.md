@@ -797,3 +797,16 @@ IMPORTANT side fact (descriptive, honest): at the stressed 0.265% cost the LIVE 
 double-count part of the spread (C1 measured statutory + spread + slippage at 0.11-0.17% for these stocks, and 0.195% already had a buffer), so the truth lies between +0.055R
 and +0.105R. This is the most important open number for V0.2 -> next measurement T5 (registered before running): minute-research fill vs conservative tick fill on the SAME
 trades of all Zerodha tick days, to fix the realistic cost of H12 once. V0.2 hypotheses tried: 56, survivors 3 (live rule unchanged).
+
+## T5 - TRUE FILL COST OF H12 (registered 27 Dec 2026 10:5x IST, BEFORE any tick file is loaded; a measurement of replay = reality, not counted)  [TICK, Sharekhan]
+Why: H32 showed H12 is +0.105R at the research cost 0.195% but only +0.055R (below its bar) at a stressed 0.265%. Which number is real decides whether H12 is solid.
+Trades: the 52 H12 research trades (H32_trades.csv, same orb15 clean run) on the 8 tick days 22, 23, 26, 27, 28, 29, 30 Oct and 6 Nov 2026 (the only tick days inside the research
+window, day <= 9 Nov; 9 Nov has no H12 trade). Data: data\ticks-DAY.csv (Sharekhan, read only). Research R at 0.195% = file R + 0.0007 / (0.5 x ATR20).
+Tick replay per trade (= the live program's method since 23 Dec): range = traded high/low 09:15:00-09:29:59; first tick 09:30:00-12:59:59 beyond it -> side;
+entry = max(offer, price) BUY / min(bid, price) SELL; stop 0.5 x ATR20 x entry; trail from +1.5R at 1R behind the best traded price; exit at the first tick through the stop at
+min(bid, price) BUY / max(offer, price) SELL; otherwise the last tick before 15:15:00 by the same rule. Cost = statutory only at Rs 2,500 risk (T1 formula) - spread and slippage
+are already inside the fill prices. Paired difference per trade = tick R - research R. No-break / other-side / bad-print cases are listed and left out of the mean (reported).
+DECISION (fixed now): mean diff >= -0.03R -> 0.195% stays the realistic research cost; -0.07 <= diff < -0.03 -> realistic H12 = +0.105R + diff (SCOREBOARD line set to it);
+diff < -0.07R -> the stressed cost is the truth: H12 marked 'LIVE PAPER ON PROBATION' in the SCOREBOARD (live paper continues unchanged - the live record is the real test),
+and the next research priority becomes cost reduction (entry mechanics). Also reported: median, SE, 95% band, same sign %. n ~50 = a measurement with a wide band, stated.
+Not tested: Zerodha tick days (no H12 research trades there - minute data ends 9 Nov), queue position / partial fills. Script v02/research/t5_truecost.py.
