@@ -41,3 +41,5 @@ Instruction: <what, why, by when>
 Reply (version chat writes here): DONE <what was done, numbers> | REFUSED <rule + why> | QUESTION <...>
 ```
 The version chat changes status to DONE / REFUSED and fills the reply; HQ reads replies at its next start.
+
+- RULE 0z2 (28 Dec): say exactly what Claude cannot do + give Amit the exact action; keep "WAITING FOR AMIT" items in hq/LOG.md.
