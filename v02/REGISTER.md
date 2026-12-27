@@ -825,3 +825,31 @@ Honest limits: n 48 on 8 days, band width +-0.08R -> the realistic H12 lies roug
 queue position / partial fills not modelled. Live paper keeps measuring the real number. Rough t at +0.064R over 2,496 trades ~ 2.5 (day-t lower) - a thin edge, so C2's conclusion
 stands even stronger: V0.2 needs more independent event edges and/or cheaper exits. Next cost lever to study = the TRAIL on ticks (where the gap is), not entries.
 T5 = measurement, not counted. V0.2 hypotheses tried: 56, survivors 3 (live rule unchanged).
+
+## D2 - DATA CHECKS ASKED BY ADDENDUM 1 / HQ-20261227-1 (W4a survivorship, W4b event timing)  (registered 27 Dec 2026 20:0x IST, BEFORE bhav-compact / news-compact are loaded in this session; a data-correctness measurement, not counted)  [OLD DATA: NSE bhavcopy daily + NSE announcements]
+Known before running (from code, not data): the minute bundles were downloaded (kite-history.mjs, Nov 2026) for the symbols in V0's sip-baseline AT THAT TIME (~520 stocks liquid in late 2026)
+-> the 2022-24 universe holds only stocks that were still listed AND liquid in 2026: survivorship bias exists by construction. D2 measures how big it is.
+Data: data\history-news\bhav-compact.csv (NSE daily, all EQ/BE/BZ symbols, read only), news-compact.csv (read only), symbol list of data\kite\minute\2022 (all files incl. empty ones = the bundle list).
+Window 2022-01 .. 2026-11-09 (same as H12). Results events = events.py build() exactly as H12 uses it.
+W4a: liquid by NSE daily data = 20-day mean turnover (previous days) >= Rs 25 cr, previous close >= 50, ATR20 = mean (high-low)/close of the previous 20 days; event = results stock-day with
+|open/prev_close - 1| / ATR20 >= 0.5 (the H12 qualifier on daily data). MISSING = such events whose symbol is not in the bundle list. A missing symbol whose NSE series ends and a bundle symbol's
+series starts within 3 trading days at a price within 3% is counted as a RENAME (not survivorship) and reported separately.
+Outcome proxy (daily data only, for BOTH groups, same formula): side = sign(gap); proxy R = (side x (close - open) / open - 0.00195) / (0.5 x ATR20), capped at +-6R (H19-like hold to close; NOT ORB15).
+DECISION (fixed now): M = share of events missing (excluding renames). M < 5% -> survivorship immaterial, H12 numbers stand. M >= 5% AND missing proxy below covered proxy by > 2 SE ->
+MATERIAL: realistic H12 lowered by M x (difference converted with the H19/H12 ratio, stated) and the 2017-21 / backup final exam must use a point-in-time universe. Otherwise (M >= 5%, no significant
+difference) -> bias present in membership but not in returns; H12 numbers stand, stated.
+W4b: every H12-type event classified by how it became known: T = a timed results filing between the previous close and 09:15 of day d; B = board-meeting calendar only (no timed pre-open filing).
+For B also: does a timed results filing appear on day d during 09:15-15:30 (results came AFTER the 09:30 entry window opened) or after 15:30? Timestamp sanity: share with no time, share at exactly 00:00:00,
+any timed filing whose date field and assigned day disagree by > 4 calendar days. Proxy R (formula above) by class, both on the bundle universe.
+DECISION (fixed now): look-ahead = a T event whose filing is stamped after 09:15 of d (impossible by construction - checked) or any event using information stamped after the entry; if found -> those
+trades are removed and H12 is re-scored at the next minute-data session. Class B is NOT look-ahead (the meeting date is public days before) but the LIVE program only trades B events after a
+recording gap (H29 fallback) -> if B is >= 10% of H12 events, research H12 differs from the live rule: reported, and the next minute-data session re-scores H12 on T events only (= the live rule) as a
+measurement. Script v02/research/d2_survivor_timing.py.
+
+## K1 - KILL RULE FOR LIVE PAPER H12 + FINAL-EXAM BACKUP (written 27 Dec 2026 20:0x IST, BEFORE the Jan 2027 results season; Addendum 1 points 1 + 2)
+Expected live R per trade (after real costs) = +0.064R (T5). Per-trade SD assumed 1.1R (H12 research spread). Checkpoints on the frozen live paper record (from 21 Dec 2026, conservative fills):
+after 40 / 80 / 120 / 200 live trades, H12 is DEAD (stops trading in paper, demoted to FAILED, its variants counted as new tries) if the live mean R < -0.28 / -0.18 / -0.14 / -0.09
+(= expected - 2 SE at that n). Also suspended at once if the live drawdown reaches 15R (section 8 criterion 4). Pass marks never moved; checked at every weekly review.
+FINAL EXAM BACKUP (named before use): 2017-21 stays blocked (NSE refuses the laptop; the shell cannot reach BSE). The official replacement = FE-B: the frozen live paper record itself,
+first 100 live H12 trades from 21 Dec 2026, judged ONCE when n = 100: PASS if mean R after real costs > 0; it is unseen by construction (future data). If 2017-21 data arrives before FE-B is judged,
+2017-21 is run once as well (with a point-in-time universe if D2 says survivorship is material). PROPOSAL section 8 criterion 1 updated to match.

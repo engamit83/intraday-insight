@@ -55,6 +55,7 @@ with losses controlled. Not 'never lose a day' - that comes later from more edge
 
 ## 8. Criteria for a trustworthy trading model (all must hold)
 1. >= 200 live paper trades on frozen rules (about 8-10 weeks), plus the same rules positive on 2025-26 and on the 2017-21 final exam.
+   (27 Dec, Addendum 1: while 2017-21 is blocked the final exam = FE-B, the first 100 frozen live paper trades judged once - REGISTER K1; kill rule K1 applies to every live edge.)
 2. Average R per trade after all costs > 0 with the lower 95% bound > 0 (roughly t >= 2 live, t >= 3 on history).
 3. Live result inside the band predicted by the backtest (live = backtest, within noise); replay = live every day.
 4. Positive in >= 60% of weeks; no calendar month negative by more than 5R; max drawdown < 15R (at Rs 1,000 per R = Rs 15,000).
