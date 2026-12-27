@@ -853,3 +853,17 @@ after 40 / 80 / 120 / 200 live trades, H12 is DEAD (stops trading in paper, demo
 FINAL EXAM BACKUP (named before use): 2017-21 stays blocked (NSE refuses the laptop; the shell cannot reach BSE). The official replacement = FE-B: the frozen live paper record itself,
 first 100 live H12 trades from 21 Dec 2026, judged ONCE when n = 100: PASS if mean R after real costs > 0; it is unseen by construction (future data). If 2017-21 data arrives before FE-B is judged,
 2017-21 is run once as well (with a point-in-time universe if D2 says survivorship is material). PROPOSAL section 8 criterion 1 updated to match.
+### D2 RESULT (run 27 Dec 2026 20:1x IST, spec d6a2dd6 unchanged, script d2_survivor_timing.py; NSE daily data only)
+W4a SURVIVORSHIP: 3,524 H12-type events (results day, |gap|/ATR20 >= 0.5, liquid by NSE turnover) in 2022-01..2026-11-09; 2,697 (76.5%) are in the bundle list, 827 (23.5%, 388 symbols) are NOT.
+Missing by later fate: 12 symbols gone (delisted/merged) 40 events (1.1%); 221 symbols still listed but now < Rs 25 cr 409 events (11.6%); 155 symbols still listed AND liquid but not in V0's list 378 events (10.7%)
+(e.g. TANLA, HAPPSTMNDS, GNFC, NAZARA, ABB, ROUTE). Renames: news-compact uses today's names (ETERNAL, TMPV, LTM for 2022) while NSE daily uses old names before a rename -> renamed stocks before
+the rename are invisible to THIS check (both groups); the research H12 itself is not affected (bundle + news both use today's names).
+Proxy R (gap direction, open -> close, after cost, NOT ORB15): covered -0.291 (SE 0.046), missing -0.425 (SE 0.068); difference -0.134, SE 0.082, z -1.63. By group: gone -0.309, now-illiquid -0.470, liquid-not-in-list -0.388.
+DECISION (frozen rule): M = 23.5% >= 5% and the difference is NOT > 2 SE -> bias present in membership but not proven in returns; H12 numbers stand, stated. Honest reading: the sign points the wrong way
+(stocks that later lost liquidity did worse), so the H12 research figure may be slightly optimistic; the only clean answer is a point-in-time re-score: 376 of the 388 missing symbols are still listed,
+so their minute history can be downloaded from Zerodha (the 12 gone ones cannot). Any final exam (2017-21 or FE-B history parts) must use a point-in-time universe.
+W4b EVENT TIMING: 118,727 results-type filings, 0.00% without a time, 0.00% at 00:00:00; 109 of 83,186 pre-open filings map to a day > 4 calendar days after their date field (long weekends/holidays - no look-ahead).
+No look-ahead found: every T event is stamped before 09:15 of its day by construction (checked). Classes on the covered events: T (timed pre-open filing) 2,435 = 90.3% (proxy -0.286); B (calendar only) 262 = 9.7%
+(proxy -0.331): B-after (results came after the close of d - the trade was BEFORE the results) 134 (5.0%, proxy -0.436), B-in-hours 92 (3.4%, -0.185), B-none 36 (1.3%).
+DECISION (frozen rule): B = 9.7% < 10% -> no re-score triggered (just under the line - stated). Research H12 = live rule within ~10% of events; the live program trades B events only after a recording gap (H29).
+D2 = measurement, not counted. V0.2 hypotheses tried: 56, survivors 3.
