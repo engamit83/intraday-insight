@@ -44,6 +44,9 @@ WHERE EACH ITEM IS TESTED (agreed with Amit 28 Dec 02:02):
  slow stocks: DECIDED on past data, applied from live day 1 ; illiquid options: past partly (volume/OI) | live fully (depth) ;
  no entry before 09:15:30: past approx | live exact ; P4 gap filter: past + live, with and without ;
  F2 stop-size: past hint + live (15/30-day reviews) ; F1 spread: LIVE ONLY ; costs: past estimated | live real.
+RANK CUT-OFF STUDY (Amit 28 Dec 02:32): every stock that fits the rules is paper-traded in the background (s1-all-DAY.csv), not only the top 5+5.
+ Measure result by RANK in the gainers/losers list (1, 2, 3 ...) -> find where stocks stop earning; keep the ranks above that line, drop the rest
+ (e.g. ranks 1-8 earn, 9+ lose -> take 8 a day). Judged at the 15/30-day reviews (live) + on past data as a hint.
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).

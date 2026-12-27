@@ -10,3 +10,4 @@
 - 28 Dec 01:59 (HQ) Agreed: (a) slow stocks (b) illiquid options (c) no entry before 09:15:30 (d) stock options only = from live day 1; fixes F1 spread filter, F2 stop-size filter = side-by-side, judged at 15/30 days.
 - 28 Dec 02:01 (HQ) F1/F2 tested past + live then tailored (Amit); F1 spread = live only (no bid/ask in past data).
 - 28 Dec 02:20 (HQ) S1 LIVE paper recorder built + installed (task V04-S1-Live Mon-Fri 08:50, first run today). Connection test OK. START-HERE section 7. WAITING FOR AMIT: Zerodha login after 06:00 (before 09:15), laptop on.
+- 28 Dec 02:32 (HQ) Rank cut-off study (Amit): background trades of all qualifying stocks -> find the rank where stocks stop earning; decide at 15/30 days.
