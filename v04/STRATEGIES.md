@@ -17,6 +17,14 @@ Assumptions (not in the source; HQ's choice, Amit asked "assume first, refine on
  A1 first candle with no colour (open = close) -> no trade; A2 stocks = the 20 F&O stocks with the most option volume (list fixed before the test);
  A3 expiry = current month; next month in the final week before expiry; A4 one trade per stock per day;
  A5 stop and target inside the same 1-minute candle (past data) -> count the stop; A6 fills: live buy at ask / sell at bid; past = candle price + spread/cost allowance.
+STOCK SELECTION - discussed with Amit 28 Dec 01:26-01:42 (HQ chat):
+ - Podcast way (P1) = the main candidate: after 09:15, % change vs previous close of all F&O stocks -> top gainers / top losers (same as NSE "Securities in F&O"
+   list; adjust previous close on dividend/bonus/split days). Past: 09:15 minute vs previous close; live: 09:15:30 ticks. A2 (top 20 by option volume) kept
+   only as a comparison. Amit has NOT yet chosen 1 / 2 / 3 (podcast / A2 / both) nor the count (HQ suggested top 5 gainers + top 5 losers) - ask him.
+ - SKIP SLOW STOCKS (Amit 01:42 "remember to find such stocks and skip"): podcast gives only one example (Concor = "slow"), no definition. TODO: measure
+   Concor's usual daily range + 09:15-09:30 move vs fast stocks in the downloaded data, propose a cut-off (e.g. 10-day average high-low range < ~1.5% -> skip),
+   chosen with EARLIER days only, marked as OUR rule; confirm with Amit before the test.
+ - Also skip when the ATM option has too few buyers/sellers (past: option volume/OI; live: 5-level depth, bid-ask gap).
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).
