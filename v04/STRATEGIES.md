@@ -32,6 +32,12 @@ PODCAST NO-ENTRY FILTER (P4) - Amit 28 Dec 01:47: "keep in mind; after testing d
  no trade if today's 09:15 open is INSIDE yesterday's last 1-minute candle (15:29-15:30 low..high); a gap open (outside it) is allowed.
  Other podcast-vs-review differences (direction = break of the open price, no fixed target / exit by 09:25-09:30, no stop level given, no 30-s chart):
  HQ suggested testing a "podcast version" next to S1 - Amit not yet decided.
+AGREED WITH AMIT 28 Dec 01:59 - FROM LIVE DAY 1 (part of the strategy as given, settled in the past-data test):
+ (a) skip slow stocks (Concor anchor); (b) skip illiquid ATM options - use the nearest liquid strike if needed (podcast WAAREE 3000 -> 3100);
+ (c) no entry before 09:15:30 (podcast "no bravery before 30 s"); (d) stock options only, no index options.
+FIX CANDIDATES (from the review's warnings) - run SIDE BY SIDE (shadow), judged at the 15/30-day reviews, kept only if they hold:
+ F1 spread filter: skip if the option bid-ask gap > ~1-2% of its price (level chosen on past/live data before judging);
+ F2 stop-size filter: skip if the stop distance (entry - option first-candle low) is bigger than the +10% target (e.g. entry 100, stop 85, target 110 -> skip).
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).
