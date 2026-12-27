@@ -25,6 +25,11 @@ STOCK SELECTION - discussed with Amit 28 Dec 01:26-01:42 (HQ chat):
    Concor's usual daily range + 09:15-09:30 move vs fast stocks in the downloaded data, propose a cut-off (e.g. 10-day average high-low range < ~1.5% -> skip),
    chosen with EARLIER days only, marked as OUR rule; confirm with Amit before the test.
  - Also skip when the ATM option has too few buyers/sellers (past: option volume/OI; live: 5-level depth, bid-ask gap).
+PODCAST NO-ENTRY FILTER (P4) - Amit 28 Dec 01:47: "keep in mind; after testing decide whether to keep it". Every S1 test runs WITH and WITHOUT it;
+ kept only if it clearly improves the result after costs (pass mark set before results). Definition for the test (HQ's reading of the Hindi, confirm in the V0.4 chat):
+ no trade if today's 09:15 open is INSIDE yesterday's last 1-minute candle (15:29-15:30 low..high); a gap open (outside it) is allowed.
+ Other podcast-vs-review differences (direction = break of the open price, no fixed target / exit by 09:25-09:30, no stop level given, no 30-s chart):
+ HQ suggested testing a "podcast version" next to S1 - Amit not yet decided.
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).
