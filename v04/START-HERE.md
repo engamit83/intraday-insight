@@ -59,3 +59,17 @@ Short, simple English: done / result (numbers) / next step + one real example tr
   (3) also test the full podcast version next to S1?; (4) confirm the P4 definition; (5) pass mark; (6) OK on spec v1 as now written.
   Then: Jan + Feb downloads (next login), the 1-min past check, the separate recorder (check WebSocket limit first).
 - WAITING FOR AMIT: laptop on until the December download finishes (~02:30).
+
+## 7. LIVE S1 PAPER TRADING - RUNNING FROM MON 28 DEC 2026 (built + installed by HQ 02:08-02:20, Amit 02:08 "build it now ... daily from tomorrow")
+- Program v04\app\s1-live.mjs (PAPER / RECORD ONLY, no orders). Windows task "V04-S1-Live" Mon-Fri 08:50 (hidden). Undo = v04\app\uninstall-v04-live.bat.
+- It waits for TODAY's Zerodha login (kite-login.bat or phone login; same token file as V0, read by the program only), own websocket (V0 feed untouched;
+  Zerodha allows 3 connections x 3000 instruments per key). Expiry = A3 (28 Dec -> 26 Jan 2027 contracts). ~217 F&O stocks + ATM +/-2 CE/PE (~2,400 instruments),
+  re-centred on the live price at 09:15:20. Records every tick (all fields incl. 5-level depth) 09:10-09:40 -> v04\data\live\DAY\ticks-DAY.csv.gz.
+- S1 engine on the same ticks, exact 30-s version: stock first candle 09:15:00-09:15:30, colour -> CE/PE, nearest strike (or next liquid of the 3 nearest, rule b),
+  entry 09:15:30-09:16:00 above the option first-candle high at the ASK, stop first-candle low / target +10% / 09:30, sells at the BID, 1 lot, full 2026 costs (STT 0.15%).
+  It simulates S1 on ALL stocks (independent 1-lot trades), then applies the selection with data known at 09:15:30 -> s1-all-DAY.csv + s1-report-DAY.txt:
+  BASE (PROVISIONAL until Amit confirms section 6) = podcast top 5 gainers + top 5 losers, slow cut 1.5% avg 10-day range; variants: +P4, +F1 (spread <= 2%),
+  +F2 (stop <= target), top 1+1 / 3+3, no slow filter, all stocks.
+- Tested 28 Dec 02:15: connection test OK (2,383 instruments, snapshot ticks parsed + recorded); engine selftest OK (entry at ask, target/stop at bid, no entry after 09:16).
+- Known limits: strikes added at 09:15:20 (big gaps) may miss part of their first candle (counted in the report); laptop must be on at 08:50; no login by 09:20 = no day.
+- Daily: the V0.4 chat (or HQ until it is opened) reads s1-report-DAY.txt after 09:45 and reports to Amit; reviews at 15 + 30 live days (3b).
