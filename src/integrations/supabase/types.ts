@@ -916,6 +916,37 @@ export type Database = {
         }
         Relationships: []
       }
+      v0_trading_prefs: {
+        Row: {
+          max_capital_rs: number | null
+          max_loss_rs: number | null
+          max_trades: number | null
+          real_on_date: string | null
+          stopped_on: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          max_capital_rs?: number | null
+          max_loss_rs?: number | null
+          max_trades?: number | null
+          real_on_date?: string | null
+          stopped_on?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          max_capital_rs?: number | null
+          max_loss_rs?: number | null
+          max_trades?: number | null
+          real_on_date?: string | null
+          stopped_on?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       watchlist: {
         Row: {
           added_at: string

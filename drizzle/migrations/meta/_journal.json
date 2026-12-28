@@ -36,6 +36,13 @@
       "when": 1798465123432,
       "tag": "0004_v0_watch_cron",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798465632614,
+      "tag": "0005_v0_trading_prefs",
+      "breakpoints": true
     }
   ]
 }
