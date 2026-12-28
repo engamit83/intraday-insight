@@ -20,6 +20,12 @@ FIX IDEAS - CLAUDE SUGGESTION - NOT DECIDED BY AMIT (Amit 28 Dec 14:00: "remind 
    2a skip if the option's bid-ask gap at entry > ~1%; 2b buy slightly below the ask (count unfilled trades); 2c prefer higher-priced options (smaller % gap).
  NO live change now. At the 15-day review: re-check on the recorded live ticks + order book whether the problems are still there (live 30-s candles may already give
  smaller stops) and whether the fix ideas still look right or change; show Amit the numbers; he decides. Reminder scheduled with the lot-size check.
+LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all groups so each has its unique issue and solution") - [OLD DATA - hint], fixes = CLAUDE SUGGESTION - NOT DECIDED:
+ E never went up after entry (false break), avg stop 25% away: 16 trades -50,781 -> fix: quick exit if no follow-through (e.g. still below entry at 09:18), or confirm the break first.
+ D small rise 2-5% then faded, avg stop 24% away: 10 trades -29,219 -> fix: cap the stop at -10% (or skip trades whose stop is > 10% away).
+ C rose >= 5% then came back: 6 trades -11,886 -> fix: protect profit - at +5% move the stop to the entry price (no-loss).
+ A option side against the stock's day move (gainer + red candle -> put, loser + green -> call): 5 trades -7,830 -> fix: skip when candle colour disagrees with the list side.
+ To re-check on live 30-s data at the 15-day review (reminder set); Amit decides.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
  The '1 lot' in the videos is a LIQUIDITY limit (thin order book in the first 30 s after 09:15; review: 1-2 lots, podcast: single lot, Rs 40-70k), not a human-speed limit.
  The live recorder saves the 5-level order book on every tick -> at the 15-day review, measure per stock how many lots would have filled at the shown price

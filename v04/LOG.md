@@ -27,3 +27,4 @@
   FINDING: Zerodha's minute data ends at 15:14 on days before 7 Dec 2026 (15:29 after) -> the gap filter uses each day's LAST candle (v04/tools/s1-1529-download.mjs, 10-day pieces).
 - 28 Dec 14:01 HQ: fix ideas 1a-c / 2a-c written (CLAUDE SUGGESTION - NOT DECIDED), to be re-checked on live data at the 15-day review (reminder).
 - 28 Dec 15:40 (HQ = V0.4) live program updated to S1 FINAL report (Concor ruler + last-candle gap filter + top 5+5); backup s1-live-before-final.mjs; selftest + selection test OK. Live from Tue 29 Dec.
+- 28 Dec 16:3x HQ: losing trades grouped into 4 unique groups (E false break 16/-50,781; D faded+wide stop 10/-29,219; C gave back 6/-11,886; A against day move 5/-7,830) - suggestions only, in STRATEGIES.md.
