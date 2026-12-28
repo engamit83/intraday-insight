@@ -22,3 +22,4 @@
 - 28 Dec 12:26 HQ: S1 FINAL decided by Amit 12:24 ('make this rules') - written to v04/STRATEGIES.md (top block), CLAUDE.md owner line, mailbox HQ-20261228-8 (V0.4 to update live code after 15:30 + re-run past test).
 - 28 Dec 12:28 HQ: AMIT 12:26 - HQ chat now does ALL V0.4 work (+ stays HQ); V0.4 chat told to STOP (HQ-20261228-9).
 - 28 Dec 12:52 HQ: lot-size note added to S1 FINAL (liquidity limit, measure lots fillable from recorded depth at the 15-day review); reminder scheduled.
+- 28 Dec 12:55 HQ: AMIT 12:54 'yes pl send me the report at 9:45' -> daily S1 report 09:46 every market day (self-chaining scheduled task, first Tue 29 Dec). Amit pasted the STOP to the V0.4 chat.
