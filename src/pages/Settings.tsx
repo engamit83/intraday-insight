@@ -157,7 +157,7 @@ export default function Settings() {
             </h3>
 
             <div className="p-4 rounded-lg bg-secondary/30 border border-border">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {kite.state === "checking" && (
                     <>
@@ -193,7 +193,7 @@ export default function Settings() {
             </h3>
 
             <div className="p-4 rounded-lg bg-secondary/30 border border-border">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   {status === "checking" && (
                     <>

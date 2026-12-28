@@ -50,3 +50,6 @@ verify_jwt = false
 
 [functions.kite-auth]
 verify_jwt = false
+
+[functions.v0-trades]
+verify_jwt = false

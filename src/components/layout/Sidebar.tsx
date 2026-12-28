@@ -8,7 +8,8 @@ import {
   Zap,
   BarChart3,
   FlaskConical,
-  LogOut
+  LogOut,
+  ListChecks
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
@@ -16,6 +17,7 @@ import { useAuth } from "@/hooks/useAuth";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+  { icon: ListChecks, label: "Live Trades (V0)", path: "/today" },
   { icon: TrendingUp, label: "Signals", path: "/signals" },
   { icon: FlaskConical, label: "Paper Trades", path: "/paper-trades" },
   { icon: Zap, label: "Auto Trading", path: "/auto-trading" },

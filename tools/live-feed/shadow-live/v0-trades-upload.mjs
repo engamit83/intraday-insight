@@ -1,0 +1,48 @@
+// v0-trades-upload.mjs - sends the LIVE V0 paper trades to the app so Amit can check them on the phone (owner 28 Dec 18:14).
+// READ ONLY on the live side: it only reads <live>\data\sip-state-DAY.json (written by the live engine) and posts a copy to the
+// app's v0-trades function with the laptop's existing feed token (from <live>\.env, read by this program, never printed).
+// It never changes the engine, the feed or any trading file. Runs from shadow-live-start.bat (task V0-ShadowLive, 09:05), stops at 15:45.
+// Undo: remove its line from shadow-live-start.bat (or delete this file).
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d }
+const LIVE = arg('--live', 'D:\\intraday\\live-feed')
+const nowIst = () => new Date(Date.now() + 5.5 * 3600e3)
+const DAY = arg('--day', nowIst().toISOString().slice(0, 10))
+const ONCE = process.argv.includes('--once')
+const env = {}
+try { for (const line of fs.readFileSync(path.join(LIVE, '.env'), 'utf8').split(/\r?\n/)) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !line.trim().startsWith('#')) env[m[1]] = m[2].replace(/^["']|["']$/g, '') } } catch {}
+const TOKEN = env.FEED_TOKEN, GW = env.GATEWAY_URL
+const URL_ = GW ? GW.replace(/feed-gateway\/?$/, 'v0-trades') : null
+const log = (s) => { try { fs.appendFileSync(path.join(HERE, `v0-upload-${DAY}.log`), `[${nowIst().toISOString().slice(11, 19)}] ${s}\r\n`) } catch {} }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+const secIst = () => { const d = nowIst(); return d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 }
+
+export function buildPayload(day, st) {
+  const by = new Map()
+  for (const t of st.closed ?? []) by.set(`${t.sym}|${t.inTs}`, { ...t, open: false })
+  for (const t of st.trades ?? []) { const k = `${t.sym}|${t.inTs}`; const o = by.get(k); if (o) o.re = !!t.re; else if (t.inTs) by.set(k, { ...t, open: t.exit == null, re: !!t.re }) }
+  const trades = [...by.values()].map((t) => ({ sym: t.sym, dir: t.dir, re: !!t.re, entry: t.entry, inTs: t.inTs, stop: t.stop, qty: t.qty, exit: t.exit ?? null, outTs: t.outTs ?? null,
+    reason: t.reason ?? null, netRs: t.netRs ?? null, R: t.R ?? null, lastPrice: t.lastPrice ?? null, open: !!t.open, breadth: t.breadth ?? null }))
+  return { day, status: typeof st.status === 'string' ? st.status : null, picks: (st.picks ?? []).map((p) => ({ sym: p.sym, dir: p.dir })), trades }
+}
+
+async function main() {
+  if (!TOKEN || !URL_) { log('no FEED_TOKEN / GATEWAY_URL in .env - nothing sent'); return }
+  const F = path.join(LIVE, 'data', `sip-state-${DAY}.json`)
+  let last = 0
+  for (;;) {
+    try {
+      const m = fs.existsSync(F) ? fs.statSync(F).mtimeMs : 0
+      if (m && m !== last) {
+        const body = buildPayload(DAY, JSON.parse(fs.readFileSync(F, 'utf8')))
+        const r = await fetch(URL_, { method: 'POST', headers: { 'content-type': 'application/json', 'x-job-token': TOKEN }, body: JSON.stringify(body) })
+        const j = await r.json().catch(() => ({}))
+        if (r.ok) { last = m; log(`sent ${body.trades.length} trades (${body.picks.length} picks)`) } else log(`app said ${r.status} ${j.error ?? ''}`)
+      }
+    } catch (e) { log('error ' + String(e.message).slice(0, 120)) }
+    if (ONCE || secIst() > 15 * 3600 + 45 * 60) break
+    await sleep(60_000)
+  }
+}
+if (!process.argv.includes('--lib')) main()

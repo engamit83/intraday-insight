@@ -12,6 +12,7 @@ import ManualTrades from "./pages/ManualTrades";
 import Watchlist from "./pages/Watchlist";
 import Performance from "./pages/Performance";
 import Settings from "./pages/Settings";
+import TodayTrades from "./pages/TodayTrades";
 import SharekhanCallback from "./pages/SharekhanCallback";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -29,6 +30,7 @@ const AppContent = () => {
       <Route path="/manual-trades" element={<AuthGuard><ManualTrades /></AuthGuard>} />
       <Route path="/watchlist" element={<AuthGuard><Watchlist /></AuthGuard>} />
       <Route path="/performance" element={<AuthGuard><Performance /></AuthGuard>} />
+      <Route path="/today" element={<AuthGuard><TodayTrades /></AuthGuard>} />
       <Route path="/settings" element={<AuthGuard><Settings /></AuthGuard>} />
       <Route path="/sharekhan-callback" element={<AuthGuard><SharekhanCallback /></AuthGuard>} />
       <Route path="*" element={<NotFound />} />

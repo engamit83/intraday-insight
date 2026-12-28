@@ -15,7 +15,7 @@ export function Header() {
       : "bg-secondary/50 text-muted-foreground";
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/80 backdrop-blur-xl px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/80 backdrop-blur-xl px-3 md:px-6">
       <div className="text-sm text-muted-foreground">
         {marketOpen ? "Market open" : "Market closed"}
       </div>
