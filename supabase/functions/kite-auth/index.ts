@@ -32,6 +32,20 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   if (!KEY || !SECRET || !ENC || !url || !serviceKey) return page('Not set up yet', 'KITE_API_KEY / KITE_API_SECRET are missing in the Supabase secrets.', 500)
 
+  // App status (owner 28 Dec 17:58 'switch for connect zerodha like sharekhan'): ?status=1 -> JSON with the time of the last saved login only
+  // (never the token). logged_in_today = saved after 06:00 IST today (Kite cancels every token at 06:00 IST).
+  if (u.searchParams.get('status') === '1') {
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'content-type': 'application/json', 'cache-control': 'no-store' }
+    if (req.method === 'OPTIONS') return new Response(null, { headers: cors })
+    const sb = createClient(url, serviceKey)
+    const { data } = await sb.from('kite_session').select('saved_at').eq('id', 1).maybeSingle()
+    const saved = data?.saved_at ? new Date(data.saved_at).getTime() : 0
+    const nowIst = new Date(Date.now() + 330 * 60_000)
+    let cut = Date.UTC(nowIst.getUTCFullYear(), nowIst.getUTCMonth(), nowIst.getUTCDate(), 6, 0) - 330 * 60_000
+    if (Date.now() < cut) cut -= 86_400_000
+    return new Response(JSON.stringify({ saved_at: data?.saved_at ?? null, logged_in_today: saved >= cut }), { headers: cors })
+  }
+
   // Convenience: opening this function with ?start=1 sends the phone to Zerodha's login page (the API key never appears in chat).
   if (u.searchParams.get('start') === '1') {
     return Response.redirect(`https://kite.zerodha.com/connect/login?v=3&api_key=${encodeURIComponent(KEY)}`, 302)

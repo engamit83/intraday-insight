@@ -16,6 +16,9 @@ import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 
 type SharekhanStatus = "checking" | "connected" | "disconnected" | "error";
+// Zerodha (Kite) login status - owner 28 Dec 17:58. The login itself is the kite-auth function (also used from the phone link).
+type KiteStatus = { state: "checking" | "today" | "old" | "error"; savedAt?: string | null };
+const KITE_AUTH = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/kite-auth`;
 type SimulatorMode = "SIGNAL_ONLY" | "SIMULATOR" | "AUTO";
 
 export default function Settings() {
@@ -25,6 +28,17 @@ export default function Settings() {
   const [simulatorMode, setSimulatorMode] = useState<SimulatorMode>("SIGNAL_ONLY");
   const [loadingMode, setLoadingMode] = useState(true);
   const [savingMode, setSavingMode] = useState(false);
+  const [kite, setKite] = useState<KiteStatus>({ state: "checking" });
+
+  useEffect(() => {
+    fetch(`${KITE_AUTH}?status=1`)
+      .then((r) => r.json())
+      .then((j) => setKite({ state: j.logged_in_today ? "today" : "old", savedAt: j.saved_at }))
+      .catch(() => setKite({ state: "error" }));
+  }, []);
+
+  const kiteTime = (iso?: string | null) =>
+    iso ? new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "never";
 
   // Backend health check (source of truth)
   useEffect(() => {
@@ -138,6 +152,42 @@ export default function Settings() {
 
         <TabsContent value="api">
           <div className="glass-card rounded-xl p-6 space-y-6">
+            <h3 className="text-lg font-semibold text-foreground">
+              Zerodha (Kite) Login
+            </h3>
+
+            <div className="p-4 rounded-lg bg-secondary/30 border border-border">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  {kite.state === "checking" && (
+                    <>
+                      <Loader2 className="h-5 w-5 text-muted-foreground animate-spin" />
+                      <span className="text-muted-foreground">Checking login…</span>
+                    </>
+                  )}
+                  {kite.state === "today" && (
+                    <>
+                      <CheckCircle className="h-5 w-5 text-bullish" />
+                      <span className="text-bullish font-medium">Logged in today ({kiteTime(kite.savedAt)})</span>
+                    </>
+                  )}
+                  {kite.state === "old" && (
+                    <span className="text-muted-foreground">Not logged in today (last: {kiteTime(kite.savedAt)})</span>
+                  )}
+                  {kite.state === "error" && <span className="text-bearish">Could not check the login</span>}
+                </div>
+                {kite.state !== "today" && (
+                  <Button onClick={() => (window.location.href = `${KITE_AUTH}?start=1`)} className="bg-primary hover:bg-primary/90">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    Connect Zerodha
+                  </Button>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground mt-3">
+                Log in after 06:00 each market day (Kite cancels every login at 06:00). The laptop feed picks it up within a minute. Prices only - no orders are ever placed.
+              </p>
+            </div>
+
             <h3 className="text-lg font-semibold text-foreground">
               Sharekhan Integration
             </h3>
