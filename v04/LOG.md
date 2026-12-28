@@ -35,3 +35,4 @@
 - 28 Dec 17:0x HQ: report angles moved into a safe function (error -> only those lines skipped; trades CSV written before the report anyway). Mock test OK (ranks, groups, Rs 1 lakh math checked by hand).
 - 28 Dec 17:0x HQ: all today's V0.4 decisions written to START-HERE LATEST + CLAUDE.md (Amit 17:01).
 - 28 Dec 17:3x HQ: Jan download DONE 16:49 (217 stocks); Jan last-candle download DONE 17:35; S1 FINAL past test on final week 22-28 Dec (Jan contract): 6 trades, NET -2,655. All past days: 23 days, 95 trades, +17,934.
+- 28 Dec 21:1x HQ: Amit asked if options feed works with the Lovable/phone Zerodha login. Answer: V0.4 recorder reads the same login file the V0 feed writes when it picks up the phone login - should work; real proof only tomorrow morning (tonight's login expires 06:00). Check scheduled 29 Dec 09:12 (trig_01MnzcP3ZN8CkJQQKKXb28K1).
