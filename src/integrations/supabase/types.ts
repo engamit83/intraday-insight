@@ -821,6 +821,101 @@ export type Database = {
         }
         Relationships: []
       }
+      v0_days: {
+        Row: {
+          closed_count: number
+          day: string
+          net_rs: number
+          open_count: number
+          picks: NonNullable<Json>
+          status: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          closed_count?: number
+          day: string
+          net_rs?: number
+          open_count?: number
+          picks?: NonNullable<Json>
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          closed_count?: number
+          day?: string
+          net_rs?: number
+          open_count?: number
+          picks?: NonNullable<Json>
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      v0_trades: {
+        Row: {
+          breadth: number | null
+          day: string
+          dir: string
+          entry: number | null
+          entry_time: string | null
+          exit: number | null
+          exit_time: string | null
+          id: string
+          is_open: boolean
+          last_price: number | null
+          net_rs: number | null
+          qty: number | null
+          r: number | null
+          reason: string | null
+          reentry: boolean
+          stop: number | null
+          symbol: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          breadth?: number | null
+          day: string
+          dir: string
+          entry?: number | null
+          entry_time?: string | null
+          exit?: number | null
+          exit_time?: string | null
+          id: string
+          is_open?: boolean
+          last_price?: number | null
+          net_rs?: number | null
+          qty?: number | null
+          r?: number | null
+          reason?: string | null
+          reentry?: boolean
+          stop?: number | null
+          symbol: string
+          updated_at?: string
+        }
+        Update: {
+          breadth?: number | null
+          day?: string
+          dir?: string
+          entry?: number | null
+          entry_time?: string | null
+          exit?: number | null
+          exit_time?: string | null
+          id?: string
+          is_open?: boolean
+          last_price?: number | null
+          net_rs?: number | null
+          qty?: number | null
+          r?: number | null
+          reason?: string | null
+          reentry?: boolean
+          stop?: number | null
+          symbol?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       watchlist: {
         Row: {
           added_at: string
