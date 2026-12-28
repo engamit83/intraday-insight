@@ -13,6 +13,10 @@ Everything below this block (spec v1, assumptions, HQ suggestions, variants) is 
  8. Stop: the option's first-candle low (review).
  9. Exit: +10% target, else sell by 09:30 (review + podcast).
 10. Size: 1 lot per stock.
+LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
+ The '1 lot' in the videos is a LIQUIDITY limit (thin order book in the first 30 s after 09:15; review: 1-2 lots, podcast: single lot, Rs 40-70k), not a human-speed limit.
+ The live recorder saves the 5-level order book on every tick -> at the 15-day review, measure per stock how many lots would have filled at the shown price
+ at our entry/exit moments; if a stock regularly fills more, bring Amit the numbers. Rule stays 1 lot until Amit decides. Reminder scheduled for the 15-day review.
 EXAMPLE (agreed with Amit 12:15-12:25; real past-test trade 21 Dec, two skips made up to show the rules):
  09:15:30 KALYANKJIL is down 2.9% (top losers list); not slow; today's open was outside yesterday's last candle -> allowed.
   First 30-s candle RED -> buy PUT; ATM 700 PE has buyers/sellers; its first candle high 14.50, low 12.80.

@@ -20,3 +20,4 @@
 - 28 Dec 11:48 WAITING FOR AMIT: (1) slow-stock cut-off, (2) stop level + exit minute for S1-P, (3) 08:40 login reminder yes/no, (4) Zerodha login 29 Dec after 06:00 and before 09:15, laptop on by 08:50.
 - 28 Dec 12:26 HQ: S1 FINAL decided by Amit 12:24 ('make this rules') - written to v04/STRATEGIES.md (top block), CLAUDE.md owner line, mailbox HQ-20261228-8 (V0.4 to update live code after 15:30 + re-run past test).
 - 28 Dec 12:28 HQ: AMIT 12:26 - HQ chat now does ALL V0.4 work (+ stays HQ); V0.4 chat told to STOP (HQ-20261228-9).
+- 28 Dec 12:52 HQ: lot-size note added to S1 FINAL (liquidity limit, measure lots fillable from recorded depth at the 15-day review); reminder scheduled.
