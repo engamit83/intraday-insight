@@ -3503,3 +3503,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 09:17: feed NOT connected ("No Zerodha login for today yet"), token still 01:05 IST. Watchdog OK, shadow-live started 09:05 (waiting for picks). WAITING FOR AMIT: kite-login.bat. Picking needs the feed from 09:15:20, so today's paper trades are likely lost; ticks still recorded once he logs in. Re-check ~09:33.
 - 09:33: still no Zerodha login, feed off (pushed Amit 3rd time). Re-check ~10:05.
 - 10:05: still no login, feed off. No more pushes (3 sent). Re-check 11:00. No trades today.
+- 11:00: Amit logged in 10:58; feed connected 10:59:03; engine: no picks today (feed started after 09:15). No trades today. Ticks recorded from 10:59. Next: 14:30 light check, 15:40 wrap (Kite minute candles for the missed morning).
