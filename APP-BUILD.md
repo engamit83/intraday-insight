@@ -28,3 +28,4 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 - 13 Dec 21:37: owner wants both feed lines active (Sharekhan or Zerodha, whichever is logged in) -> step 1c added after the phone login.
 - 14 Dec 16:30: day-1 block SKIPPED - laptop unreachable from ~14:00 (Lovable runs in the laptop's browser). Catch-up tries 18:00 / 20:00, else 15 Dec 16:30.
 - 14 Dec 18:0x: step 1 done (4/5, sign-up kept), step 1b deployed; Amit's part sent (secrets + redirect URL). Check feed-gateway still works at the 15 Dec 09:17 check (live_candles + no gateway errors).
+- 28 Dec 16:3x: owner "start using lovable and start making the changes we had decided". Daily blocks had stopped after 14 Dec (not resumed after the 18 Dec usage stop) - restarting now. Lovable in the laptop's built-in browser is signed out -> WAITING FOR AMIT: sign in to Lovable there (Google). Then: check credits, check step 1b secrets (KITE_API_KEY/SECRET + redirect URL), next step 1c / 2.
