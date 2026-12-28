@@ -113,3 +113,6 @@ think in information families, not hypotheses. Allocation A45 / B40 (S7+S6+S11) 
   + fixed windows (after close, evening, before open; Level-1 at once). Azure paid link: NO for now. A1 split-coverage: TEST only (research). GitHub Actions night recorder:
   investigate with a reliability assessment (can be delayed/skipped). Next R-031.
 - R-031 (21 Dec 08:46): ACCEPT WITH CHANGES - split proposal withdrawn (accepted); GitHub Actions TEST recorder approved (isolated, read-only, parallel to the laptop, item-by-item comparison, failed/delayed/missing runs logged); before GitHub data may certify a day: >=10 consecutive good nights, no unexplained gaps, correct Tier 1/2, candidate-list equivalence, pre-open freshness check, fail-closed otherwise; fail-closed unchanged; priorities: 1 fix the overnight stop without relying on Amit, 2 GH recorder, 3 V6 when a complete day exists, 4 tick-spike logger. Next R-032.
+
+## RULE 0z2 (owner 28 Dec 01:16, via HQ-20261228-2) - SAY EXACTLY WHAT CLAUDE CANNOT DO + PROMPT AMIT
+Whenever a step needs Amit's hands (open the Copilot app, log in, click Allow, keep the laptop on, paste something), say in ONE line exactly what Claude cannot do and give the exact action, at the moment it is needed - never buried, never assumed done. Open items are listed as 'WAITING FOR AMIT' in v01/mailbox/STATUS.md until done.

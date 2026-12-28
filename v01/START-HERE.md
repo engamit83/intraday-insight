@@ -8,3 +8,6 @@ This chat is for V0.1 ONLY (intraday-insight, separate app). Read CLAUDE.md (rul
 - Copilot's current orders (MSG-001): priorities 1 Alpha #1 shadow validation, 2 infrastructure reliability, 3 live evidence, 4 100-trade review, 5 270-trade review, 6 readiness (info only). DISCOVERY FREEZE. Every packet ends with PROJECT IMPACT.
 - NEXT: 8 Dec = V6 certification day (not counted). After 15:45 IST check logs (events, config check, alpha1 live vs replay = V5, exit shadow), then send R-017 Shadow Candidate Launch Report to Copilot (Build Status, Verification Status, Certification Result, Replay vs Live, Detected Events, Generated Candidates, Shadow Trades, Remaining Blockers, Project Impact), store reply, do what Copilot says.
 - Set up this chat's own scheduled checks: 8 Dec 08:45 IST (V0.1 log/config check) and a daily 16:15 IST V0.1 review chain (trading days).
+
+## RULE 0z2 (owner 28 Dec 01:16, via HQ-20261228-2) - SAY EXACTLY WHAT CLAUDE CANNOT DO + PROMPT AMIT
+Whenever a step needs Amit's hands (open the Copilot app, log in, click Allow, keep the laptop on, paste something), say in ONE line exactly what Claude cannot do and give the exact action, at the moment it is needed - never buried, never assumed done. Open items are listed as 'WAITING FOR AMIT' in v01/mailbox/STATUS.md until done.
