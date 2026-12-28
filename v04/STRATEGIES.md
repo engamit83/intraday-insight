@@ -3,7 +3,7 @@ Every strategy: id, source, spec (rules + assumptions), pass mark (written befor
 
 ## S1 - "09:15 first 30-second candle, stock options" (review version)
 Source: YouTube review of Rajesh Jain's 09:15-09:30 method (Hindi), checked against the full podcast + clip (notes: v04/S1-SOURCE-NOTES.md). Amit chose the REVIEW version (28 Dec 00:14).
-Status (28 Dec 11:55): SPEC v1 CONFIRMED BY AMIT 28 Dec 11:46 (6 decisions below, written before any result was seen). Live paper task installed (28 Dec: no data, no login by 09:20). Slow cut 1.5% is still provisional until the Concor check. December past data downloaded; past test run (RESULT 1 below). Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
+Status (28 Dec 11:48): SPEC v1 CONFIRMED BY AMIT 28 Dec 11:46 (6 decisions below, written before any result was seen). Live paper task installed (28 Dec: no data, no login by 09:20). Slow cut 1.5% is still provisional until the Concor check. December past data downloaded; past test run (RESULT 1 below). Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
 AMIT'S 6 DECISIONS (28 Dec 11:46, V0.4 chat) - these win over any older line below:
  D1 Stock picking: BOTH - podcast way (top gainers/losers) = MAIN test; busiest options (A2) = comparison only.
  D2 Count: top 5 gainers + top 5 losers a day; the rank cut-off study stays.
@@ -59,7 +59,7 @@ RANK CUT-OFF STUDY (Amit 28 Dec 02:32): every stock that fits the rules is paper
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
 Pass mark: AGREED 28 Dec 11:46 = D5 above (>= 60 live trades, average per trade > 0 after all costs, losing days counted). Written before the first result.
-RESULT 1 - PAST TEST (HINT ONLY, run 28 Dec 11:5x on the laptop, 1-minute candles, Dec contract, 19 days 25 Nov-21 Dec, file past\s1-past-report.txt):
+RESULT 1 - PAST TEST (HINT ONLY, run 28 Dec 11:48 on the laptop, 1-minute candles, Dec contract, 19 days 25 Nov-21 Dec, file past\s1-past-report.txt):
  BASE top 5+5: 94 trades, 61% wins, net Rs +13,725 (avg +146) at 0.5% slippage each side; Rs -9,820 (avg -104) at 1.0%. Losing days 8/19 (0.5%), 10/19 (1.0%), worst day -14,156.
  Not proven: day-level t = 0.47 at 0.5%. Avg win +2,263 vs avg loss -3,115. Exits: 54 target, 14 stop, 26 at 09:30. Calls +38,804 (61), puts -25,080 (33).
  F2: +21,010 but only 15 trades (84% of base trades have a stop further than 10%) - too few to judge.
