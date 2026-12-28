@@ -3500,3 +3500,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 ### 28 Dec 08:50 feed check
 - HQ-20261228-2 (rule 0z2) adopted, mailbox replied DONE.
 - WAITING FOR AMIT: Kite login - kite-token.json is from 01:05 IST (before 06:00 -> Kite expires it at 06:00); run kite-login.bat again now. Feed log for today not started yet (normal before 09:00).
+- 09:17: feed NOT connected ("No Zerodha login for today yet"), token still 01:05 IST. Watchdog OK, shadow-live started 09:05 (waiting for picks). WAITING FOR AMIT: kite-login.bat. Picking needs the feed from 09:15:20, so today's paper trades are likely lost; ticks still recorded once he logs in. Re-check ~09:33.
