@@ -867,3 +867,20 @@ No look-ahead found: every T event is stamped before 09:15 of its day by constru
 (proxy -0.331): B-after (results came after the close of d - the trade was BEFORE the results) 134 (5.0%, proxy -0.436), B-in-hours 92 (3.4%, -0.185), B-none 36 (1.3%).
 DECISION (frozen rule): B = 9.7% < 10% -> no re-score triggered (just under the line - stated). Research H12 = live rule within ~10% of events; the live program trades B events only after a recording gap (H29).
 D2 = measurement, not counted. V0.2 hypotheses tried: 56, survivors 3.
+
+## E2 - LIVE-PROGRAM ENGINEERING BEFORE THE JAN 2027 SEASON (28 Dec 2026 19:4x IST, daily session; no rule change, not counted)
+(a) 2027 HOLIDAYS: NSE published circular 173/2026 (NSE/CMTR/78111, 22 Dec 2026). v02/app/nse-holidays-v02.json now holds all 10 weekday closures: 26 Jan, 10 Mar, 22 Mar, 26 Mar,
+14 Apr, 15 Apr, 19 Apr, 17 May, 16 Jun, 29 Oct (Diwali Laxmi Pujan, Muhurat evening only - no V0.2 trading). Before, 6 were missing (10 Mar, 22 Mar, 15 Apr, 19 Apr, 17 May, 16 Jun): on the day after each,
+the program would have taken the holiday as the previous trading day and MISSED the results filed on the evening before the holiday. Checked: previous-trading-day for 27 Jan / 11 Mar / 23 Mar / 16 Apr / 20 Apr /
+18 May / 17 Jun = 25 Jan / 9 Mar / 19 Mar / 13 Apr / 16 Apr / 14 May / 15 Jun. Two sources agree (NSE circular PDF, news report). Old file kept as nse-holidays-v02-before-circular.json.
+(b) S2 INPUT PACKER: the S2 shadow needs every stock's Zerodha minute candles for ~31 days (21 for ATR/turnover/20-day high-low, 10 for the opening-volume average), but V0 keeps them as one small file per
+stock per day (data\kite\day\DATE\SYM.csv, ~530 files a day) and the evening session can copy at most 50 files per step. v02-live.mjs now, at its live start (09:05, only before 09:14), packs every
+finished day folder (2026-11-01 .. yesterday, not yet packed) into ONE file v02\app\data\kday\kday-DATE.bin in the research bundle format ("SYM<TAB>NBYTES\n" + gzip csv), read only on V0's side,
+errors logged and ignored, no trade logic touched. New check mode: node v02-live.mjs pack. Test (cloud, fake V0 folder): 6-stock day packed, byte-for-byte round trip, repeat run skips, days < 2026-11-01 skipped.
+(c) S2 IMPLEMENTATION (written BEFORE any S2 score is computed): per live day D the evening scorer v02/research/s2_shadow.py (to be written next) rebuilds the H26 inputs from the kday packs with the SAME
+code as extract.py / common.py / h26_model.py (daily row, minute grids, features, D1 bad-print cap, trade = enter at the 09:29 close, stop 0.5 ATR20, else 15:14 close, cost 0.195%); 'res' = exactly
+the results-event set the live program logged that morning ("results events N: ..." line of v02-live-DAY.log), so S2 and live H12 see the same events; 'oth' = live NSE announcements (V0 news-live
+jsonl + V0.1 rss-night, read only) between the previous close and 09:15 matching the events.py KEYS patterns, mapped to symbols the same way as the live program; S2 trades = H26 pick() (pred > 0.10,
+top 5 per day) restricted to res == 1, as in the H26 'CHECK results-day trades' line (+0.269R) that S2 was registered on. A day whose 21-day window misses a trading day (kday file absent) is NOT scored and is named.
+Data check before the first score: kday packs of 2, 3, 4, 5, 9 Nov 2026 vs the 2026 research bundle on the same days (minute bars must match). Promotion bar unchanged (S2 spec above).
+Undo: copy v02-live-before-pack.mjs (md5 695aac0f) over v02-live.mjs; copy nse-holidays-v02-before-circular.json over nse-holidays-v02.json.

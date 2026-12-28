@@ -5,6 +5,7 @@
 //   node v02-live.mjs replay YYYY-MM-DD [--ticks file(.csv|.gz)] [--cands file.json] [--force SYM,SYM]
 //        --cands: JSON {SYM:{atr20,pclose,to20}} = results candidates (skips own events/stats; used to validate vs research)
 //        --force: trade exactly these symbols (skips selection)
+//   node v02-live.mjs pack                         -> only packs finished kite day folders into data\\kday (28 Dec 2026, S2 input)
 //   node v02-live.mjs events YYYY-MM-DD                -> only prints that day's results events (check mode, no trading)
 // Rules are FROZEN (v02/REGISTER.md H0c + C1 + T1; 13 Dec: no top-5 cap = H12 PASS). Change only with a new register entry.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import readline from 'node:readline'
@@ -69,6 +70,24 @@ function dailyStats(day) {
     out[s] = { atr20, to20, pclose: rs[rs.length - 1][2] }
   }
   return out
+}
+
+// ---------- 28 Dec 2026: pack V0's finished Zerodha minute-candle days (data\kite\day\DATE\SYM.csv, read only) into ONE file per day ----------
+// v02\app\data\kday\kday-DATE.bin, same format as the research bundles ("SYM<TAB>NBYTES\n" + gzip csv) -> the evening session can copy a day in one
+// file (a day folder = ~530 small files) for the S2 shadow (REGISTER S2) and data checks. Runs only at the live start before 09:14, never changes a trade,
+// any error is logged and ignored. Days before 2026-11-01 and today are skipped; a day already packed is skipped.
+function packDays() {
+  const dir = path.join(DATA, 'kite', 'day'), od = path.join(OUT, 'kday'); if (!fs.existsSync(dir)) return
+  fs.mkdirSync(od, { recursive: true }); let n = 0
+  for (const d of fs.readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x >= '2026-11-01' && x < DAY).sort()) {
+    const of = path.join(od, `kday-${d}.bin`); if (fs.existsSync(of)) continue
+    if (mode === 'live' && istNow().slice(11, 19) >= '09:14:00') { log('pack: stopped at 09:14, rest next day'); break }
+    const files = fs.readdirSync(path.join(dir, d)).filter((f) => f.endsWith('.csv')).sort(); if (!files.length) continue
+    const parts = []
+    for (const f of files) { const gz = zlib.gzipSync(fs.readFileSync(path.join(dir, d, f))); parts.push(Buffer.from(`${f.slice(0, -4)}\t${gz.length}\n`, 'utf8'), gz) }
+    fs.writeFileSync(of + '.tmp', Buffer.concat(parts)); fs.renameSync(of + '.tmp', of); n++
+  }
+  if (n) log(`pack: ${n} kite day folders packed into data\\kday`)
 }
 
 // ---------- results events from V0's NSE announcement recorder (data\news-live-*.jsonl) ----------
@@ -204,6 +223,7 @@ async function main() {
   log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A + H12 no cap, feed-late guard)`)
   const hol = holidays(), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
   if (mode === 'live' && (hol.includes(DAY) || wd === 0 || wd === 6)) { log('market holiday / weekend - nothing to do'); doneToday = true; return }
+  if (mode === 'live' || mode === 'pack') { try { packDays() } catch (e) { log('pack: error ignored ' + e.message) } if (mode === 'pack') return }
   if (mode === 'events') { const ev = resultsEvents(DAY); log(`events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'}`); return }   // check mode, no trading
   let cands = {}, force = arg('--force') ? arg('--force').split(',') : null
   if (arg('--cands')) cands = JSON.parse(fs.readFileSync(arg('--cands'), 'utf8'))

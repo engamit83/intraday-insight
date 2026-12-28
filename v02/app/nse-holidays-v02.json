@@ -1,2 +1,2 @@
-{"note": "V0.2's own NSE equity holidays for years V0's data\\nse-holidays.json does not cover. 19 Dec 2026: NSE's official 2027 circular not yet seen; only near-certain dates (fixed-date holidays) listed. Update when NSE publishes.",
- "dates": ["2027-01-26", "2027-03-26", "2027-04-14", "2027-10-29"]}
+{"note": "V0.2's own NSE equity holidays for years V0's data\\nse-holidays.json does not cover. 28 Dec 2026: full 2027 list from NSE circular 173/2026 (NSE/CMTR/78111, 22 Dec 2026), weekday closures only; 29 Oct 2027 = Diwali Laxmi Pujan (only a Muhurat evening session - no V0.2 trading). Previous version (19 Dec, 4 near-certain dates) kept as nse-holidays-v02-before-circular.json.",
+ "dates": ["2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14", "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29"]}
