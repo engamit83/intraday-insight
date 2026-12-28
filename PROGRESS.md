@@ -3496,3 +3496,7 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
   Tested on 24 Dec in --test mode: all 24 = exact replay. Backup shadow-live-before-own.mjs (0deefd18); undo = copy the backup back (or start with --forced-picks). Live from Mon 28 Dec 09:05.
 - Exact chain rebuilt from 12 Nov: 2 Dec / 11 Nov feed never logged in -> not in the live baseline. 9 exact days (10-24 Dec, not 11 Dec). Grid -> FINDINGS X12c: rule C +6,964 vs no C, t 2.84; best exit C.T07 +938 (t 1.4, no pass).
 - 28 Dec 08:5x V0.1: 27 Dec night covered (late poll ok 23:59) but 24-26 missed -> 28 Dec FAILED, 0 trades. GH: first 2 pre-midnight runs (Sun 27 Dec, probes 17:53/18:53 ran 23:38/23:59:47). HQ-20261228-2 DONE (rule 0z2 in v01 START-HERE + GOVERNANCE; WAITING FOR AMIT list in STATUS). Copilot app still closed -> R-032 unsent.
+
+### 28 Dec 08:50 feed check
+- HQ-20261228-2 (rule 0z2) adopted, mailbox replied DONE.
+- WAITING FOR AMIT: Kite login - kite-token.json is from 01:05 IST (before 06:00 -> Kite expires it at 06:00); run kite-login.bat again now. Feed log for today not started yet (normal before 09:00).
