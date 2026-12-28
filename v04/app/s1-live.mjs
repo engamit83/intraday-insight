@@ -350,6 +350,11 @@ async function main() {
     if (up >= 5) return 'C rose >= 5% then came back'; if (up >= 2) return 'D small rise 2-5% then fell'; return 'E false break (never rose)' }
   for (const r of base.traded) { r.rank = rankOf.get(r.name); if (r.net <= 0) r.group = groupOf(r) }
   const grp = {}; for (const r of base.traded) if (r.group) { grp[r.group] ??= { n: 0, net: 0 }; grp[r.group].n++; grp[r.group].net += r.net }
+  // CAPITAL ANGLE (Amit 28 Dec 16:58): same trades, what Rs 1 lakh would have done - biggest movers first, skip a trade costing > Rs 40,000, stop when Rs 1 lakh is used
+  { const cost = (r) => r.entry * (r.lot || 0); let used = 0, net = 0, n = 0
+    for (const r of [...base.traded].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))) { const c = cost(r); if (c > 40000 || used + c > 100000) continue; used += c; net += r.net; n++ }
+    const full = base.traded.reduce((s, r) => s + cost(r), 0)
+    lines.push('', `Capital: full plan used Rs ${Math.round(full)} | Rs 1 lakh version: ${n} trades, used Rs ${Math.round(used)}, net Rs ${Math.round(net)}`) }
   lines.push('', 'Losing trades by group: ' + (Object.keys(grp).length ? Object.entries(grp).sort().map(([g, v]) => `${g}: ${v.n} trades Rs ${Math.round(v.net)}`).join(' | ') : 'none'))
   lines.push('', 'Base trades:')
   for (const r of base.traded) lines.push(`  ${r.rank ?? ''} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}${r.group ? ` | LOSS: ${r.group}, stop ${r.stopDistPct}% away, option price ${r.entry}` : ''}`)
