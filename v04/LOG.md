@@ -26,3 +26,4 @@
 - 28 Dec 13:33 (HQ = V0.4 worker) S1 FINAL past test DONE [OLD DATA - hint only, 1-min, 19 days 25 Nov-21 Dec, Dec contract]: 89 trades, 58% wins; NET +Rs 20,589 at 0.5% slippage / -Rs 1,972 at 1%; losing days 10/19; avg win 2,314 vs avg loss -2,695; worst day -7,537. Report v04/results/s1-final-past-2026-12-29.txt.
   FINDING: Zerodha's minute data ends at 15:14 on days before 7 Dec 2026 (15:29 after) -> the gap filter uses each day's LAST candle (v04/tools/s1-1529-download.mjs, 10-day pieces).
 - 28 Dec 14:01 HQ: fix ideas 1a-c / 2a-c written (CLAUDE SUGGESTION - NOT DECIDED), to be re-checked on live data at the 15-day review (reminder).
+- 28 Dec 15:40 (HQ = V0.4) live program updated to S1 FINAL report (Concor ruler + last-candle gap filter + top 5+5); backup s1-live-before-final.mjs; selftest + selection test OK. Live from Tue 29 Dec.

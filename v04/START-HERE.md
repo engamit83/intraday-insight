@@ -84,6 +84,9 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 - Known limits: strikes added at 09:15:20 (big gaps) may miss part of their first candle (counted in the report); laptop must be on at 08:50; no login by 09:20 = no day.
 - Daily: the V0.4 chat (or HQ until it is opened) reads s1-report-DAY.txt after 09:45 and reports to Amit; reviews at 15 + 30 live days (3b).
 
+- UPDATED 28 Dec 15:40 to S1 FINAL: report BASE = S1 FINAL (Concor ruler for slow, P4 = open inside yesterday's LAST candle -> skip, top 5+5) + 'all qualifying stocks' line;
+  other variants removed from the report (keep it simple). Laptop backup v04\app\s1-live-before-final.mjs (undo = copy it back over s1-live.mjs).
+
 ## 7b. DATA RULE (Claude decided as lead, Amit 28 Dec 14:06 "u decide ... because of this our trades shd not be lost")
 - Each monthly contract is downloaded BEFORE its expiry (Zerodha deletes expired option data): s1-download.mjs --expiry=... (Jan 2027 = 2027-01-25, started 28 Dec 14:1x).
 - Any market day the live recorder missed (no login / laptop off) -> that evening download that day's 1-minute option + stock candles (as far as Zerodha still has them) and log it.

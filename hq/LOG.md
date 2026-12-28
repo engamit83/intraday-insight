@@ -26,3 +26,4 @@
 - 28 Dec 13:1x HQ: past test switched to S1 FINAL (Concor ruler + gap filter), new s1-1529-download for the gap-filter candles (v04/tools only - allowed in market hours, Amit 12:58).
 - 28 Dec 13:33 HQ: S1 FINAL past test done (89 trades, +20,589 at 0.5% / -1,972 at 1% slippage, 10/19 losing days). Hint only.
 - 28 Dec 14:01 HQ: fix ideas 1a-c / 2a-c written (CLAUDE SUGGESTION - NOT DECIDED), to be re-checked on live data at the 15-day review (reminder).
+- 28 Dec 15:40 (HQ = V0.4) live program updated to S1 FINAL report (Concor ruler + last-candle gap filter + top 5+5); backup s1-live-before-final.mjs; selftest + selection test OK. Live from Tue 29 Dec.

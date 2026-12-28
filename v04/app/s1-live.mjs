@@ -155,8 +155,11 @@ export class S1Engine {
 
 // ---------- selection (podcast way) applied AFTER the session, using only data known at 09:15:30 ----------
 // rows: all S1 rows; slow: Map name -> avg 10-day range %; p4: Map name -> true if today's open is inside yesterday's 15:29 candle
-export function select(rows, { n = 5, slowCut = 1.5, slow = new Map(), p4 = new Map(), useP4 = false, f1 = null, f2 = false } = {}) {
-  const pool = rows.filter((r) => r.pct != null && r.side && r.optToken).filter((r) => !(slow.get(r.name) < slowCut)).filter((r) => !(useP4 && p4.get(r.name)))
+// S1 FINAL (Amit 28 Dec 12:24): ruler = CONCOR's avg 10-day range -> a stock with range <= ruler is slow (skipped); useP4 -> skip if today's open is inside
+// yesterday's LAST 1-minute candle (or if that is unknown). slowCut (old numeric cut) is used only when no ruler is given.
+export function select(rows, { n = 5, slowCut = 1.5, ruler = null, slow = new Map(), p4 = new Map(), useP4 = false, f1 = null, f2 = false } = {}) {
+  const isSlow = (r) => { const v = slow.get(r.name); if (v == null) return ruler != null; return ruler != null ? v <= ruler : v < slowCut }
+  const pool = rows.filter((r) => r.pct != null && r.side && r.optToken).filter((r) => !isSlow(r)).filter((r) => !(useP4 && p4.get(r.name) !== false))
   const g = [...pool].filter((r) => r.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, n)
   const l = [...pool].filter((r) => r.pct < 0).sort((a, b) => a.pct - b.pct).slice(0, n)
   const picked = [...g, ...l]
@@ -327,22 +330,17 @@ async function main() {
       const prev = d.filter((c) => c[0].slice(0, 10) < DAY).slice(-10)
       if (prev.length >= 5) slow.set(info.name, +(100 * prev.reduce((a, c) => a + (c[2] - c[3]) / c[4], 0) / prev.length).toFixed(2))
       const lastDay = prev.at(-1)?.[0].slice(0, 10)
-      if (lastDay) { const m = (await (await get(`https://api.kite.trade/instruments/historical/${tok}/minute?from=${lastDay}+15:29:00&to=${lastDay}+15:30:00`)).json()).data?.candles ?? []
-        const c = m.find((x) => x[0].includes('15:29')); const r = rows.find((x) => x.name === info.name); if (c && r?.sOpen) p4.set(info.name, r.sOpen >= c[3] && r.sOpen <= c[2]) }
+      if (lastDay) { const m = (await (await get(`https://api.kite.trade/instruments/historical/${tok}/minute?from=${lastDay}+15:00:00&to=${lastDay}+15:30:00`)).json()).data?.candles ?? []
+        const c = m.at(-1); const r = rows.find((x) => x.name === info.name); if (c && r?.sOpen) p4.set(info.name, r.sOpen >= c[3] && r.sOpen <= c[2]) } // yesterday's LAST candle (15:29; 15:14 on older days)
       await new Promise((s) => setTimeout(s, 350))
     } catch (e) { if (String(e.message).includes('403')) break }
   }
-  const SLOW = +(ARG.slow || 1.5) // PROVISIONAL cut-off until the Concor measurement on past data is agreed with Amit
-  const base = select(rows, { n: 5, slowCut: SLOW, slow, p4 })
-  const lines = [`V0.4 S1 LIVE PAPER - ${DAY} (expiry ${EXP}) - PAPER ONLY`, `Base (PROVISIONAL settings, Amit to confirm): podcast top 5 gainers + top 5 losers at 09:15:30, slow cut ${SLOW}% avg 10-day range, no P4 filter, no F1/F2.`, '']
+  const RULER = slow.get('CONCOR') ?? null // S1 FINAL: Concor is the ruler for slow stocks
+  const base = select(rows, { n: 5, ruler: RULER, slow, p4, useP4: true })
+  const lines = [`V0.4 S1 LIVE PAPER - ${DAY} (expiry ${EXP}) - PAPER ONLY`, `Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15:30, skip slow (avg 10-day range <= CONCOR's ${RULER ?? 'n/a'}%), skip if open inside yesterday's last candle, green=CALL / red=PUT, ATM or next liquid strike, entry above the option's first 30-s high by 09:16 at the ask, stop its low / +10% / 09:30 at the bid, 1 lot, full costs.`, '']
   const fmt = (label, s) => `${label.padEnd(34)} trades ${String(s.n).padStart(3)} | wins ${s.wins} (${s.winPct}%) | gross ${s.gross} | costs ${s.costs} | NET Rs ${s.net}`
-  lines.push(fmt('BASE', summary(base.traded)))
-  lines.push(fmt('base + P4 gap filter', summary(select(rows, { n: 5, slowCut: SLOW, slow, p4, useP4: true }).traded)))
-  lines.push(fmt('base + F1 spread <= 2%', summary(select(rows, { n: 5, slowCut: SLOW, slow, p4, f1: 2 }).traded)))
-  lines.push(fmt('base + F2 stop <= target', summary(select(rows, { n: 5, slowCut: SLOW, slow, p4, f2: true }).traded)))
-  for (const n of [1, 3]) lines.push(fmt(`top ${n}+${n} instead of 5+5`, summary(select(rows, { n, slowCut: SLOW, slow, p4 }).traded)))
-  lines.push(fmt('no slow filter', summary(select(rows, { n: 5, slowCut: 0, slow, p4 }).traded)))
-  lines.push(fmt('ALL stocks (no selection)', summary(rows.filter((r) => r.status === 'closed'))))
+  lines.push(fmt('S1 FINAL (the result)', summary(base.traded)))
+  lines.push(fmt('all qualifying stocks (rank study)', summary(rows.filter((r) => r.status === 'closed'))))
   lines.push('', 'Base trades:')
   for (const r of base.traded) lines.push(`  ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`)
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
