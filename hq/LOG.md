@@ -24,3 +24,4 @@
 - 28 Dec 12:52 HQ: lot-size note added to S1 FINAL (liquidity limit, measure lots fillable from recorded depth at the 15-day review); reminder scheduled.
 - 28 Dec 12:55 HQ: AMIT 12:54 'yes pl send me the report at 9:45' -> daily S1 report 09:46 every market day (self-chaining scheduled task, first Tue 29 Dec). Amit pasted the STOP to the V0.4 chat.
 - 28 Dec 13:1x HQ: past test switched to S1 FINAL (Concor ruler + gap filter), new s1-1529-download for the gap-filter candles (v04/tools only - allowed in market hours, Amit 12:58).
+- 28 Dec 13:33 HQ: S1 FINAL past test done (89 trades, +20,589 at 0.5% / -1,972 at 1% slippage, 10/19 losing days). Hint only.
