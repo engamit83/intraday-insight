@@ -2,7 +2,8 @@
 export type DayRow = { updated_at: string; net_rs: number | null; open_count: number | null; closed_count: number | null }
 export type Alert = { key: string; text: string; everyMin: number }
 // NSE weekday holidays. Add new years here AND in the laptop's data\nse-holidays.json.
-export const HOLIDAYS = new Set(['2026-12-25', '2027-01-26'])
+export const HOLIDAYS = new Set([ // 2027: NSE circular CMTR78111 (22 Dec 2026)
+  '2026-12-25', '2027-01-26', '2027-03-10', '2027-03-22', '2027-03-26', '2027-04-14', '2027-04-15', '2027-04-19', '2027-05-17', '2027-06-16', '2027-10-29'])
 
 export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string }): Alert | null {
   const ist = new Date(i.now + 330 * 60_000), day = ist.toISOString().slice(0, 10), wd = ist.getUTCDay()
