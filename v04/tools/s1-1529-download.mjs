@@ -1,0 +1,39 @@
+// v04/tools/s1-1529-download.mjs - V0.4: each stock's 15:29 one-minute candle for every day (needed for the S1 FINAL P4 no-trade filter:
+// today's open inside yesterday's 15:29 candle = no trade). READ ONLY from Zerodha, no orders. Keys/token read by this program only, never printed.
+// Usage: node s1-1529-download.mjs [--expiry=2026-12-29] [--from=2026-11-15] [--to=2026-12-28]
+// Writes v04\data\s1\EXPIRY\stocks\SYM-1529.csv (date,open,high,low,close,volume) + progress line in progress-1529.log. Safe to re-run (skips done files).
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const arg = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.split('=')[1] : d }
+const V0 = process.env.V0_LIVE_FEED_DIR || 'D:\\intraday\\live-feed'
+const EXP = arg('expiry', '2026-12-29'), FROM = arg('from', '2026-11-15'), TO = arg('to', '2026-12-28')
+const DIR = path.join(here, '..', 'data', 's1', EXP), SD = path.join(DIR, 'stocks'), LOG = path.join(DIR, 'progress-1529.log')
+const say = (m) => { const l = `[${new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 19).replace('T', ' ')}] ${m}`; console.log(l); fs.appendFileSync(LOG, l + '\n') }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+
+const envF = path.join(V0, '.env')
+if (fs.existsSync(envF)) for (const line of fs.readFileSync(envF, 'utf8').split(/\r?\n/)) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !line.trim().startsWith('#') && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '') }
+const KEY = process.env.KITE_API_KEY
+let TOKEN = null; try { TOKEN = JSON.parse(fs.readFileSync(path.join(V0, 'data', 'kite-token.json'), 'utf8')).access_token } catch { /* none */ }
+if (!KEY || !TOKEN) { console.log('No Zerodha key/login on this laptop - run kite-login.bat first.'); process.exit(1) }
+const H = { 'X-Kite-Version': '3', Authorization: `token ${KEY}:${TOKEN}` }
+const get = async (url) => { for (let i = 0; i < 4; i++) { const r = await fetch(url, { headers: H, signal: AbortSignal.timeout(60_000) }).catch(() => null)
+  if (r?.status === 403) { say('403 - Zerodha login expired. Run kite-login.bat, then start this again.'); process.exit(1) } if (r?.ok) return r.json(); await sleep(1500 * (i + 1)) } return null }
+
+const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'))
+const nse = await (await fetch('https://api.kite.trade/instruments/NSE', { headers: H })).text()
+const tok = new Map(); for (const l of nse.split('\n').slice(1)) { const p = l.split(','); if (p[9] === 'EQ' && p[11] === 'NSE') tok.set(p[2], p[0]) }
+say(`15:29 candles ${FROM}..${TO} for ${Object.keys(man.stocks).length} stocks`)
+let done = 0, skipped = 0
+for (const name of Object.keys(man.stocks)) {
+  const f = path.join(SD, `${name}-1529.csv`); if (fs.existsSync(f)) { skipped++; continue }
+  const t = tok.get(name); if (!t) { say(`${name}: no NSE token`); continue }
+  const j = await get(`https://api.kite.trade/instruments/historical/${t}/minute?from=${FROM}+15:25:00&to=${TO}+15:30:00`)
+  const rows = (j?.data?.candles ?? []).filter((c) => c[0].slice(11, 16) === '15:29').map((c) => `${c[0].slice(0, 10)},${c[1]},${c[2]},${c[3]},${c[4]},${c[5]}`)
+  fs.writeFileSync(f, 'date,open,high,low,close,volume\n' + rows.join('\n') + '\n'); done++
+  await sleep(380)
+}
+say(`15:29 DOWNLOAD DONE: ${done} new, ${skipped} already there`)

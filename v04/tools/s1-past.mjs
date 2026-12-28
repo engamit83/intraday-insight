@@ -116,42 +116,42 @@ function main() {
     }
     stocksDone++
   }
-  const cols = ['day', 'name', 'finalWeek', 'status', 'reason', 'pct', 'slow', 'side', 'atm', 'strike', 'strikeShift', 'lot', 'H', 'L', 'entry', 'target', 'stopDistPct', 'exit', 'exitWhy', 'exitTime', 'gross', 'costs', 'net']
+  // ---- S1 FINAL (Amit 28 Dec 12:24): slow = avg 10-day range <= CONCOR's that day; P4 = today's 09:15 open inside yesterday's 15:29 candle -> no trade
+  const concor = new Map(); for (const r of all.s05) if (r.name === 'CONCOR' && r.slow != null) concor.set(r.day, r.slow)
+  const p1529 = new Map() // name -> Map day -> {h,l}
+  for (const name of Object.keys(man.stocks)) { const m = new Map(); for (const p of readCsv(path.join(DIR, 'stocks', `${name}-1529.csv`))) m.set(p[0], { h: +p[2], l: +p[3] }); p1529.set(name, m) }
+  const prevDay = new Map(); for (const [name] of Object.entries(man.stocks)) { const d = readCsv(path.join(DIR, 'stocks', `${name}-day.csv`)).map((p) => p[0]); const m = new Map(); for (let i = 1; i < d.length; i++) m.set(d[i], d[i - 1]); prevDay.set(name, m) }
+  let p4Known = 0, p4Missing = 0
+  for (const key of ['s05', 's10']) for (const r of all[key]) {
+    const cs = concor.get(r.day); r.slowFinal = cs == null || r.slow == null ? null : r.slow <= cs
+    const pd = prevDay.get(r.name)?.get(r.day), c = pd ? p1529.get(r.name)?.get(pd) : null
+    if (c && r.sOpen != null) { r.p4 = r.sOpen >= c.l && r.sOpen <= c.h; if (key === 's05') p4Known++ } else { r.p4 = null; if (key === 's05') p4Missing++ }
+  }
+  const pickFinal = (rows) => { const pool = rows.filter((r) => r.pct != null && r.side && r.strike != null && r.slowFinal === false && r.p4 === false)
+    const g = pool.filter((r) => r.pct > 0).sort((a, b) => b.pct - a.pct).slice(0, 5), l = pool.filter((r) => r.pct < 0).sort((a, b) => a.pct - b.pct).slice(0, 5)
+    return [...g, ...l].filter((r) => r.status === 'closed') }
+  const cols = ['day', 'name', 'finalWeek', 'status', 'reason', 'pct', 'slow', 'slowFinal', 'p4', 'side', 'atm', 'strike', 'strikeShift', 'lot', 'H', 'L', 'entry', 'target', 'stopDistPct', 'exit', 'exitWhy', 'exitTime', 'gross', 'costs', 'net']
   fs.writeFileSync(path.join(OUT, 's1-past-trades.csv'), cols.join(',') + '\n' + all.s05.map((r) => cols.map((c) => r[c] ?? '').join(',')).join('\n') + '\n')
-  const L = [], fmt = (lab, s) => `${lab.padEnd(38)} trades ${String(s.n).padStart(4)} | win ${String(s.winPct).padStart(3)}% | NET Rs ${String(s.net).padStart(8)} | avg/trade ${String(s.avg).padStart(5)} | losing days ${s.losingDays}/${s.days} | worst day ${s.worstDay}`
-  const A3 = (rows) => rows.filter((r) => !r.finalWeek), FW = (rows) => rows.filter((r) => r.finalWeek)
+  const L = [], fmt = (lab, s) => `${lab.padEnd(26)} trades ${String(s.n).padStart(4)} | win ${String(s.winPct).padStart(3)}% | NET Rs ${String(s.net).padStart(8)} | avg/trade ${String(s.avg).padStart(5)} | losing days ${s.losingDays}/${s.days} | worst day ${s.worstDay}`
+  const A3 = (rows) => rows.filter((r) => !r.finalWeek)
   const daysA3 = [...new Set(A3(all.s05).map((r) => r.day))].sort()
-  L.push(`V0.4 S1 PAST-DATA TEST (1-minute candles = HINT ONLY; live 30-s ticks decide) - contract ${EXP}, ${stocksDone} stocks`)
-  L.push(`Main days (contract = current month, A3): ${daysA3[0]} .. ${daysA3.at(-1)} = ${daysA3.length} days. Final-week days shown separately.`)
-  L.push(`Base = PROVISIONAL: podcast top 5 gainers + 5 losers at 09:15, skip slow (<1.5% avg 10-day range), liquid strike; slippage 0.5% each side + full costs.`, '')
-  for (const [key, lab] of [['s05', 'slippage 0.5%'], ['s10', 'slippage 1.0%']]) {
-    const rows = A3(all[key])
-    const byDay = (f) => { const out = []; for (const d of daysA3) out.push(...f(rows.filter((r) => r.day === d))); return out }
-    L.push(`--- ${lab} ---`)
-    L.push(fmt('BASE top 5+5', stats(byDay((x) => pick(x, {})))))
-    L.push(fmt('base + F2 (stop <= target)', stats(byDay((x) => pick(x, { f2: true })))))
-    L.push(fmt('top 1+1', stats(byDay((x) => pick(x, { n: 1 })))))
-    L.push(fmt('top 3+3', stats(byDay((x) => pick(x, { n: 3 })))))
-    L.push(fmt('top 10+10', stats(byDay((x) => pick(x, { n: 10 })))))
-    L.push(fmt('no slow filter, top 5+5', stats(byDay((x) => pick(x, { useSlow: false })))))
-    L.push(fmt('ALL qualifying stocks', stats(rows.filter((r) => r.status === 'closed' && !(r.slow != null && r.slow < 1.5)))))
-    L.push('')
-  }
-  // rank cut-off study (Amit 02:32): result by rank in the gainers / losers list
-  const rows = A3(all.s05), rk = new Map()
-  for (const d of daysA3) {
-    const pool = rows.filter((r) => r.day === d && r.pct != null && r.side && r.strike != null && !(r.slow != null && r.slow < 1.5))
-    const g = pool.filter((r) => r.pct > 0).sort((a, b) => b.pct - a.pct), l = pool.filter((r) => r.pct < 0).sort((a, b) => a.pct - b.pct)
-    for (const list of [g, l]) list.forEach((r, i) => { if (r.status !== 'closed') return; const b = i < 5 ? `${i + 1}` : i < 10 ? '6-10' : i < 20 ? '11-20' : '21+'; if (!rk.has(b)) rk.set(b, []); rk.get(b).push(r) })
-  }
-  L.push('RANK CUT-OFF (slippage 0.5%, gainers and losers together):')
-  for (const b of ['1', '2', '3', '4', '5', '6-10', '11-20', '21+']) { const s = stats(rk.get(b) || []); L.push(`  rank ${b.padEnd(6)} trades ${String(s.n).padStart(4)} | win ${s.winPct}% | avg/trade Rs ${s.avg} | net Rs ${s.net}`) }
-  L.push('', fmt('FINAL-WEEK days, base (Dec contract, A3 would use Jan)', stats(pick(FW(all.s05), {}))))
-  const why = {}; for (const r of rows) if (r.status !== 'closed') why[r.reason] = (why[r.reason] || 0) + 1
-  L.push('', 'No-trade reasons (all stock-days, main days): ' + Object.entries(why).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(' | '))
-  const ex = pick(rows.filter((r) => r.day === daysA3.at(-1)), {}).slice(0, 3)
-  L.push('', 'Example trades (last main day):'); for (const r of ex) L.push(`  ${r.day} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% ${r.side} ${r.strike}: buy ${r.entry} -> ${r.exitWhy} ${r.exit} at ${r.exitTime}, lot ${r.lot}, net Rs ${r.net}`)
-  L.push('', 'NOT tested here: 30-second candles (1-min used), P4 gap filter (needs the 15:29 candle - not downloaded yet), F1 spread (no bid/ask in past data), real fills.')
+  L.push(`V0.4 S1 FINAL - PAST-DATA TEST (1-minute candles = HINT ONLY; live 30-s ticks decide) - contract ${EXP}, ${stocksDone} stocks`)
+  L.push(`Days (contract = current month): ${daysA3[0]} .. ${daysA3.at(-1)} = ${daysA3.length} days.`)
+  L.push(`Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15, skip slow (avg 10-day range <= CONCOR's), skip if open inside yesterday's 15:29 candle,`)
+  L.push(`green = CALL / red = PUT, ATM or next liquid strike, entry in the 09:16 candle above the option's 09:15 high, stop its low, +10% or 09:30. Full costs.`, '')
+  const tr05 = [], tr10 = []; for (const d of daysA3) { tr05.push(...pickFinal(A3(all.s05).filter((r) => r.day === d))); tr10.push(...pickFinal(A3(all.s10).filter((r) => r.day === d))) }
+  L.push(fmt('RESULT, slippage 0.5%', stats(tr05)))
+  L.push(fmt('RESULT, slippage 1.0%', stats(tr10)))
+  const w = tr05.filter((t) => t.net > 0), lo = tr05.filter((t) => t.net <= 0)
+  L.push('', `Average win Rs ${w.length ? Math.round(w.reduce((a, t) => a + t.net, 0) / w.length) : 0} | average loss Rs ${lo.length ? Math.round(lo.reduce((a, t) => a + t.net, 0) / lo.length) : 0} (slippage 0.5%)`)
+  L.push(`Data check: gap filter data for ${p4Known} stock-days, missing for ${p4Missing} (missing = not traded). Concor ruler days: ${concor.size}.`)
+  const rows = A3(all.s05)
+  const ex = tr05.filter((r) => r.day === daysA3.at(-1)).slice(0, 2)
+  L.push('', 'Example trades (last day):'); for (const r of ex) L.push(`  ${r.day} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% ${r.side} ${r.strike}: buy ${r.entry} -> ${r.exitWhy} ${r.exit} at ${r.exitTime}, lot ${r.lot}, net Rs ${r.net}`)
+  const byDay = new Map(); for (const t of tr05) byDay.set(t.day, (byDay.get(t.day) || 0) + t.net)
+  L.push('', 'Per day (slippage 0.5%): ' + [...byDay].map(([d, v]) => `${d.slice(5)} ${Math.round(v)}`).join(' | '))
+  L.push('', 'NOT tested here: 30-second candles (1-min used, entry 09:16 minute instead of 09:15:30-09:16), F1 spread / real bid-ask (not in past data), real fills.')
+  void rows
   fs.writeFileSync(path.join(OUT, 's1-past-report.txt'), L.join('\n') + '\n')
   console.log(L.join('\n')); console.log('\nS1 PAST TEST DONE')
 }

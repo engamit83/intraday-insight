@@ -23,3 +23,4 @@
 - 28 Dec 12:28 HQ: AMIT 12:26 - HQ chat now does ALL V0.4 work (+ stays HQ); V0.4 chat told to STOP (HQ-20261228-9).
 - 28 Dec 12:52 HQ: lot-size note added to S1 FINAL (liquidity limit, measure lots fillable from recorded depth at the 15-day review); reminder scheduled.
 - 28 Dec 12:55 HQ: AMIT 12:54 'yes pl send me the report at 9:45' -> daily S1 report 09:46 every market day (self-chaining scheduled task, first Tue 29 Dec). Amit pasted the STOP to the V0.4 chat.
+- 28 Dec 13:1x HQ: past test switched to S1 FINAL (Concor ruler + gap filter), new s1-1529-download for the gap-filter candles (v04/tools only - allowed in market hours, Amit 12:58).
