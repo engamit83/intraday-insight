@@ -23,3 +23,5 @@
 - 28 Dec 12:52 HQ: lot-size note added to S1 FINAL (liquidity limit, measure lots fillable from recorded depth at the 15-day review); reminder scheduled.
 - 28 Dec 12:55 HQ: AMIT 12:54 'yes pl send me the report at 9:45' -> daily S1 report 09:46 every market day (self-chaining scheduled task, first Tue 29 Dec). Amit pasted the STOP to the V0.4 chat.
 - 28 Dec 13:1x HQ: past test switched to S1 FINAL (Concor ruler + gap filter), new s1-1529-download for the gap-filter candles (v04/tools only - allowed in market hours, Amit 12:58).
+- 28 Dec 13:33 (HQ = V0.4 worker) S1 FINAL past test DONE [OLD DATA - hint only, 1-min, 19 days 25 Nov-21 Dec, Dec contract]: 89 trades, 58% wins; NET +Rs 20,589 at 0.5% slippage / -Rs 1,972 at 1%; losing days 10/19; avg win 2,314 vs avg loss -2,695; worst day -7,537. Report v04/results/s1-final-past-2026-12-29.txt.
+  FINDING: Zerodha's minute data ends at 15:14 on days before 7 Dec 2026 (15:29 after) -> the gap filter uses each day's LAST candle (v04/tools/s1-1529-download.mjs, 10-day pieces).

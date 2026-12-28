@@ -1,0 +1,18 @@
+V0.4 S1 FINAL - PAST-DATA TEST (1-minute candles = HINT ONLY; live 30-s ticks decide) - contract 2026-12-29, 218 stocks
+Days (contract = current month): 2026-11-25 .. 2026-12-21 = 19 days.
+Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15, skip slow (avg 10-day range <= CONCOR's), skip if open inside yesterday's 15:29 candle,
+green = CALL / red = PUT, ATM or next liquid strike, entry in the 09:16 candle above the option's 09:15 high, stop its low, +10% or 09:30. Full costs.
+
+RESULT, slippage 0.5%      trades   89 | win  58% | NET Rs    20589 | avg/trade   231 | losing days 10/19 | worst day -7537
+RESULT, slippage 1.0%      trades   89 | win  58% | NET Rs    -1972 | avg/trade   -22 | losing days 11/19 | worst day -8465
+
+Average win Rs 2314 | average loss Rs -2695 (slippage 0.5%)
+Data check: gap filter data for 4796 stock-days, missing for 0 (missing = not traded). Concor ruler days: 22.
+
+Example trades (last day):
+  2026-12-21 MPHASIS +2.176% CE 2450: buy 50.1 -> stop 35.27 at 09:17, lot 275, net Rs -4150.14
+  2026-12-21 CUB -4.981% PE 200: buy 6.53 -> target 7.11 at 09:17, lot 2325, net Rs 1262.9
+
+Per day (slippage 0.5%): 11-25 -3771 | 11-26 7467 | 11-27 -4206 | 11-30 7310 | 12-01 4438 | 12-02 1135 | 12-03 4566 | 12-04 -1443 | 12-07 12497 | 12-08 10328 | 12-09 -5359 | 12-10 3330 | 12-11 -1869 | 12-14 -7537 | 12-15 5946 | 12-16 -1431 | 12-17 -2620 | 12-18 -6743 | 12-21 -1446
+
+NOT tested here: 30-second candles (1-min used, entry 09:16 minute instead of 09:15:30-09:16), F1 spread / real bid-ask (not in past data), real fills.
