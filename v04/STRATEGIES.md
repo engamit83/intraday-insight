@@ -27,6 +27,10 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  A option side against the stock's day move (gainer + red candle -> put, loser + green -> call): 5 trades -7,830 -> fix: skip when candle colour disagrees with the list side.
  To re-check on live 30-s data at the 15-day review (reminder set); Amit decides.
  RANK ANGLE (past): gainers #1-#5 all made money (+51,475); losers list lost (-30,889): loser #1 -23,904, #3 -2,648, #4 -15,105; #2 +9,523, #5 +1,245.
+ PAST ANGLES (Amit 16:38, all 89 trades, [OLD DATA - hint]): strong = list (gainers 53 tr -> +51,477, 26% lost; losers 36 tr -> -30,888, 63% lost; losers list lost in BOTH halves? 1st half +1,464, 2nd -32,351),
+ stop distance (<=10% +29,935; 10-20% +19,072; >20% -28,418; losers list + stop>20% = 17 tr -42,231), candle disagrees with list (7 tr, 5 lost, -3,431).
+ Weak/noise: stock move size, option price, ATM vs next strike, with/against market breadth, strong vs mixed day, weekday (samples too small, no reason).
+ Groups check: after-entry groups (E/D/C/A) = HOW a trade lost; before-entry angles (loser list, stop>20%, candle disagrees) = WHAT it looked like before entry (possible filters). Both kept; live report tags both.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
