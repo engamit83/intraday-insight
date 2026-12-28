@@ -41,6 +41,10 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 5. STARTED Mon 28 Dec (section 7): live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
 
 ## 6. CURRENT STATE (HQ, 28 Dec 01:20 IST) - read this before step 1
+- LATEST (HQ, 28 Dec 11:00): December download DONE 04:02 (218 stocks, 0 errors). Past test (v04\tools\s1-past.bat) NOT run yet - laptop was locked /
+  computer access lapsed -> run it first (needs Amit to unlock the laptop). Live day 1 (Mon 28 Dec): task started 08:50 but NO Zerodha login by 09:20 -> no data.
+  Pending ideas for Amit: daily 08:40 login reminder (if no login, one line + link); Jan + Feb downloads after his next login.
+  The lines below about the download "running" are history.
 - Step 2 STARTED by HQ (one-time exception, Amit 00:46): December contracts (expiry Tue 29 Dec) downloading on the laptop since 01:08,
   ALL 218 F&O stocks (not top 20), ATM +/-3 strikes CE+PE, 1-min candles + OI for 09:14-09:40, and the stocks' day + 09:14-09:40 minute candles,
   ~3 months back. Folder: D:\intraday\intraday-insight\v04\data\s1\2026-12-29\ (progress.log, manifest.json, ranking.csv, stocks\, options\).
