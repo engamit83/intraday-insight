@@ -21,14 +21,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 
-// Note: alerts, day-high/low and volume are not modeled in the current DB schema
-// (watchlist table only has symbol/company_name/user_id/added_at, stocks table only
-// has last_price). Price comes from `stocks.last_price` where available.
+// Shows the saved list only. No prices here: the live prices stay on the laptop, and an old price must never look live (owner 13 Dec).
 interface WatchlistStock {
   id: string;
   symbol: string;
   name: string;
-  price: number | null;
 }
 
 export default function Watchlist() {
@@ -57,22 +54,11 @@ export default function Watchlist() {
       return;
     }
 
-    const symbols = (rows || []).map((r) => r.symbol);
-    let priceBySymbol: Record<string, number | null> = {};
-    if (symbols.length > 0) {
-      const { data: stockRows } = await supabase
-        .from("stocks")
-        .select("symbol, last_price")
-        .in("symbol", symbols);
-      priceBySymbol = Object.fromEntries((stockRows || []).map((s) => [s.symbol, s.last_price]));
-    }
-
     setWatchlist(
       (rows || []).map((r) => ({
         id: r.id,
         symbol: r.symbol,
         name: r.company_name || r.symbol,
-        price: priceBySymbol[r.symbol] ?? null,
       }))
     );
     setLoading(false);
@@ -153,20 +139,6 @@ export default function Watchlist() {
         </Dialog>
       </div>
 
-      {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-3 mb-6">
-        <div className="glass-card rounded-xl p-4">
-          <p className="text-sm text-muted-foreground mb-1">Total Stocks</p>
-          <p className="text-2xl font-bold font-mono text-foreground">{watchlist.length}</p>
-        </div>
-        <div className="glass-card rounded-xl p-4 md:col-span-2">
-          <p className="text-sm text-muted-foreground">
-            Day change, volume and alerts aren't tracked yet — the current database schema
-            only stores symbol and last price. Ask me to add those columns if you want them.
-          </p>
-        </div>
-      </div>
-
       {/* Search */}
       <div className="glass-card rounded-xl p-4 mb-6">
         <div className="relative w-full md:w-80">
@@ -186,14 +158,13 @@ export default function Watchlist() {
           <thead className="bg-secondary/50">
             <tr>
               <th className="text-left p-4 text-sm font-medium text-muted-foreground">Stock</th>
-              <th className="text-right p-4 text-sm font-medium text-muted-foreground">Last Price</th>
               <th className="text-center p-4 text-sm font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={3} className="p-8 text-center text-muted-foreground">
+                <td colSpan={2} className="p-8 text-center text-muted-foreground">
                   <Loader2 className="h-5 w-5 mx-auto mb-2 animate-spin" />
                   Loading watchlist...
                 </td>
@@ -212,16 +183,12 @@ export default function Watchlist() {
                       </div>
                     </div>
                   </td>
-                  <td className="p-4 text-right font-mono font-semibold text-foreground">
-                    {stock.price != null ? `₹${stock.price.toFixed(2)}` : (
-                      <span className="text-muted-foreground text-sm">No price data yet</span>
-                    )}
-                  </td>
                   <td className="p-4">
                     <div className="flex items-center justify-center gap-1">
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`Remove ${stock.symbol}`}
                         className="h-8 w-8 text-bearish hover:text-bearish"
                         onClick={() => handleRemoveStock(stock.id)}
                       >
@@ -239,7 +206,7 @@ export default function Watchlist() {
           <div className="p-12 text-center">
             <Star className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
             <h3 className="text-lg font-semibold text-foreground mb-2">No Stocks Found</h3>
-            <p className="text-muted-foreground">Add stocks to your watchlist to monitor them.</p>
+            <p className="text-muted-foreground">Add stocks you want to keep an eye on.</p>
           </div>
         )}
       </div>

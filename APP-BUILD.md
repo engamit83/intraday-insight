@@ -12,12 +12,12 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 | 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite_session table + kite-auth + updated feed-gateway (code ready since 12 Dec); then Amit adds KITE_API_KEY / KITE_API_SECRET in Lovable secrets + the redirect URL in the Kite developer console; test from the phone | 2-4 | DONE 14 Dec 18:01 (deployed); 28 Dec 17:42 Amit added KITE_API_KEY + KITE_API_SECRET in Lovable Cloud Secrets (names checked) + Kite redirect URL -> kite-auth; ?start=1 opens Zerodha's login page with a valid key (checked 17:4x). First real phone login = Tue 29 Dec morning (after 06:00) |
 | 1b | PRIORITY (owner 13 Dec 21:31): Zerodha login from the phone - deploy kite-auth + kite_session table + feed-gateway (same day as step 1 if credits allow) | 3-4 | 14 Dec 16:30 |
 | 1c | BOTH FEED LINES (owner 13 Dec 21:37): feed uses whichever broker is logged in today (Zerodha first if both, Sharekhan as automatic backup); laptop feed.mjs change, tested on replay, installed outside market hours with backup + undo; Sharekhan login works via the existing Connect Sharekhan (check Amit's Sharekhan API is still active) | 0-1 | to do (after 1b) |
-| 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | to do |
-| 3 | Fix the Lovable preview build | 1-2 | to do |
-| 4 | Screens one by one with real data, phone-friendly (GitHub Pages, no credits) | 0 | to do |
+| 2 | Laptop sends each trade + day result to Lovable (per user); trim live prices to a few days | 2-3 | DONE 28 Dec (v0-trades; first live day 29 Dec; trimming old prices = not done, needs Amit's OK) |
+| 3 | Fix the Lovable preview build | 1-2 | DONE 28 Dec (lockfile) |
+| 4 | Screens one by one with real data, phone-friendly (GitHub Pages, no credits) | 0 | V0 screens done 28 Dec; Manual Trades phone check left |
 | 5 | Zerodha Connect per user (phone login for Amit done in 1b) | 2-3 | to do |
-| 6 | Phone alerts (trade in/out, feed off) | 2-3 | to do |
-| 7 | Paper/Real switch per user + daily limits + one-tap STOP (tested on paper only) | 4-6 | to do |
+| 6 | Phone alerts (trade in/out, feed off) | 2-3 | BUILT 28 Dec (v0-watch: login missing, feed off, day result; trade in/out already sent by the laptop) - first live check 29 Dec |
+| 7 | Paper/Real switch per user + daily limits + one-tap STOP (tested on paper only) | 4-6 | 7a DONE 28 Dec (Paper locked in the database + daily limits saved); STOP + the switch left, need step 8 |
 | 8 | Real-order connection per broker (built + tested on paper; switch ON = user only, after legal check) | 4-6 | to do |
 | 9 | Engine to a cloud server (later, owner decides) | 0 | later |
 
@@ -40,3 +40,8 @@ max 5 Lovable credits a day (free plan = 30 a month); code written in GitHub (fr
 - 28 Dec 18:5x: backfill done - 9 trades of 23 + 24 Dec in v0_trades (21-24 Dec days were already in). OLD APP CANDLES copied to the laptop (owner 18:36 "copy this in our laptop if we dnt have it"): live_candles days 7 Oct, 16 Oct, 10 Nov were missing locally -> D:\intraday\live-feed\data\history\app-candles\app-candles-DAY.csv (1min + 5min, row counts equal to the app: 20,369 / 11,074 / 4,930). All other app days (19 Oct-9 Nov) already exist as data\candles-DAY.csv. Nothing deleted in the app.
 - 28 Dec 18:5x: daily app-build scheduled task (16:41 IST) NOT created - auto mode blocked creating it; asked Amit to approve.
 - 28 Dec 19:05 (AMIT "do it"): daily app-build scheduled task CREATED - 16:41 IST every day, first run Tue 29 Dec, needs the laptop (trig_01FYEAoDMDg2cbMamCaywr3Q). Undo = switch the task off. Runs in its own new chat each day.
+- 28 Dec 19:06-19:40 (AMIT "use everyday 5 credits ... all free work" + "make this rule till all things are complete"): credits today 4.7 of 5 (1.5 + 1.4 + 0.6 + 1.2).
+  MISTAKE FOUND + FIXED: switching off paper-trader-every-minute at 17:55 also stopped the "Price feed is OFF" phone alert (it lived inside that job). Replaced by the edge function v0-watch, cron v0-watch-every-5-min, Mon-Fri 08:30-16:25 IST: Zerodha not logged in 08:30-09:14 (with the login link), feed off 09:20-15:25, day result 15:40. 12 clock cases tested; live call = 200, silent in the evening as it should be. Undo: select cron.unschedule('v0-watch-every-5-min').
+  STEP 7a: table v0_trading_prefs (own row only; check real_not_built = real money impossible until step 8 is built), Settings card "Trading mode: Paper" + 3 daily limits (Amit fills them; they do nothing to paper trades). The old Trading Mode select (old engine only) removed from the screen.
+  Watchlist: old price column + developer note removed (nothing updates those prices).
+  Laptop: data\nse-holidays.json got the 10 NSE weekday holidays of 2027 (circular CMTR78111, 22 Dec 2026); before this the feed would have started on 26 Jan 2027. Undo = remove the 2027 dates. 29 Oct 2027 = Muhurat evening session only.
