@@ -28,12 +28,19 @@ const nse = await (await fetch('https://api.kite.trade/instruments/NSE', { heade
 const tok = new Map(); for (const l of nse.split('\n').slice(1)) { const p = l.split(','); if (p[9] === 'EQ' && p[11] === 'NSE') tok.set(p[2], p[0]) }
 say(`15:29 candles ${FROM}..${TO} for ${Object.keys(man.stocks).length} stocks`)
 let done = 0, skipped = 0
+const addDays = (d, n) => new Date(Date.parse(d) + n * 86400_000).toISOString().slice(0, 10)
 for (const name of Object.keys(man.stocks)) {
-  const f = path.join(SD, `${name}-1529.csv`); if (fs.existsSync(f)) { skipped++; continue }
+  const f = path.join(SD, `${name}-1529.csv`)
+  if (fs.existsSync(f)) { const first = fs.readFileSync(f, 'utf8').split('\n')[1]?.slice(0, 10) || '9999'; if (first <= addDays(FROM, 7)) { skipped++; continue } } // complete already
   const t = tok.get(name); if (!t) { say(`${name}: no NSE token`); continue }
-  const j = await get(`https://api.kite.trade/instruments/historical/${t}/minute?from=${FROM}+15:25:00&to=${TO}+15:30:00`)
-  const rows = (j?.data?.candles ?? []).filter((c) => c[0].slice(11, 16) === '15:29').map((c) => `${c[0].slice(0, 10)},${c[1]},${c[2]},${c[3]},${c[4]},${c[5]}`)
-  fs.writeFileSync(f, 'date,open,high,low,close,volume\n' + rows.join('\n') + '\n'); done++
-  await sleep(380)
+  const rows = []
+  for (let a = FROM; a <= TO; a = addDays(a, 10)) { // Zerodha cuts long minute requests short -> 10-day pieces
+    const b = addDays(a, 9) < TO ? addDays(a, 9) : TO
+    const j = await get(`https://api.kite.trade/instruments/historical/${t}/minute?from=${a}+15:25:00&to=${b}+15:30:00`)
+    for (const c of j?.data?.candles ?? []) if (c[0].slice(11, 16) === '15:29') rows.push(`${c[0].slice(0, 10)},${c[1]},${c[2]},${c[3]},${c[4]},${c[5]}`)
+    await sleep(380)
+  }
+  fs.writeFileSync(f, 'date,open,high,low,close,volume\n' + [...new Set(rows)].sort().join('\n') + '\n'); done++
+  if (done % 25 === 0) say(`${done} stocks done`)
 }
 say(`15:29 DOWNLOAD DONE: ${done} new, ${skipped} already there`)
