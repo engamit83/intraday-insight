@@ -134,6 +134,7 @@ export class S1Engine {
       return
     }
     if (tr.status !== 'open') return
+    if (t.sec > tr.entrySec) tr.best = Math.max(tr.best ?? 0, t.price) // highest option price after the entry tick (for the loser groups)
     const sell = (why) => { const px = t.bid > 0 ? t.bid : t.price; Object.assign(tr, { status: 'closed', exitSec: t.sec, exit: px, exitWhy: why, exitNoBid: !(t.bid > 0) }); this.settle(tr) }
     if (t.price <= tr.stop) return sell('stop')
     if (t.price >= tr.target) return sell('target')
@@ -319,7 +320,7 @@ async function main() {
   // S1 results
   const rows = engine.finish()
   const cols = ['name', 'status', 'reason', 'pct', 'prevClose', 'sOpen', 'sHigh', 'sLow', 'sClose', 'side', 'atm', 'strike', 'strikeShift', 'optTs', 'lot', 'fcHigh', 'fcLow', 'flatFirstCandle',
-    'spreadPct0', 'entrySec', 'entry', 'entryAskQty', 'entryNoAsk', 'spreadPctEntry', 'stop', 'stopDistPct', 'target', 'exitSec', 'exit', 'exitWhy', 'exitNoBid', 'gross', 'costs', 'net']
+    'spreadPct0', 'entrySec', 'entry', 'entryAskQty', 'entryNoAsk', 'spreadPctEntry', 'stop', 'stopDistPct', 'target', 'exitSec', 'exit', 'exitWhy', 'exitNoBid', 'best', 'gross', 'costs', 'net']
   fs.writeFileSync(path.join(OUT, `s1-all-${DAY}.csv`), cols.join(',') + '\n' + rows.map((r) => cols.map((c) => (c.endsWith('Sec') && r[c] != null ? hms(r[c]) : r[c] ?? '')).join(',')).join('\n') + '\n')
 
   // data known before/at 09:15:30 for the selection: 10-day average range % (slow) + yesterday's 15:29 candle (P4) - fetched now, after the session
@@ -341,8 +342,17 @@ async function main() {
   const fmt = (label, s) => `${label.padEnd(34)} trades ${String(s.n).padStart(3)} | wins ${s.wins} (${s.winPct}%) | gross ${s.gross} | costs ${s.costs} | NET Rs ${s.net}`
   lines.push(fmt('S1 FINAL (the result)', summary(base.traded)))
   lines.push(fmt('all qualifying stocks (rank study)', summary(rows.filter((r) => r.status === 'closed'))))
+  // LOSS ANGLES (Amit 28 Dec 16:37): every base trade gets its list + rank, and losers their group, stop size and option price
+  const gl = base.picked; const rankOf = new Map()
+  for (const side of [1, -1]) gl.filter((r) => Math.sign(r.pct) === side).sort((a, b) => side * (b.pct - a.pct)).forEach((r, i) => rankOf.set(r.name, `${side > 0 ? 'gainer' : 'loser'} #${i + 1}`))
+  const groupOf = (r) => { const raw = r.entry; const up = r.best ? 100 * (r.best / raw - 1) : -100
+    if ((r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE')) return 'A wrong side (candle vs list)'
+    if (up >= 5) return 'C rose >= 5% then came back'; if (up >= 2) return 'D small rise 2-5% then fell'; return 'E false break (never rose)' }
+  for (const r of base.traded) { r.rank = rankOf.get(r.name); if (r.net <= 0) r.group = groupOf(r) }
+  const grp = {}; for (const r of base.traded) if (r.group) { grp[r.group] ??= { n: 0, net: 0 }; grp[r.group].n++; grp[r.group].net += r.net }
+  lines.push('', 'Losing trades by group: ' + (Object.keys(grp).length ? Object.entries(grp).sort().map(([g, v]) => `${g}: ${v.n} trades Rs ${Math.round(v.net)}`).join(' | ') : 'none'))
   lines.push('', 'Base trades:')
-  for (const r of base.traded) lines.push(`  ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`)
+  for (const r of base.traded) lines.push(`  ${r.rank ?? ''} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}${r.group ? ` | LOSS: ${r.group}, stop ${r.stopDistPct}% away, option price ${r.entry}` : ''}`)
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
   lines.push('', `Notes: ${rows.filter((r) => r.status === 'closed').length} stocks traded in total; ${late} trades used a strike subscribed late (first candle may be incomplete); P4 data for ${p4.size} stocks, slow data for ${slow.size}.`)
   fs.writeFileSync(path.join(OUT, `s1-report-${DAY}.txt`), lines.join('\n') + '\n')

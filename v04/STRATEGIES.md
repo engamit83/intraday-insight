@@ -26,6 +26,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  C rose >= 5% then came back: 6 trades -11,886 -> fix: protect profit - at +5% move the stop to the entry price (no-loss).
  A option side against the stock's day move (gainer + red candle -> put, loser + green -> call): 5 trades -7,830 -> fix: skip when candle colour disagrees with the list side.
  To re-check on live 30-s data at the 15-day review (reminder set); Amit decides.
+ RANK ANGLE (past): gainers #1-#5 all made money (+51,475); losers list lost (-30,889): loser #1 -23,904, #3 -2,648, #4 -15,105; #2 +9,523, #5 +1,245.
+ METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
+ stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
  The '1 lot' in the videos is a LIQUIDITY limit (thin order book in the first 30 s after 09:15; review: 1-2 lots, podcast: single lot, Rs 40-70k), not a human-speed limit.
  The live recorder saves the 5-level order book on every tick -> at the 15-day review, measure per stock how many lots would have filled at the shown price
