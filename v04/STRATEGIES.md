@@ -31,6 +31,8 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  stop distance (<=10% +29,935; 10-20% +19,072; >20% -28,418; losers list + stop>20% = 17 tr -42,231), candle disagrees with list (7 tr, 5 lost, -3,431).
  Weak/noise: stock move size, option price, ATM vs next strike, with/against market breadth, strong vs mixed day, weekday (samples too small, no reason).
  Groups check: after-entry groups (E/D/C/A) = HOW a trade lost; before-entry angles (loser list, stop>20%, candle disagrees) = WHAT it looked like before entry (possible filters). Both kept; live report tags both.
+ AMIT 28 Dec 16:46 (decided): "we will go with ur suggestion for the grp and also chk live trades ... which grp the losing trade belong to and then will discussion on solution as suggested by u and me both and then make the rule to remove or decrease the loss"
+ -> groups = before-entry angles (loser list, stop >20%, candle vs list) + after-entry groups (false break, small rise then fell, gave back profit); every live losing trade tagged daily; at the review Amit + Claude discuss fixes; rule made only then.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

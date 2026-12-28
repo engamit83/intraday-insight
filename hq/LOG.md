@@ -30,3 +30,4 @@
 - 28 Dec 16:3x HQ: losing trades grouped into 4 unique groups (E false break 16/-50,781; D faded+wide stop 10/-29,219; C gave back 6/-11,886; A against day move 5/-7,830) - suggestions only, in STRATEGIES.md.
 - 28 Dec 16:4x HQ: live report now tags every losing trade with group (A/C/D/E), list+rank, stop size, option price (Amit 16:37 method). Backup s1-live-before-angles.mjs. Selftests OK.
 - 28 Dec 16:4x HQ: past test angles (10 angles, 89 trades) added to STRATEGIES.md; strong: list, stop size, candle vs list.
+- 28 Dec 16:46 AMIT: loss groups agreed; live losers tagged daily; fixes discussed at review.
