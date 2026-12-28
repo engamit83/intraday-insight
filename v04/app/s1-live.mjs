@@ -170,6 +170,26 @@ export function select(rows, { n = 5, slowCut = 1.5, ruler = null, slow = new Ma
   if (f2) kept = kept.filter((r) => !(r.stopDistPct > 10))
   return { picked, traded: kept }
 }
+// REPORT-ONLY angles (Amit 28 Dec 16:37 loss groups, 16:58 Rs 1 lakh capital). Never changes a trade; any error here only skips these lines.
+export function angles(base) {
+  const out = []
+  // LOSS ANGLES (Amit 28 Dec 16:37): every base trade gets its list + rank, and losers their group, stop size and option price
+  const gl = base.picked; const rankOf = new Map()
+  for (const side of [1, -1]) gl.filter((r) => Math.sign(r.pct) === side).sort((a, b) => side * (b.pct - a.pct)).forEach((r, i) => rankOf.set(r.name, `${side > 0 ? 'gainer' : 'loser'} #${i + 1}`))
+  const groupOf = (r) => { const raw = r.entry; const up = r.best ? 100 * (r.best / raw - 1) : -100
+    if ((r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE')) return 'A wrong side (candle vs list)'
+    if (up >= 5) return 'C rose >= 5% then came back'; if (up >= 2) return 'D small rise 2-5% then fell'; return 'E false break (never rose)' }
+  for (const r of base.traded) { r.rank = rankOf.get(r.name); if (r.net <= 0) r.group = groupOf(r) }
+  const grp = {}; for (const r of base.traded) if (r.group) { grp[r.group] ??= { n: 0, net: 0 }; grp[r.group].n++; grp[r.group].net += r.net }
+  // CAPITAL ANGLE (Amit 28 Dec 16:58): same trades, what Rs 1 lakh would have done - biggest movers first, skip a trade costing > Rs 40,000, stop when Rs 1 lakh is used
+  { const cost = (r) => r.entry * (r.lot || 0); let used = 0, net = 0, n = 0
+    for (const r of [...base.traded].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))) { const c = cost(r); if (c > 40000 || used + c > 100000) continue; used += c; net += r.net; n++ }
+    const full = base.traded.reduce((s, r) => s + cost(r), 0)
+    out.push('', `Capital: full plan used Rs ${Math.round(full)} | Rs 1 lakh version: ${n} trades, used Rs ${Math.round(used)}, net Rs ${Math.round(net)}`) }
+  out.push('', 'Losing trades by group: ' + (Object.keys(grp).length ? Object.entries(grp).sort().map(([g, v]) => `${g}: ${v.n} trades Rs ${Math.round(v.net)}`).join(' | ') : 'none'))
+  return out
+}
+
 export function summary(trades) {
   const n = trades.length, w = trades.filter((t) => t.net > 0).length, net = trades.reduce((a, t) => a + (t.net || 0), 0)
   return { n, wins: w, winPct: n ? Math.round(100 * w / n) : 0, net: +net.toFixed(0), gross: +trades.reduce((a, t) => a + (t.gross || 0), 0).toFixed(0), costs: +trades.reduce((a, t) => a + (t.costs || 0), 0).toFixed(0) }
@@ -342,20 +362,7 @@ async function main() {
   const fmt = (label, s) => `${label.padEnd(34)} trades ${String(s.n).padStart(3)} | wins ${s.wins} (${s.winPct}%) | gross ${s.gross} | costs ${s.costs} | NET Rs ${s.net}`
   lines.push(fmt('S1 FINAL (the result)', summary(base.traded)))
   lines.push(fmt('all qualifying stocks (rank study)', summary(rows.filter((r) => r.status === 'closed'))))
-  // LOSS ANGLES (Amit 28 Dec 16:37): every base trade gets its list + rank, and losers their group, stop size and option price
-  const gl = base.picked; const rankOf = new Map()
-  for (const side of [1, -1]) gl.filter((r) => Math.sign(r.pct) === side).sort((a, b) => side * (b.pct - a.pct)).forEach((r, i) => rankOf.set(r.name, `${side > 0 ? 'gainer' : 'loser'} #${i + 1}`))
-  const groupOf = (r) => { const raw = r.entry; const up = r.best ? 100 * (r.best / raw - 1) : -100
-    if ((r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE')) return 'A wrong side (candle vs list)'
-    if (up >= 5) return 'C rose >= 5% then came back'; if (up >= 2) return 'D small rise 2-5% then fell'; return 'E false break (never rose)' }
-  for (const r of base.traded) { r.rank = rankOf.get(r.name); if (r.net <= 0) r.group = groupOf(r) }
-  const grp = {}; for (const r of base.traded) if (r.group) { grp[r.group] ??= { n: 0, net: 0 }; grp[r.group].n++; grp[r.group].net += r.net }
-  // CAPITAL ANGLE (Amit 28 Dec 16:58): same trades, what Rs 1 lakh would have done - biggest movers first, skip a trade costing > Rs 40,000, stop when Rs 1 lakh is used
-  { const cost = (r) => r.entry * (r.lot || 0); let used = 0, net = 0, n = 0
-    for (const r of [...base.traded].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))) { const c = cost(r); if (c > 40000 || used + c > 100000) continue; used += c; net += r.net; n++ }
-    const full = base.traded.reduce((s, r) => s + cost(r), 0)
-    lines.push('', `Capital: full plan used Rs ${Math.round(full)} | Rs 1 lakh version: ${n} trades, used Rs ${Math.round(used)}, net Rs ${Math.round(net)}`) }
-  lines.push('', 'Losing trades by group: ' + (Object.keys(grp).length ? Object.entries(grp).sort().map(([g, v]) => `${g}: ${v.n} trades Rs ${Math.round(v.net)}`).join(' | ') : 'none'))
+  try { lines.push(...angles(base)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
   lines.push('', 'Base trades:')
   for (const r of base.traded) lines.push(`  ${r.rank ?? ''} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}${r.group ? ` | LOSS: ${r.group}, stop ${r.stopDistPct}% away, option price ${r.entry}` : ''}`)
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length

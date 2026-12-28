@@ -32,3 +32,4 @@
 - 28 Dec 16:4x HQ: past test angles (10 angles, 89 trades) added to STRATEGIES.md; strong: list, stop size, candle vs list.
 - 28 Dec 16:46 AMIT: loss groups agreed; live losers tagged daily; fixes discussed at review.
 - 28 Dec 16:5x HQ: live report adds Rs 1 lakh capital version (Amit 16:58). Backup s1-live-before-1lakh.mjs. Selftests OK.
+- 28 Dec 17:0x HQ: report angles moved into a safe function (error -> only those lines skipped; trades CSV written before the report anyway). Mock test OK (ranks, groups, Rs 1 lakh math checked by hand).
