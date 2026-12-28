@@ -13,6 +13,13 @@ Everything below this block (spec v1, assumptions, HQ suggestions, variants) is 
  8. Stop: the option's first-candle low (review).
  9. Exit: +10% target, else sell by 09:30 (review + podcast).
 10. Size: 1 lot per stock.
+EXAMPLE (agreed with Amit 12:15-12:25; real past-test trade 21 Dec, two skips made up to show the rules):
+ 09:15:30 KALYANKJIL is down 2.9% (top losers list); not slow; today's open was outside yesterday's last candle -> allowed.
+  First 30-s candle RED -> buy PUT; ATM 700 PE has buyers/sellers; its first candle high 14.50, low 12.80.
+ 09:15:40 the put goes above 14.50 -> buy 1 lot at 14.57 (paper). Stop 12.80, target +10% = 16.03.
+ 09:17 the put reaches 16.03 -> sold at target -> +Rs 1,658 after all costs.
+ Same morning: CONCOR up 1.5% but slow -> no trade; stock X whose put never goes above its first-candle high by 09:16 -> no trade.
+ 09:40 short report: trades, wins, profit/loss after costs, one example like this.
 HOW WE DO IT: one strategy only (no podcast version, no fix variants, no extra studies unless Amit asks); past test once (hint); live paper every market day;
 at 15 and 30 live days ONE answer: profit after all costs, yes or no - then fix only the biggest flaw (with Amit).
 
