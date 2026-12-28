@@ -1,0 +1,30 @@
+import { supabase } from "@/integrations/supabase/client";
+
+// V0 live paper data sent by the laptop (tables v0_days / v0_trades, owner 28 Dec). Shared by Dashboard, Live Trades, Performance.
+export type V0Day = { day: string; status: string | null; picks: { sym: string; dir: string }[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
+export type V0Trade = { id: string; day: string; symbol: string; dir: string; reentry: boolean; entry: number | null; entry_time: string | null; exit: number | null;
+  exit_time: string | null; reason: string | null; net_rs: number | null; last_price: number | null; is_open: boolean; qty: number | null };
+
+export async function loadDays(limit = 400): Promise<V0Day[]> {
+  const { data, error } = await supabase.from("v0_days" as never).select("*").order("day", { ascending: false }).limit(limit);
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as unknown as V0Day[]).map((d) => ({ ...d, net_rs: Number(d.net_rs || 0) }));
+}
+export async function loadTrades(day?: string): Promise<V0Trade[]> {
+  let q = supabase.from("v0_trades" as never).select("*").order("entry_time", { ascending: true });
+  if (day) q = q.eq("day", day);
+  const { data, error } = await q.limit(2000);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as unknown as V0Trade[];
+}
+export const hm = (iso: string | null) => (iso ? new Date(iso).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" }) : "-");
+export const rs = (v: number | null | undefined) => (v == null ? "-" : `${v >= 0 ? "+" : ""}${Math.round(v).toLocaleString("en-IN")}`);
+export const tone = (v: number | null | undefined) => (v == null ? "text-muted-foreground" : v >= 0 ? "text-bullish" : "text-bearish");
+export const dayLabel = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+
+// days with trades only count for losing-day stats; a day with 0 trades is neither win nor loss
+export function streakNoLoss(days: V0Day[]): number {
+  let n = 0;
+  for (const d of days) { if (d.closed_count === 0 && d.open_count === 0) continue; if (d.net_rs < 0) break; n++; }
+  return n;
+}

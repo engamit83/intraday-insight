@@ -13,6 +13,8 @@ import Watchlist from "./pages/Watchlist";
 import Performance from "./pages/Performance";
 import Settings from "./pages/Settings";
 import TodayTrades from "./pages/TodayTrades";
+import V0Dashboard from "./pages/V0Dashboard";
+import V0Performance from "./pages/V0Performance";
 import SharekhanCallback from "./pages/SharekhanCallback";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -23,13 +25,15 @@ const AppContent = () => {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/" element={<AuthGuard><Dashboard /></AuthGuard>} />
+      <Route path="/" element={<AuthGuard><V0Dashboard /></AuthGuard>} />
+      <Route path="/old-dashboard" element={<AuthGuard><Dashboard /></AuthGuard>} />
       <Route path="/signals" element={<AuthGuard><Signals /></AuthGuard>} />
       <Route path="/paper-trades" element={<AuthGuard><PaperTrades /></AuthGuard>} />
       <Route path="/auto-trading"element={<AuthGuard><AutoTrading /></AuthGuard>} />
       <Route path="/manual-trades" element={<AuthGuard><ManualTrades /></AuthGuard>} />
       <Route path="/watchlist" element={<AuthGuard><Watchlist /></AuthGuard>} />
-      <Route path="/performance" element={<AuthGuard><Performance /></AuthGuard>} />
+      <Route path="/performance" element={<AuthGuard><V0Performance /></AuthGuard>} />
+      <Route path="/old-performance" element={<AuthGuard><Performance /></AuthGuard>} />
       <Route path="/today" element={<AuthGuard><TodayTrades /></AuthGuard>} />
       <Route path="/settings" element={<AuthGuard><Settings /></AuthGuard>} />
       <Route path="/sharekhan-callback" element={<AuthGuard><SharekhanCallback /></AuthGuard>} />

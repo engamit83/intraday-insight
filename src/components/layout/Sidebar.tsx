@@ -15,15 +15,14 @@ import { cn } from "@/lib/utils";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
 import { useAuth } from "@/hooks/useAuth";
 
+// 28 Dec (owner 18:41 "keep what is useful for V0 paper trade"): menu = V0 screens only. Hidden (pages kept, URL still works):
+// /signals, /paper-trades, /auto-trading (rebuild at step 7), /old-dashboard, /old-performance.
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: ListChecks, label: "Live Trades (V0)", path: "/today" },
-  { icon: TrendingUp, label: "Signals", path: "/signals" },
-  { icon: FlaskConical, label: "Paper Trades", path: "/paper-trades" },
-  { icon: Zap, label: "Auto Trading", path: "/auto-trading" },
+  { icon: Activity, label: "Performance (V0)", path: "/performance" },
   { icon: BookOpen, label: "Manual Trades", path: "/manual-trades" },
   { icon: BarChart3, label: "Watchlist", path: "/watchlist" },
-  { icon: Activity, label: "Performance", path: "/performance" },
   { icon: Settings, label: "Settings", path: "/settings" },
 ];
 
