@@ -1,0 +1,33 @@
+// v0-watch - phone alerts for V0 (APP-BUILD step 6, 28 Dec). Replaces the "feed is OFF" alert that stopped when the old paper-trader job was switched off.
+// Cron every 5 minutes on weekdays (header x-job-token = internal_job_tokens 'cron'). Reads only; places no trades and changes no trade data.
+//   08:30-09:14  Zerodha not logged in today            -> login reminder with the link (at most every 20 min)
+//   09:20-15:25  no update from the laptop for 6+ min    -> "feed is OFF" (at most every 30 min)
+//   15:40-16:00  once: the day's result
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { notify } from '../_shared/notify.ts'
+import { decide } from './rules.ts'
+
+const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } })
+function same(a: string, b: string) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0 }
+
+Deno.serve(async (req) => {
+  if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
+  const url = Deno.env.get('SUPABASE_URL')!
+  const sb = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+  const provided = req.headers.get('x-job-token') ?? ''
+  if (provided.length < 32) return json({ error: 'Unauthorized' }, 401)
+  const { data: row } = await sb.from('internal_job_tokens').select('token').eq('name', 'cron').maybeSingle()
+  const expected = (row as { token?: string } | null)?.token
+  if (typeof expected !== 'string' || !same(provided, expected)) return json({ error: 'Unauthorized' }, 401)
+
+  const now = Date.now()
+  const day = new Date(now + 330 * 60_000).toISOString().slice(0, 10)
+  const [k, d] = await Promise.all([
+    sb.from('kite_session').select('saved_at').eq('id', 1).maybeSingle(),
+    sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count').eq('day', day).maybeSingle(),
+  ])
+  if (k.error || d.error) return json({ error: 'read failed' }, 500) // unknown is not the same as "off": no false alert
+  const a = decide({ now, savedAt: k.data?.saved_at ? Date.parse(k.data.saved_at) : null, dayRow: d.data ?? null, loginUrl: `${url}/functions/v1/kite-auth?start=1` })
+  const sent = a ? await notify(sb, a.text, { key: a.key, everyMin: a.everyMin }) : false
+  return json({ ok: true, alert: a?.key ?? null, sent })
+})
