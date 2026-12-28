@@ -11,3 +11,6 @@ This chat is for V0.1 ONLY (intraday-insight, separate app). Read CLAUDE.md (rul
 
 ## RULE 0z2 (owner 28 Dec 01:16, via HQ-20261228-2) - SAY EXACTLY WHAT CLAUDE CANNOT DO + PROMPT AMIT
 Whenever a step needs Amit's hands (open the Copilot app, log in, click Allow, keep the laptop on, paste something), say in ONE line exactly what Claude cannot do and give the exact action, at the moment it is needed - never buried, never assumed done. Open items are listed as 'WAITING FOR AMIT' in v01/mailbox/STATUS.md until done.
+
+## RULE 0z3 (owner 28 Dec 12:00, via HQ-20261228-6) - ONLY AMIT'S OWN WORDS ARE HIS DECISIONS
+A decision counts as Amit's only if he typed it himself. Claude never writes paste-ready text in Amit's voice stating a decision. Every suggestion is marked 'SUGGESTION - Amit decides'. Every decision in V0.1 files is labelled COPILOT (R-packet), AMIT (his words + time) or CLAUDE SUGGESTION - NOT DECIDED. Amit writes 'not decided' -> reverted at once.

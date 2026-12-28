@@ -24,6 +24,7 @@
 - 24 Dec 15:5x: night 23 Dec FAILED (down 23:50-23:59). Nights covered 1/4. R-032 unsent (Copilot app closed).
 - 27 Dec: nights 24-26 MISSED; 28 Dec cannot count. Coverage 1/7 nights. R-032 waiting for the Copilot app.
 ## WAITING FOR AMIT (rule 0z2) - updated 28 Dec 08:5x
-1. Open the Copilot DESKTOP app (the one with the V0.1 chat, not the Microsoft 365/Office 'Copilot') and leave it open -> then R-032 can be sent. Open since 22 Dec.
+1. DONE 28 Dec 16:1x - R-032 sent (Copilot app opened by Amit). Keep the Copilot app open for later packets.
 2. Keep the laptop ON past 00:00 every night incl. weekends/holidays (night coverage). 1 night of 21 Dec-26 Dec covered; 27 Dec covered.
 3. Decide: laptop stays on at night, or a paid always-on device/server for the night recorder.
+## 28 Dec 16:2x - Copilot R-032: 22 Dec not certified (provisional +3.87R kept); GH schedule stopped; next = recorder options comparison (cloud / always-on device / recovery) for R-033; Track B discovery resumes; tick-spike logger.

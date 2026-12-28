@@ -16,3 +16,4 @@ After 5 nights / 36 scheduled runs: 0 before midnight IST. Delays steady at 4.5-
 | 26 Dec | 8 runs | 00:28-03:11 (27 Dec) | +4.5h to +7h | 200 | NO (0 of 8) | FAIL |
 | 27 Dec (Sun) | 8 runs | 23:38, 23:59:47 (27 Dec), then 00:28-03:37 (28 Dec) | 17:53 probe +5h45m, 18:53 probe +5h07m | 200 | YES 2 of 8 (47 items each) | FIRST pre-midnight captures (only the earliest probes; 23:59:47 was 13 s from the cut-off) |
 After 7 nights / 52 runs: 2 before midnight (both on a Sunday, both from the 17:53/18:53 probes). Still not reliable.
+STOPPED 28 Dec 16:2x (Copilot R-032): scheduled runs removed from the workflow; manual run kept. Final: 7 nights, 52 runs, 2 before midnight IST.
