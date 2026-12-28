@@ -47,6 +47,17 @@ Short, simple English: done / result (numbers) / next step + one real example tr
 5. STARTED Mon 28 Dec (section 7): live paper S1 every market day; daily short report; judge after ~20-30 days against the pass mark.
 
 ## 6. CURRENT STATE (HQ, 28 Dec 01:20 IST) - read this before step 1
+- LATEST (HQ, 28 Dec 17:0x) - READ THIS FIRST, all labelled (rule 0z3):
+  * AMIT 12:24: S1 FINAL rules are the ONLY rules (STRATEGIES.md top block). Keep it simple, no variants unless Amit asks. Live paper daily; 15-day review 19 Jan, 30-day review.
+  * Past test DONE (hint, 1-min, 19 days 25 Nov-21 Dec): 89 trades, 58% wins, NET +20,589 at 0.5% slippage / -1,972 at 1%; losing days 10/19; worst day -7,537.
+  * AMIT 16:46: LOSS GROUPS agreed - before entry: loser list / stop > 20% / candle vs list; after entry: false break / small rise then fell / gave back profit.
+    Every live losing trade tagged daily; at the review Amit + Claude both suggest fixes; a rule is made only then, by Amit.
+  * AMIT 16:58: live S1 unchanged (all trades); report ALSO shows the Rs 1 lakh capital version (biggest movers first, skip trade > Rs 40k, stop at Rs 1 lakh). Past: avg Rs 1.13 lakh/day, max 2.19 lakh.
+  * AMIT 17:00: "make sure we dnt ruin other things" -> report extras are REPORT-ONLY in function angles() (try/catch; trades CSV written before the report). Laptop s1-live.mjs md5 fa187696; backups s1-live-before-final / -before-angles / -before-1lakh.mjs.
+  * AMIT 17:01: "write all this things so u dnt miss or assume anything - never divert from the goal and rules".
+  * CLAUDE SUGGESTIONS - NOT DECIDED (for the 15-day review): fixes per loss group (STRATEGIES.md FIX IDEAS + LOSER GROUPS), capital ~Rs 2.5-3 lakh at 1 lot, lot-size check from live depth.
+  * Open checks: tomorrow 09:46 report = first real run of the new report lines (check it first); 17:30 today: Jan download + last-candle download + final-week past days.
+  * Amit's part (rule 0z2): Zerodha login every market day before 09:15; laptop on from 08:50.
 - LATEST (HQ, 28 Dec 11:00): December download DONE 04:02 (218 stocks, 0 errors). Past test (v04\tools\s1-past.bat) NOT run yet - laptop was locked /
   computer access lapsed -> run it first (needs Amit to unlock the laptop). Live day 1 (Mon 28 Dec): task started 08:50 but NO Zerodha login by 09:20 -> no data.
   Pending ideas for Amit: daily 08:40 login reminder (if no login, one line + link); Jan + Feb downloads after his next login.
