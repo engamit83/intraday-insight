@@ -45,3 +45,5 @@ The version chat changes status to DONE / REFUSED and fills the reply; HQ reads 
 - RULE 0z2 (28 Dec): say exactly what Claude cannot do + give Amit the exact action; keep "WAITING FOR AMIT" items in hq/LOG.md.
 
 - RULE 0z3 (28 Dec 12:00): only Amit's own typed words are decisions; HQ never writes paste text in his voice stating a decision; suggestions marked "SUGGESTION - Amit decides".
+
+- AMIT 28 Dec 12:26: this chat (nazdaq) = HQ + ALL V0.4 work for now (V0.4 chat stopped). Work list: v04/START-HERE.md + S1 FINAL block in v04/STRATEGIES.md.

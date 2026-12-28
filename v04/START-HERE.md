@@ -1,4 +1,7 @@
-# V0.4 "STRATEGIES" - start here (owner Amit, created by HQ 28 Dec 2026 00:34 IST)
+# V0.4 "STRATEGIES" - start here
+**WHO WORKS ON V0.4 (Amit 28 Dec 12:26): the HQ chat "nazdaq" does ALL V0.4 work (and is also HQ for now). The separate V0.4 chat does NOT work on V0.4.**
+**THE RULES = the 'S1 FINAL' block at the top of v04/STRATEGIES.md (Amit 12:24).**
+ (owner Amit, created by HQ 28 Dec 2026 00:34 IST)
 New V0.4 chat: Amit types `read v04/START-HERE.md in engamit83/intraday-insight`. Read this file fully, then CLAUDE.md (rules 0, 0c, 0f, 0i, 0q, 0z1, 0z2, usage rule 18 Dec, the V0.4 owner lines), then v04/STRATEGIES.md, v04/S1-SOURCE-NOTES.md, v04/LOG.md and hq/mailbox/V04.md (act on OPEN items).
 
 ## 1. What V0.4 is

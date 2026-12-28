@@ -20,3 +20,4 @@
 - 28 Dec 09:20 V0.4 S1 live day 1: task started 08:50 OK, but NO Zerodha login by 09:20 -> nothing recorded today (program exits by design). Past test also not run (laptop locked / access expired). WAITING FOR AMIT: daily Zerodha login before 09:15 + laptop unlocked.
 - 28 Dec 12:01 HQ: MISTAKE owned - at 11:46 HQ wrote suggested answers as 'My answers' and Amit pasted them into V0.4. RULE 0z3 added (CLAUDE.md) + mailboxes HQ-20261228-6 (all) + HQ-20261228-7 (V0.4 correction).
 - 28 Dec 12:26 HQ: S1 FINAL decided by Amit 12:24 ('make this rules') - written to v04/STRATEGIES.md (top block), CLAUDE.md owner line, mailbox HQ-20261228-8 (V0.4 to update live code after 15:30 + re-run past test).
+- 28 Dec 12:28 HQ: AMIT 12:26 - HQ chat now does ALL V0.4 work (+ stays HQ); V0.4 chat told to STOP (HQ-20261228-9).
