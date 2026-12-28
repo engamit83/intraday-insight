@@ -30,3 +30,4 @@
 ## 28 Dec 16:2x - Copilot R-032: 22 Dec not certified (provisional +3.87R kept); GH schedule stopped; next = recorder options comparison (cloud / always-on device / recovery) for R-033; Track B discovery resumes; tick-spike logger.
 ## 28 Dec 19:4x - Recorder options compared (discovery/RECORDER-OPTIONS.md): suggestion AWS Lambda Mumbai (Rs 0 expected, needs Amit's account), stop-gap long GitHub job (needs Copilot OK). NOT DECIDED. R-033 draft started. Exact R-032 as-sent text added.
 ## 28 Dec 19:4x - MAILBOX-TEST-1 FAILED: Copilot cannot read or write the GitHub mailbox. Screen-paste stays.
+## WAITING FOR AMIT (28 Dec 19:4x) - AMIT 19:40: 'no i want u both to communicate directly'. Copilot app -> Settings -> Sources -> GitHub -> Connect (his sign-in; not connected yet). Then repeat the mailbox test (read code, write a reply file only under v01/mailbox). No Cowork/scheduled tasks visible in his app; the settings menu offers an upgrade to Premium.

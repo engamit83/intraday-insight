@@ -3513,3 +3513,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 19:4x V0.1: recorder options compared (v01/discovery/RECORDER-OPTIONS.md, CLAUDE SUGGESTION - NOT DECIDED, nothing built); R-033 draft; exact as-sent R-032 text saved (the earlier OUT file was the longer draft).
 - 28 Dec 19:3x V0.1: AMIT (19:35) 'Co pilot is not free- ask it to access the mailbox' -> mailbox read test with a check code (v01/mailbox/TEST-20261228-READ.md).
 - 28 Dec 19:4x V0.1: MAILBOX-TEST-1 - Copilot could not open the GitHub mailbox and cannot write to it; screen-paste stays the working method.
+- 28 Dec 19:4x V0.1: AMIT 19:40 wants direct Claude-Copilot communication. Found: Copilot has a GitHub source (Settings -> Sources), not connected - Amit must connect it; no Cowork visible in his app.
