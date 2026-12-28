@@ -2,32 +2,21 @@ import { useEffect, useState } from "react";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { ExternalLink, Loader2, CheckCircle, Key, Bot } from "lucide-react";
+import { ExternalLink, Loader2, CheckCircle, Key } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
+import { TradingModeCard } from "@/components/settings/TradingModeCard";
 
 type SharekhanStatus = "checking" | "connected" | "disconnected" | "error";
 // Zerodha (Kite) login status - owner 28 Dec 17:58. The login itself is the kite-auth function (also used from the phone link).
 type KiteStatus = { state: "checking" | "today" | "old" | "error"; savedAt?: string | null };
 const KITE_AUTH = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/kite-auth`;
-type SimulatorMode = "SIGNAL_ONLY" | "SIMULATOR" | "AUTO";
 
 export default function Settings() {
   const { user } = useAuth();
   const [status, setStatus] = useState<SharekhanStatus>("checking");
   const [connecting, setConnecting] = useState(false);
-  const [simulatorMode, setSimulatorMode] = useState<SimulatorMode>("SIGNAL_ONLY");
-  const [loadingMode, setLoadingMode] = useState(true);
-  const [savingMode, setSavingMode] = useState(false);
   const [kite, setKite] = useState<KiteStatus>({ state: "checking" });
 
   useEffect(() => {
@@ -63,51 +52,6 @@ export default function Settings() {
 
     checkHealth();
   }, [user]);
-
-  // Load current simulator mode from user_settings
-  useEffect(() => {
-    if (!user) return;
-
-    const loadSettings = async () => {
-      setLoadingMode(true);
-      const { data, error } = await supabase
-        .from("user_settings")
-        .select("simulator_mode")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (error) {
-        console.error(error);
-        toast.error("Failed to load trading mode");
-      } else if (data?.simulator_mode) {
-        setSimulatorMode(data.simulator_mode as SimulatorMode);
-      }
-      setLoadingMode(false);
-    };
-
-    loadSettings();
-  }, [user]);
-
-  const handleModeChange = async (mode: SimulatorMode) => {
-    if (!user) return;
-    setSavingMode(true);
-
-    const { error } = await supabase
-      .from("user_settings")
-      .upsert(
-        { user_id: user.id, simulator_mode: mode, updated_at: new Date().toISOString() },
-        { onConflict: "user_id" }
-      );
-
-    if (error) {
-      console.error(error);
-      toast.error("Failed to update trading mode");
-    } else {
-      setSimulatorMode(mode);
-      toast.success(`Trading mode set to ${mode.replace("_", " ")}`);
-    }
-    setSavingMode(false);
-  };
 
   // Start Sharekhan OAuth (hard redirect only)
   const connectSharekhan = async () => {
@@ -245,44 +189,12 @@ export default function Settings() {
 
               {status === "connected" && (
                 <p className="text-xs text-muted-foreground mt-3">
-                  Sharekhan account is connected. Live broker data will be used.
+                  Sharekhan account is connected. The live feed uses Zerodha for now.
                 </p>
               )}
             </div>
 
-            <div className="p-4 rounded-lg bg-secondary/30 border border-border space-y-3">
-              <div className="flex items-center gap-2">
-                <Bot className="h-4 w-4 text-primary" />
-                <h4 className="font-medium text-foreground">Trading Mode</h4>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Controls what happens when a signal fires: only display it, or create a paper
-                (simulated) trade.
-              </p>
-              <div className="max-w-xs space-y-2">
-                <Label className="text-xs text-muted-foreground">Mode</Label>
-                <Select
-                  value={simulatorMode}
-                  onValueChange={(v: SimulatorMode) => handleModeChange(v)}
-                  disabled={loadingMode || savingMode}
-                >
-                  <SelectTrigger className="bg-secondary/50">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="SIGNAL_ONLY">Signal Only</SelectItem>
-                    <SelectItem value="SIMULATOR">Simulator (Paper Trading)</SelectItem>
-                    <SelectItem value="AUTO" disabled>
-                      Auto Trading (not yet implemented)
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Auto Trading is disabled here because the backend doesn't act on it yet —
-                see the note on the Auto Trading page for what's actually wired up.
-              </p>
-            </div>
+            <TradingModeCard />
           </div>
         </TabsContent>
       </Tabs>
