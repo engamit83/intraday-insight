@@ -16,3 +16,5 @@
 - 28 Dec 04:06 HQ: December download DONE 04:02 (218 stocks, 22,114 requests, 0 errors). Past test NOT run - laptop screen locked; retry 08:35. WAITING FOR AMIT: unlock + Zerodha login before 09:15.
 - 28 Dec 09:20 V0.4 S1 live day 1: task started 08:50 OK, but NO Zerodha login by 09:20 -> nothing recorded today (program exits by design). Past test also not run (laptop locked / access expired). WAITING FOR AMIT: daily Zerodha login before 09:15 + laptop unlocked.
 - 28 Dec 11:46 (V0.4 chat) Amit answered the 6 open points -> written into STRATEGIES.md (D1-D6) BEFORE the past test was run. S1-P (podcast version) needs a stop level from Amit before it can be built. | Amit asked | git revert
+- 28 Dec 11:5x (V0.4 chat) S1 past test run on the laptop (s1-past.bat, no code change). Hint: +13,725 at 0.5% slippage, -9,820 at 1.0%, 94 trades, 19 days = not proven. Finding: slow cut 1.5% does not skip Concor. Details STRATEGIES.md RESULT 1. | Amit asked | -
+- 28 Dec 11:5x WAITING FOR AMIT: (1) slow-stock cut-off, (2) stop level + exit minute for S1-P, (3) 08:40 login reminder yes/no, (4) Zerodha login 29 Dec after 06:00 and before 09:15, laptop on by 08:50.
