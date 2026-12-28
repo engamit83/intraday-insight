@@ -13,6 +13,13 @@ Everything below this block (spec v1, assumptions, HQ suggestions, variants) is 
  8. Stop: the option's first-candle low (review).
  9. Exit: +10% target, else sell by 09:30 (review + podcast).
 10. Size: 1 lot per stock.
+FIX IDEAS - CLAUDE SUGGESTION - NOT DECIDED BY AMIT (Amit 28 Dec 14:00: "remind me later the fix ... after we get proper idea live trades lets see if ur fix remain the same or it changes"):
+ Problem 1 (past test): average loss 2,695 > average win 2,314 because the stop is often 20-30% away vs a +10% target.
+   1a skip a trade if the stop is further than the target; 1b stop at -10% (same as the target); 1c target = stop distance (e.g. 20%/20%).
+ Problem 2: slippage - at 1% worse prices the profit is gone.
+   2a skip if the option's bid-ask gap at entry > ~1%; 2b buy slightly below the ask (count unfilled trades); 2c prefer higher-priced options (smaller % gap).
+ NO live change now. At the 15-day review: re-check on the recorded live ticks + order book whether the problems are still there (live 30-s candles may already give
+ smaller stops) and whether the fix ideas still look right or change; show Amit the numbers; he decides. Reminder scheduled with the lot-size check.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
  The '1 lot' in the videos is a LIQUIDITY limit (thin order book in the first 30 s after 09:15; review: 1-2 lots, podcast: single lot, Rs 40-70k), not a human-speed limit.
  The live recorder saves the 5-level order book on every tick -> at the 15-day review, measure per stock how many lots would have filled at the shown price
