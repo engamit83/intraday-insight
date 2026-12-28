@@ -35,6 +35,8 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  -> groups = before-entry angles (loser list, stop >20%, candle vs list) + after-entry groups (false break, small rise then fell, gave back profit); every live losing trade tagged daily; at the review Amit + Claude discuss fixes; rule made only then.
  CAPITAL (Amit 16:48-16:58): past test used avg Rs 1.13 lakh/day, max Rs 2.19 lakh (9 Dec). Rs 1 lakh versions (past, hint): biggest movers first 63 tr +11,166; + skip trade > Rs 40k 69 tr +20,890; + skip > Rs 25k 51 tr -16,476.
  AMIT 16:58: "let the trade go on daily basis and also chk this angle of 1lac as capital, so i can make start with it" -> live S1 unchanged (all trades); daily report also shows the Rs 1 lakh version (biggest movers first, skip > Rs 40k, stop at Rs 1 lakh used); judged at the 15-day review.
+ FINAL WEEK ADDED (28 Dec 17:3x, Jan contract, 22-28 Dec, 4 days, [OLD DATA - hint]): 6 trades, 33% wins, NET -2,655 (0.5%) / -4,208 (1%); per day 22 Dec -1,329, 23 Dec -3,013, 24 Dec no trade, 28 Dec +1,687.
+ ALL PAST DAYS (25 Nov-28 Dec, 23 days): 95 trades, NET +17,934 at 0.5% slippage.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

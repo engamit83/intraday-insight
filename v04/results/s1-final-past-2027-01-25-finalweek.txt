@@ -1,0 +1,18 @@
+V0.4 S1 FINAL - PAST-DATA TEST (1-minute candles = HINT ONLY; live 30-s ticks decide) - contract 2027-01-25, 217 stocks
+Days (contract = current month): 2026-12-22 .. 2026-12-28 = 4 days.
+Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15, skip slow (avg 10-day range <= CONCOR's), skip if open inside yesterday's 15:29 candle,
+green = CALL / red = PUT, ATM or next liquid strike, entry in the 09:16 candle above the option's 09:15 high, stop its low, +10% or 09:30. Full costs.
+
+RESULT, slippage 0.5%      trades    6 | win  33% | NET Rs    -2655 | avg/trade  -442 | losing days 2/3 | worst day -3013
+RESULT, slippage 1.0%      trades    6 | win  17% | NET Rs    -4208 | avg/trade  -701 | losing days 2/3 | worst day -3552
+
+Average win Rs 1666 | average loss Rs -1497 (slippage 0.5%)
+Data check: gap filter data for 868 stock-days, missing for 0 (missing = not traded). Concor ruler days: 4.
+
+Example trades (last day):
+  2026-12-28 YESBANK +3.758% PE 20: buy 0.89 -> target 1 at 09:17, lot 31100, net Rs 3301.95
+  2026-12-28 BSE -0.207% CE 4300: buy 149.09 -> stop 141.59 at 09:19, lot 200, net Rs -1614.67
+
+Per day (slippage 0.5%): 12-22 -1329 | 12-23 -3013 | 12-28 1687
+
+NOT tested here: 30-second candles (1-min used, entry 09:16 minute instead of 09:15:30-09:16), F1 spread / real bid-ask (not in past data), real fills.

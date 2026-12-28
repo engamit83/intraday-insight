@@ -34,3 +34,4 @@
 - 28 Dec 16:5x HQ: live report adds Rs 1 lakh capital version (Amit 16:58). Backup s1-live-before-1lakh.mjs. Selftests OK.
 - 28 Dec 17:0x HQ: report angles moved into a safe function (error -> only those lines skipped; trades CSV written before the report anyway). Mock test OK (ranks, groups, Rs 1 lakh math checked by hand).
 - 28 Dec 17:0x HQ: all today's V0.4 decisions written to START-HERE LATEST + CLAUDE.md (Amit 17:01).
+- 28 Dec 17:3x HQ: Jan download DONE 16:49 (217 stocks); Jan last-candle download DONE 17:35; S1 FINAL past test on final week 22-28 Dec (Jan contract): 6 trades, NET -2,655. All past days: 23 days, 95 trades, +17,934.
