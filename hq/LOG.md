@@ -18,3 +18,4 @@
 - 28 Dec 04:00 HQ check: December download 216/218 stocks, 0 errors, ~10,700 option files saved; finishing in ~2 min. Past test run at 04:05.
 - 28 Dec 04:06 HQ: December download DONE 04:02 (218 stocks, 22,114 requests, 0 errors). Past test NOT run - laptop screen locked; retry 08:35. WAITING FOR AMIT: unlock + Zerodha login before 09:15.
 - 28 Dec 09:20 V0.4 S1 live day 1: task started 08:50 OK, but NO Zerodha login by 09:20 -> nothing recorded today (program exits by design). Past test also not run (laptop locked / access expired). WAITING FOR AMIT: daily Zerodha login before 09:15 + laptop unlocked.
+- 28 Dec 12:01 HQ: MISTAKE owned - at 11:46 HQ wrote suggested answers as 'My answers' and Amit pasted them into V0.4. RULE 0z3 added (CLAUDE.md) + mailboxes HQ-20261228-6 (all) + HQ-20261228-7 (V0.4 correction).

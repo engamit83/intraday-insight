@@ -43,3 +43,5 @@ Reply (version chat writes here): DONE <what was done, numbers> | REFUSED <rule 
 The version chat changes status to DONE / REFUSED and fills the reply; HQ reads replies at its next start.
 
 - RULE 0z2 (28 Dec): say exactly what Claude cannot do + give Amit the exact action; keep "WAITING FOR AMIT" items in hq/LOG.md.
+
+- RULE 0z3 (28 Dec 12:00): only Amit's own typed words are decisions; HQ never writes paste text in his voice stating a decision; suggestions marked "SUGGESTION - Amit decides".
