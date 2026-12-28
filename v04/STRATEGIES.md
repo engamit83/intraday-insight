@@ -1,6 +1,21 @@
 # V0.4 - STRATEGY REGISTER
 Every strategy: id, source, spec (rules + assumptions), pass mark (written before results), status, results.
 
+## S1 FINAL - DECIDED BY AMIT 28 Dec 2026 12:24 ("make this rules"), from all 3 transcripts together (review + podcast + clip). THIS IS THE RULE SET V0.4 FOLLOWS.
+Everything below this block (spec v1, assumptions, HQ suggestions, variants) is HISTORY / background only. Where it differs, this block wins.
+ 1. Stocks: F&O stocks only, from the top 5 gainers + top 5 losers after 09:15 (% vs previous close) (podcast).
+ 2. Skip SLOW stocks - Concor is the ruler (podcast's only example): a stock whose average daily move (high-low %) over the last 10 days is <= Concor's = slow = skip.
+ 3. Wait 30 seconds: no trade before 09:15:30 (podcast).
+ 4. No-trade filter: today's open INSIDE yesterday's last (15:29) 1-minute candle = no trade; a gap open is allowed (podcast).
+ 5. Side: first 30-s stock candle green = buy CALL, red = buy PUT (review; same signal as the podcast's break of the open).
+ 6. Strike: at-the-money only; if it has no buyers/sellers waiting, the next strike (podcast WAAREE 3000 -> 3100).
+ 7. Entry: when the option goes above its own first-candle high, by 09:16 (review + podcast + Amit 00:22).
+ 8. Stop: the option's first-candle low (review).
+ 9. Exit: +10% target, else sell by 09:30 (review + podcast).
+10. Size: 1 lot per stock.
+HOW WE DO IT: one strategy only (no podcast version, no fix variants, no extra studies unless Amit asks); past test once (hint); live paper every market day;
+at 15 and 30 live days ONE answer: profit after all costs, yes or no - then fix only the biggest flaw (with Amit).
+
 ## S1 - "09:15 first 30-second candle, stock options" (review version)
 Source: YouTube review of Rajesh Jain's 09:15-09:30 method (Hindi), checked against the full podcast + clip (notes: v04/S1-SOURCE-NOTES.md). Amit chose the REVIEW version (28 Dec 00:14).
 Status (28 Dec 11:48): SPEC v1 CONFIRMED BY AMIT 28 Dec 11:46 (6 decisions below, written before any result was seen). Live paper task installed (28 Dec: no data, no login by 09:20). Slow cut 1.5% is still provisional until the Concor check. December past data downloaded; past test run (RESULT 1 below). Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
