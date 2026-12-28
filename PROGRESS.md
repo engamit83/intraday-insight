@@ -3512,3 +3512,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 18:11: phone Zerodha login tested OK by Amit (saved in the app 18:11:44). From 29 Dec Amit can log in from the phone after 06:00; the laptop feed picks it up.
 - 28 Dec 19:4x V0.1: recorder options compared (v01/discovery/RECORDER-OPTIONS.md, CLAUDE SUGGESTION - NOT DECIDED, nothing built); R-033 draft; exact as-sent R-032 text saved (the earlier OUT file was the longer draft).
 - 28 Dec 19:3x V0.1: AMIT (19:35) 'Co pilot is not free- ask it to access the mailbox' -> mailbox read test with a check code (v01/mailbox/TEST-20261228-READ.md).
+- 28 Dec 19:4x V0.1: MAILBOX-TEST-1 - Copilot could not open the GitHub mailbox and cannot write to it; screen-paste stays the working method.
