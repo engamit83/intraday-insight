@@ -28,3 +28,4 @@
 2. Keep the laptop ON past 00:00 every night incl. weekends/holidays (night coverage). 1 night of 21 Dec-26 Dec covered; 27 Dec covered.
 3. Decide: laptop stays on at night, or a paid always-on device/server for the night recorder.
 ## 28 Dec 16:2x - Copilot R-032: 22 Dec not certified (provisional +3.87R kept); GH schedule stopped; next = recorder options comparison (cloud / always-on device / recovery) for R-033; Track B discovery resumes; tick-spike logger.
+## 28 Dec 19:4x - Recorder options compared (discovery/RECORDER-OPTIONS.md): suggestion AWS Lambda Mumbai (Rs 0 expected, needs Amit's account), stop-gap long GitHub job (needs Copilot OK). NOT DECIDED. R-033 draft started. Exact R-032 as-sent text added.
