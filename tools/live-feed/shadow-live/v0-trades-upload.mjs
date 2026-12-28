@@ -34,7 +34,11 @@ async function main() {
   for (;;) {
     try {
       const m = fs.existsSync(F) ? fs.statSync(F).mtimeMs : 0
-      if (m && m !== last) {
+      // feed light in the app (28 Dec): also post once a minute while the live ticks file is still growing (< 2 min old),
+      // so the app's 'Feed live' = the laptop feed is really receiving prices; feed stopped -> no posts -> app shows 'Feed OFF'
+      const T = path.join(LIVE, 'data', `ticks-${DAY}.csv`)
+      const tickFresh = fs.existsSync(T) && Date.now() - fs.statSync(T).mtimeMs < 120_000
+      if (m && (m !== last || tickFresh)) {
         const body = buildPayload(DAY, JSON.parse(fs.readFileSync(F, 'utf8')))
         const r = await fetch(URL_, { method: 'POST', headers: { 'content-type': 'application/json', 'x-job-token': TOKEN }, body: JSON.stringify(body) })
         const j = await r.json().catch(() => ({}))

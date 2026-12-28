@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Real status for the header/sidebar (replaces the always-on "LIVE" / "Market Open" labels):
 //  - marketOpen: Mon-Fri 09:15-15:30 India time by the clock (NSE holidays are not known here)
-//  - feedLive:   the laptop feed saved a 1-minute candle in the last 3 minutes
+//  - feedLive:   the laptop's V0 uploader posted in the last 3 minutes (it posts only while the live ticks file is growing) - 28 Dec;
+//                the old live_candles table is no longer written by the laptop (stopped 10 Nov)
 const IST_MS = 5.5 * 60 * 60 * 1000;
 
 export function isMarketOpenNow(now = Date.now()): boolean {
@@ -23,7 +24,7 @@ export function useMarketStatus() {
     const check = async () => {
       setMarketOpen(isMarketOpenNow());
       const { data } = await supabase
-        .from("live_candles")
+        .from("v0_days" as never)
         .select("updated_at")
         .order("updated_at", { ascending: false })
         .limit(1)
