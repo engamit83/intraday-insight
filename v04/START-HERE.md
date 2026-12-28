@@ -13,6 +13,9 @@ First strategy = S1: the "09:15 first 30-second candle, stock options" strategy 
 ## 2. Fixed limits (do not change without Amit)
 - PAPER ONLY. Never real orders, never money. Amit's own real-money decision only (CLAUDE.md).
 - Indian market (NSE), intraday. Data: Zerodha (Kite Connect) via the existing setup; never open .env / kite-token files; never delete laptop files; laptop code changes only outside 09:00-15:30 IST.
+- V0.4 MARKET-HOURS RULE (refined by Claude as lead, Amit 28 Dec 12:58 "u can change the rule for our version - u have to guide it as a market expert, u are the lead"):
+  09:00-15:30 NO change to anything live: v04\app (s1-live.mjs, its run/install files, the V04-S1-Live task) and nothing V0/V0.1/V0.2 use.
+  Past-test / research programs (v04\tools) and data downloads MAY be changed and run any time - they do not touch live trading.
 - V0, V0.1, V0.2 are never changed. V0.4 may READ their data (e.g. V0's recorded stock ticks) - copies only.
 - Nothing is taken from other versions blindly (Amit 25 Dec): other versions' rules/findings are information, not rules for V0.4.
 - RULE 0z1 applies fully: before any task, write back in 1-3 lines what you understood; anything unclear -> ask Amit first.
