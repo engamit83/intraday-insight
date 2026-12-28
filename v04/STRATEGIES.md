@@ -3,7 +3,16 @@ Every strategy: id, source, spec (rules + assumptions), pass mark (written befor
 
 ## S1 - "09:15 first 30-second candle, stock options" (review version)
 Source: YouTube review of Rajesh Jain's 09:15-09:30 method (Hindi), checked against the full podcast + clip (notes: v04/S1-SOURCE-NOTES.md). Amit chose the REVIEW version (28 Dec 00:14).
-Status (28 Dec 02:35): SPEC v1 - LIVE PAPER RUNNING from Mon 28 Dec with PROVISIONAL selection (top 5+5, slow cut 1.5%) - Amit still to confirm the 6 open points (START-HERE section 6). December past data downloading. Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
+Status (28 Dec 02:35): SPEC v1 - SPEC v1 CONFIRMED BY AMIT 28 Dec 11:46 (6 decisions below, written before any result was seen). Live paper task installed (28 Dec: no data, no login by 09:20). Slow cut 1.5% is still provisional until the Concor check. December past data downloading. Sections below: rules, assumptions, stock selection, P4 filter, day-1 filters, fix candidates F1/F2, where each item is tested, rank cut-off study, past-data mapping, pass mark.
+AMIT'S 6 DECISIONS (28 Dec 11:46, V0.4 chat) - these win over any older line below:
+ D1 Stock picking: BOTH - podcast way (top gainers/losers) = MAIN test; busiest options (A2) = comparison only.
+ D2 Count: top 5 gainers + top 5 losers a day; the rank cut-off study stays.
+ D3 Full podcast version: YES, tested side by side (id S1-P, below).
+ D4 P4 confirmed: today's 09:15 open inside yesterday's 15:29 candle (low..high) = no trade; tested with and without.
+ D5 PASS MARK: at least 60 live trades, average profit per trade above 0 after all costs, losing days counted and shown. Past test = hint only.
+ D6 Spec v1 (rules 1-8 + assumptions below) is OK.
+S1-P (full podcast version) - separate variant, NOT built yet: side = break of the stock's open price (P3); entry above the option's first-minute high (P6);
+ no fixed target, sell by 09:25-09:30 (P7); P4 filter on; ATM only; 1 lot. OPEN - ask Amit before building: the stop level (the podcast gives none) and the exact exit minute.
 Rules (from the review):
  1. Liquid STOCK options, several stocks at once; not index options.
  2. Side = colour of the STOCK's first candle (live 09:15:00-09:15:30): green -> CALL, red -> PUT. Option candle colour does not matter.
@@ -20,7 +29,7 @@ Assumptions (not in the source; HQ's choice, Amit asked "assume first, refine on
 STOCK SELECTION - discussed with Amit 28 Dec 01:26-01:42 (HQ chat):
  - Podcast way (P1) = the main candidate: after 09:15, % change vs previous close of all F&O stocks -> top gainers / top losers (same as NSE "Securities in F&O"
    list; adjust previous close on dividend/bonus/split days). Past: 09:15 minute vs previous close; live: 09:15:30 ticks. A2 (top 20 by option volume) kept
-   only as a comparison. Amit has NOT yet chosen 1 / 2 / 3 (podcast / A2 / both) nor the count (HQ suggested top 5 gainers + top 5 losers) - ask him.
+   only as a comparison. DECIDED 28 Dec 11:46: D1 + D2 above.
  - Amit 01:54: the slow-stock rule is PART OF THE STRATEGY AS GIVEN (podcast) -> settled in the PAST-DATA test (what Rajesh meant by 'slow', Concor as the anchor),
    slow stocks removed BEFORE live paper starts; live uses the filter from day 1 (not a later fix).
  - SKIP SLOW STOCKS (Amit 01:42 "remember to find such stocks and skip"): podcast gives only one example (Concor = "slow"), no definition. TODO: measure
@@ -28,10 +37,10 @@ STOCK SELECTION - discussed with Amit 28 Dec 01:26-01:42 (HQ chat):
    chosen with EARLIER days only, marked as OUR rule; confirm with Amit before the test.
  - Also skip when the ATM option has too few buyers/sellers (past: option volume/OI; live: 5-level depth, bid-ask gap).
 PODCAST NO-ENTRY FILTER (P4) - Amit 28 Dec 01:47: "keep in mind; after testing decide whether to keep it". Every S1 test runs WITH and WITHOUT it;
- kept only if it clearly improves the result after costs (pass mark set before results). Definition for the test (HQ's reading of the Hindi, confirm in the V0.4 chat):
+ kept only if it clearly improves the result after costs (pass mark set before results). Definition (CONFIRMED by Amit 28 Dec 11:46):
  no trade if today's 09:15 open is INSIDE yesterday's last 1-minute candle (15:29-15:30 low..high); a gap open (outside it) is allowed.
  Other podcast-vs-review differences (direction = break of the open price, no fixed target / exit by 09:25-09:30, no stop level given, no 30-s chart):
- HQ suggested testing a "podcast version" next to S1 - Amit not yet decided.
+ Podcast version next to S1: YES (Amit 28 Dec 11:46, D3 / S1-P).
 AGREED WITH AMIT 28 Dec 01:59 - FROM LIVE DAY 1 (part of the strategy as given, settled in the past-data test):
  (a) skip slow stocks (Concor anchor); (b) skip illiquid ATM options - use the nearest liquid strike if needed (podcast WAAREE 3000 -> 3100);
  (c) no entry before 09:15:30 (podcast "no bravery before 30 s"); (d) stock options only, no index options.
@@ -49,4 +58,4 @@ RANK CUT-OFF STUDY (Amit 28 Dec 02:32): every stock that fits the rules is paper
  (e.g. ranks 1-8 earn, 9+ lose -> take 8 a day). Judged at the 15/30-day reviews (live) + on past data as a hint.
 Past data = 1-minute version (approximation, HINT only): first candle 09:15:00-09:15:59 (stock colour, ATM, option high/low); entry only if the 09:16 candle breaks the option's first-candle high (fill = that high or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Live = 30-second candles built from recorded option ticks (DECIDES).
-Pass mark: TO BE AGREED with Amit before the first result (HQ suggestion: >= 60 live paper trades; average result after all costs > 0 with t >= 2; losing days counted and shown).
+Pass mark: AGREED 28 Dec 11:46 = D5 above (>= 60 live trades, average per trade > 0 after all costs, losing days counted). Written before the first result.
