@@ -3504,3 +3504,5 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 09:33: still no Zerodha login, feed off (pushed Amit 3rd time). Re-check ~10:05.
 - 10:05: still no login, feed off. No more pushes (3 sent). Re-check 11:00. No trades today.
 - 11:00: Amit logged in 10:58; feed connected 10:59:03; engine: no picks today (feed started after 09:15). No trades today. Ticks recorded from 10:59. Next: 14:30 light check, 15:40 wrap (Kite minute candles for the missed morning).
+- 15:41 wrap: feed 10:59-15:30 OK; no picks/trades (late start). shadow-live stopped 11:00 (no live picks). Kite minute candles 2026-12-28 saved automatically (511 files, ~15:35). HQ-20261228-6 (rule 0z3) adopted.
+- CLAUDE SUGGESTION - NOT DECIDED: M1/M2 market-adaptive exits (27 Dec 14:35 design) - waiting for Amit. Hint replay of 28 Dec (candles 09:15-10:59 + ticks) - waiting for Amit's yes (asked 11:0x and 14:31).
