@@ -3511,3 +3511,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 17:56 (AMIT ok 17:55): Lovable old v4 server jobs scout-v4-every-minute + paper-trader-every-minute switched OFF (they made nothing since 9 Nov / 23 Oct, used ~0.5 Run credit/day). Undo in APP-BUILD.md. Phone login set up by Amit 17:42 (KITE secrets + redirect URL); first real use Tue 29 Dec.
 - 28 Dec 18:11: phone Zerodha login tested OK by Amit (saved in the app 18:11:44). From 29 Dec Amit can log in from the phone after 06:00; the laptop feed picks it up.
 - 28 Dec 19:4x V0.1: recorder options compared (v01/discovery/RECORDER-OPTIONS.md, CLAUDE SUGGESTION - NOT DECIDED, nothing built); R-033 draft; exact as-sent R-032 text saved (the earlier OUT file was the longer draft).
+- 28 Dec 19:3x V0.1: AMIT (19:35) 'Co pilot is not free- ask it to access the mailbox' -> mailbox read test with a check code (v01/mailbox/TEST-20261228-READ.md).
