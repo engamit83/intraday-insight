@@ -138,6 +138,7 @@ async function gateway(action, payload = {}) {
 
 // ---------- saving candles ----------
 let uploadSymbols = null // only these go to the database (the app's stock list); extras are recorded locally only
+let uploadOff = false // 28 Dec: on a Sharekhan day in 'both lines' mode no candles go to the app database (nothing there uses them; same as the Zerodha days)
 let saveFailures = 0
 let savedRows = 0
 let lastSaveErrorAt = 0
@@ -146,7 +147,7 @@ async function flush() {
   const collected = builder.collectDirty()
   const pending = collected.pending
   const rows = uploadSymbols ? collected.rows.filter((r) => uploadSymbols.has(r.symbol)) : collected.rows
-  if (rows.length === 0) { builder.commit(pending); return }
+  if (uploadOff || rows.length === 0) { builder.commit(pending); return }
   try {
     for (let i = 0; i < rows.length; i += 400) {
       await gateway('candles', { rows: rows.slice(i, i + 400) })
@@ -325,7 +326,28 @@ const stats = { messages: 0, unreadable: 0, lastMessageAt: 0, lastPriceAt: 0, se
 const APP_SYMBOLS_FILE = path.join(process.env.RECORD_DIR || path.join(here, 'data'), 'app-symbols.json') // the app's stock list, remembered from the last Sharekhan session (tests: RECORD_DIR)
 const KITE_WS = process.env.KITE_WS_URL || 'wss://ws.kite.trade'
 const KITE_API = process.env.KITE_API_URL || 'https://api.kite.trade'
-let kiteBadUntil = 0 // after Zerodha refuses the login we try Sharekhan for 2 minutes before asking Zerodha again
+// 28 Dec (owner 13 Dec 21:37 'both feed lines': the feed comes from whichever broker is logged in; both -> Zerodha first, Sharekhan = backup).
+// FEED_SOURCE in .env: empty/auto = both lines | zerodha = Zerodha only (how it ran 14 Nov - 28 Dec) | sharekhan = Sharekhan only.
+const BROKER_BAD_MS = Number(process.env.BROKER_BAD_MS || 120_000) // a broker that refused / failed is left alone this long, the other one is tried
+const UPGRADE_CHECK_MS = Number(process.env.UPGRADE_CHECK_MS || 30_000)
+const UPGRADE_UNTIL_MIN = 9 * 60 + 13 // Sharekhan -> Zerodha only before 09:13; later a healthy line is never dropped (opening range, open trades)
+let kiteBadUntil = 0, shBadUntil = 0
+let kiteFails = 0 // Zerodha sessions in a row that brought no price at all
+let refusedToken = null // the Zerodha login that was refused (kept in memory only, never printed)
+// Today's Zerodha login: the laptop file, else (or if that one was refused) the newer login made on the phone.
+async function findKiteLogin({ quiet = false } = {}) {
+  let login = kiteLogin(here)
+  if (login && login.token !== refusedToken) return login
+  try {
+    const info = await gateway('kite_token')
+    if (info?.accessToken && info.accessToken !== refusedToken && saveCloudKiteLogin(here, info)) {
+      login = kiteLogin(here)
+      if (login) { if (!quiet) say('Using today\'s Zerodha login made on the phone.'); return login }
+    }
+  } catch (e) { if (e.status !== 409 && !quiet) say(`! could not fetch the phone login: ${scrub(e.message)}`) }
+  return quiet ? null : login // a refused login is tried again after the wait (the refusal may have been a hiccup), but never replaces a running line
+}
+const kiteRefused = (login) => { refusedToken = login.token; kiteBadUntil = Date.now() + BROKER_BAD_MS }
 async function runKiteSession(login) {
   accessTokenInUse = login.token
   // stock list = the stocks-in-play baseline (same list as the history download) + record-extra.csv (more stocks + indices)
@@ -338,7 +360,7 @@ async function runKiteSession(login) {
   if (wanted.size === 0) throw new Error('No stock list on this laptop for Zerodha (data\\sip-baseline.json and record-extra.csv missing).')
   let tokenToSymbol
   try { tokenToSymbol = await kiteInstruments(here, login, wanted, { apiBase: KITE_API }) }
-  catch (e) { if (e.kite403) { kiteBadUntil = Date.now() + 120_000; say('! Zerodha refused the login. Run kite-login.bat again (double-click) and log in. Trying Zerodha again shortly.') } throw e }
+  catch (e) { if (e.kite403) { kiteRefused(login); say('! Zerodha refused the login. Log in again (phone link or kite-login.bat).') } throw e }
   if (tokenToSymbol.size === 0) throw new Error('Zerodha: none of our stocks found in its instrument list.')
   uploadSymbols = new Set(appList ?? []) // only the app's own list goes to the database; if not remembered yet, nothing is uploaded (trading and recording still run)
   say(`Zerodha: watching ${tokenToSymbol.size} stocks/indices (${wanted.size - tokenToSymbol.size} names not found at Zerodha).${appList ? '' : ' App stock list not remembered yet - candles are not uploaded to the app today.'}`)
@@ -386,8 +408,9 @@ async function runKiteSession(login) {
       }
     })
     ws.on('unexpected-response', (_req, res) => {
-      say(`! Zerodha refused the connection (HTTP ${res.statusCode}).` + (res.statusCode === 403 || res.statusCode === 401 ? ' The Zerodha login has expired: run kite-login.bat (double-click) and log in. Trying Zerodha again shortly.' : ''))
-      if (res.statusCode === 403 || res.statusCode === 401) kiteBadUntil = Date.now() + 120_000
+      say(`! Zerodha refused the connection (HTTP ${res.statusCode}).` + (res.statusCode === 403 || res.statusCode === 401 ? ' The Zerodha login has expired: log in again (phone link or kite-login.bat).' : ''))
+      if (res.statusCode === 403 || res.statusCode === 401) kiteRefused(login)
+      ws.terminate() // 28 Dec: with this handler ws never closes by itself - without this line the feed would wait forever after a refusal
     })
     ws.on('error', (e) => say(`! Connection problem (Zerodha): ${scrub(e.message)}`))
     ws.on('close', (code) => { stopTimers(); say(opened ? `Disconnected from Zerodha (code ${code}).` : 'Could not connect to Zerodha.'); resolve() })
@@ -415,25 +438,37 @@ function handleTick(symbol, t, now) {
 }
 
 async function runSession() {
-  // 14 Nov (owner: "Sharekhan we are not working, you work on Zerodha only, if feed doesn't start keep looking for Zerodha"): ZERODHA ONLY.
-  // No login yet / login refused -> keep retrying Zerodha (the loop below tries again within 30 s). Sharekhan runs ONLY if FEED_SOURCE=sharekhan
-  // is set on purpose (undo / tests). (12 Nov: auto = Zerodha with Sharekhan as backup.)
   const src = (process.env.FEED_SOURCE || 'auto').toLowerCase()
-  if (src !== 'sharekhan') {
-    if (Date.now() < kiteBadUntil) throw new Error('Zerodha refused the login - run kite-login.bat (double-click) and log in again. Trying Zerodha again shortly.')
-    let login = kiteLogin(here)
-    if (!login) { // 12 Dec (owner 11 Dec): no laptop login yet -> use the login Amit made on his PHONE (saved in the app by kite-auth)
-      try {
-        const info = await gateway('kite_token')
-        if (saveCloudKiteLogin(here, info)) { login = kiteLogin(here); if (login) say('Using today\'s Zerodha login made on the phone.') }
-      } catch (e) { if (e.status !== 409) say(`! could not fetch the phone login: ${scrub(e.message)}`) }
+  if (src === 'sharekhan') return runSharekhanSession(false)
+  if (Date.now() >= kiteBadUntil) {
+    const login = await findKiteLogin()
+    if (login) {
+      const pricesBefore = stats.lastPriceAt
+      try { return await runKiteSession(login) } finally {
+        kiteFails = stats.lastPriceAt > pricesBefore ? 0 : kiteFails + 1
+        const m = istMinuteOfDay(Date.now())
+        if (src !== 'zerodha' && kiteFails >= 2 && (TEST_IGNORE_MARKET_HOURS || m >= 9 * 60 + 15)) { // before 09:15 no price is normal
+          kiteFails = 0; kiteBadUntil = Date.now() + BROKER_BAD_MS; say('! Zerodha gave no prices twice in a row - trying Sharekhan.')
+        }
+      }
     }
-    if (login) return runKiteSession(login)
-    throw new Error('No Zerodha login for today yet - log in on the phone (login link) or run kite-login.bat on the laptop. Trying Zerodha again shortly.')
   }
-  say('Getting today\'s Sharekhan login from your database...')
-  const info = await gateway('token')
-  try { fs.writeFileSync(APP_SYMBOLS_FILE, JSON.stringify(Object.keys(info.symbols || {}))) } catch { /* cache only */ }
+  if (src === 'zerodha') throw new Error('No Zerodha login for today yet - log in on the phone (login link) or run kite-login.bat on the laptop. Trying Zerodha again shortly.')
+  if (Date.now() < shBadUntil) throw new Error('No broker is connected: log in to Zerodha (phone link or kite-login.bat) or press Connect Sharekhan in the app. Trying both again shortly.')
+  return runSharekhanSession(true)
+}
+
+// upgrade = true: a Zerodha login that appears before 09:13 takes over
+async function runSharekhanSession(upgrade) {
+  let info
+  try { info = await gateway('token') } catch (e) {
+    if (e.status === 409 && upgrade) throw new Error('No Zerodha or Sharekhan login for today yet - log in to Zerodha (phone link or kite-login.bat) or press Connect Sharekhan in the app. Trying both again shortly.')
+    throw e
+  }
+  if (!info?.accessToken) throw new Error('No Sharekhan login came back. Trying again shortly.')
+  say('Using the Sharekhan login from the app.')
+  uploadOff = upgrade
+  if (!upgrade) try { fs.writeFileSync(APP_SYMBOLS_FILE, JSON.stringify(Object.keys(info.symbols || {}))) } catch { /* cache only */ }
   accessTokenInUse = info.accessToken
   const codeToSymbol = new Map()
   for (const [symbol, code] of Object.entries(info.symbols || {})) codeToSymbol.set(Number(code), symbol)
@@ -490,6 +525,13 @@ async function runSession() {
       }
 
       timers.push(setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.ping('ping') }, PING_EVERY_MS))
+      let asking = false
+      if (upgrade) timers.push(setInterval(async () => {
+        const early = istMinuteOfDay(Date.now()) < UPGRADE_UNTIL_MIN || process.env.TEST_UPGRADE === '1'
+        if (asking || !early || Date.now() < kiteBadUntil) return
+        asking = true
+        try { if (await findKiteLogin({ quiet: true })) { say('Zerodha login found - changing from Sharekhan to Zerodha.'); ws.close() } } finally { asking = false }
+      }, UPGRADE_CHECK_MS))
       timers.push(setInterval(flush, FLUSH_EVERY_MS))
       timers.push(setInterval(() => { if (TEST_IGNORE_MARKET_HOURS || inMarketHours(Date.now())) recorder.writeBook(Date.now()) }, BOOK_EVERY_MS))
       timers.push(setInterval(saveDayFiles, CANDLE_FILE_EVERY_MS))
@@ -547,6 +589,8 @@ async function runSession() {
         (res.statusCode === 401 || res.statusCode === 403
           ? ' Your Sharekhan login has probably expired: open the app, Settings, Connect Sharekhan, then this program will retry.'
           : ''))
+      shBadUntil = Date.now() + BROKER_BAD_MS
+      ws.terminate() // see runKiteSession: a refused connection must end the session
     })
 
     ws.on('error', (e) => say(`! Connection problem: ${scrub(e.message)}`))

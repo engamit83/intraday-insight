@@ -19,7 +19,7 @@ const check = (name, fn) => { fn(); passed++; console.log('  ok  ' + name) }
 async function scenario(mode) {
   // a private copy of the program with an extras file
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'feedx-'))
-  for (const f of ['feed.mjs', 'candles.mjs', 'parse.mjs', 'recorder.mjs']) fs.copyFileSync(path.join(here, f), path.join(dir, f))
+  for (const f of fs.readdirSync(here).filter((n) => n.endsWith('.mjs') && !n.startsWith('test-'))) fs.copyFileSync(path.join(here, f), path.join(dir, f))
   fs.symlinkSync(path.join(here, 'node_modules'), path.join(dir, 'node_modules'), 'junction')
   fs.writeFileSync(path.join(dir, 'record-extra.csv'), '# extra stocks to record\nEXTRA,99999\nNIFTY,20000\n')
   const got = { messages: [], saved: new Set() }

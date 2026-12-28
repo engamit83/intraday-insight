@@ -51,7 +51,7 @@ const gw = http.createServer((req, res) => { let body = ''; req.on('data', (c) =
   const b = JSON.parse(body || '{}'); got.gateway.push(b.action); res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ ok: true, trades: [] })) }) })
 await new Promise((r) => gw.listen(0, r))
 
-const child = spawn(process.execPath, ['feed.mjs'], { cwd: here, env: { ...process.env, GATEWAY_URL: `http://127.0.0.1:${gw.address().port}`, FEED_TOKEN, FEED_SOURCE: '',
+const child = spawn(process.execPath, ['feed.mjs'], { cwd: here, env: { ...process.env, GATEWAY_URL: `http://127.0.0.1:${gw.address().port}`, FEED_TOKEN, FEED_SOURCE: 'zerodha',
   KITE_API_KEY: KEY, KITE_TOKEN_FILE: tokenFile, KITE_WS_URL: `ws://127.0.0.1:${wss.address().port}`, KITE_API_URL: `http://127.0.0.1:${api.address().port}`,
   RECORD_DIR: tmp, TEST_IGNORE_MARKET_HOURS: '1', STATUS_EVERY_MS: '2000' } })
 let output = ''; child.stdout.on('data', (d) => (output += d)); child.stderr.on('data', (d) => (output += d))
