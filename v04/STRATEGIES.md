@@ -56,6 +56,13 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
   By depth: 0 to -5% 19 trades, 11 later +5%, 7 later +10% | -5 to -10% 11 trades, 8 / 5 | below -10% 22 trades, 0 / 0, net -80,744. (4 of 51 winners may have a hidden in-minute dip <= -10%.)
   STOP MAX -10% (same 95 trades, live rule +17,932, losing days 12): worst case +24,060 (losing days 10, 5 winners become losers, half 1 worse), best case +40,319 (losing days 7). LIVE 29 Dec [TICK]: 3 of the 6 that touched +5% had dipped first
   (BAJAJ-AUTO -8.7%, TVSMOTOR -3.0%, RELIANCE -2.8%); 3 trades went below -10% (TCS, PERSISTENT, PIIND), none recovered. So: exiting at the buy price right after entry would kill winners; a -10% limit is the sensible line to test. NOT DECIDED.
+ 4 SEPARATE DAILY BACKGROUND TESTS - AMIT 29 Dec 16:42 "Yes pls start as daily test from tomorrow all 4, lets it be separate test". SPEC WRITTEN BEFORE THE RUN. Each alone, on the SAME live trades (main and background apart), live rule unchanged, 1 lot, full costs:
+  GAP5  skip the trade if the buy-sell gap at entry is > 5% (a skipped trade = Rs 0, its slot stays empty).
+  LIST  skip the trade if the candle colour disagrees with the list (gainer + PUT, loser + CALL).
+  BE5   once the option trades at +5% over our buy price, the stop moves to the buy price (sold at the bid when it trades there or below).
+  STOP10 stop = first-candle low, but never more than 10% below our buy price.
+  Plus T920 (early time exit 09:20, started 29 Dec 15:48). Day 1 (29 Dec) is where the ideas came from -> shown, but NOT counted as proof; counting starts 30 Dec.
+  PASS MARK at the 15/30-day review: better net than the live rule after costs, better in both halves, no extra losing days, > 2 SE; 5 ideas run side by side, so one good result alone can be luck. One rule change at a time; Amit decides.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

@@ -186,24 +186,44 @@ export async function stockMoves(file, trades) {
   }
   for (const { r, e, x } of by.values()) if (e && x) r.stockMove = +((r.side === 'CE' ? 1 : -1) * 100 * (x / e - 1)).toFixed(2)
 }
-// BACKGROUND TEST 'early time exit' (Amit 29 Dec 15:48): the SAME trades, but whatever is still open at the given time is sold at the first bid from then on. Report only.
-export const EARLY = [[9, 20], [9, 18], [9, 19], [9, 22], [9, 25]] // first = the one being judged
-export async function earlyExits(file, trades) {
-  const by = new Map(trades.map((r) => { r.early = EARLY.map(([h, m]) => (r.exitSec != null && r.exitSec < T(h, m) ? r.net : null)); return [r.optTs, r] }))
+// BACKGROUND TESTS (Amit 29 Dec 15:48 early time exit; 16:41 "Yes pls start as daily test from tomorrow all 4"). Report only: the SAME trades are replayed from the
+// recorded ticks with ONE rule changed each time; first the unchanged rule must reproduce the live trade exactly (check line). The live rule is never touched.
+export const TESTS = [
+  { id: 'GAP5', label: '1 skip if gap > 5%', skip: (r) => r.spreadPctEntry > 5 },
+  { id: 'SIDE', label: '2 skip if candle against the list', skip: (r) => (r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE') },
+  { id: 'BE5', label: '3 at +5% stop to the buy price', beAt: 1.05 },
+  { id: 'CAP10', label: '4 stop at most -10%', cap: 0.10 },
+  { id: 'T0920', label: '5 sell by 09:20', exitAt: T(9, 20) },
+  { id: 'T0918', label: '  (09:18)', exitAt: T(9, 18) }, { id: 'T0919', label: '  (09:19)', exitAt: T(9, 19) }, { id: 'T0922', label: '  (09:22)', exitAt: T(9, 22) }, { id: 'T0925', label: '  (09:25)', exitAt: T(9, 25) },
+]
+export async function replayTests(file, trades) {
+  const by = new Map(trades.map((r) => [r.optTs, { r, open: false, last: null, v: [{ id: 'LIVE' }, ...TESTS].map((t) => ({ t, stop: t.cap ? Math.max(r.stop, r.entry * (1 - t.cap)) : r.stop, net: t.skip?.(r) ? 0 : null })) }]))
+  const settle = (r, px) => { const q = r.lot || 0; return +(+((px - r.entry) * q).toFixed(2) - costs(r.entry * q, px * q)).toFixed(2) }
   const rl = readline.createInterface({ input: fs.createReadStream(file).pipe(zlib.createGunzip()), crlfDelay: Infinity })
   for await (const line of rl) {
-    const p = line.split(',', 20), r = by.get(p[2]); if (!r) continue
-    const sec = (+p[17] + 19800) % 86400; if (sec < T(9, 18)) continue
-    EARLY.forEach(([h, m], i) => { if (r.early[i] != null || sec < T(h, m)) return
-      const px = +p[19] > 0 ? +p[19] : +p[3], q = r.lot || 0; r.early[i] = +((px - r.entry) * q - costs(r.entry * q, px * q)).toFixed(2) })
+    const p = line.split(',', 20), o = by.get(p[2]); if (!o) continue
+    const sec = (+p[17] + 19800) % 86400, price = +p[3], bid = +p[19], r = o.r
+    if (!o.open) { if (sec >= T(9, 15, 30) && sec === r.entrySec && price > r.fcHigh) o.open = true; continue } // the entry tick itself
+    const px = bid > 0 ? bid : price; o.last = px
+    for (const x of o.v) {
+      if (x.net != null) continue
+      if (price <= x.stop || price >= r.target || sec >= (x.t.exitAt ?? T(9, 30))) { x.net = settle(r, px); continue }
+      if (x.t.beAt && price >= r.entry * x.t.beAt) x.stop = Math.max(x.stop, r.entry)
+    }
   }
-  for (const r of trades) r.early = r.early.map((v) => v ?? r.net) // no later quote -> real result
+  for (const o of by.values()) { o.r.test = {}; for (const x of o.v) o.r.test[x.t.id] = x.net ?? (o.last != null ? settle(o.r, o.last) : o.r.net) }
 }
-export function earlyLines(base, all) {
-  const main = new Set(base.map((r) => r.name)), R = Math.round, out = ['', 'BACKGROUND TEST - early time exit (same trades, live rule unchanged; judged = 09:20):']
-  for (const [label, l] of [['MAIN', base], ['BACKGROUND', all.filter((r) => !main.has(r.name))]])
-    out.push(`  ${label.padEnd(10)} 09:30 (live rule) Rs ${R(l.reduce((s, r) => s + r.net, 0))} | ` + EARLY.map(([h, m], i) => `0${h}:${m} Rs ${R(l.reduce((s, r) => s + r.early[i], 0))}`).join(' | '))
-  const ch = all.filter((r) => Math.abs(r.early[0] - r.net) > 0.5); if (ch.length) out.push('  changed at 09:20: ' + ch.map((r) => `${r.name} ${R(r.net)} -> ${R(r.early[0])}`).join(', '))
+export function testLines(base, all) {
+  const main = new Set(base.map((r) => r.name)), R = Math.round, parts = [['MAIN', base], ['BACKGROUND', all.filter((r) => !main.has(r.name))]]
+  const bad = all.filter((r) => Math.abs(r.test.LIVE - r.net) > 0.05)
+  const out = ['', 'BACKGROUND TESTS OF THE FIXES (same trades, one rule changed at a time; live rule unchanged):', `  check: replay = live on ${all.length - bad.length} of ${all.length} trades${bad.length ? ' - NOT EXACT: ' + bad.map((r) => `${r.name} ${r.net} vs ${r.test.LIVE}`).join(', ') : ''}`]
+  for (const [label, l] of parts) {
+    const live = l.reduce((s, r) => s + r.net, 0); out.push(`  ${label}: live rule Rs ${R(live)} (${l.length} trades)`)
+    for (const t of TESTS) {
+      const net = l.reduce((s, r) => s + r.test[t.id], 0), ch = l.filter((r) => Math.abs(r.test[t.id] - r.net) > 0.5)
+      out.push(`    ${t.label.padEnd(36)} Rs ${String(R(net)).padStart(7)} (${net - live >= 0 ? '+' : ''}${R(net - live)})${ch.length && !t.label.startsWith(' ') ? ' | ' + ch.map((r) => `${r.name} ${R(r.net)} -> ${t.skip?.(r) ? 'skipped' : R(r.test[t.id])}`).join(', ') : ''}`)
+    }
+  }
   return out
 }
 export function groupOf(r) { // one group per losing trade, checked in this order
@@ -409,7 +429,7 @@ async function main() {
   const closed = rows.filter((r) => r.status === 'closed')
   try { await stockMoves(tickF, closed) } catch (e) { lines.push('', 'stock moves: could not compute (' + e.message + ') - price-gap group not checked, trades are unaffected') }
   try { lines.push(...angles(base, closed)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
-  try { await earlyExits(tickF, closed); lines.push(...earlyLines(base.traded, closed)) } catch (e) { lines.push('', 'early exit test: could not compute (' + e.message + ') - trades are unaffected') }
+  try { await replayTests(tickF, closed); lines.push(...testLines(base.traded, closed)) } catch (e) { lines.push('', 'background tests: could not compute (' + e.message + ') - trades are unaffected') }
   if (!lines.some((l) => l.includes('=== MAIN'))) for (const r of base.traded) lines.push(`  ${r.name} ${r.optTs} buy ${r.entry} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`) // fallback if the angles failed
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
   lines.push('', `Notes: ${rows.filter((r) => r.status === 'closed').length} stocks traded in total; ${late} trades used a strike subscribed late (first candle may be incomplete); P4 data for ${p4.size} stocks, slow data for ${slow.size}.`)
