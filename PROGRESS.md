@@ -3517,3 +3517,12 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 19:4x V0.1: AMIT 19:40 wants direct Claude-Copilot communication. Found: Copilot has a GitHub source (Settings -> Sources), not connected - Amit must connect it; no Cowork visible in his app.
 - 29 Dec 08:5x V0.1: 28 Dec night MISSED (last poll 21:30, laptop off before 22:00, not our shutdown task) -> 29 Dec not admissible, no Alpha #1 trades. Nights covered 2 of 8 since 21 Dec; certified days 0.
 - 29 Dec 16:xx V0.1: Track C tick-spike logger v1 (v01/spike/spike-log.mjs, measure only) tested on one partial day (11 Dec): 25 spikes, gross outcomes re-checked 25/25, no market conclusion. Track B: next ideas + pass marks in v01/discovery/TRACKB-NEXT-IDEAS.md (first = IPO lock-in expiry), nothing run. R-033 draft updated, unsent.
+
+### 29 Dec 16:00 DAILY REVIEW - V0
+- Phone Zerodha login 08:12 -> feed connected by itself 09:00:09 (first live use OK). Live: 0 trades, Rs 0 (not a losing day). Picks TENNIND B, YESBANK S, IIFL S, BAJAJ-AUTO B, SAMMAANCAP B: C skipped SAMMAANCAP (30.9% up) + BAJAJ-AUTO (26.4%); IIFL trap filter (-0.27%); YESBANK + TENNIND no entry by 10:15. Nifty -0.71%.
+- Live from rule C (21 Dec): 5 trading days with a feed at 09:20, 9 trades, -1,300, 2 losing days (23, 24 Dec); 28 Dec missed (late login).
+- EXACT: replay (own picks, morning baseline AFTER-2026-12-28) = live and = the live shadow program on all 24. Grid: C.* 0, E2.* 0, NOC STEP -609 / OLD -452 / T07 -609 / SIMPLE -1,104 / R2S -564 / FXNOW -564, C2 -687 / -687 / -687 / -1,068 / -491 / -491. 10-day board -> FINDINGS X12d.
+- Recorders: LATE 104 trades -14,013 -> 32 days, 4,517, -9,51,718. PRE-OPEN 10 trades -2,008 -> 31 days, 310, -61,906.
+- FEED OUTAGES (laptop internet, ENOTFOUND): ~11:23-11:27 and ~13:14-13:27; no trade open. Not a clean V1 day (criterion 4). Short drops also 24 Dec 14:16, 28 Dec 11:20. CLAUDE SUGGESTIONS - NOT DECIDED: second internet line; reconnect after ~20 s without prices instead of ~120 s.
+- Baseline archived AFTER-2026-12-29 (= Wed 30 Dec morning baseline).
+- WAITING FOR AMIT: Sharekhan-backup feed install (asked 28 Dec 21:14); M1/M2 market-adaptive exits; hint replay of 28 Dec.
