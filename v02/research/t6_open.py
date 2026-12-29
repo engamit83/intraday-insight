@@ -33,5 +33,5 @@ for col in ('tick', 'pre'):
     print(f'{col:4}: n {ok.sum()} | |dev| in ATR: median {dev[ok].abs().median():.3f}, p90 {dev[ok].abs().quantile(.9):.3f}, max {dev[ok].abs().max():.3f} | exact {((U[col] - U.open).abs()[ok] < 1e-6).mean() * 100:.1f}%')
     qo = ((U.open / U.pclose - 1).abs() / U.atr20) >= 0.5; qx = ((U[col] / U.pclose - 1).abs() / U.atr20) >= 0.5
     print(f'      H12 qualifier (|gap|/ATR >= 0.5) official {qo[ok].sum()} vs {col} {qx[ok].sum()} | flips: only {col} {(qx & ~qo)[ok].sum()}, only official {(qo & ~qx)[ok].sum()}')
-print('first-tick time: median', U.t0.median(), '| share after 09:15:05', round((U.t0 > '09:15:05').mean() * 100, 1), '%')
+print('first tick after 09:15:05:', round((U.t0 > '09:15:05').mean() * 100, 1), '%', '| no pre-open price', int(U.pre.isna().sum()))
 print(U.loc[['TARIL'], ['open', 'tick', 't0', 'pre', 'pclose', 'atr20']] if 'TARIL' in U.index else '')

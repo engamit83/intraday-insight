@@ -152,7 +152,15 @@ function eveningGap(prev, day) {
 }
 
 // ---------- tick engine (identical in live and replay) ----------
-function makeEngine(cands, force) {
+// T6 (29 Dec 2026): the official open (= research's 09:15 candle open) is the opening-auction price, which V0's ticks file does not hold (its first tick comes seconds later;
+// 4 tick days: first tick = official open only 12-36% of stocks, H12 qualifier wrong for ~1 in 3 stocks). V0's pre-open file (preopen-DAY.csv, written live 09:00-09:15) last price
+// before 09:15 = the official open for 100% of 1,497 stock-days -> use it as the open (and as part of the 09:15-09:30 range, like the candle). No pre-open price -> first tick (logged).
+function preOpen(file, syms) {
+  const po = {}; if (!file || !fs.existsSync(file)) return po
+  for (const ln of fs.readFileSync(file, 'utf8').split(/\r?\n/).slice(1)) { const c = ln.split(','); if (c.length < 3 || !syms.has(c[1]) || !(c[0] < '09:15:00')) continue; const px = +c[2]; if (px > 0) po[c[1]] = px }
+  return po
+}
+function makeEngine(cands, force, po = {}) {
   const st = new Map(); for (const s of Object.keys(cands)) st.set(s, { open: null, t0: null, rh: -Infinity, rl: Infinity, lastBid: 0, lastOff: 0, lastPx: 0 })
   let selected = null; const trades = [], pos = new Map()
   function select() {
@@ -175,7 +183,7 @@ function makeEngine(cands, force) {
       const x = st.get(s); if (!x || !(px > 0)) return
       if (bid > 0) x.lastBid = bid; if (off > 0) x.lastOff = off; x.lastPx = px
       if (t < '09:15:00') return
-      if (t < R.rangeEnd) { if (x.open === null) { x.open = px; x.t0 = t } x.rh = Math.max(x.rh, px); x.rl = Math.min(x.rl, px); return }
+      if (t < R.rangeEnd) { if (x.open === null) { x.open = po[s] > 0 ? po[s] : px; x.t0 = t; x.rh = Math.max(x.rh, x.open); x.rl = Math.min(x.rl, x.open) } x.rh = Math.max(x.rh, px); x.rl = Math.min(x.rl, px); return }
       if (selected === null) { selected = select(); log(`SELECTED (${selected.length}): ${selected.join(', ') || 'none'}`) }
       if (!selected.includes(s)) return
       const p = pos.get(s)
@@ -234,7 +242,9 @@ async function main() {
     log(`stats ${Object.keys(stats).length} stocks | results events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'} | tradable candidates ${Object.keys(cands).length}`)
   }
   fs.writeFileSync(path.join(OUT, `cands-${mode}-${DAY}.json`), JSON.stringify(cands, null, 1))
-  const eng = makeEngine(cands, force)
+  const poFile = arg('--preopen') || path.join(DATA, `preopen-${DAY}.csv`), po = preOpen(poFile, new Set([...Object.keys(cands), ...(force || [])]))
+  if (Object.keys(cands).length || force) log(`open = pre-open price (T6): ${Object.entries(po).map(([k, v]) => `${k} ${v}`).join(', ') || 'none found'}; without one (first tick used): ${Object.keys(cands).filter((k) => !(po[k] > 0)).join(', ') || 'none'}`)
+  const eng = makeEngine(cands, force, po)
   if (!Object.keys(cands).length && !force) { log('no results candidates today - no trades'); writeOut(eng, true); doneToday = true; return }
   if (mode === 'replay') {
     const tf = arg('--ticks') || path.join(DATA, `ticks-${DAY}.csv`)

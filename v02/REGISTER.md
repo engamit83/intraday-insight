@@ -918,3 +918,16 @@ official 6 vs first-tick 9 (3 false extra, 0 missed). V0's pre-open file (preope
 Test now (21, 23, 24 Dec, not yet looked at): same script. DECISION RULE (fixed now): if pre-open last price = official open for >= 99% of stocks on each of the 3 days, v02-live.mjs takes the
 day's open from the pre-open file (last price before 09:15, per stock; a stock without a pre-open price keeps the first tick, logged) - installed tonight outside market hours, backup kept,
 H12 rules unchanged (this makes live = the researched rule). Otherwise: not installed, finding written, alternative searched (kite-full ohlc.open).
+
+### T6 RESULT (run 29 Dec 2026 ~20:2x IST, spec 5b4a086 unchanged; t6_open.py, 4 Zerodha tick days, read only)
+| day | stocks | pre-open last = official open | first tick = official open | first tick vs official, median / p90 / max (ATR) | H12 qualifiers official / first tick (false extra, missed) |
+| 21 Dec | 376 | 100% | 36.2% | 0.024 / 0.220 / 1.20 | 22 / 25 (8, 5) |
+| 22 Dec | 374 | 100% | 13.9% | 0.050 / 0.184 / 0.67 | 6 / 9 (3, 0) |
+| 23 Dec | 375 | 100% | 20.8% | 0.041 / 0.185 / 0.66 | 7 / 10 (5, 2) |
+| 24 Dec | 372 | 100% | 12.4% | 0.048 / 0.186 / 1.95 | 5 / 9 (5, 1) |
+Reading: of 40 official qualifier stock-days, the first-tick rule got 8 wrong (missed) and added 21 false ones - the live 'gap reaction' was NOT the researched one on roughly 1 stock in 3.
+DECISION (frozen rule met: 100% >= 99% on every day): INSTALLED 29 Dec ~20:2x IST (market closed). v02-live.mjs: open = last pre-open price before 09:15 from V0's preopen-DAY.csv
+(read only), also counted in the 09:15-09:30 range (as in the research candle); no pre-open price -> first tick, logged. H12 rules unchanged. Replay with the recorded ticks, old vs new code:
+21 Dec identical (BELRISE +1.77R), 22 Dec TARIL not selected (official gap -0.36 ATR; the live trade was -0.65R), 23 + 24 Dec 0 trades both. Old-code replay = the live record exactly.
+LIVE RECORD KEPT AS TRADED (no rewrite): 2 trades +1.12R; the TARIL trade is marked 'taken by the first-tick open, not an H12 trade under the corrected open'.
+Laptop v02-live.mjs md5 5e6d2ad0 (22,266 b); backup v02-live-before-t6.mjs (md5 ab40e2d4). Undo = copy the backup over v02-live.mjs. Live from 30 Dec. T6 = measurement, not counted.
