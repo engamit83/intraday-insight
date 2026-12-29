@@ -37,3 +37,4 @@
 - 28 Dec 17:3x HQ: Jan download DONE 16:49 (217 stocks); Jan last-candle download DONE 17:35; S1 FINAL past test on final week 22-28 Dec (Jan contract): 6 trades, NET -2,655. All past days: 23 days, 95 trades, +17,934.
 - 28 Dec 21:1x HQ: Amit asked if options feed works with the Lovable/phone Zerodha login. Answer: V0.4 recorder reads the same login file the V0 feed writes when it picks up the phone login - should work; real proof only tomorrow morning (tonight's login expires 06:00). Check scheduled 29 Dec 09:12 (trig_01MnzcP3ZN8CkJQQKKXb28K1).
 - 29 Dec 09:03 HQ: phone/Lovable login WORKED. V0 feed 09:00:09 'Using today's Zerodha login made on the phone' + connected (515). V0.4 09:00:22 login found, 2,383 instruments, ticks growing (19,277 by 09:02).
+- 29 Dec 09:12 HQ: V0.4 options feed still running (98,253 ticks by 09:12).
