@@ -53,3 +53,4 @@
 - 29 Dec 17:13 AMIT: agrees with the 3-neighbouring-minutes check; test 15 + 30 days, put it into the report, decide then. Added to RULE-REPORTS.md rule 5.
 - 29 Dec 17:1x HQ: separate report for every minute 09:20-09:25 (Amit 17:15), 5.1-5.6 in RULE-REPORTS.md. No program change.
 - 29 Dec 17:2x HQ: s1-past-all-tests built (all rules, main + background, past); main 95/95 reproduced. WAITING FOR AMIT: laptop locked - unlock it, or double-click D:\intraday\intraday-insight\v04\tools\s1-past-all-tests.bat (654 background trades).
+- 29 Dec 17:4x HQ: full-day option recorder built, tested on a fake server, installed (run-s1-live.bat line added, backup run-s1-live-before-dayrec.bat). S1 program unchanged (f2fb7f20). First run 30 Dec.
