@@ -47,3 +47,4 @@
 - 29 Dec 15:5x HQ: early time exit past test (09:20 +36,870 vs +17,932, passes marks, 1.5 SE) + daily background test added to the report (engine unchanged, selftest OK). Boards GROUPS.md + WHATIF.md. Backup s1-live-before-early.mjs.
 - 29 Dec 15:5x HQ: path +5% -> +10% checked (Amit 15:54), numbers in STRATEGIES.md.
 - 29 Dec 16:2x HQ: dip-then-rise angle checked (Amit 16:19): dips to -10% often recover (19 of 30), below -10% none of 22. Numbers in STRATEGIES.md.
+- 29 Dec 16:4x HQ: 4 separate daily background tests installed (Amit 16:42), report only, engine unchanged, selftest OK, replay = live 20/20 on day 1. Backup s1-live-before-4fixes.mjs (6665d6ff).
