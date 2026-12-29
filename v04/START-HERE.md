@@ -56,6 +56,8 @@ Short, simple English: done / result (numbers) / next step + one real example tr
   * AMIT 17:00: "make sure we dnt ruin other things" -> report extras are REPORT-ONLY in function angles() (try/catch; trades CSV written before the report). Laptop s1-live.mjs md5 fa187696; backups s1-live-before-final / -before-angles / -before-1lakh.mjs.
   * AMIT 17:01: "write all this things so u dnt miss or assume anything - never divert from the goal and rules".
   * CLAUDE SUGGESTIONS - NOT DECIDED (for the 15-day review): fixes per loss group (STRATEGIES.md FIX IDEAS + LOSER GROUPS), capital ~Rs 2.5-3 lakh at 1 lot, lot-size check from live depth.
+  * 29 Dec 15:4x: report-only change installed (AMIT 10:33/10:37/10:43): MAIN and BACKGROUND parts separately, one group per losing trade (F price gap, A, C, D, E), per-trade reason numbers, count of gap > 3% / > 5%.
+    Trading class S1Engine unchanged (diff = none). Backup s1-live-before-bggroups.mjs (= md5 fa187696), undo = copy it back. Phone/Lovable login works for this recorder (29 Dec).
   * Open checks: tomorrow 09:46 report = first real run of the new report lines (check it first); 17:30 today: Jan download + last-candle download + final-week past days.
   * Amit's part (rule 0z2): Zerodha login every market day before 09:15; laptop on from 08:50.
 - LATEST (HQ, 28 Dec 11:00): December download DONE 04:02 (218 stocks, 0 errors). Past test (v04\tools\s1-past.bat) NOT run yet - laptop was locked /

@@ -40,6 +40,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  LIVE DAY 1 PER-TRADE CHECK (29 Dec, 15 losers, from ticks) [TICK, 1 day]: in 7 of 15 (PIIND, SBICARD, INDIGO, SBILIFE, ANGELONE, BAJAJFINSV, TATASTEEL; -7,887) the STOCK was within 0.1% of its entry level or
  in our favour at the exit, yet the option trade lost -> cost of the bid-ask gap (buy at ask, sell at bid; e.g. PIIND gap 28.8%, SBICARD 11.7%). Not visible in the past test (no bid/ask there).
  NEW GROUP F "price gap" = ADDED on AMIT 29 Dec 10:43 (new group only when nothing fits) (definition: stock at exit <= 0.1% against us, trade lost). F is checked first, then A, C, D, E. The fix for F is still CLAUDE SUGGESTION - NOT DECIDED.
+ TIME TO +10% (Amit 29 Dec 15:40 asked): PAST [OLD DATA - hint, 95 trades, 1-min]: 51 reached +10%; in the 09:17 candle 33 (64%), by end of 09:19 43 (84%), by end of 09:22 48 (94%), last 09:28. Trades still open after the 09:20 candle:
+ 43, of which 7 reached +10% later, 43 together net -68,243. Time exits at 09:30: 29, 3 small wins, -60,494. LIVE day 1 [TICK]: BAJAJ-AUTO 2 min 41 s, TVSMOTOR 11 min 7 s, CANBK 1 min 18 s; INFY, RELIANCE won at 09:30 without +10%.
+ IDEA (CLAUDE SUGGESTION - NOT DECIDED, not tested): an earlier time exit around 09:20 instead of 09:30.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

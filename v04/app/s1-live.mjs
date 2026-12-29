@@ -22,6 +22,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
+import readline from 'node:readline'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
@@ -170,23 +171,46 @@ export function select(rows, { n = 5, slowCut = 1.5, ruler = null, slow = new Ma
   if (f2) kept = kept.filter((r) => !(r.stopDistPct > 10))
   return { picked, traded: kept }
 }
-// REPORT-ONLY angles (Amit 28 Dec 16:37 loss groups, 16:58 Rs 1 lakh capital). Never changes a trade; any error here only skips these lines.
-export function angles(base) {
-  const out = []
-  // LOSS ANGLES (Amit 28 Dec 16:37): every base trade gets its list + rank, and losers their group, stop size and option price
-  const gl = base.picked; const rankOf = new Map()
-  for (const side of [1, -1]) gl.filter((r) => Math.sign(r.pct) === side).sort((a, b) => side * (b.pct - a.pct)).forEach((r, i) => rankOf.set(r.name, `${side > 0 ? 'gainer' : 'loser'} #${i + 1}`))
-  const groupOf = (r) => { const raw = r.entry; const up = r.best ? 100 * (r.best / raw - 1) : -100
-    if ((r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE')) return 'A wrong side (candle vs list)'
-    if (up >= 5) return 'C rose >= 5% then came back'; if (up >= 2) return 'D small rise 2-5% then fell'; return 'E false break (never rose)' }
-  for (const r of base.traded) { r.rank = rankOf.get(r.name); if (r.net <= 0) r.group = groupOf(r) }
-  const grp = {}; for (const r of base.traded) if (r.group) { grp[r.group] ??= { n: 0, net: 0 }; grp[r.group].n++; grp[r.group].net += r.net }
-  // CAPITAL ANGLE (Amit 28 Dec 16:58): same trades, what Rs 1 lakh would have done - biggest movers first, skip a trade costing > Rs 40,000, stop when Rs 1 lakh is used
+// ---------- REPORT-ONLY part (runs after all trades are closed and saved; an error here only skips these lines, never a trade) ----------
+// 28 Dec 16:37 loss groups, 16:58 Rs 1 lakh capital; 29 Dec 10:37 main and background separately; 29 Dec 10:43 group F 'price gap'.
+export const GROUPS = { F: 'price gap', A: 'candle against the list', C: 'rose >= 5% then came back', D: 'small rise 2-5% then fell', E: 'false break (rose < 2%)' }
+// how far the STOCK moved our way (%) between our entry and our exit, read back from the recorded tick file
+export async function stockMoves(file, trades) {
+  const by = new Map(trades.map((r) => [r.name, { r, e: null, x: null }]))
+  const rl = readline.createInterface({ input: fs.createReadStream(file).pipe(zlib.createGunzip()), crlfDelay: Infinity })
+  for await (const line of rl) {
+    const p = line.split(',', 18), o = by.get(p[2]); if (!o) continue
+    const sec = (+p[17] + 19800) % 86400, px = +p[3]; if (!(px > 0) || sec < T(9, 15)) continue
+    if (sec <= o.r.entrySec) o.e = px
+    if (sec <= o.r.exitSec) o.x = px
+  }
+  for (const { r, e, x } of by.values()) if (e && x) r.stockMove = +((r.side === 'CE' ? 1 : -1) * 100 * (x / e - 1)).toFixed(2)
+}
+export function groupOf(r) { // one group per losing trade, checked in this order
+  if (r.net > 0) return null
+  const up = r.best ? 100 * (r.best / r.entry - 1) : -100
+  if (r.stockMove != null && r.stockMove >= -0.1) return 'F'
+  if ((r.pct > 0 && r.side === 'PE') || (r.pct < 0 && r.side === 'CE')) return 'A'
+  return up >= 5 ? 'C' : up >= 2 ? 'D' : 'E'
+}
+export function angles(base, allClosed = base.traded) {
+  const out = [], rankOf = new Map(), R = Math.round, sum = (a) => a.reduce((s, r) => s + r.net, 0)
+  for (const side of [1, -1]) base.picked.filter((r) => Math.sign(r.pct) === side).sort((a, b) => side * (b.pct - a.pct)).forEach((r, i) => rankOf.set(r.name, `${side > 0 ? 'gainer' : 'loser'} #${i + 1}`))
+  for (const r of base.traded) r.rank = rankOf.get(r.name)
   { const cost = (r) => r.entry * (r.lot || 0); let used = 0, net = 0, n = 0
     for (const r of [...base.traded].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))) { const c = cost(r); if (c > 40000 || used + c > 100000) continue; used += c; net += r.net; n++ }
-    const full = base.traded.reduce((s, r) => s + cost(r), 0)
-    out.push('', `Capital: full plan used Rs ${Math.round(full)} | Rs 1 lakh version: ${n} trades, used Rs ${Math.round(used)}, net Rs ${Math.round(net)}`) }
-  out.push('', 'Losing trades by group: ' + (Object.keys(grp).length ? Object.entries(grp).sort().map(([g, v]) => `${g}: ${v.n} trades Rs ${Math.round(v.net)}`).join(' | ') : 'none'))
+    out.push('', `Capital: full plan used Rs ${R(base.traded.reduce((s, r) => s + cost(r), 0))} | Rs 1 lakh version: ${n} trades, used Rs ${R(used)}, net Rs ${R(net)}`) }
+  const main = new Set(base.traded.map((r) => r.name)), bg = allClosed.filter((r) => !main.has(r.name))
+  for (const [label, list] of [['MAIN', base.traded], ['BACKGROUND', bg]]) {
+    out.push('', `=== ${label}: ${list.length} trades, ${list.filter((r) => r.net > 0).length} wins, net Rs ${R(sum(list))} ===`)
+    for (const r of list) r.group = groupOf(r)
+    for (const g of Object.keys(GROUPS)) { const l = list.filter((r) => r.group === g); if (l.length) out.push(`  ${g} ${GROUPS[g]}: ${l.length} trades, Rs ${R(sum(l))} (${l.map((r) => r.name).join(', ')})`) }
+    for (const r of [...list].sort((a, b) => b.net - a.net)) {
+      const tags = [r.pct < 0 ? 'loser list' : null, r.stopDistPct > 20 ? 'stop > 20%' : null].filter(Boolean)
+      out.push(`  - ${r.rank ? r.rank + ' ' : ''}${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} @${r.exitSec != null ? hms(r.exitSec) : '?'} (${r.exitWhy}, held ${r.exitSec != null ? R(r.exitSec - r.entrySec) : '?'} s) net Rs ${R(r.net)} | option best ${r.best ? (100 * (r.best / r.entry - 1)).toFixed(1) : 'n/a'}%, stock our way ${r.stockMove ?? 'n/a'}%, gap ${r.spreadPctEntry ?? 'n/a'}%, stop ${r.stopDistPct}%${r.group ? ` | LOSS ${r.group} ${GROUPS[r.group]}${tags.length ? ' [' + tags.join(', ') + ']' : ''}` : ''}`)
+    }
+  }
+  for (const cut of [3, 5]) { const l = allClosed.filter((r) => r.spreadPctEntry > cut); out.push(`${cut === 3 ? '\n' : ''}Count only: gap > ${cut}% = ${l.length} trades, net Rs ${R(sum(l))}, of which winners ${l.filter((r) => r.net > 0).length}`) }
   return out
 }
 
@@ -362,9 +386,10 @@ async function main() {
   const fmt = (label, s) => `${label.padEnd(34)} trades ${String(s.n).padStart(3)} | wins ${s.wins} (${s.winPct}%) | gross ${s.gross} | costs ${s.costs} | NET Rs ${s.net}`
   lines.push(fmt('S1 FINAL (the result)', summary(base.traded)))
   lines.push(fmt('all qualifying stocks (rank study)', summary(rows.filter((r) => r.status === 'closed'))))
-  try { lines.push(...angles(base)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
-  lines.push('', 'Base trades:')
-  for (const r of base.traded) lines.push(`  ${r.rank ?? ''} ${r.name} ${r.pct > 0 ? '+' : ''}${r.pct}% -> ${r.optTs} buy ${r.entry} @${hms(r.entrySec)} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}${r.group ? ` | LOSS: ${r.group}, stop ${r.stopDistPct}% away, option price ${r.entry}` : ''}`)
+  const closed = rows.filter((r) => r.status === 'closed')
+  try { await stockMoves(tickF, closed) } catch (e) { lines.push('', 'stock moves: could not compute (' + e.message + ') - price-gap group not checked, trades are unaffected') }
+  try { lines.push(...angles(base, closed)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
+  if (!lines.some((l) => l.includes('=== MAIN'))) for (const r of base.traded) lines.push(`  ${r.name} ${r.optTs} buy ${r.entry} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`) // fallback if the angles failed
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
   lines.push('', `Notes: ${rows.filter((r) => r.status === 'closed').length} stocks traded in total; ${late} trades used a strike subscribed late (first candle may be incomplete); P4 data for ${p4.size} stocks, slow data for ${slow.size}.`)
   fs.writeFileSync(path.join(OUT, `s1-report-${DAY}.txt`), lines.join('\n') + '\n')
