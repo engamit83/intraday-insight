@@ -74,6 +74,74 @@ CLAUDE'S THOUGHT 29 Dec: past data points to 09:21-09:23, smooth from minute to 
 AMIT'S THOUGHT: see his words above (17:10 and 17:13).
 IN EVERY 15/30-DAY REPORT for this rule: total per minute 09:20-09:25 and 09:30 (main, background), losing days per minute, the average of each 3 neighbouring minutes (09:20-22, 21-23, 22-24, 23-25), winners cut per minute, and how often each minute was the best of the day.
 
+AMIT 29 Dec 17:15: "Yes true but we will test this as of now for 15 n 30 days then we decide so make this also into report for each min from 20 to 25" -> every minute has its own report below, a new row every live day; nothing is chosen before the review.
+
+### 5.1 SELL BY 09:20
+| Day | Main live 09:30 | Main 09:20 | Background live 09:30 | Background 09:20 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -17,366 | 6 | 2 |
+
+Past test (95 trades, hint): net +36,870 against +17,932 at 09:30 | 1% slippage +12,651 against -6,179 | losing days 9 of 22 against 12 | worst day -6,794 | to 8 Dec +43,521, after -6,651.
+43 of the 51 winners had already reached +10%. 46 trades ended differently: 29 better, 17 worse; 3 winners became losers, 5 losers became winners.
+Best example: PAYTM 9 Dec: -10,844 -> -3,355. Worst example: VOLTAS 3 Dec: -785 -> -4,004.
+CLAUDE'S THOUGHT 29 Dec: Cuts earliest: most losses stopped, but also the most late winners lost. Live it was the weakest of the six.
+AMIT'S THOUGHT: -
+
+### 5.2 SELL BY 09:21
+| Day | Main live 09:30 | Main 09:21 | Background live 09:30 | Background 09:21 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -15,492 | 6 | 1 |
+
+Past test (95 trades, hint): net +44,203 against +17,932 at 09:30 | 1% slippage +19,999 against -6,179 | losing days 8 of 22 against 12 | worst day -7,193 | to 8 Dec +49,447, after -5,244.
+44 of the 51 winners had already reached +10%. 43 trades ended differently: 28 better, 15 worse; 0 winners became losers, 7 losers became winners.
+Best example: PAYTM 9 Dec: -10,844 -> -3,861. Worst example: VOLTAS 3 Dec: -785 -> -3,689.
+CLAUDE'S THOUGHT 29 Dec: Best past total and fewest losing days. One lucky minute is possible, so watch whether 09:20 and 09:22 follow it live.
+AMIT'S THOUGHT: -
+
+### 5.3 SELL BY 09:22
+| Day | Main live 09:30 | Main 09:22 | Background live 09:30 | Background 09:22 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -14,767 | 5 | 1 |
+
+Past test (95 trades, hint): net +42,927 against +17,932 at 09:30 | 1% slippage +18,704 against -6,179 | losing days 10 of 22 against 12 | worst day -6,459 | to 8 Dec +48,969, after -6,042.
+47 of the 51 winners had already reached +10%. 39 trades ended differently: 25 better, 14 worse; 2 winners became losers, 5 losers became winners.
+Best example: IDEA 2 Dec: -3,004 -> +563. Worst example: VOLTAS 3 Dec: -785 -> -3,985.
+CLAUDE'S THOUGHT 29 Dec: Middle of the best past zone (09:21-09:23). If I had to name a favourite today, it is this one.
+AMIT'S THOUGHT: -
+
+### 5.4 SELL BY 09:23
+| Day | Main live 09:30 | Main 09:23 | Background live 09:30 | Background 09:23 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -14,209 | 5 | 0 |
+
+Past test (95 trades, hint): net +41,725 against +17,932 at 09:30 | 1% slippage +17,489 against -6,179 | losing days 10 of 22 against 12 | worst day -5,372 | to 8 Dec +50,196, after -8,471.
+48 of the 51 winners had already reached +10%. 36 trades ended differently: 21 better, 15 worse; 2 winners became losers, 4 losers became winners.
+Best example: PAYTM 9 Dec: -10,844 -> -6,452. Worst example: VOLTAS 3 Dec: -785 -> -3,113.
+CLAUDE'S THOUGHT 29 Dec: Close to 09:22 in the past. Keeps one more minute for late winners.
+AMIT'S THOUGHT: -
+
+### 5.5 SELL BY 09:24
+| Day | Main live 09:30 | Main 09:24 | Background live 09:30 | Background 09:24 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -12,927 | 6 | 0 |
+
+Past test (95 trades, hint): net +38,741 against +17,932 at 09:30 | 1% slippage +14,471 against -6,179 | losing days 11 of 22 against 12 | worst day -5,272 | to 8 Dec +49,233, after -10,492.
+49 of the 51 winners had already reached +10%. 34 trades ended differently: 22 better, 12 worse; 2 winners became losers, 4 losers became winners.
+Best example: KALYANKJIL 27 Nov: -2,653 -> +891. Worst example: VOLTAS 3 Dec: -785 -> -3,558.
+CLAUDE'S THOUGHT 29 Dec: Best of the six live on 29 Dec, but weaker in the past and more losing days.
+AMIT'S THOUGHT: -
+
+### 5.6 SELL BY 09:25
+| Day | Main live 09:30 | Main 09:25 | Background live 09:30 | Background 09:25 | Trades changed | Winners turned into losers |
+|---|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -13,427 | 6 | 0 |
+
+Past test (95 trades, hint): net +36,555 against +17,932 at 09:30 | 1% slippage +12,294 against -6,179 | losing days 11 of 22 against 12 | worst day -5,172 | to 8 Dec +44,065, after -7,510.
+50 of the 51 winners had already reached +10%. 32 trades ended differently: 21 better, 11 worse; 0 winners became losers, 3 losers became winners.
+Best example: PAYTM 9 Dec: -10,844 -> -6,524. Worst example: VOLTAS 3 Dec: -785 -> -3,038.
+CLAUDE'S THOUGHT 29 Dec: Gives trades the most time. In the past the smallest gain over 09:30, with almost as many losing days.
+AMIT'S THOUGHT: -
+
 ---
 ## OVERALL THOUGHT (Claude, 29 Dec)
 Main trades are few (2 on 29 Dec, about 4 a day in the past test), so 15 days give roughly 30-70 main trades: enough to see a direction, probably not enough for proof. Background trades give more evidence; the main trades decide. If a rule is still unclear on day 15, the honest answer is "test longer", not a guess.
