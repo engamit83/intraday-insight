@@ -49,6 +49,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
   RESULT [OLD DATA - hint] (v04/tools/s1-time-exit.py, 95 trades, 22 trade days; baseline reproduced +17,932): 09:20 = +36,870 (+18,938 vs 09:30, 1.5 SE), at 1% slippage +12,651 vs -6,179; half 1 +43,521 vs +38,319,
   half 2 -6,651 vs -20,386; losing days 9 vs 12 -> ALL PASS MARKS MET, but < 2 SE (can still be luck) and half 2 still loses. Others: 09:18 +32,538, 09:19 +36,462, 09:22 +42,927 (2.4 SE), 09:25 +36,555 (2.5 SE): every earlier time beat 09:30.
   LIVE DAY 1 [TICK]: main no change (-3,918), background -17,366 vs -13,121 (worse: TVSMOTOR and RELIANCE winners cut). Runs daily as a separate background test; board v04/results/live/WHATIF.md. Live rule stays 09:30; Amit decides at the 15/30-day review.
+ PATH +5% -> +10% (Amit 29 Dec 15:54; v04/tools/s1-path-5to10.py) PAST [OLD DATA - hint]: 61 of 95 trades touched +5%; 51 went on to +10% (34 inside the same minute, 17 later), 10 failed. Of the 17: 6 reached it in the very next minute (no full candle between),
+  11 swung below +5% on the way, 2 of them to the buy price or below (KEI -0.8%, MCX 14 Dec -0.3%). Of the 10 failures 9 fell to the buy price or below. -> supports testing "at +5% stop to the buy price": saves 9 failures, would cut 2 winners. NOT TESTED in Rs yet.
+  LIVE 29 Dec [TICK]: BAJAJ-AUTO dipped to about +4% then reached +10%; MCX (main) fell from +7.4% to -7% (stop).
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
