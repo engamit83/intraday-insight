@@ -429,7 +429,9 @@ async function main() {
   const closed = rows.filter((r) => r.status === 'closed')
   try { await stockMoves(tickF, closed) } catch (e) { lines.push('', 'stock moves: could not compute (' + e.message + ') - price-gap group not checked, trades are unaffected') }
   try { lines.push(...angles(base, closed)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
-  try { await replayTests(tickF, closed); lines.push(...testLines(base.traded, closed)) } catch (e) { lines.push('', 'background tests: could not compute (' + e.message + ') - trades are unaffected') }
+  try { await replayTests(tickF, closed); lines.push(...testLines(base.traded, closed))
+    const mainSet = new Set(base.traded.map((r) => r.name)), ids = ['LIVE', ...TESTS.map((t) => t.id)] // one row per trade for the 15/30-day rule reports (Amit 29 Dec 17:00)
+    fs.writeFileSync(path.join(OUT, `s1-tests-${DAY}.csv`), ['day,part,name,option,pct,gap,stopDist,stockMove,group,' + ids.join(','), ...closed.map((r) => [DAY, mainSet.has(r.name) ? 'MAIN' : 'BACKGROUND', r.name, r.optTs, r.pct, r.spreadPctEntry, r.stopDistPct, r.stockMove ?? '', r.group ?? '', ...ids.map((k) => r.test[k])].join(','))].join('\n') + '\n') } catch (e) { lines.push('', 'background tests: could not compute (' + e.message + ') - trades are unaffected') }
   if (!lines.some((l) => l.includes('=== MAIN'))) for (const r of base.traded) lines.push(`  ${r.name} ${r.optTs} buy ${r.entry} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`) // fallback if the angles failed
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
   lines.push('', `Notes: ${rows.filter((r) => r.status === 'closed').length} stocks traded in total; ${late} trades used a strike subscribed late (first candle may be incomplete); P4 data for ${p4.size} stocks, slow data for ${slow.size}.`)

@@ -1,0 +1,73 @@
+# S1 - ONE REPORT PER RULE UNDER TEST (Amit 29 Dec 2026 17:00)
+
+Amit: "Let's test all rules which we decided separately and prepare a proper and detailed report of each with suggestion or what I think abt it ... after getting that report after 15 or 30 days we will try to judge what to do."
+
+HOW IT IS KEPT
+- Every live day Claude adds, per rule: a row of numbers, what happened (one example), and CLAUDE'S THOUGHT (dated). What Amit says about a rule goes under AMIT'S THOUGHT in his own words.
+- Main and background always apart. Per-trade results: s1-tests-DAY.csv. Day totals: WHATIF.md. Loss groups: GROUPS.md.
+- 29 Dec is the day the ideas came from: shown, NOT counted. Day 1 of the count = 30 Dec 2026.
+- Reviews: 15 counted days = 19 Jan 2027, 30 counted days = 10 Feb 2027 (if no day is missed).
+- PASS MARK (fixed 29 Dec, not to be moved): better net than the live rule after costs; better in both halves; no extra losing days; more than 2 SE; 5 rules side by side, so one good result alone can be luck.
+- Each final report says: numbers, best and worst example, what the rule cost us (winners lost), does it work in main AND background, does past data agree, Claude's suggestion KEEP / DROP / TEST LONGER. Amit decides. One rule change at a time.
+
+Live rule for comparison: past test +17,932 (95 trades, 12 losing days of 22); 29 Dec main -3,918, background -13,121.
+
+---
+## 1. GAP5 - skip the trade if the buy-sell gap is above 5%
+Problem it should solve: group F price gap (the stock did not move against us, the option trade still lost).
+| Day | Main live | Main GAP5 | Background live | Background GAP5 | Skipped (winners lost) |
+|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -6,027 | 5 (0) |
+
+Past test: not possible, old data has no buy/sell prices.
+Example: SBICARD bought 15.85 with an 11.7% gap, stopped 4 seconds later at 14.00, the stock had not moved: -1,554.
+CLAUDE'S THOUGHT 29 Dec: the most logical rule of the five, because a wide gap is a sure cost. Doubts: (a) it did not help the main trade INDIGO (gap 3.95%); (b) 29 Dec was the December expiry day and we traded January contracts; gaps may shrink in January and the rule may then rarely act.
+AMIT'S THOUGHT: -
+
+## 2. SIDE - skip the trade if the candle is against the list (gainer + PUT, loser + CALL)
+Problem it should solve: group A.
+| Day | Main live | Main SIDE | Background live | Background SIDE | Skipped (winners lost) |
+|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -2,451 | -13,121 | -5,401 | 6 (0) |
+
+Past test: 9 such trades, 6 lost, together -1,743 -> +19,676 instead of +17,932, losing days 11 instead of 12.
+Example: INDIGO was a gainer (+0.6%) but its first candle was red, we bought a PUT, it never rose: -1,467.
+CLAUDE'S THOUGHT 29 Dec: sensible and safe, but the past gain is small and rests on 9 trades. Needs the most patience of the five.
+AMIT'S THOUGHT: -
+
+## 3. BE5 - once the option is up 5%, the stop moves to our buy price
+Problem it should solve: group C gave back profit.
+| Day | Main live | Main BE5 | Background live | Background BE5 | Trades changed (winners cut) |
+|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -2,110 | -13,121 | -13,121 | 1 (0) |
+
+Past test: -6,852 to +25,625. One-minute candles hide the order of moves, so the past cannot decide this one.
+Example: MCX rose 7.4%, came back and hit the stop: -2,451; with BE5 -643.
+CLAUDE'S THOUGHT 29 Dec: protects profit, which is what we want, but small dips are normal on the way to +10%. Only live ticks can judge it. Watch how many winners it cuts.
+AMIT'S THOUGHT: -
+
+## 4. CAP10 - the stop is never more than 10% away
+Problem it should solve: big single losses (stop too far).
+| Day | Main live | Main CAP10 | Background live | Background CAP10 | Trades changed (winners cut) |
+|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -15,559 | 2 (0) |
+
+Past test: +24,060 to +40,319, losing days 10 to 7. Of 22 trades that fell more than 10%, none came back to +5%.
+Example against it: PIIND -1,667 became -3,194, because its gap was 29% and we sold into a poor price.
+CLAUDE'S THOUGHT 29 Dec: strongest past support together with T0920. It hurt on 29 Dec mainly through one wide-gap trade, so it may work better when GAP5 has already removed such trades. Check that at the review, not before.
+AMIT'S THOUGHT: -
+
+## 5. T0920 - sell by 09:20 instead of 09:30
+Problem it should solve: trades that go nowhere and bleed until 09:30.
+| Day | Main live | Main T0920 | Background live | Background T0920 | Trades changed (winners cut) |
+|---|---|---|---|---|---|
+| 29 Dec (not counted) | -3,918 | -3,918 | -13,121 | -17,366 | 6 (2) |
+
+Past test: +36,870 against +17,932, losing days 9 instead of 12; all five earlier times (09:18 to 09:25) beat 09:30, but 9-28 Dec still lost.
+Example against it: TVSMOTOR reached +10% only at 09:26:37 (+2,055); sold at 09:20 it would be -940.
+CLAUDE'S THOUGHT 29 Dec: 84% of past winners were done by 09:20, so the idea is sound. The live day went the other way. 09:22 did a little better than 09:20 in the past; it is recorded too but NOT the one being judged, to avoid picking the lucky time afterwards.
+AMIT'S THOUGHT: -
+
+---
+## OVERALL THOUGHT (Claude, 29 Dec)
+Main trades are few (2 on 29 Dec, about 4 a day in the past test), so 15 days give roughly 30-70 main trades: enough to see a direction, probably not enough for proof. Background trades give more evidence; the main trades decide. If a rule is still unclear on day 15, the honest answer is "test longer", not a guess.
