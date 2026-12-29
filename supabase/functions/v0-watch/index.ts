@@ -1,7 +1,7 @@
 // v0-watch - phone alerts for V0 (APP-BUILD step 6, 28 Dec). Replaces the "feed is OFF" alert that stopped when the old paper-trader job was switched off.
 // Cron every 5 minutes on weekdays (header x-job-token = internal_job_tokens 'cron'). Reads only; places no trades and changes no trade data.
 //   08:30-09:14  Zerodha not logged in today            -> login reminder with the link (at most every 20 min)
-//   09:20-15:25  no update from the laptop for 6+ min    -> "feed is OFF" (at most every 30 min)
+//   09:25-15:25  no update from the laptop for 6+ min    -> "feed is OFF" (at most every 30 min)
 //   15:40-16:00  once: the day's result
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { notify } from '../_shared/notify.ts'

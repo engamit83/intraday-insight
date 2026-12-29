@@ -58,6 +58,11 @@ export default function V0Dashboard() {
             <span className="text-muted-foreground">in {t.entry ?? "-"} · now {t.last_price ?? "-"}</span>
           </div>))}
       </div>
+      {/* phones have no sidebar: the way to the other screens */}
+      <div className="mt-3 grid grid-cols-3 gap-2 md:hidden">
+        {[["/performance", "Performance"], ["/manual-trades", "Manual Trades"], ["/watchlist", "Watchlist"]].map(([to, name]) => (
+          <Link key={to} to={to} className="glass-card rounded-lg px-2 py-3 text-center text-xs text-primary">{name}</Link>))}
+      </div>
       <p className="text-xs text-muted-foreground mt-4">Paper trades only - no real orders. Sent by the laptop every minute while the market is open.</p>
     </MainLayout>
   );

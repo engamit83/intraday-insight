@@ -261,7 +261,7 @@ export default function ManualTrades() {
                 </div>
               </div>
               <p className="text-xs text-muted-foreground -mt-2">
-                Target/stoploss aren't separate columns in the database yet — they're saved into the notes field.
+                Target and stoploss are saved in the notes of the trade.
               </p>
               <div className="space-y-2">
                 <Label>Notes (Optional)</Label>
@@ -305,7 +305,7 @@ export default function ManualTrades() {
       </Dialog>
 
       {/* Stats */}
-      <div className="grid gap-4 md:grid-cols-3 mb-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 mb-6">
         <div className="glass-card rounded-xl p-4">
           <p className="text-sm text-muted-foreground mb-1">Open Trades</p>
           <p className="text-2xl font-bold font-mono text-foreground">{openTrades.length}</p>
@@ -314,8 +314,8 @@ export default function ManualTrades() {
           <p className="text-sm text-muted-foreground mb-1">Closed</p>
           <p className="text-2xl font-bold font-mono text-foreground">{closedTrades.length}</p>
         </div>
-        <div className="glass-card rounded-xl p-4">
-          <p className="text-sm text-muted-foreground mb-1">Realized P&L</p>
+        <div className="glass-card col-span-2 rounded-xl p-4 md:col-span-1">
+          <p className="text-sm text-muted-foreground mb-1">Realized P&L (before costs)</p>
           <p className={cn(
             "text-2xl font-bold font-mono",
             totalPnl >= 0 ? "text-bullish" : "text-bearish"
@@ -338,10 +338,10 @@ export default function ManualTrades() {
             <div className="space-y-3">
               {openTrades.map((trade) => (
                 <div key={trade.id} className="glass-card rounded-xl p-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
                       <div className={cn(
-                        "flex h-10 w-10 items-center justify-center rounded-lg",
+                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
                         trade.trade_type === "BUY" ? "bg-bullish/10" : "bg-bearish/10"
                       )}>
                         {trade.trade_type === "BUY" ? (
@@ -361,11 +361,11 @@ export default function ManualTrades() {
                         </div>
                         <p className="text-xs text-muted-foreground">
                           <Clock className="h-3 w-3 inline mr-1" />
-                          {new Date(trade.opened_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })} • Qty: {trade.quantity}
+                          {new Date(trade.opened_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true })} • Qty: {trade.quantity}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="ml-auto flex items-center gap-4">
                       <div className="text-right">
                         <p className="font-mono font-semibold text-foreground">₹{trade.entry_price.toFixed(2)}</p>
                       </div>
@@ -412,7 +412,25 @@ export default function ManualTrades() {
           <div>
             <h2 className="text-lg font-semibold text-foreground mb-4">Trade History</h2>
             <div className="glass-card rounded-xl overflow-hidden">
-              <table className="w-full">
+              {/* phones: one row per trade; wide screens: the table */}
+              <div className="md:hidden divide-y divide-border/50">
+                {closedTrades.map((trade) => (
+                  <div key={trade.id} className="flex items-center justify-between gap-3 p-3">
+                    <div className="min-w-0">
+                      <p className="truncate font-medium text-foreground">
+                        {trade.symbol} <span className={trade.trade_type === "BUY" ? "text-bullish" : "text-bearish"}>{trade.trade_type}</span>
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        in ₹{trade.entry_price.toFixed(2)} · out {trade.exit_price != null ? `₹${trade.exit_price.toFixed(2)}` : "-"} · Qty: {trade.quantity}
+                      </p>
+                    </div>
+                    <p className={cn("shrink-0 font-mono font-semibold", (trade.pnl || 0) >= 0 ? "text-bullish" : "text-bearish")}>
+                      {trade.pnl != null ? `${trade.pnl >= 0 ? "+" : ""}₹${trade.pnl.toFixed(2)}` : "-"}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <table className="hidden w-full md:table">
                 <thead className="bg-secondary/50">
                   <tr>
                     <th className="text-left p-4 text-sm font-medium text-muted-foreground">Symbol</th>

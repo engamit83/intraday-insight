@@ -13,7 +13,8 @@ export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow 
   const loggedIn = i.savedAt !== null && i.savedAt >= six
   if (m >= 510 && m < 555) return loggedIn ? null
     : { key: `kite-off-${day}`, everyMin: 20, text: `⚠️ Zerodha is NOT logged in today. Log in before 09:10: ${i.loginUrl}` }
-  if (m >= 560 && m <= 925) {
+  // from 09:25, not 09:20: the laptop's first post comes only after the 09:20 picks (false alert on 29 Dec 09:20)
+  if (m >= 565 && m <= 925) {
     const age = i.dayRow ? (i.now - Date.parse(i.dayRow.updated_at)) / 60_000 : null
     if (age !== null && age <= 6) return null
     return { key: `feed-off-${day}`, everyMin: 30, text: `⚠️ Price feed is OFF${age !== null ? ` (nothing from the laptop for ${Math.round(age)} min)` : ' (nothing from the laptop today)'}. `
