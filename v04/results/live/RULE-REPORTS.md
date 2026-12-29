@@ -68,10 +68,11 @@ AMIT 29 Dec 17:10: "Sell by 9:20, will extend it more - we will chk at 9:20, 21,
 Past test (95 trades, 1-min candles = hint): 09:20 +36,870 | 09:21 +44,203 | 09:22 +42,927 | 09:23 +41,725 | 09:24 +38,741 | 09:25 +36,555 | live rule 09:30 +17,932.
 Losing days of 22: 9 | 8 | 10 | 10 | 11 | 11 | 12. With 1% slippage: +12,651 | +19,999 | +18,704 | +17,489 | +14,471 | +12,294 | -6,179. 9-28 Dec lost money at every one of these times.
 Example against it: TVSMOTOR reached +10% only at 09:26:37 (+2,055); sold at 09:20 it would be -940.
-HOW THE BEST MINUTE IS CHOSEN (CLAUDE SUGGESTION 29 Dec, written before counting starts, Amit decides): not the single best minute (with 6 minutes one always wins by luck), but the middle of the best 3 neighbouring minutes;
+HOW THE BEST MINUTE IS JUDGED (Claude's suggestion; AMIT 29 Dec 17:13: "Yes true but we will test this as of now for 15 n 30 days then we decide so make this also into teport" -> used in the report, final decision only at the review): not the single best minute (with 6 minutes one always wins by luck), but the middle of the best 3 neighbouring minutes;
   it must beat 09:30 on the normal pass mark and both neighbours must beat 09:30 too. Six times tried = a stricter bar.
 CLAUDE'S THOUGHT 29 Dec: past data points to 09:21-09:23, smooth from minute to minute, which is a good sign. The live day was the other way: later was better. The question to answer is "about 09:22 or 09:30", not "09:21 or 09:22".
-AMIT'S THOUGHT: see his words above (17:10).
+AMIT'S THOUGHT: see his words above (17:10 and 17:13).
+IN EVERY 15/30-DAY REPORT for this rule: total per minute 09:20-09:25 and 09:30 (main, background), losing days per minute, the average of each 3 neighbouring minutes (09:20-22, 21-23, 22-24, 23-25), winners cut per minute, and how often each minute was the best of the day.
 
 ---
 ## OVERALL THOUGHT (Claude, 29 Dec)
