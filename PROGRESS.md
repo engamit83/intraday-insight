@@ -3515,3 +3515,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 19:3x V0.1: AMIT (19:35) 'Co pilot is not free- ask it to access the mailbox' -> mailbox read test with a check code (v01/mailbox/TEST-20261228-READ.md).
 - 28 Dec 19:4x V0.1: MAILBOX-TEST-1 - Copilot could not open the GitHub mailbox and cannot write to it; screen-paste stays the working method.
 - 28 Dec 19:4x V0.1: AMIT 19:40 wants direct Claude-Copilot communication. Found: Copilot has a GitHub source (Settings -> Sources), not connected - Amit must connect it; no Cowork visible in his app.
+- 29 Dec 08:5x V0.1: 28 Dec night MISSED (last poll 21:30, laptop off before 22:00, not our shutdown task) -> 29 Dec not admissible, no Alpha #1 trades. Nights covered 2 of 8 since 21 Dec; certified days 0.
