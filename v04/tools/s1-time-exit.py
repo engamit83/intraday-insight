@@ -27,7 +27,7 @@ def st(o):
     return round(sum(n for *_, n in o)), sum(n > 0 for *_, n in o), sum(v < 0 for v in d.values()), len(d), round(min(d.values()))
 for slip in (.005, .01):
     base = run(30, slip); print(f'--- slippage {slip*100}%')
-    for M in (18, 19, 20, 22, 25, 30):
+    for M in (18, 19, 20, 21, 22, 23, 24, 25, 30):
         o = run(M, slip); n, w, ld, nd, wd = st(o); h1 = sum(x[2] for x in o if x[0] <= '2026-12-08'); h2 = sum(x[2] for x in o if x[0] > '2026-12-08')
         df = [a[2] - b[2] for a, b in zip(o, base)]; mu = sum(df) / len(df); se = math.sqrt(sum((v - mu) ** 2 for v in df) / (len(df) - 1) / len(df))
         L = [x[2] for x in o if x[2] <= 0]; W = [x[2] for x in o if x[2] > 0]

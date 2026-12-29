@@ -194,7 +194,7 @@ export const TESTS = [
   { id: 'BE5', label: '3 at +5% stop to the buy price', beAt: 1.05 },
   { id: 'CAP10', label: '4 stop at most -10%', cap: 0.10 },
   { id: 'T0920', label: '5 sell by 09:20', exitAt: T(9, 20) },
-  { id: 'T0918', label: '  (09:18)', exitAt: T(9, 18) }, { id: 'T0919', label: '  (09:19)', exitAt: T(9, 19) }, { id: 'T0922', label: '  (09:22)', exitAt: T(9, 22) }, { id: 'T0925', label: '  (09:25)', exitAt: T(9, 25) },
+  ...[21, 22, 23, 24, 25, 18, 19].map((m) => ({ id: `T09${m}`, label: `  sell by 09:${m}${m < 20 ? ' (extra)' : ''}`, exitAt: T(9, m) })), // Amit 29 Dec 17:10: compare 09:20-09:25
 ]
 export async function replayTests(file, trades) {
   const by = new Map(trades.map((r) => [r.optTs, { r, open: false, last: null, v: [{ id: 'LIVE' }, ...TESTS].map((t) => ({ t, stop: t.cap ? Math.max(r.stop, r.entry * (1 - t.cap)) : r.stop, net: t.skip?.(r) ? 0 : null })) }]))

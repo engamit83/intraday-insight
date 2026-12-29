@@ -49,3 +49,4 @@
 - 29 Dec 16:2x HQ: dip-then-rise angle checked (Amit 16:19): dips to -10% often recover (19 of 30), below -10% none of 22. Numbers in STRATEGIES.md.
 - 29 Dec 16:4x HQ: 4 separate daily background tests installed (Amit 16:42), report only, engine unchanged, selftest OK, replay = live 20/20 on day 1. Backup s1-live-before-4fixes.mjs (6665d6ff).
 - 29 Dec 17:0x HQ: RULE-REPORTS.md started, one report per rule (Amit 17:00). Report now also saves s1-tests-DAY.csv (per-trade test results; report only, engine unchanged). Backup s1-live-before-testcsv.mjs (90307a7c).
+- 29 Dec 17:1x HQ: early exit test extended to 09:20-09:25 (Amit 17:10); past: 09:21 +44,203, 09:22 +42,927, 09:23 +41,725 vs 09:30 +17,932. Report only, engine unchanged. Backup s1-live-before-minutes.mjs (63bbd6ea).
