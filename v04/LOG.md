@@ -46,3 +46,4 @@
 - 29 Dec 15:4x HQ: report-only: main/background parts + groups F/A/C/D/E for every loser; selftest OK, day 1 reproduced exactly, engine class unchanged. Backup s1-live-before-bggroups.mjs. Time-to-+10% study in STRATEGIES.md (Amit 15:40).
 - 29 Dec 15:5x HQ: early time exit past test (09:20 +36,870 vs +17,932, passes marks, 1.5 SE) + daily background test added to the report (engine unchanged, selftest OK). Boards GROUPS.md + WHATIF.md. Backup s1-live-before-early.mjs.
 - 29 Dec 15:5x HQ: path +5% -> +10% checked (Amit 15:54), numbers in STRATEGIES.md.
+- 29 Dec 16:2x HQ: dip-then-rise angle checked (Amit 16:19): dips to -10% often recover (19 of 30), below -10% none of 22. Numbers in STRATEGIES.md.

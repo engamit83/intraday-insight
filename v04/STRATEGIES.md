@@ -52,6 +52,10 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  PATH +5% -> +10% (Amit 29 Dec 15:54; v04/tools/s1-path-5to10.py) PAST [OLD DATA - hint]: 61 of 95 trades touched +5%; 51 went on to +10% (34 inside the same minute, 17 later), 10 failed. Of the 17: 6 reached it in the very next minute (no full candle between),
   11 swung below +5% on the way, 2 of them to the buy price or below (KEI -0.8%, MCX 14 Dec -0.3%). Of the 10 failures 9 fell to the buy price or below. -> supports testing "at +5% stop to the buy price": saves 9 failures, would cut 2 winners. NOT TESTED in Rs yet.
   LIVE 29 Dec [TICK]: BAJAJ-AUTO dipped to about +4% then reached +10%; MCX (main) fell from +7.4% to -7% (stop).
+ DIP TO THE BUY PRICE, THEN RISE (Amit 29 Dec 16:19; v04/tools/s1-dip-then-rise.py) PAST [OLD DATA - hint, certain dips only]: 52 of 95 fell to the buy price or below after entry, 19 of them rose to +5% later and 12 to +10%.
+  By depth: 0 to -5% 19 trades, 11 later +5%, 7 later +10% | -5 to -10% 11 trades, 8 / 5 | below -10% 22 trades, 0 / 0, net -80,744. (4 of 51 winners may have a hidden in-minute dip <= -10%.)
+  STOP MAX -10% (same 95 trades, live rule +17,932, losing days 12): worst case +24,060 (losing days 10, 5 winners become losers, half 1 worse), best case +40,319 (losing days 7). LIVE 29 Dec [TICK]: 3 of the 6 that touched +5% had dipped first
+  (BAJAJ-AUTO -8.7%, TVSMOTOR -3.0%, RELIANCE -2.8%); 3 trades went below -10% (TCS, PERSISTENT, PIIND), none recovered. So: exiting at the buy price right after entry would kill winners; a -10% limit is the sensible line to test. NOT DECIDED.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
