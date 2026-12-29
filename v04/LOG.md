@@ -39,3 +39,4 @@
 - 29 Dec 09:03 HQ: phone/Lovable login WORKED. V0 feed 09:00:09 'Using today's Zerodha login made on the phone' + connected (515). V0.4 09:00:22 login found, 2,383 instruments, ticks growing (19,277 by 09:02).
 - 29 Dec 09:12 HQ: V0.4 options feed still running (98,253 ticks by 09:12).
 - 29 Dec 09:4x LIVE DAY 1 (S1 FINAL, 30-s): 2 trades (INDIGO PE -1,467 wrong side; MCX CE -2,451 gave back), NET -3,918; running total -3,918. All qualifying 20 trades -17,039. Many stocks: 'no liquid strike in first 30 s' (Jan contract, expiry day of Dec). Report copied to v04/results/live. Next report Wed 30 Dec 09:46.
+- 29 Dec 10:3x HQ: background losers grouped by hand (Amit 10:33): A wrong side 6 tr -9,188 | E false break 7 tr -8,713 | D 1 tr -3,033 | C 1 tr -2,451. Report code to tag background too after 15:30 (scheduled 15:40).
