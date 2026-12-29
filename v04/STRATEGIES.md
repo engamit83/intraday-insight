@@ -43,6 +43,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  TIME TO +10% (Amit 29 Dec 15:40 asked): PAST [OLD DATA - hint, 95 trades, 1-min]: 51 reached +10%; in the 09:17 candle 33 (64%), by end of 09:19 43 (84%), by end of 09:22 48 (94%), last 09:28. Trades still open after the 09:20 candle:
  43, of which 7 reached +10% later, 43 together net -68,243. Time exits at 09:30: 29, 3 small wins, -60,494. LIVE day 1 [TICK]: BAJAJ-AUTO 2 min 41 s, TVSMOTOR 11 min 7 s, CANBK 1 min 18 s; INFY, RELIANCE won at 09:30 without +10%.
  IDEA (CLAUDE SUGGESTION - NOT DECIDED, not tested): an earlier time exit around 09:20 instead of 09:30.
+ EARLY TIME EXIT TEST - SPEC WRITTEN BEFORE THE RUN (AMIT 29 Dec 15:48 "make this also one of the critera for testing and yes pls test it for past data, and let this test also run as background seperately"):
+  same 95 past trades, same entry/stop/target/costs, only the last-sale time changes. PRIMARY = 09:20; also shown 09:18, 09:19, 09:22, 09:25; baseline 09:30 (must reproduce +17,934).
+  PASS MARK for 09:20: better net than 09:30 at 0.5% AND 1% slippage, better in BOTH halves (to 8 Dec / after), no extra losing days. Hint only (1-min candles).
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):
