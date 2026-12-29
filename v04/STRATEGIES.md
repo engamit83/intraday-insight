@@ -37,6 +37,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  AMIT 16:58: "let the trade go on daily basis and also chk this angle of 1lac as capital, so i can make start with it" -> live S1 unchanged (all trades); daily report also shows the Rs 1 lakh version (biggest movers first, skip > Rs 40k, stop at Rs 1 lakh used); judged at the 15-day review.
  FINAL WEEK ADDED (28 Dec 17:3x, Jan contract, 22-28 Dec, 4 days, [OLD DATA - hint]): 6 trades, 33% wins, NET -2,655 (0.5%) / -4,208 (1%); per day 22 Dec -1,329, 23 Dec -3,013, 24 Dec no trade, 28 Dec +1,687.
  ALL PAST DAYS (25 Nov-28 Dec, 23 days): 95 trades, NET +17,934 at 0.5% slippage.
+ LIVE DAY 1 PER-TRADE CHECK (29 Dec, 15 losers, from ticks) [TICK, 1 day]: in 7 of 15 (PIIND, SBICARD, INDIGO, SBILIFE, ANGELONE, BAJAJFINSV, TATASTEEL; -7,887) the STOCK was within 0.1% of its entry level or
+ in our favour at the exit, yet the option trade lost -> cost of the bid-ask gap (buy at ask, sell at bid; e.g. PIIND gap 28.8%, SBICARD 11.7%). Not visible in the past test (no bid/ask there).
+ NEW GROUP F "price gap" = CLAUDE SUGGESTION - NOT DECIDED (definition: stock at exit <= 0.1% against us, trade lost). Agreed groups A/C/D/E unchanged until Amit decides.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

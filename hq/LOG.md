@@ -41,3 +41,4 @@
 - 29 Dec 09:4x LIVE DAY 1 (S1 FINAL, 30-s): 2 trades (INDIGO PE -1,467 wrong side; MCX CE -2,451 gave back), NET -3,918; running total -3,918. All qualifying 20 trades -17,039. Many stocks: 'no liquid strike in first 30 s' (Jan contract, expiry day of Dec). Report copied to v04/results/live. Next report Wed 30 Dec 09:46.
 - 29 Dec 10:3x HQ: background losers grouped by hand (Amit 10:33): A wrong side 6 tr -9,188 | E false break 7 tr -8,713 | D 1 tr -3,033 | C 1 tr -2,451. Report code to tag background too after 15:30 (scheduled 15:40).
 - 29 Dec 10:37 AMIT: daily report = main and background separately, each in loss groups. Board v04/results/live/GROUPS.md started. CORRECTION: my 10:18 message said 'those 16 trades lost -13,121'; -13,121 is all 18 background trades.
+- 29 Dec 10:4x HQ: per-trade reasons for 15 losers; 7 lost to the bid-ask gap (-7,887). Suggested new group F (NOT DECIDED), asked Amit.
