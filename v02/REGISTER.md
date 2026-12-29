@@ -903,3 +903,18 @@ enter 09:29 close, stop 0.5 ATR20, else 15:14 close, cost 0.195%.
 Implementation checks (must hold, else the scorer is fixed before January and the failure written here): (1) every live 'tradable candidate' (cands-live-DAY.json) is in the
 scorer's results universe with atr20 / to20 / pclose within 1% of the live values; (2) the scorer's H12 qualifier (|gap|/ATR20 >= 0.5 on a results stock) on each day agrees with
 the live log (BELRISE 21 Dec, TARIL 22 Dec qualified; 23, 24, 28 Dec none). S2 picks + R are printed as an implementation output only.
+### E3 DRY RUN RESULT (run 29 Dec 2026 ~20:0x IST, spec 31505b3 unchanged; s2_shadow.py)
+Check 1 PASS: all 27 live tradable candidates on 21/22/23/24/28 Dec are in the scorer's results universe with atr20 / to20 / pclose identical to the live values (0.0% difference).
+Check 2: 21 Dec scorer qualifiers BELRISE, PATANJALI = live SELECTED (BELRISE, PATANJALI); 23/24/28 Dec none = live. 22 Dec MISMATCH: live selected TARIL (traded, -0.53R), the scorer does not
+qualify it: Zerodha's official open 278.00 -> gap -0.36 ATR; live used its FIRST TICK 276.95 (09:15:02, the opening auction trade is not in V0's ticks file) -> gap -0.50 ATR = just over the bar.
+-> The scorer is right (= research H12); the LIVE program's 'open' differs from the research open. Measured below as T6.
+Implementation outputs (NOT S2 evidence, not counted): S2 picks 21-24 Dec none (best pred 0.10 / 0.09 / -0.01 / -0.06); 28 Dec RVNL BUY +0.14R, ANGELONE BUY +1.00R, CEATLTD BUY -1.15R (sum -0.01R)
+- on a day live H12 had no trade (feed late; no candidate reacted).
+Fix in s2_shadow.py during the run: an announcement date with an upper-case month ('28-DEC-2026') crashed the Python date parser; it now returns 'no date' exactly as v02-live.mjs effectively does (NaN -> outside the window).
+
+## T6 - WHICH 'OPEN' DOES THE LIVE PROGRAM USE? (registered 29 Dec 2026 ~20:1x IST; measurement of replay = reality, not counted)
+Seen already (22 Dec only, 374 liquid stocks; t6_open.py): first live tick vs official open (Zerodha 09:15 candle open): median 0.05 ATR apart, p90 0.18, max 0.67, equal only 13.9%; H12 qualifier
+official 6 vs first-tick 9 (3 false extra, 0 missed). V0's pre-open file (preopen-DAY.csv, written live 09:00-09:15) last price before 09:15 = official open for 374/374 (100%).
+Test now (21, 23, 24 Dec, not yet looked at): same script. DECISION RULE (fixed now): if pre-open last price = official open for >= 99% of stocks on each of the 3 days, v02-live.mjs takes the
+day's open from the pre-open file (last price before 09:15, per stock; a stock without a pre-open price keeps the first tick, logged) - installed tonight outside market hours, backup kept,
+H12 rules unchanged (this makes live = the researched rule). Otherwise: not installed, finding written, alternative searched (kite-full ohlc.open).
