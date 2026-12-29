@@ -38,3 +38,4 @@
 - 28 Dec 21:1x HQ: Amit asked if options feed works with the Lovable/phone Zerodha login. Answer: V0.4 recorder reads the same login file the V0 feed writes when it picks up the phone login - should work; real proof only tomorrow morning (tonight's login expires 06:00). Check scheduled 29 Dec 09:12 (trig_01MnzcP3ZN8CkJQQKKXb28K1).
 - 29 Dec 09:03 HQ: phone/Lovable login WORKED. V0 feed 09:00:09 'Using today's Zerodha login made on the phone' + connected (515). V0.4 09:00:22 login found, 2,383 instruments, ticks growing (19,277 by 09:02).
 - 29 Dec 09:12 HQ: V0.4 options feed still running (98,253 ticks by 09:12).
+- 29 Dec 09:4x LIVE DAY 1 (S1 FINAL, 30-s): 2 trades (INDIGO PE -1,467 wrong side; MCX CE -2,451 gave back), NET -3,918; running total -3,918. All qualifying 20 trades -17,039. Many stocks: 'no liquid strike in first 30 s' (Jan contract, expiry day of Dec). Report copied to v04/results/live. Next report Wed 30 Dec 09:46.

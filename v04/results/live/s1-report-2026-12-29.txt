@@ -1,0 +1,15 @@
+V0.4 S1 LIVE PAPER - 2026-12-29 (expiry 2027-01-25) - PAPER ONLY
+Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15:30, skip slow (avg 10-day range <= CONCOR's 2.04%), skip if open inside yesterday's last candle, green=CALL / red=PUT, ATM or next liquid strike, entry above the option's first 30-s high by 09:16 at the ask, stop its low / +10% / 09:30 at the bid, 1 lot, full costs.
+
+S1 FINAL (the result)              trades   2 | wins 0 (0%) | gross -3701 | costs 217 | NET Rs -3918
+all qualifying stocks (rank study) trades  20 | wins 5 (25%) | gross -15045 | costs 1994 | NET Rs -17039
+
+Capital: full plan used Rs 54780 | Rs 1 lakh version: 2 trades, used Rs 54780, net Rs -3918
+
+Losing trades by group: A wrong side (candle vs list): 1 trades Rs -1467 | C rose >= 5% then came back: 1 trades Rs -2451
+
+Base trades:
+  gainer #1 INDIGO +0.605% -> INDIGO27JAN5300PE buy 141.7 @09:15:58 sell 132.55 (stop) net Rs -1467.21 | LOSS: A wrong side (candle vs list), stop 5.68% away, option price 141.7
+  gainer #2 MCX +0.603% -> MCX27JAN3900CE buy 149 @09:15:56 sell 138.65 (stop) net Rs -2450.58 | LOSS: C rose >= 5% then came back, stop 6.54% away, option price 149
+
+Notes: 20 stocks traded in total; 2 trades used a strike subscribed late (first candle may be incomplete); P4 data for 217 stocks, slow data for 217.
