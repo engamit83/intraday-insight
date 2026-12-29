@@ -1,7 +1,7 @@
 // v0-watch - phone alerts for V0 (APP-BUILD step 6, 28 Dec). Replaces the "feed is OFF" alert that stopped when the old paper-trader job was switched off.
 // Cron every 5 minutes on weekdays (header x-job-token = internal_job_tokens 'cron'). Reads only; places no trades and changes no trade data.
 //   08:30-09:14  Zerodha not logged in today            -> login reminder with the link (at most every 20 min)
-//   09:25-15:25  no update from the laptop for 6+ min    -> "feed is OFF" (at most every 30 min)
+//   09:25-15:25  no update from the laptop for 6+ min    -> "feed is OFF" (at most every 30 min); once it returns -> "feed is back" (29 Dec)
 //   15:40-16:00  once: the day's result
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { notify } from '../_shared/notify.ts'
@@ -22,12 +22,15 @@ Deno.serve(async (req) => {
 
   const now = Date.now()
   const day = new Date(now + 330 * 60_000).toISOString().slice(0, 10)
-  const [k, d] = await Promise.all([
+  const lastSent = (key: string) => sb.from('system_logs').select('created_at').eq('source', 'notify').eq('message', `${key}-${day}`).order('created_at', { ascending: false }).limit(1).maybeSingle()
+  const [k, d, off, back] = await Promise.all([
     sb.from('kite_session').select('saved_at').eq('id', 1).maybeSingle(),
     sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count').eq('day', day).maybeSingle(),
+    lastSent('feed-off'), lastSent('feed-back'),
   ])
+  const at = (r: { data: { created_at: string } | null }) => (r.data ? Date.parse(r.data.created_at) : null)
   if (k.error || d.error) return json({ error: 'read failed' }, 500) // unknown is not the same as "off": no false alert
-  const a = decide({ now, savedAt: k.data?.saved_at ? Date.parse(k.data.saved_at) : null, dayRow: d.data ?? null, loginUrl: `${url}/functions/v1/kite-auth?start=1` })
+  const a = decide({ now, savedAt: k.data?.saved_at ? Date.parse(k.data.saved_at) : null, dayRow: d.data ?? null, loginUrl: `${url}/functions/v1/kite-auth?start=1`, offAt: at(off), backAt: at(back) })
   const sent = a ? await notify(sb, a.text, { key: a.key, everyMin: a.everyMin }) : false
   return json({ ok: true, alert: a?.key ?? null, sent })
 })

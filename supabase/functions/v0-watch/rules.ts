@@ -5,7 +5,8 @@ export type Alert = { key: string; text: string; everyMin: number }
 export const HOLIDAYS = new Set([ // 2027: NSE circular CMTR78111 (22 Dec 2026)
   '2026-12-25', '2027-01-26', '2027-03-10', '2027-03-22', '2027-03-26', '2027-04-14', '2027-04-15', '2027-04-19', '2027-05-17', '2027-06-16', '2027-10-29'])
 
-export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string }): Alert | null {
+// offAt / backAt = when today's last 'feed off' / 'feed back' message was sent (null = none today)
+export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string; offAt?: number | null; backAt?: number | null }): Alert | null {
   const ist = new Date(i.now + 330 * 60_000), day = ist.toISOString().slice(0, 10), wd = ist.getUTCDay()
   if (wd === 0 || wd === 6 || HOLIDAYS.has(day)) return null
   const m = ist.getUTCHours() * 60 + ist.getUTCMinutes()
@@ -16,7 +17,10 @@ export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow 
   // from 09:25, not 09:20: the laptop's first post comes only after the 09:20 picks (false alert on 29 Dec 09:20)
   if (m >= 565 && m <= 925) {
     const age = i.dayRow ? (i.now - Date.parse(i.dayRow.updated_at)) / 60_000 : null
-    if (age !== null && age <= 6) return null
+    if (age !== null && age <= 6) {
+      if (!i.offAt || (i.backAt && i.backAt > i.offAt) || age > 3) return null // 'back' only on a really fresh update
+      return { key: `feed-back-${day}`, everyMin: 4, text: '✅ Price feed is back. The laptop is sending again.' }
+    }
     return { key: `feed-off-${day}`, everyMin: 30, text: `⚠️ Price feed is OFF${age !== null ? ` (nothing from the laptop for ${Math.round(age)} min)` : ' (nothing from the laptop today)'}. `
       + (loggedIn ? 'Zerodha login is OK: check that the laptop is on and online.' : `Zerodha is not logged in from the app: ${i.loginUrl}`) }
   }
