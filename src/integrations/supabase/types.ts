@@ -830,6 +830,7 @@ export type Database = {
           picks: NonNullable<Json>
           status: string | null
           updated_at: string
+          user_id: string
         }
         ComputedFields: never
         Insert: {
@@ -840,6 +841,7 @@ export type Database = {
           picks?: NonNullable<Json>
           status?: string | null
           updated_at?: string
+          user_id?: string
         }
         Update: {
           closed_count?: number
@@ -849,6 +851,7 @@ export type Database = {
           picks?: NonNullable<Json>
           status?: string | null
           updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -872,6 +875,7 @@ export type Database = {
           stop: number | null
           symbol: string
           updated_at: string
+          user_id: string
         }
         ComputedFields: never
         Insert: {
@@ -893,6 +897,7 @@ export type Database = {
           stop?: number | null
           symbol: string
           updated_at?: string
+          user_id?: string
         }
         Update: {
           breadth?: number | null
@@ -913,6 +918,7 @@ export type Database = {
           stop?: number | null
           symbol?: string
           updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }

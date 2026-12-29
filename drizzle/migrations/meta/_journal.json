@@ -43,6 +43,13 @@
       "when": 1798465632614,
       "tag": "0005_v0_trading_prefs",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798543194462,
+      "tag": "0006_v0_owner_only",
+      "breakpoints": true
     }
   ]
 }
