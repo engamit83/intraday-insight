@@ -142,6 +142,9 @@ Best example: PAYTM 9 Dec: -10,844 -> -6,524. Worst example: VOLTAS 3 Dec: -785 
 CLAUDE'S THOUGHT 29 Dec: Gives trades the most time. In the past the smallest gain over 09:30, with almost as many losing days.
 AMIT'S THOUGHT: -
 
+## PAST TEST FOR BACKGROUND TRADES (Amit 29 Dec 17:16: every test for main AND background)
+Daily live tests already cover both. Past main trades: done (95, numbers in each report). Past background trades: 654, WAITING - run v04\tools\s1-past-all-tests.bat on the laptop (local files, about a minute); result past-all-tests.txt goes into every report above.
+
 ---
 ## OVERALL THOUGHT (Claude, 29 Dec)
 Main trades are few (2 on 29 Dec, about 4 a day in the past test), so 15 days give roughly 30-70 main trades: enough to see a direction, probably not enough for proof. Background trades give more evidence; the main trades decide. If a rule is still unclear on day 15, the honest answer is "test longer", not a guess.
