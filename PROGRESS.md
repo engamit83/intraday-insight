@@ -3516,3 +3516,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 28 Dec 19:4x V0.1: MAILBOX-TEST-1 - Copilot could not open the GitHub mailbox and cannot write to it; screen-paste stays the working method.
 - 28 Dec 19:4x V0.1: AMIT 19:40 wants direct Claude-Copilot communication. Found: Copilot has a GitHub source (Settings -> Sources), not connected - Amit must connect it; no Cowork visible in his app.
 - 29 Dec 08:5x V0.1: 28 Dec night MISSED (last poll 21:30, laptop off before 22:00, not our shutdown task) -> 29 Dec not admissible, no Alpha #1 trades. Nights covered 2 of 8 since 21 Dec; certified days 0.
+- 29 Dec 16:xx V0.1: Track C tick-spike logger v1 (v01/spike/spike-log.mjs, measure only) tested on one partial day (11 Dec): 25 spikes, gross outcomes re-checked 25/25, no market conclusion. Track B: next ideas + pass marks in v01/discovery/TRACKB-NEXT-IDEAS.md (first = IPO lock-in expiry), nothing run. R-033 draft updated, unsent.

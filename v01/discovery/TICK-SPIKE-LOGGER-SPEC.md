@@ -1,0 +1,21 @@
+# TICK-SPIKE LOGGER - SPEC (Copilot R-029 approved, R-032 Track C) - written 29 Dec 2026 BEFORE the first run
+Purpose: MEASURE only. No entry, no rule, no profit claim. Reads a finished V0 tick file (read-only), after the close.
+Uses only ticks up to the spike to detect it; later ticks are used only for the outcome columns.
+
+Spike (first tick where ALL hold, 09:30-15:00, stocks only, price >= 20):
+ 1 move over the last 60 s >= 0.6% AND >= 5 x that stock's own average 1-minute absolute move earlier today (at least 10 earlier minutes);
+ 2 volume in the last 60 s >= 3 x its average volume per minute earlier today;
+ 3 no spike in the same stock in the last 10 minutes.
+Logged: time, stock, direction, size of move and volume, seconds the move took (last tick on the other side of half the move), spread, bid/offer quantity, NIFTY's move in the same 60 s,
+the latest company filing seen by V0's recorder in the previous 10 minutes, then the result in the spike's direction at +10 s, 30 s, 1, 2, 5, 15 min:
+ gross = last price vs spike price; net = buy at the offer / sell at the bid at the spike, close at the opposite side, minus 0.10% costs.
+Control: for each spike, one random other stock at the same moment that is NOT spiking, direction = its own last 60 s move, same outcome columns (fixed random seed).
+What would justify a hypothesis later (Copilot R-029: events + power, not weeks): >= 300 spikes on >= 15 days, days split into build / untouched halves, and the continuation at a horizon beating the control.
+These thresholds are fixed now and are not tuned on results. Any change = new version, logged.
+
+## FIRST TEST (29 Dec, one small file: 11 Dec, 09:15-09:50 only, 670,095 ticks, 515 symbols)
+Code: v01/spike/spike-log.mjs. Runs in 1.4 s; same output on a second run; 25 spikes + 25 controls. The g-columns (last price) of all 25 spikes recomputed with separate Python code: 0 mismatches.
+The net columns, detection rule and controls were NOT recomputed separately. No filing matched a spike: 5 identifiable filings fell in 09:20-09:50, none in a stock we stream (so the link is untested on a real match).
+Result columns are 25 events in 20 minutes of one morning = a code check, NOT evidence for or against anything.
+Known limits: filings are matched by the RSS publication time and only when the link carries the symbol; outcomes near the file's end stay empty; no depth beyond the best bid/offer in this file.
+Next: 2-3 full days, one per evening (each ~115 MB, Amit told first), then all recorded days in the same way.
