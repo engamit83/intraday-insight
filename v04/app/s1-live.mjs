@@ -186,6 +186,26 @@ export async function stockMoves(file, trades) {
   }
   for (const { r, e, x } of by.values()) if (e && x) r.stockMove = +((r.side === 'CE' ? 1 : -1) * 100 * (x / e - 1)).toFixed(2)
 }
+// BACKGROUND TEST 'early time exit' (Amit 29 Dec 15:48): the SAME trades, but whatever is still open at the given time is sold at the first bid from then on. Report only.
+export const EARLY = [[9, 20], [9, 18], [9, 19], [9, 22], [9, 25]] // first = the one being judged
+export async function earlyExits(file, trades) {
+  const by = new Map(trades.map((r) => { r.early = EARLY.map(([h, m]) => (r.exitSec != null && r.exitSec < T(h, m) ? r.net : null)); return [r.optTs, r] }))
+  const rl = readline.createInterface({ input: fs.createReadStream(file).pipe(zlib.createGunzip()), crlfDelay: Infinity })
+  for await (const line of rl) {
+    const p = line.split(',', 20), r = by.get(p[2]); if (!r) continue
+    const sec = (+p[17] + 19800) % 86400; if (sec < T(9, 18)) continue
+    EARLY.forEach(([h, m], i) => { if (r.early[i] != null || sec < T(h, m)) return
+      const px = +p[19] > 0 ? +p[19] : +p[3], q = r.lot || 0; r.early[i] = +((px - r.entry) * q - costs(r.entry * q, px * q)).toFixed(2) })
+  }
+  for (const r of trades) r.early = r.early.map((v) => v ?? r.net) // no later quote -> real result
+}
+export function earlyLines(base, all) {
+  const main = new Set(base.map((r) => r.name)), R = Math.round, out = ['', 'BACKGROUND TEST - early time exit (same trades, live rule unchanged; judged = 09:20):']
+  for (const [label, l] of [['MAIN', base], ['BACKGROUND', all.filter((r) => !main.has(r.name))]])
+    out.push(`  ${label.padEnd(10)} 09:30 (live rule) Rs ${R(l.reduce((s, r) => s + r.net, 0))} | ` + EARLY.map(([h, m], i) => `0${h}:${m} Rs ${R(l.reduce((s, r) => s + r.early[i], 0))}`).join(' | '))
+  const ch = all.filter((r) => Math.abs(r.early[0] - r.net) > 0.5); if (ch.length) out.push('  changed at 09:20: ' + ch.map((r) => `${r.name} ${R(r.net)} -> ${R(r.early[0])}`).join(', '))
+  return out
+}
 export function groupOf(r) { // one group per losing trade, checked in this order
   if (r.net > 0) return null
   const up = r.best ? 100 * (r.best / r.entry - 1) : -100
@@ -389,6 +409,7 @@ async function main() {
   const closed = rows.filter((r) => r.status === 'closed')
   try { await stockMoves(tickF, closed) } catch (e) { lines.push('', 'stock moves: could not compute (' + e.message + ') - price-gap group not checked, trades are unaffected') }
   try { lines.push(...angles(base, closed)) } catch (e) { lines.push('', 'angles: could not compute (' + e.message + ') - trades above are unaffected') }
+  try { await earlyExits(tickF, closed); lines.push(...earlyLines(base.traded, closed)) } catch (e) { lines.push('', 'early exit test: could not compute (' + e.message + ') - trades are unaffected') }
   if (!lines.some((l) => l.includes('=== MAIN'))) for (const r of base.traded) lines.push(`  ${r.name} ${r.optTs} buy ${r.entry} sell ${r.exit} (${r.exitWhy}) net Rs ${r.net}`) // fallback if the angles failed
   const late = rows.filter((r) => r.optToken && optsSub.get(r.optToken)?.lateSub).length
   lines.push('', `Notes: ${rows.filter((r) => r.status === 'closed').length} stocks traded in total; ${late} trades used a strike subscribed late (first candle may be incomplete); P4 data for ${p4.size} stocks, slow data for ${slow.size}.`)

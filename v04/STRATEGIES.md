@@ -46,6 +46,9 @@ LOSER GROUPS (past test, 37 losing trades, -Rs 99,715; Amit 16:26 "make all grou
  EARLY TIME EXIT TEST - SPEC WRITTEN BEFORE THE RUN (AMIT 29 Dec 15:48 "make this also one of the critera for testing and yes pls test it for past data, and let this test also run as background seperately"):
   same 95 past trades, same entry/stop/target/costs, only the last-sale time changes. PRIMARY = 09:20; also shown 09:18, 09:19, 09:22, 09:25; baseline 09:30 (must reproduce +17,934).
   PASS MARK for 09:20: better net than 09:30 at 0.5% AND 1% slippage, better in BOTH halves (to 8 Dec / after), no extra losing days. Hint only (1-min candles).
+  RESULT [OLD DATA - hint] (v04/tools/s1-time-exit.py, 95 trades, 22 trade days; baseline reproduced +17,932): 09:20 = +36,870 (+18,938 vs 09:30, 1.5 SE), at 1% slippage +12,651 vs -6,179; half 1 +43,521 vs +38,319,
+  half 2 -6,651 vs -20,386; losing days 9 vs 12 -> ALL PASS MARKS MET, but < 2 SE (can still be luck) and half 2 still loses. Others: 09:18 +32,538, 09:19 +36,462, 09:22 +42,927 (2.4 SE), 09:25 +36,555 (2.5 SE): every earlier time beat 09:30.
+  LIVE DAY 1 [TICK]: main no change (-3,918), background -17,366 vs -13,121 (worse: TVSMOTOR and RELIANCE winners cut). Runs daily as a separate background test; board v04/results/live/WHATIF.md. Live rule stays 09:30; Amit decides at the 15/30-day review.
  METHOD (Amit 16:37): look at every loss from many angles, put each in a group with one cause; live report tags every losing trade (group, list + rank,
  stop size, option price) so the 15-day review starts with sorted live losses; fixes decided then by Amit.
 LOT-SIZE NOTE (Amit 28 Dec 12:51 "write this down and note it and trigger it to me later when the correct time has come"):

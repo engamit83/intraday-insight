@@ -44,3 +44,4 @@
 - 29 Dec 10:4x HQ: per-trade reasons for 15 losers; 7 lost to the bid-ask gap (-7,887). Suggested new group F (NOT DECIDED), asked Amit.
 - 29 Dec 10:43 AMIT: new group only when a failure fits none; group F 'price gap' added, day 1 regrouped. 15:40 report-code job must include F.
 - 29 Dec 15:4x HQ: report-only: main/background parts + groups F/A/C/D/E for every loser; selftest OK, day 1 reproduced exactly, engine class unchanged. Backup s1-live-before-bggroups.mjs. Time-to-+10% study in STRATEGIES.md (Amit 15:40).
+- 29 Dec 15:5x HQ: early time exit past test (09:20 +36,870 vs +17,932, passes marks, 1.5 SE) + daily background test added to the report (engine unchanged, selftest OK). Boards GROUPS.md + WHATIF.md. Backup s1-live-before-early.mjs.
