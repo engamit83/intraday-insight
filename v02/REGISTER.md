@@ -884,3 +884,22 @@ jsonl + V0.1 rss-night, read only) between the previous close and 09:15 matching
 top 5 per day) restricted to res == 1, as in the H26 'CHECK results-day trades' line (+0.269R) that S2 was registered on. A day whose 21-day window misses a trading day (kday file absent) is NOT scored and is named.
 Data check before the first score: kday packs of 2, 3, 4, 5, 9 Nov 2026 vs the 2026 research bundle on the same days (minute bars must match). Promotion bar unchanged (S2 spec above).
 Undo: copy v02-live-before-pack.mjs (md5 695aac0f) over v02-live.mjs; copy nse-holidays-v02-before-circular.json over nse-holidays-v02.json.
+
+## E3 - S2 DATA CHECK RESULT + S2 SCORER DRY RUN (29 Dec 2026 19:5x IST, daily session; measurement / implementation check, not counted)
+### Data check (the one fixed in E2c, run first; script v02/research/s2_datacheck.py)
+kday packs 2, 3, 4, 5 Nov 2026 vs bundle-2026 (the bundle ends before 9 Nov, so 9 Nov could not be compared): 510 symbols on both sides every day, 0 missing minutes either side,
+751,646 minute bars compared, 99.609% identical in open/high/low/close/volume. ALL differences = 2 symbols (BAYERCROP, ONGC) where every price differs by one constant factor
+(0.975 / 0.966) and the volume is identical = Zerodha's corporate-action (dividend) back-adjustment: the bundle was downloaded before their ex-date, the day files after.
+Consequence (known, accepted): live kday windows mix days downloaded at different times, so around an ex-date a stock's 20-day ATR / r5 / r20 / 20-day high-low can be off by the
+dividend size (~2-4% in price terms, a few hundredths of ATR); the live H12 program has the same property. kday 10 Nov 2026 holds empty files (V0 day download failed that day) ->
+any S2 day whose 21-day window includes 10 Nov is not scored (none in Dec). Verdict: kday packs = research bundle, PASS.
+### Dry run spec (written BEFORE the scorer is run on any day)
+Purpose: prove the S2 scorer works end to end on real live days BEFORE the Jan 2027 season. Days: every live day with a kday pack for the day itself: 21, 22, 23, 24, 28 Dec 2026
+(29 Dec is packed only at tomorrow's 09:05 start). These days are NOT part of the S2 promotion record (S2 counts from the Jan 2027 season, spec of 18 Dec) - whatever they show.
+Script v02/research/s2_shadow.py = E2c exactly: H26 inputs rebuilt from the kday packs with the common.py / h26_model.py formulas, frozen model models/h26.pkl, 'res' = the symbols on
+the "results events" line of that day's v02-live log, 'oth' = live NSE announcements (V0 news-live + V0.1 rss-night, same name mapping as v02-live.mjs: nse-names.json, then that
+day's kite-instruments file, then the link prefix) stamped from the previous trading day 15:30 to 09:15 matching events.py KEYS, S2 trade = pick() on res == 1 (pred > 0.10, top 5),
+enter 09:29 close, stop 0.5 ATR20, else 15:14 close, cost 0.195%.
+Implementation checks (must hold, else the scorer is fixed before January and the failure written here): (1) every live 'tradable candidate' (cands-live-DAY.json) is in the
+scorer's results universe with atr20 / to20 / pclose within 1% of the live values; (2) the scorer's H12 qualifier (|gap|/ATR20 >= 0.5 on a results stock) on each day agrees with
+the live log (BELRISE 21 Dec, TARIL 22 Dec qualified; 23, 24, 28 Dec none). S2 picks + R are printed as an implementation output only.
