@@ -20,6 +20,26 @@ MIRROR (first gainer):
   #4 TVSMOTOR 0.63% | NO TRADE - rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248
   #5 INDIGO 0.6% red | INDIGO27JAN5300PE lot 150 | candle 133.65-140.45 gap 3.1% | buy 141.7 09:15:58 sell 132.55 09:18:40 (stop) stop 5.7% | Rs -1467 | rules 1-10 passed
 
+5+5 LOSS GROUPS:
+  G1 price gap: stock was not against us, option still lost: 1 trades, Rs -1467 (INDIGO)
+  G2 gave back: was up 5% or more, then lost: 0 trades, Rs 0
+  G3 big stop: stop more than 10% away: 0 trades, Rs 0
+  G4 false break: small stop hit soon, never up 5%: 0 trades, Rs 0
+  G5 no move: still losing at 09:30: 0 trades, Rs 0
+
+BACKGROUND (every F&O stock that passed all rules, to learn from more trades): 11 trades, 3 wins, Rs -10616
+  G1 price gap: stock was not against us, option still lost: 3 trades, Rs -2229 (TATASTEEL, BAJAJFINSV, INDIGO)
+  G2 gave back: was up 5% or more, then lost: 1 trades, Rs -2451 (MCX)
+  G3 big stop: stop more than 10% away: 0 trades, Rs 0
+  G4 false break: small stop hit soon, never up 5%: 3 trades, Rs -7187 (SBIN, BSE, TCS)
+  G5 no move: still losing at 09:30: 1 trades, Rs -2266 (PERSISTENT)
+
+REVIEWER'S CONS checked on these background trades:
+  C1/C3 speed: buy signal 6 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average -0.3 / -0.2 / -0.9% more
+  C2 big stop: average stop 8.0% away against a 10% target; stop > 10% in 1 of 11; average win Rs 1172, average loss Rs -1767, right 3 of 11
+  C4 liquidity: 98 of 124 stocks had no good option at 09:15:30
+  C5 size: sellers at our buy price 1.0 lots (middle trade); fewer than 2 lots in 10 of 11
+
 TEST "next on the list if the first fails":
   losers:  #22 WAAREEENER -0.78% | NO TRADE - rule 7: option did not go above 84 by 09:16
   gainers:  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-233.65 gap 4.5% | buy 257.6 09:15:32 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed

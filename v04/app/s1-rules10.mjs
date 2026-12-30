@@ -43,6 +43,7 @@ export function runStock(name, d, chain, prevC, lot, gapMax = GAP) {
   r.open = f.open; r.close30 = f.px; r.pct = +(100 * (f.px / f.prev - 1)).toFixed(2)
   if (!prevC) { r.reason = "rule 3: NOT CHECKED (no candle of yesterday)"; return r }
   r.prevC = prevC
+  if (!(lot > 0)) { r.reason = 'lot size unknown - NOT CHECKED'; return r }
   if (f.open >= prevC.lo && f.open <= prevC.hi) return no(3, `opened ${f.open} inside yesterday's last 15-min candle ${prevC.lo}-${prevC.hi}`)
   r.rules[3] = 'ok'
   if (f.px === f.open) return no(5, 'first candle has no colour')
@@ -64,14 +65,36 @@ export function runStock(name, d, chain, prevC, lot, gapMax = GAP) {
     if (t.px <= r.lo) { x = t; r.why = 'stop'; break } if (t.px >= target) { x = t; r.why = '+10%'; break } if (t.sec >= OUT) { x = t; r.why = '09:30'; break } }
   if (!x) { x = o.c.t.at(-1); r.why = '09:30 (last price)' }
   r.outSec = x.sec; r.sell = x.bid > 0 ? x.bid : x.px; r.rules[8] = r.rules[9] = 'ok'
-  r.net = Math.round((r.sell - r.buy) * lot - costs(r.buy * lot, r.sell * lot)); return r
+  r.net = Math.round((r.sell - r.buy) * lot - costs(r.buy * lot, r.sell * lot))
+  const bt = o.c.t.filter((t) => t.sec > r.inSec && t.sec < r.outSec), stockAt = (sec) => lastBefore(d.t, sec + 1)?.px
+  r.best = +(100 * (Math.max(r.buy, ...bt.map((t) => t.px)) / r.buy - 1)).toFixed(1)
+  r.stockMove = +((r.side === 'CE' ? 1 : -1) * 100 * (stockAt(r.outSec) / stockAt(r.inSec) - 1)).toFixed(2)
+  r.askLots = +(e.aq / lot).toFixed(1); r.late = [2, 5, 10].map((n) => { const t = o.c.t.find((x) => x.sec >= r.inSec + n); return t?.ask > 0 ? +(100 * (t.ask / r.buy - 1)).toFixed(1) : null })
+  r.group = groupOf(r); return r
 }
+// LOSS GROUPS for the 10-rule version (one losing trade = one group = one cause = one fix), checked in this order. CLAUDE'S SUGGESTION, Amit asked 30 Dec 16:02.
+export const GROUPS = { G1: 'price gap: stock was not against us, option still lost', G2: 'gave back: was up 5% or more, then lost', G3: 'big stop: stop more than 10% away', G4: 'false break: small stop hit soon, never up 5%', G5: 'no move: still losing at 09:30' }
+export function groupOf(r) {
+  if (!(r.net < 0)) return null
+  if (r.stockMove != null && r.stockMove >= -0.05) return 'G1'
+  if (r.best >= 5) return 'G2'
+  if (r.why !== 'stop') return 'G5'
+  return r.stopPct > 10 ? 'G3' : 'G4'
+}
+const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0, med = (a) => { const b = [...a].sort((x, y) => x - y); return b.length ? b[b.length >> 1] : null }
+export function groupLines(tr) { return Object.entries(GROUPS).map(([g, t]) => { const l = tr.filter((r) => r.group === g); return `  ${g} ${t}: ${l.length} trades, Rs ${Math.round(l.reduce((s, r) => s + r.net, 0))}${l.length && l.length < 13 ? ' (' + l.map((r) => r.name).join(', ') + ')' : ''}` }) }
+export function consLines(all) {
+  const tr = all.filter((r) => r.status === 'trade'), w = tr.filter((r) => r.net > 0), l = tr.filter((r) => r.net <= 0), r6 = all.filter((r) => r.rules[6] === 'NO').length, r6ok = all.filter((r) => r.rules[6] === 'ok').length, f = (x) => x == null ? 'n/a' : x.toFixed(1)
+  return [`  C1/C3 speed: buy signal ${tr.length ? med(tr.map((r) => r.inSec)) - DEC : 'n/a'} s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average ${[0, 1, 2].map((i) => f(avg(tr.map((r) => r.late[i]).filter((x) => x != null)))).join(' / ')}% more`,
+    `  C2 big stop: average stop ${f(avg(tr.map((r) => r.stopPct)))}% away against a 10% target; stop > 10% in ${tr.filter((r) => r.stopPct > 10).length} of ${tr.length}; average win Rs ${Math.round(avg(w.map((r) => r.net)))}, average loss Rs ${Math.round(avg(l.map((r) => r.net)))}, right ${w.length} of ${tr.length}`,
+    `  C4 liquidity: ${r6} of ${r6 + r6ok} stocks had no good option at 09:15:30`,
+    `  C5 size: sellers at our buy price ${f(med(tr.map((r) => r.askLots)))} lots (middle trade); fewer than 2 lots in ${tr.filter((r) => r.askLots < 2).length} of ${tr.length}`] }
 
 export function runDay({ st, op }, prev, lots, gapMax = GAP) {
   const chains = new Map(); for (const [sym, o] of op) { o.sym = sym; if (!chains.has(o.info.name)) chains.set(o.info.name, new Map([['CE', new Map()], ['PE', new Map()]])); chains.get(o.info.name).get(o.info.type).set(o.info.strike, o) }
   const list = []; for (const [n, d] of st) { const f = lastBefore(d.t, DEC); if (f && f.prev > 0) list.push({ n, pct: f.px / f.prev - 1 }) }
   const one = (n) => runStock(n, st.get(n), chains.get(n), prev.get(n), lots.get(n) ?? 0, gapMax)
-  const res = { stocks: list.length }
+  const res = { stocks: list.length, all: list.map((x) => ({ rank: 0, ...one(x.n) })) }
   for (const [key, s] of [['losers', 1], ['gainers', -1]]) {
     const l = list.filter((x) => s * x.pct < 0).sort((a, b) => s * (a.pct - b.pct)); const top = l.slice(0, 5).map((x, i) => ({ rank: i + 1, ...one(x.n) }))
     let next = null; for (let i = 0; i < l.length && !next; i++) { const r = one(l[i].n); if (r.status === 'trade' || r.rules[7] === 'no entry') next = { rank: i + 1, ...r } }
@@ -87,6 +110,8 @@ export function report(DAY, res, byGap, notes) {
   const L = [`V0.4 THE 10 RULES - ${DAY} - PAPER ONLY (gap limit ${GAP}% = provisional, testing decides)`, ...notes, '']
   L.push('MAIN (first loser):', show(res.losers.top[0]), 'MIRROR (first gainer):', show(res.gainers.top[0]), '')
   for (const k of ['losers', 'gainers']) L.push(`5+5 ${k}: ${res[k].top.filter(isT).length} trades, ${res[k].top.filter((r) => isT(r) && r.net > 0).length} wins, ${rs(net(res[k].top))}`, ...res[k].top.map(show), '')
+  const five = [...res.losers.top, ...res.gainers.top].filter(isT), allT = res.all.filter(isT)
+  L.push(`5+5 LOSS GROUPS:`, ...groupLines(five), '', `BACKGROUND (every F&O stock that passed all rules, to learn from more trades): ${allT.length} trades, ${allT.filter((r) => r.net > 0).length} wins, ${rs(net(allT))}`, ...groupLines(allT), '', "REVIEWER'S CONS checked on these background trades:", ...consLines(res.all), '')
   L.push('TEST "next on the list if the first fails":', ...['losers', 'gainers'].map((k) => res[k].next ? `  ${k}:` + show(res[k].next) : `  ${k}: none`), '', 'TEST liquidity limit (gap):')
   for (const [g, x] of byGap) L.push(`  ${String(g).padStart(3)}% | first loser ${isT(x.losers.top[0]) ? rs(x.losers.top[0].net) : 'no trade'} | first gainer ${isT(x.gainers.top[0]) ? rs(x.gainers.top[0].net) : 'no trade'} | 5+5 ${[...x.losers.top, ...x.gainers.top].filter(isT).length} trades ${rs(net([...x.losers.top, ...x.gainers.top]))}`)
   return L.join('\n') + '\n'
@@ -141,6 +166,8 @@ async function main() {
     fs.writeFileSync(inF, JSON.stringify(inp))
   }
   for (const [n, l] of Object.entries(inp.lots)) lots.set(n, l)
+  const cf = [path.join(dir, `contracts-${DAY}.csv`), A.contracts].find((f) => f && fs.existsSync(f)); if (cf) for (const l of fs.readFileSync(cf, 'utf8').trim().split(/\r?\n/).slice(1)) { const p = csvSplit(l); if (!(lots.get(p[2]) > 0)) lots.set(p[2], +p[6]) }
+  const noLot = [...D.st.keys()].filter((s) => !(lots.get(s) > 0)); if (noLot.length) console.log(`lot size unknown for ${noLot.length} stocks (not traded): ${noLot.slice(0, 20).join(' ')}`)
   let same = 0, n = 0, seen = 0, seenBad = 0; for (const [s, c] of Object.entries(inp.optMin)) { const a = D.op.get(s)?.t ?? [], q = lastBefore(a, LAST); if (!q || !(q.vol > 0)) continue; n++; if (Math.abs(q.high - c.hi) < 0.011 && Math.abs(q.low - c.lo) < 0.011) same++
     const pr = a.filter((t) => t.sec < LAST && t.vol > 0).map((t) => t.px); seen++; if (Math.max(...pr) < c.hi - 0.011 || Math.min(...pr) > c.lo + 0.011) seenBad++ }
   const prev = new Map(Object.entries(inp.prev)), byGap = [2, 3, 5, 8, 100].map((g) => [g, runDay(D, prev, lots, g)]), res = byGap.find(([g]) => g === GAP)[1]

@@ -20,6 +20,26 @@ MIRROR (first gainer):
   #4 KPITTECH 1.86% | NO TRADE - rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)
   #5 WOCKPHARMA 1.76% | NO TRADE - rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252
 
+5+5 LOSS GROUPS:
+  G1 price gap: stock was not against us, option still lost: 0 trades, Rs 0
+  G2 gave back: was up 5% or more, then lost: 0 trades, Rs 0
+  G3 big stop: stop more than 10% away: 1 trades, Rs -5695 (BSE)
+  G4 false break: small stop hit soon, never up 5%: 0 trades, Rs 0
+  G5 no move: still losing at 09:30: 0 trades, Rs 0
+
+BACKGROUND (every F&O stock that passed all rules, to learn from more trades): 37 trades, 23 wins, Rs +680
+  G1 price gap: stock was not against us, option still lost: 3 trades, Rs -2097 (POLICYBZR, CANBK, ULTRACEMCO)
+  G2 gave back: was up 5% or more, then lost: 3 trades, Rs -6224 (JIOFIN, TATAELXSI, MPHASIS)
+  G3 big stop: stop more than 10% away: 2 trades, Rs -11106 (BSE, KALYANKJIL)
+  G4 false break: small stop hit soon, never up 5%: 4 trades, Rs -5425 (PERSISTENT, SWIGGY, WIPRO, CUMMINSIND)
+  G5 no move: still losing at 09:30: 2 trades, Rs -4332 (TECHM, HCLTECH)
+
+REVIEWER'S CONS checked on these background trades:
+  C1/C3 speed: buy signal 12 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average 0.7 / 1.2 / 1.5% more
+  C2 big stop: average stop 9.6% away against a 10% target; stop > 10% in 15 of 37; average win Rs 1298, average loss Rs -2085, right 23 of 37
+  C4 liquidity: 78 of 143 stocks had no good option at 09:15:30
+  C5 size: sellers at our buy price 1.0 lots (middle trade); fewer than 2 lots in 24 of 37
+
 TEST "next on the list if the first fails":
   losers:  #1 DIXON -6.71% | NO TRADE - rule 7: option did not go above 789.3 by 09:16
   gainers:  #6 INDIGO 1.64% green | INDIGO27JAN5400CE lot 150 | candle 153.3-177.35 gap 0.9% | buy 177.75 09:15:38 sell 195.05 09:24:19 (+10%) stop 13.8% | Rs +2480 | rules 1-10 passed

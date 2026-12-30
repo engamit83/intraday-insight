@@ -35,8 +35,19 @@ Two separately written programs (JS + tools/r10-second-check.py) agree on all 20
 RESULT [TICK]: MAIN no trade on both days (29 TATACONSUM rule 6, 30 DIXON rule 7); MIRROR no trade (29 COROMANDEL rule 3, 30 BANDHANBNK rule 6); 5+5 = 3 trades, 1 win, -5,582 (29: BAJAJ-AUTO +1,580, INDIGO -1,467; 30: BSE -5,695). 29 Dec used the January option because the December one (expiry day) was not recorded.
 F4 also fixed in s1-live.mjs: nearest expiry always (first effect ~18 Jan). Undo: *-before-10rules files in app.
 
-## THE REVIEWER'S CONS - each: is it true on our data? then how to remove it
-C1 needs very fast action (R5:16) | C2 stops are big: one stop can take 2-3 wins (R5:30-5:56, R7:48) | C3 very hard by hand (R6:05) | C4 poor option liquidity in the first 30 s (R6:27) | C5 only 1-2 lots (R6:48)
+## THE REVIEWER'S CONS (script re-read 30 Dec 16:0x, AMIT 16:02 "note that down properly") and what our data says so far [TICK, 29+30 Dec, all F&O stocks that passed the 10 rules: 48 trades, 26 wins, -9,936; TWO DAYS = far too few to decide]
+C1 needs fast action, also in several stocks (R5:16-5:30): buy signal comes 6-12 s after 09:15:30 -> TRUE by hand, no problem for a program (buying 5 s late cost -0.2% / +1.2% on the two days)
+C2 stops are big, one stop can take the profit of 2-3 trades, "big red flag" (R5:30-5:56); risk bigger than the 10% reward (R7:39-7:56): average win 1,283, average loss 1,969 = one loss takes about 1.5 wins -> TRUE, smaller than he says
+C3 very hard by hand: read market, open call/put charts, buy at the right price in 30 s (R6:05-6:27, R8:20-8:35) -> TRUE by hand, solved by the program
+C4 options not liquid enough in the first 30 s (R6:27-6:41): 176 of 267 stocks had no good option at 09:15:30 -> TRUE, strongly
+C5 profit on the screen is hard to book, only 1-2 lots (R6:41-6:55): sellers at our price = 1 lot in the middle trade, fewer than 2 lots in 34 of 48 -> TRUE
+His claims for the strategy: right 70%+ (R5:51), later 50-60% (R7:30). Ours: 26 of 48 = 54%.
+
+## LOSS GROUPS OF THE 10-RULE VERSION (AMIT 16:02 asked for groups; the group list = CLAUDE'S SUGGESTION). One losing trade = one group = one cause = one fix; fixes are tested later as separate versions.
+G1 price gap (con 4): stock not against us, option still lost | G2 gave back: was up 5%+ then lost | G3 big stop (con 2): stop more than 10% away | G4 false break: small stop hit, never up 5% | G5 no move: still losing at 09:30
+Background 29+30 Dec, 22 losing trades: G1 6 = -4,326 | G2 4 = -8,675 | G3 2 = -11,106 | G4 7 = -12,612 | G5 3 = -6,598
+
+PAST TEST WITH THE 10 RULES: tools/r10-past.mjs + .bat (15-min candles from Zerodha, then local files) -> data\s1\r10-past-report.txt. Before 7 Dec 2026 the last 15-min candle is 15:00-15:15 (trading ended 15:15). HINT ONLY.
 
 ## HOW CLAUDE ANSWERS (no exceptions)
 A. Numbers and picks come only from the program or a script run on recorded data, never from memory or by eye.
