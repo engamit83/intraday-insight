@@ -100,3 +100,6 @@ RAJESH'S OWN WORDS vs OUR LIVE S1
 CORRECTION: on 30 Dec 10:4x HQ told Amit that +10% came only from the reviewer. Wrong: Rajesh also says 10% a day.
 He also says the paid course adds pivot points for entry/exit (1:13:38) - not explained, so we cannot copy that part.
 OPEN - ASK AMIT, not decided: stop level; exit +10% or hold to 9:25-9:30; what counts as "no liquidity"; what if the first losers script gives no entry.
+### Added 30 Dec 12:4x (Amit 12:38: "as per the rajesh which is the best trade to enter")
+- His "perfect trade" = WAAREE (50:26-52:45). Extra sign he points out twice: the OPTION's open and low are almost the same (53 / 52.95 at 51:54; 60 / 60 at 48:03) = it goes straight up. He describes it, he does not state it as a must. Our S1 does not check it. ASK AMIT, not decided.
+- 31:22-31:37: cheap or expensive does not matter; the option that is there on time, in the right formation, is the best one.
