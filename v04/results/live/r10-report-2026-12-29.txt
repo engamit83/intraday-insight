@@ -1,0 +1,32 @@
+V0.4 THE 10 RULES - 2026-12-29 - PAPER ONLY (gap limit 5% = provisional, testing decides)
+217 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: exchange field right 0 of 0 (not done)
+
+MAIN (first loser):
+  #1 TATACONSUM -4.77% | NO TRADE - rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)
+MIRROR (first gainer):
+  #1 COROMANDEL 0.91% | NO TRADE - rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9
+
+5+5 losers: 0 trades, 0 wins, Rs 0
+  #1 TATACONSUM -4.77% | NO TRADE - rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)
+  #2 HAL -2.43% | NO TRADE - rule 6: too few buyers/sellers (5500PE: gap 6.4%, buyers 150, sellers 450; 5550PE: no buyer or seller; 5450PE: no buyer or seller)
+  #3 JSWENERGY -1.47% | NO TRADE - rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477
+  #4 PHOENIXLTD -1.31% | NO TRADE - rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8
+  #5 MARICO -1.23% | NO TRADE - rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)
+
+5+5 gainers: 2 trades, 1 wins, Rs +113
+  #1 COROMANDEL 0.91% | NO TRADE - rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9
+  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-233.65 gap 4.5% | buy 257.6 09:15:32 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
+  #3 MFSL 0.71% | NO TRADE - rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404
+  #4 TVSMOTOR 0.63% | NO TRADE - rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248
+  #5 INDIGO 0.6% red | INDIGO27JAN5300PE lot 150 | candle 133.65-140.45 gap 3.1% | buy 141.7 09:15:58 sell 132.55 09:18:40 (stop) stop 5.7% | Rs -1467 | rules 1-10 passed
+
+TEST "next on the list if the first fails":
+  losers:  #22 WAAREEENER -0.78% | NO TRADE - rule 7: option did not go above 84 by 09:16
+  gainers:  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-233.65 gap 4.5% | buy 257.6 09:15:32 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
+
+TEST liquidity limit (gap):
+    2% | first loser no trade | first gainer no trade | 5+5 0 trades Rs 0
+    3% | first loser no trade | first gainer no trade | 5+5 0 trades Rs 0
+    5% | first loser no trade | first gainer no trade | 5+5 2 trades Rs +113
+    8% | first loser no trade | first gainer no trade | 5+5 2 trades Rs +113
+  100% | first loser no trade | first gainer no trade | 5+5 2 trades Rs +113

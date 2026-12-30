@@ -29,6 +29,12 @@ F7 live program uses the 15:29 1-min candle -> change to 15:15-15:30. Effect 29+
 
 SEPARATE TEST "5+5" (AMIT 30 Dec 15:34: "we will make a chnage a bit or a seperte test, where we will take as before 5 +5 stocks gainers and losses - and apply all rules on these stocks"): top 5 gainers + top 5 losers after 9:15, rules 1 and 3-10 on each stock, one lot each; gainers and losers shown separately. Runs next to the main "first stock" version, never mixed. CLAUDE'S READING (told to Amit 15:35): a stock that fails a rule is dropped, not replaced by number 6.
 
+REPAIR DONE 30 Dec 15:4x: app/s1-rules10.mjs (separate program, runs right after s1-live.mjs at ~09:42 on the morning's recorded ticks, second by second, no future data) -> r10-report-DAY.txt. Versions: MAIN first loser | MIRROR first gainer | 5+5 | tests NEXT (next on the list) and gap limit 2/3/5/8%.
+CLAUDE'S SETTINGS, not from the scripts, until testing decides: gap limit 5% + at least 1 lot of buyers and of sellers + option already traded; at most the 3 nearest strikes; open exactly on the candle edge = inside.
+Two separately written programs (JS + tools/r10-second-check.py) agree on all 20 stocks of 29 + 30 Dec. Third check with Zerodha's own 1-minute option candles: open (tools/r10-check-days.bat; also runs by itself every morning).
+RESULT [TICK]: MAIN no trade on both days (29 TATACONSUM rule 6, 30 DIXON rule 7); MIRROR no trade (29 COROMANDEL rule 3, 30 BANDHANBNK rule 6); 5+5 = 3 trades, 1 win, -5,582 (29: BAJAJ-AUTO +1,580, INDIGO -1,467; 30: BSE -5,695). 29 Dec used the January option because the December one (expiry day) was not recorded.
+F4 also fixed in s1-live.mjs: nearest expiry always (first effect ~18 Jan). Undo: *-before-10rules files in app.
+
 ## THE REVIEWER'S CONS - each: is it true on our data? then how to remove it
 C1 needs very fast action (R5:16) | C2 stops are big: one stop can take 2-3 wins (R5:30-5:56, R7:48) | C3 very hard by hand (R6:05) | C4 poor option liquidity in the first 30 s (R6:27) | C5 only 1-2 lots (R6:48)
 

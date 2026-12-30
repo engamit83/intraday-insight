@@ -1,0 +1,32 @@
+V0.4 THE 10 RULES - 2026-12-30 - PAPER ONLY (gap limit 5% = provisional, testing decides)
+224 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: exchange field right 0 of 0 (not done)
+
+MAIN (first loser):
+  #1 DIXON -6.71% | NO TRADE - rule 7: option did not go above 789.3 by 09:16
+MIRROR (first gainer):
+  #1 BANDHANBNK 4.21% | NO TRADE - rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)
+
+5+5 losers: 1 trades, 0 wins, Rs -5695
+  #1 DIXON -6.71% | NO TRADE - rule 7: option did not go above 789.3 by 09:16
+  #2 LAURUSLABS -3.4% | NO TRADE - rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)
+  #3 BSE -1.62% red | BSE27JAN4200PE lot 200 | candle 140.55-164.8 gap 3.7% | buy 166 09:15:32 sell 138.1 09:17:43 (stop) stop 15.3% | Rs -5695 | rules 1-10 passed
+  #4 KAYNES -1.41% | NO TRADE - rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)
+  #5 AMBER -1.23% | NO TRADE - rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)
+
+5+5 gainers: 0 trades, 0 wins, Rs 0
+  #1 BANDHANBNK 4.21% | NO TRADE - rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)
+  #2 AMBUJACEM 2.75% | NO TRADE - rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)
+  #3 IRFC 2.23% | NO TRADE - rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)
+  #4 KPITTECH 1.86% | NO TRADE - rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)
+  #5 WOCKPHARMA 1.76% | NO TRADE - rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252
+
+TEST "next on the list if the first fails":
+  losers:  #1 DIXON -6.71% | NO TRADE - rule 7: option did not go above 789.3 by 09:16
+  gainers:  #6 INDIGO 1.64% green | INDIGO27JAN5400CE lot 150 | candle 153.3-177.35 gap 0.9% | buy 177.75 09:15:38 sell 195.05 09:24:19 (+10%) stop 13.8% | Rs +2480 | rules 1-10 passed
+
+TEST liquidity limit (gap):
+    2% | first loser no trade | first gainer no trade | 5+5 0 trades Rs 0
+    3% | first loser no trade | first gainer no trade | 5+5 0 trades Rs 0
+    5% | first loser no trade | first gainer no trade | 5+5 1 trades Rs -5695
+    8% | first loser no trade | first gainer no trade | 5+5 1 trades Rs -5695
+  100% | first loser no trade | first gainer no trade | 5+5 2 trades Rs -11816

@@ -1,0 +1,2534 @@
+{
+ "day": "2026-12-30",
+ "gapLimit": 5,
+ "res": {
+  "stocks": 224,
+  "losers": {
+   "top": [
+    {
+     "rank": 1,
+     "name": "DIXON",
+     "rules": {
+      "1": "ok",
+      "2": "ok",
+      "3": "ok",
+      "4": "ok",
+      "5": "ok",
+      "6": "ok",
+      "7": "no entry",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 10908,
+     "close30": 11307,
+     "pct": -6.71,
+     "prevC": {
+      "lo": 12092,
+      "hi": 12173
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+      "11500CE: gap 7.5%, buyers 200, sellers 100",
+      "11000CE: gap 3.9%, buyers 100, sellers 100 ok"
+     ],
+     "strike": 11000,
+     "opt": "DIXON27JAN11000CE",
+     "lot": 50,
+     "gap": 3.9,
+     "hi": 789.3,
+     "lo": 442.8,
+     "reason": "rule 7: option did not go above 789.3 by 09:16"
+    },
+    {
+     "rank": 2,
+     "name": "LAURUSLABS",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 2839.5,
+     "close30": 2774.2,
+     "pct": -3.4,
+     "prevC": {
+      "lo": 2854.4,
+      "hi": 2869
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+      "2760PE: gap 14.1%, buyers 425, sellers 425",
+      "2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)"
+    },
+    {
+     "rank": 3,
+     "name": "BSE",
+     "rules": {
+      "1": "ok",
+      "2": "ok",
+      "3": "ok",
+      "4": "ok",
+      "5": "ok",
+      "6": "ok",
+      "7": "ok",
+      "8": "ok",
+      "9": "ok",
+      "10": "ok"
+     },
+     "status": "trade",
+     "open": 4205,
+     "close30": 4164.3,
+     "pct": -1.62,
+     "prevC": {
+      "lo": 4183.1,
+      "hi": 4204.6
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "4150PE: no buyer or seller",
+      "4200PE: gap 3.7%, buyers 200, sellers 200 ok"
+     ],
+     "strike": 4200,
+     "opt": "BSE27JAN4200PE",
+     "lot": 200,
+     "gap": 3.7,
+     "hi": 164.8,
+     "lo": 140.55,
+     "inSec": 33332,
+     "buy": 166,
+     "stopPct": 15.3,
+     "why": "stop",
+     "outSec": 33463,
+     "sell": 138.1,
+     "net": -5695
+    },
+    {
+     "rank": 4,
+     "name": "KAYNES",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 2545,
+     "close30": 2548.5,
+     "pct": -1.41,
+     "prevC": {
+      "lo": 2577.3,
+      "hi": 2601.5
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "2550CE: no buyer or seller",
+      "2500CE: gap 55.0%, buyers 300, sellers 300",
+      "2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)"
+    },
+    {
+     "rank": 5,
+     "name": "AMBER",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 6248,
+     "close30": 6242,
+     "pct": -1.23,
+     "prevC": {
+      "lo": 6304.5,
+      "hi": 6329
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+      "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+      "6100PE: no buyer or seller"
+     ],
+     "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+    }
+   ],
+   "next": {
+    "rank": 1,
+    "name": "DIXON",
+    "rules": {
+     "1": "ok",
+     "2": "ok",
+     "3": "ok",
+     "4": "ok",
+     "5": "ok",
+     "6": "ok",
+     "7": "no entry",
+     "8": "?",
+     "9": "?",
+     "10": "?"
+    },
+    "status": "no trade",
+    "open": 10908,
+    "close30": 11307,
+    "pct": -6.71,
+    "prevC": {
+     "lo": 12092,
+     "hi": 12173
+    },
+    "side": "CE",
+    "colour": "green",
+    "tried": [
+     "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+     "11500CE: gap 7.5%, buyers 200, sellers 100",
+     "11000CE: gap 3.9%, buyers 100, sellers 100 ok"
+    ],
+    "strike": 11000,
+    "opt": "DIXON27JAN11000CE",
+    "lot": 50,
+    "gap": 3.9,
+    "hi": 789.3,
+    "lo": 442.8,
+    "reason": "rule 7: option did not go above 789.3 by 09:16"
+   }
+  },
+  "gainers": {
+   "top": [
+    {
+     "rank": 1,
+     "name": "BANDHANBNK",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 146.38,
+     "close30": 151.23,
+     "pct": 4.21,
+     "prevC": {
+      "lo": 144.29,
+      "hi": 145.29
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "150CE: no buyer or seller",
+      "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+      "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+    },
+    {
+     "rank": 2,
+     "name": "AMBUJACEM",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 329.55,
+     "close30": 336.1,
+     "pct": 2.75,
+     "prevC": {
+      "lo": 326.5,
+      "hi": 328.95
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "335CE: no buyer or seller",
+      "340CE: no buyer or seller",
+      "330CE: no buyer or seller"
+     ],
+     "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+    },
+    {
+     "rank": 3,
+     "name": "IRFC",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 76,
+     "close30": 77.1,
+     "pct": 2.23,
+     "prevC": {
+      "lo": 75.13,
+      "hi": 75.6
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+      "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+      "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+    },
+    {
+     "rank": 4,
+     "name": "KPITTECH",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 539.65,
+     "close30": 549.65,
+     "pct": 1.86,
+     "prevC": {
+      "lo": 539.75,
+      "hi": 541.2
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "550CE: no buyer or seller",
+      "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+      "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+    },
+    {
+     "rank": 5,
+     "name": "WOCKPHARMA",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 2252,
+     "close30": 2276.3,
+     "pct": 1.76,
+     "prevC": {
+      "lo": 2229.2,
+      "hi": 2252
+     },
+     "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+    }
+   ],
+   "next": {
+    "rank": 6,
+    "name": "INDIGO",
+    "rules": {
+     "1": "ok",
+     "2": "ok",
+     "3": "ok",
+     "4": "ok",
+     "5": "ok",
+     "6": "ok",
+     "7": "ok",
+     "8": "ok",
+     "9": "ok",
+     "10": "ok"
+    },
+    "status": "trade",
+    "open": 5380.5,
+    "close30": 5387,
+    "pct": 1.64,
+    "prevC": {
+     "lo": 5296,
+     "hi": 5311
+    },
+    "side": "CE",
+    "colour": "green",
+    "tried": [
+     "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+    ],
+    "strike": 5400,
+    "opt": "INDIGO27JAN5400CE",
+    "lot": 150,
+    "gap": 0.9,
+    "hi": 177.35,
+    "lo": 153.3,
+    "inSec": 33338,
+    "buy": 177.75,
+    "stopPct": 13.8,
+    "why": "+10%",
+    "outSec": 33859,
+    "sell": 195.05,
+    "net": 2480
+   }
+  }
+ },
+ "byGap": [
+  [
+   2,
+   {
+    "stocks": 224,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "DIXON",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10908,
+       "close30": 11307,
+       "pct": -6.71,
+       "prevC": {
+        "lo": 12092,
+        "hi": 12173
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+        "11500CE: gap 7.5%, buyers 200, sellers 100",
+        "11000CE: gap 3.9%, buyers 100, sellers 100"
+       ],
+       "reason": "rule 6: too few buyers/sellers (11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet; 11500CE: gap 7.5%, buyers 200, sellers 100; 11000CE: gap 3.9%, buyers 100, sellers 100)"
+      },
+      {
+       "rank": 2,
+       "name": "LAURUSLABS",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2839.5,
+       "close30": 2774.2,
+       "pct": -3.4,
+       "prevC": {
+        "lo": 2854.4,
+        "hi": 2869
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+        "2760PE: gap 14.1%, buyers 425, sellers 425",
+        "2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)"
+      },
+      {
+       "rank": 3,
+       "name": "BSE",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4205,
+       "close30": 4164.3,
+       "pct": -1.62,
+       "prevC": {
+        "lo": 4183.1,
+        "hi": 4204.6
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "4150PE: no buyer or seller",
+        "4200PE: gap 3.7%, buyers 200, sellers 200",
+        "4100PE: gap 3.3%, buyers 200, sellers 200"
+       ],
+       "reason": "rule 6: too few buyers/sellers (4150PE: no buyer or seller; 4200PE: gap 3.7%, buyers 200, sellers 200; 4100PE: gap 3.3%, buyers 200, sellers 200)"
+      },
+      {
+       "rank": 4,
+       "name": "KAYNES",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2545,
+       "close30": 2548.5,
+       "pct": -1.41,
+       "prevC": {
+        "lo": 2577.3,
+        "hi": 2601.5
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "2550CE: no buyer or seller",
+        "2500CE: gap 55.0%, buyers 300, sellers 300",
+        "2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "AMBER",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 6248,
+       "close30": 6242,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 6304.5,
+        "hi": 6329
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+        "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+        "6100PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+      }
+     ],
+     "next": {
+      "rank": 37,
+      "name": "KALYANKJIL",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 730,
+      "close30": 723.75,
+      "pct": -0.31,
+      "prevC": {
+       "lo": 721.9,
+       "hi": 726.25
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "720PE: gap 1.5%, buyers 1350, sellers 1350 ok"
+      ],
+      "strike": 720,
+      "opt": "KALYANKJIL27JAN720PE",
+      "lot": 1350,
+      "gap": 1.5,
+      "hi": 34.8,
+      "lo": 30.05,
+      "inSec": 33352,
+      "buy": 34.3,
+      "stopPct": 12.4,
+      "why": "stop",
+      "outSec": 33974,
+      "sell": 30.4,
+      "net": -5411
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "BANDHANBNK",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 146.38,
+       "close30": 151.23,
+       "pct": 4.21,
+       "prevC": {
+        "lo": 144.29,
+        "hi": 145.29
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "150CE: no buyer or seller",
+        "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+        "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+      },
+      {
+       "rank": 2,
+       "name": "AMBUJACEM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 329.55,
+       "close30": 336.1,
+       "pct": 2.75,
+       "prevC": {
+        "lo": 326.5,
+        "hi": 328.95
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "335CE: no buyer or seller",
+        "340CE: no buyer or seller",
+        "330CE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "IRFC",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 76,
+       "close30": 77.1,
+       "pct": 2.23,
+       "prevC": {
+        "lo": 75.13,
+        "hi": 75.6
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+        "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+        "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+      },
+      {
+       "rank": 4,
+       "name": "KPITTECH",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 539.65,
+       "close30": 549.65,
+       "pct": 1.86,
+       "prevC": {
+        "lo": 539.75,
+        "hi": 541.2
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "550CE: no buyer or seller",
+        "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+        "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "WOCKPHARMA",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2252,
+       "close30": 2276.3,
+       "pct": 1.76,
+       "prevC": {
+        "lo": 2229.2,
+        "hi": 2252
+       },
+       "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "INDIGO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 5380.5,
+      "close30": 5387,
+      "pct": 1.64,
+      "prevC": {
+       "lo": 5296,
+       "hi": 5311
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+      ],
+      "strike": 5400,
+      "opt": "INDIGO27JAN5400CE",
+      "lot": 150,
+      "gap": 0.9,
+      "hi": 177.35,
+      "lo": 153.3,
+      "inSec": 33338,
+      "buy": 177.75,
+      "stopPct": 13.8,
+      "why": "+10%",
+      "outSec": 33859,
+      "sell": 195.05,
+      "net": 2480
+     }
+    }
+   }
+  ],
+  [
+   3,
+   {
+    "stocks": 224,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "DIXON",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10908,
+       "close30": 11307,
+       "pct": -6.71,
+       "prevC": {
+        "lo": 12092,
+        "hi": 12173
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+        "11500CE: gap 7.5%, buyers 200, sellers 100",
+        "11000CE: gap 3.9%, buyers 100, sellers 100"
+       ],
+       "reason": "rule 6: too few buyers/sellers (11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet; 11500CE: gap 7.5%, buyers 200, sellers 100; 11000CE: gap 3.9%, buyers 100, sellers 100)"
+      },
+      {
+       "rank": 2,
+       "name": "LAURUSLABS",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2839.5,
+       "close30": 2774.2,
+       "pct": -3.4,
+       "prevC": {
+        "lo": 2854.4,
+        "hi": 2869
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+        "2760PE: gap 14.1%, buyers 425, sellers 425",
+        "2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)"
+      },
+      {
+       "rank": 3,
+       "name": "BSE",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4205,
+       "close30": 4164.3,
+       "pct": -1.62,
+       "prevC": {
+        "lo": 4183.1,
+        "hi": 4204.6
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "4150PE: no buyer or seller",
+        "4200PE: gap 3.7%, buyers 200, sellers 200",
+        "4100PE: gap 3.3%, buyers 200, sellers 200"
+       ],
+       "reason": "rule 6: too few buyers/sellers (4150PE: no buyer or seller; 4200PE: gap 3.7%, buyers 200, sellers 200; 4100PE: gap 3.3%, buyers 200, sellers 200)"
+      },
+      {
+       "rank": 4,
+       "name": "KAYNES",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2545,
+       "close30": 2548.5,
+       "pct": -1.41,
+       "prevC": {
+        "lo": 2577.3,
+        "hi": 2601.5
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "2550CE: no buyer or seller",
+        "2500CE: gap 55.0%, buyers 300, sellers 300",
+        "2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "AMBER",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 6248,
+       "close30": 6242,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 6304.5,
+        "hi": 6329
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+        "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+        "6100PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+      }
+     ],
+     "next": {
+      "rank": 8,
+      "name": "MUTHOOTFIN",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 2460,
+      "close30": 2466.4,
+      "pct": -0.96,
+      "prevC": {
+       "lo": 2467.4,
+       "hi": 2492.7
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "2450CE: no buyer or seller",
+       "2500CE: gap 2.9%, buyers 550, sellers 275 ok"
+      ],
+      "strike": 2500,
+      "opt": "MUTHOOTFIN27JAN2500CE",
+      "lot": 275,
+      "gap": 2.9,
+      "hi": 72.3,
+      "lo": 65,
+      "inSec": 33351,
+      "buy": 69.35,
+      "stopPct": 6.3,
+      "why": "+10%",
+      "outSec": 33401,
+      "sell": 76.1,
+      "net": 1761
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "BANDHANBNK",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 146.38,
+       "close30": 151.23,
+       "pct": 4.21,
+       "prevC": {
+        "lo": 144.29,
+        "hi": 145.29
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "150CE: no buyer or seller",
+        "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+        "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+      },
+      {
+       "rank": 2,
+       "name": "AMBUJACEM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 329.55,
+       "close30": 336.1,
+       "pct": 2.75,
+       "prevC": {
+        "lo": 326.5,
+        "hi": 328.95
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "335CE: no buyer or seller",
+        "340CE: no buyer or seller",
+        "330CE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "IRFC",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 76,
+       "close30": 77.1,
+       "pct": 2.23,
+       "prevC": {
+        "lo": 75.13,
+        "hi": 75.6
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+        "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+        "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+      },
+      {
+       "rank": 4,
+       "name": "KPITTECH",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 539.65,
+       "close30": 549.65,
+       "pct": 1.86,
+       "prevC": {
+        "lo": 539.75,
+        "hi": 541.2
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "550CE: no buyer or seller",
+        "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+        "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "WOCKPHARMA",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2252,
+       "close30": 2276.3,
+       "pct": 1.76,
+       "prevC": {
+        "lo": 2229.2,
+        "hi": 2252
+       },
+       "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "INDIGO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 5380.5,
+      "close30": 5387,
+      "pct": 1.64,
+      "prevC": {
+       "lo": 5296,
+       "hi": 5311
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+      ],
+      "strike": 5400,
+      "opt": "INDIGO27JAN5400CE",
+      "lot": 150,
+      "gap": 0.9,
+      "hi": 177.35,
+      "lo": 153.3,
+      "inSec": 33338,
+      "buy": 177.75,
+      "stopPct": 13.8,
+      "why": "+10%",
+      "outSec": 33859,
+      "sell": 195.05,
+      "net": 2480
+     }
+    }
+   }
+  ],
+  [
+   5,
+   {
+    "stocks": 224,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "DIXON",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10908,
+       "close30": 11307,
+       "pct": -6.71,
+       "prevC": {
+        "lo": 12092,
+        "hi": 12173
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+        "11500CE: gap 7.5%, buyers 200, sellers 100",
+        "11000CE: gap 3.9%, buyers 100, sellers 100 ok"
+       ],
+       "strike": 11000,
+       "opt": "DIXON27JAN11000CE",
+       "lot": 50,
+       "gap": 3.9,
+       "hi": 789.3,
+       "lo": 442.8,
+       "reason": "rule 7: option did not go above 789.3 by 09:16"
+      },
+      {
+       "rank": 2,
+       "name": "LAURUSLABS",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2839.5,
+       "close30": 2774.2,
+       "pct": -3.4,
+       "prevC": {
+        "lo": 2854.4,
+        "hi": 2869
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+        "2760PE: gap 14.1%, buyers 425, sellers 425",
+        "2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)"
+      },
+      {
+       "rank": 3,
+       "name": "BSE",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 4205,
+       "close30": 4164.3,
+       "pct": -1.62,
+       "prevC": {
+        "lo": 4183.1,
+        "hi": 4204.6
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "4150PE: no buyer or seller",
+        "4200PE: gap 3.7%, buyers 200, sellers 200 ok"
+       ],
+       "strike": 4200,
+       "opt": "BSE27JAN4200PE",
+       "lot": 200,
+       "gap": 3.7,
+       "hi": 164.8,
+       "lo": 140.55,
+       "inSec": 33332,
+       "buy": 166,
+       "stopPct": 15.3,
+       "why": "stop",
+       "outSec": 33463,
+       "sell": 138.1,
+       "net": -5695
+      },
+      {
+       "rank": 4,
+       "name": "KAYNES",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2545,
+       "close30": 2548.5,
+       "pct": -1.41,
+       "prevC": {
+        "lo": 2577.3,
+        "hi": 2601.5
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "2550CE: no buyer or seller",
+        "2500CE: gap 55.0%, buyers 300, sellers 300",
+        "2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "AMBER",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 6248,
+       "close30": 6242,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 6304.5,
+        "hi": 6329
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+        "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+        "6100PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+      }
+     ],
+     "next": {
+      "rank": 1,
+      "name": "DIXON",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 10908,
+      "close30": 11307,
+      "pct": -6.71,
+      "prevC": {
+       "lo": 12092,
+       "hi": 12173
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+       "11500CE: gap 7.5%, buyers 200, sellers 100",
+       "11000CE: gap 3.9%, buyers 100, sellers 100 ok"
+      ],
+      "strike": 11000,
+      "opt": "DIXON27JAN11000CE",
+      "lot": 50,
+      "gap": 3.9,
+      "hi": 789.3,
+      "lo": 442.8,
+      "reason": "rule 7: option did not go above 789.3 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "BANDHANBNK",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 146.38,
+       "close30": 151.23,
+       "pct": 4.21,
+       "prevC": {
+        "lo": 144.29,
+        "hi": 145.29
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "150CE: no buyer or seller",
+        "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+        "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+      },
+      {
+       "rank": 2,
+       "name": "AMBUJACEM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 329.55,
+       "close30": 336.1,
+       "pct": 2.75,
+       "prevC": {
+        "lo": 326.5,
+        "hi": 328.95
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "335CE: no buyer or seller",
+        "340CE: no buyer or seller",
+        "330CE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "IRFC",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 76,
+       "close30": 77.1,
+       "pct": 2.23,
+       "prevC": {
+        "lo": 75.13,
+        "hi": 75.6
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+        "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+        "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+      },
+      {
+       "rank": 4,
+       "name": "KPITTECH",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 539.65,
+       "close30": 549.65,
+       "pct": 1.86,
+       "prevC": {
+        "lo": 539.75,
+        "hi": 541.2
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "550CE: no buyer or seller",
+        "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+        "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "WOCKPHARMA",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2252,
+       "close30": 2276.3,
+       "pct": 1.76,
+       "prevC": {
+        "lo": 2229.2,
+        "hi": 2252
+       },
+       "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "INDIGO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 5380.5,
+      "close30": 5387,
+      "pct": 1.64,
+      "prevC": {
+       "lo": 5296,
+       "hi": 5311
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+      ],
+      "strike": 5400,
+      "opt": "INDIGO27JAN5400CE",
+      "lot": 150,
+      "gap": 0.9,
+      "hi": 177.35,
+      "lo": 153.3,
+      "inSec": 33338,
+      "buy": 177.75,
+      "stopPct": 13.8,
+      "why": "+10%",
+      "outSec": 33859,
+      "sell": 195.05,
+      "net": 2480
+     }
+    }
+   }
+  ],
+  [
+   8,
+   {
+    "stocks": 224,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "DIXON",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10908,
+       "close30": 11307,
+       "pct": -6.71,
+       "prevC": {
+        "lo": 12092,
+        "hi": 12173
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+        "11500CE: gap 7.5%, buyers 200, sellers 100 ok"
+       ],
+       "strike": 11500,
+       "opt": "DIXON27JAN11500CE",
+       "lot": 50,
+       "gap": 7.5,
+       "hi": 516.05,
+       "lo": 145.6,
+       "reason": "rule 7: option did not go above 516.05 by 09:16"
+      },
+      {
+       "rank": 2,
+       "name": "LAURUSLABS",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2839.5,
+       "close30": 2774.2,
+       "pct": -3.4,
+       "prevC": {
+        "lo": 2854.4,
+        "hi": 2869
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+        "2760PE: gap 14.1%, buyers 425, sellers 425",
+        "2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet; 2760PE: gap 14.1%, buyers 425, sellers 425; 2750PE: gap 17.5%, buyers 425, sellers 425, not traded yet)"
+      },
+      {
+       "rank": 3,
+       "name": "BSE",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 4205,
+       "close30": 4164.3,
+       "pct": -1.62,
+       "prevC": {
+        "lo": 4183.1,
+        "hi": 4204.6
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "4150PE: no buyer or seller",
+        "4200PE: gap 3.7%, buyers 200, sellers 200 ok"
+       ],
+       "strike": 4200,
+       "opt": "BSE27JAN4200PE",
+       "lot": 200,
+       "gap": 3.7,
+       "hi": 164.8,
+       "lo": 140.55,
+       "inSec": 33332,
+       "buy": 166,
+       "stopPct": 15.3,
+       "why": "stop",
+       "outSec": 33463,
+       "sell": 138.1,
+       "net": -5695
+      },
+      {
+       "rank": 4,
+       "name": "KAYNES",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2545,
+       "close30": 2548.5,
+       "pct": -1.41,
+       "prevC": {
+        "lo": 2577.3,
+        "hi": 2601.5
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "2550CE: no buyer or seller",
+        "2500CE: gap 55.0%, buyers 300, sellers 300",
+        "2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (2550CE: no buyer or seller; 2500CE: gap 55.0%, buyers 300, sellers 300; 2600CE: gap 39.9%, buyers 1500, sellers 300, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "AMBER",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 6248,
+       "close30": 6242,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 6304.5,
+        "hi": 6329
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+        "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+        "6100PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+      }
+     ],
+     "next": {
+      "rank": 1,
+      "name": "DIXON",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 10908,
+      "close30": 11307,
+      "pct": -6.71,
+      "prevC": {
+       "lo": 12092,
+       "hi": 12173
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+       "11500CE: gap 7.5%, buyers 200, sellers 100 ok"
+      ],
+      "strike": 11500,
+      "opt": "DIXON27JAN11500CE",
+      "lot": 50,
+      "gap": 7.5,
+      "hi": 516.05,
+      "lo": 145.6,
+      "reason": "rule 7: option did not go above 516.05 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "BANDHANBNK",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 146.38,
+       "close30": 151.23,
+       "pct": 4.21,
+       "prevC": {
+        "lo": 144.29,
+        "hi": 145.29
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "150CE: no buyer or seller",
+        "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+        "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+      },
+      {
+       "rank": 2,
+       "name": "AMBUJACEM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 329.55,
+       "close30": 336.1,
+       "pct": 2.75,
+       "prevC": {
+        "lo": 326.5,
+        "hi": 328.95
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "335CE: no buyer or seller",
+        "340CE: no buyer or seller",
+        "330CE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "IRFC",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 76,
+       "close30": 77.1,
+       "pct": 2.23,
+       "prevC": {
+        "lo": 75.13,
+        "hi": 75.6
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+        "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+        "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+      },
+      {
+       "rank": 4,
+       "name": "KPITTECH",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 539.65,
+       "close30": 549.65,
+       "pct": 1.86,
+       "prevC": {
+        "lo": 539.75,
+        "hi": 541.2
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "550CE: no buyer or seller",
+        "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+        "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "WOCKPHARMA",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2252,
+       "close30": 2276.3,
+       "pct": 1.76,
+       "prevC": {
+        "lo": 2229.2,
+        "hi": 2252
+       },
+       "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "INDIGO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 5380.5,
+      "close30": 5387,
+      "pct": 1.64,
+      "prevC": {
+       "lo": 5296,
+       "hi": 5311
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+      ],
+      "strike": 5400,
+      "opt": "INDIGO27JAN5400CE",
+      "lot": 150,
+      "gap": 0.9,
+      "hi": 177.35,
+      "lo": 153.3,
+      "inSec": 33338,
+      "buy": 177.75,
+      "stopPct": 13.8,
+      "why": "+10%",
+      "outSec": 33859,
+      "sell": 195.05,
+      "net": 2480
+     }
+    }
+   }
+  ],
+  [
+   100,
+   {
+    "stocks": 224,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "DIXON",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10908,
+       "close30": 11307,
+       "pct": -6.71,
+       "prevC": {
+        "lo": 12092,
+        "hi": 12173
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+        "11500CE: gap 7.5%, buyers 200, sellers 100 ok"
+       ],
+       "strike": 11500,
+       "opt": "DIXON27JAN11500CE",
+       "lot": 50,
+       "gap": 7.5,
+       "hi": 516.05,
+       "lo": 145.6,
+       "reason": "rule 7: option did not go above 516.05 by 09:16"
+      },
+      {
+       "rank": 2,
+       "name": "LAURUSLABS",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 2839.5,
+       "close30": 2774.2,
+       "pct": -3.4,
+       "prevC": {
+        "lo": 2854.4,
+        "hi": 2869
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "2780PE: gap 13.6%, buyers 425, sellers 425, not traded yet",
+        "2760PE: gap 14.1%, buyers 425, sellers 425 ok"
+       ],
+       "strike": 2760,
+       "opt": "LAURUSLABS27JAN2760PE",
+       "lot": 425,
+       "gap": 14.1,
+       "hi": 105,
+       "lo": 105,
+       "inSec": 33330,
+       "buy": 114.15,
+       "stopPct": 8,
+       "why": "stop",
+       "outSec": 33414,
+       "sell": 100.1,
+       "net": -6121
+      },
+      {
+       "rank": 3,
+       "name": "BSE",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 4205,
+       "close30": 4164.3,
+       "pct": -1.62,
+       "prevC": {
+        "lo": 4183.1,
+        "hi": 4204.6
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "4150PE: no buyer or seller",
+        "4200PE: gap 3.7%, buyers 200, sellers 200 ok"
+       ],
+       "strike": 4200,
+       "opt": "BSE27JAN4200PE",
+       "lot": 200,
+       "gap": 3.7,
+       "hi": 164.8,
+       "lo": 140.55,
+       "inSec": 33332,
+       "buy": 166,
+       "stopPct": 15.3,
+       "why": "stop",
+       "outSec": 33463,
+       "sell": 138.1,
+       "net": -5695
+      },
+      {
+       "rank": 4,
+       "name": "KAYNES",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2545,
+       "close30": 2548.5,
+       "pct": -1.41,
+       "prevC": {
+        "lo": 2577.3,
+        "hi": 2601.5
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "2550CE: no buyer or seller",
+        "2500CE: gap 55.0%, buyers 300, sellers 300 ok"
+       ],
+       "strike": 2500,
+       "opt": "KAYNES27JAN2500CE",
+       "lot": 150,
+       "gap": 55,
+       "hi": 190,
+       "lo": 190,
+       "reason": "rule 7: option did not go above 190 by 09:16"
+      },
+      {
+       "rank": 5,
+       "name": "AMBER",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 6248,
+       "close30": 6242,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 6304.5,
+        "hi": 6329
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet",
+        "6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet",
+        "6100PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (6200PE: gap 36.1%, buyers 300, sellers 100, not traded yet; 6300PE: gap 25.9%, buyers 100, sellers 100, not traded yet; 6100PE: no buyer or seller)"
+      }
+     ],
+     "next": {
+      "rank": 1,
+      "name": "DIXON",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 10908,
+      "close30": 11307,
+      "pct": -6.71,
+      "prevC": {
+       "lo": 12092,
+       "hi": 12173
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "11250CE: gap 84.7%, buyers 100, sellers 50, not traded yet",
+       "11500CE: gap 7.5%, buyers 200, sellers 100 ok"
+      ],
+      "strike": 11500,
+      "opt": "DIXON27JAN11500CE",
+      "lot": 50,
+      "gap": 7.5,
+      "hi": 516.05,
+      "lo": 145.6,
+      "reason": "rule 7: option did not go above 516.05 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "BANDHANBNK",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 146.38,
+       "close30": 151.23,
+       "pct": 4.21,
+       "prevC": {
+        "lo": 144.29,
+        "hi": 145.29
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "150CE: no buyer or seller",
+        "152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet",
+        "147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (150CE: no buyer or seller; 152.5CE: gap 97.4%, buyers 32400, sellers 7200, not traded yet; 147.5CE: gap 92.4%, buyers 28800, sellers 7200, not traded yet)"
+      },
+      {
+       "rank": 2,
+       "name": "AMBUJACEM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 329.55,
+       "close30": 336.1,
+       "pct": 2.75,
+       "prevC": {
+        "lo": 326.5,
+        "hi": 328.95
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "335CE: no buyer or seller",
+        "340CE: no buyer or seller",
+        "330CE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (335CE: no buyer or seller; 340CE: no buyer or seller; 330CE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "IRFC",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 76,
+       "close30": 77.1,
+       "pct": 2.23,
+       "prevC": {
+        "lo": 75.13,
+        "hi": 75.6
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet",
+        "78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet",
+        "76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (77CE: gap 4.2%, buyers 6450, sellers 12900, not traded yet; 78CE: gap 12.0%, buyers 12900, sellers 6450, not traded yet; 76CE: gap 11.2%, buyers 12900, sellers 12900, not traded yet)"
+      },
+      {
+       "rank": 4,
+       "name": "KPITTECH",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 539.65,
+       "close30": 549.65,
+       "pct": 1.86,
+       "prevC": {
+        "lo": 539.75,
+        "hi": 541.2
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "550CE: no buyer or seller",
+        "540CE: gap 12.8%, buyers 975, sellers 975, not traded yet",
+        "560CE: gap 22.1%, buyers 975, sellers 975, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (550CE: no buyer or seller; 540CE: gap 12.8%, buyers 975, sellers 975, not traded yet; 560CE: gap 22.1%, buyers 975, sellers 975, not traded yet)"
+      },
+      {
+       "rank": 5,
+       "name": "WOCKPHARMA",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2252,
+       "close30": 2276.3,
+       "pct": 1.76,
+       "prevC": {
+        "lo": 2229.2,
+        "hi": 2252
+       },
+       "reason": "rule 3: opened 2252 inside yesterday's last 15-min candle 2229.2-2252"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "INDIGO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 5380.5,
+      "close30": 5387,
+      "pct": 1.64,
+      "prevC": {
+       "lo": 5296,
+       "hi": 5311
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "5400CE: gap 0.9%, buyers 150, sellers 150 ok"
+      ],
+      "strike": 5400,
+      "opt": "INDIGO27JAN5400CE",
+      "lot": 150,
+      "gap": 0.9,
+      "hi": 177.35,
+      "lo": 153.3,
+      "inSec": 33338,
+      "buy": 177.75,
+      "stopPct": 13.8,
+      "why": "+10%",
+      "outSec": 33859,
+      "sell": 195.05,
+      "net": 2480
+     }
+    }
+   }
+  ]
+ ]
+}

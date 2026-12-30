@@ -67,3 +67,6 @@
 - 30 Dec 15:1x AMIT 15:00: all scripts re-analysed. Same strategy, repair needed. NEW FAULT F1: first option candle wrong in 44 of 90 live trades. RULES.md updated; fixes after 15:30.
 - 30 Dec 15:1x AMIT 15:06-15:08: 10 rules LOCKED in RULES.md; repeat every check until two results match.
 - 30 Dec 15:1x AMIT 15:12: 10 rules put at the top of CLAUDE.md (loaded automatically), every V0.4 answer ends with a '10 rules' line.
+
+30 Dec 15:4x - 10-RULE REPAIR (Amit 14:52, 15:34): new app/s1-rules10.mjs, run-s1-live.bat starts it after s1-live.mjs, s1-live.mjs only chooseExpiry changed (nearest expiry). Selftests OK, JS = Python on 20 of 20 stocks. Results in RULES.md. Undo: s1-live-before-10rules.mjs, run-s1-live-before-10rules.bat.
+30 Dec 15:4x - FULL-DAY RECORDER first full day: 09:39:51-15:30:30, 14,054,038 ticks, 7 hourly files, ~1.2 GB (+0.1 GB S1), 792.9 GB free = ~600 market days. Two internet breaks on the laptop: 11:20-11:40 and ~14:06-14:09 (V0's feed dropped at the same times; no V0 disconnect at 09:39-09:41). From 10:14 the 3000-instrument limit was reached: no more strikes added after that.

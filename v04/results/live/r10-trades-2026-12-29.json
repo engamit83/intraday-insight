@@ -1,0 +1,2364 @@
+{
+ "day": "2026-12-29",
+ "gapLimit": 5,
+ "res": {
+  "stocks": 217,
+  "losers": {
+   "top": [
+    {
+     "rank": 1,
+     "name": "TATACONSUM",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 1105,
+     "close30": 1071.1,
+     "pct": -4.77,
+     "prevC": {
+      "lo": 1116.6,
+      "hi": 1121
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "1070PE: no buyer or seller",
+      "1080PE: no buyer or seller",
+      "1060PE: gap 53.0%, buyers 1100, sellers 550"
+     ],
+     "reason": "rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)"
+    },
+    {
+     "rank": 2,
+     "name": "HAL",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 5598,
+     "close30": 5508,
+     "pct": -2.43,
+     "prevC": {
+      "lo": 5604.5,
+      "hi": 5617
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "5500PE: gap 6.4%, buyers 150, sellers 450",
+      "5550PE: no buyer or seller",
+      "5450PE: no buyer or seller"
+     ],
+     "reason": "rule 6: too few buyers/sellers (5500PE: gap 6.4%, buyers 150, sellers 450; 5550PE: no buyer or seller; 5450PE: no buyer or seller)"
+    },
+    {
+     "rank": 3,
+     "name": "JSWENERGY",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 475.2,
+     "close30": 474,
+     "pct": -1.47,
+     "prevC": {
+      "lo": 473.75,
+      "hi": 477
+     },
+     "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+    },
+    {
+     "rank": 4,
+     "name": "PHOENIXLTD",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 2345,
+     "close30": 2353.8,
+     "pct": -1.31,
+     "prevC": {
+      "lo": 2342,
+      "hi": 2348.8
+     },
+     "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+    },
+    {
+     "rank": 5,
+     "name": "MARICO",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "ok",
+      "4": "?",
+      "5": "ok",
+      "6": "NO",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 951.2,
+     "close30": 946.6,
+     "pct": -1.23,
+     "prevC": {
+      "lo": 952.35,
+      "hi": 956.1
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "950PE: no buyer or seller",
+      "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+      "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+     ],
+     "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+    }
+   ],
+   "next": {
+    "rank": 22,
+    "name": "WAAREEENER",
+    "rules": {
+     "1": "ok",
+     "2": "ok",
+     "3": "ok",
+     "4": "ok",
+     "5": "ok",
+     "6": "ok",
+     "7": "no entry",
+     "8": "?",
+     "9": "?",
+     "10": "?"
+    },
+    "status": "no trade",
+    "open": 1952.1,
+    "close30": 1943.7,
+    "pct": -0.78,
+    "prevC": {
+     "lo": 1954,
+     "hi": 1959.9
+    },
+    "side": "PE",
+    "colour": "red",
+    "tried": [
+     "1940PE: gap 2.1%, buyers 225, sellers 225 ok"
+    ],
+    "strike": 1940,
+    "opt": "WAAREEENER27JAN1940PE",
+    "lot": 225,
+    "gap": 2.1,
+    "hi": 84,
+    "lo": 80.95,
+    "reason": "rule 7: option did not go above 84 by 09:16"
+   }
+  },
+  "gainers": {
+   "top": [
+    {
+     "rank": 1,
+     "name": "COROMANDEL",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 2090,
+     "close30": 2099,
+     "pct": 0.91,
+     "prevC": {
+      "lo": 2083.6,
+      "hi": 2091.9
+     },
+     "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+    },
+    {
+     "rank": 2,
+     "name": "BAJAJ-AUTO",
+     "rules": {
+      "1": "ok",
+      "2": "ok",
+      "3": "ok",
+      "4": "ok",
+      "5": "ok",
+      "6": "ok",
+      "7": "ok",
+      "8": "ok",
+      "9": "ok",
+      "10": "ok"
+     },
+     "status": "trade",
+     "open": 10371,
+     "close30": 10413,
+     "pct": 0.71,
+     "prevC": {
+      "lo": 10329,
+      "hi": 10350
+     },
+     "side": "CE",
+     "colour": "green",
+     "tried": [
+      "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+      "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+     ],
+     "strike": 10500,
+     "opt": "BAJAJ-AUTO27JAN10500CE",
+     "lot": 75,
+     "gap": 4.5,
+     "hi": 233.65,
+     "lo": 233.65,
+     "inSec": 33332,
+     "buy": 257.6,
+     "stopPct": 9.3,
+     "why": "+10%",
+     "outSec": 33494,
+     "sell": 279.95,
+     "net": 1580
+    },
+    {
+     "rank": 3,
+     "name": "MFSL",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 1402.3,
+     "close30": 1412.2,
+     "pct": 0.71,
+     "prevC": {
+      "lo": 1400,
+      "hi": 1404
+     },
+     "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+    },
+    {
+     "rank": 4,
+     "name": "TVSMOTOR",
+     "rules": {
+      "1": "?",
+      "2": "ok",
+      "3": "NO",
+      "4": "?",
+      "5": "?",
+      "6": "?",
+      "7": "?",
+      "8": "?",
+      "9": "?",
+      "10": "?"
+     },
+     "status": "no trade",
+     "open": 4245,
+     "close30": 4276.9,
+     "pct": 0.63,
+     "prevC": {
+      "lo": 4231.5,
+      "hi": 4248
+     },
+     "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+    },
+    {
+     "rank": 5,
+     "name": "INDIGO",
+     "rules": {
+      "1": "ok",
+      "2": "ok",
+      "3": "ok",
+      "4": "ok",
+      "5": "ok",
+      "6": "ok",
+      "7": "ok",
+      "8": "ok",
+      "9": "ok",
+      "10": "ok"
+     },
+     "status": "trade",
+     "open": 5352.5,
+     "close30": 5325,
+     "pct": 0.6,
+     "prevC": {
+      "lo": 5268.5,
+      "hi": 5280
+     },
+     "side": "PE",
+     "colour": "red",
+     "tried": [
+      "5300PE: gap 3.1%, buyers 150, sellers 300 ok"
+     ],
+     "strike": 5300,
+     "opt": "INDIGO27JAN5300PE",
+     "lot": 150,
+     "gap": 3.1,
+     "hi": 140.45,
+     "lo": 133.65,
+     "inSec": 33358,
+     "buy": 141.7,
+     "stopPct": 5.7,
+     "why": "stop",
+     "outSec": 33520,
+     "sell": 132.55,
+     "net": -1467
+    }
+   ],
+   "next": {
+    "rank": 2,
+    "name": "BAJAJ-AUTO",
+    "rules": {
+     "1": "ok",
+     "2": "ok",
+     "3": "ok",
+     "4": "ok",
+     "5": "ok",
+     "6": "ok",
+     "7": "ok",
+     "8": "ok",
+     "9": "ok",
+     "10": "ok"
+    },
+    "status": "trade",
+    "open": 10371,
+    "close30": 10413,
+    "pct": 0.71,
+    "prevC": {
+     "lo": 10329,
+     "hi": 10350
+    },
+    "side": "CE",
+    "colour": "green",
+    "tried": [
+     "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+     "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+    ],
+    "strike": 10500,
+    "opt": "BAJAJ-AUTO27JAN10500CE",
+    "lot": 75,
+    "gap": 4.5,
+    "hi": 233.65,
+    "lo": 233.65,
+    "inSec": 33332,
+    "buy": 257.6,
+    "stopPct": 9.3,
+    "why": "+10%",
+    "outSec": 33494,
+    "sell": 279.95,
+    "net": 1580
+   }
+  }
+ },
+ "byGap": [
+  [
+   2,
+   {
+    "stocks": 217,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "TATACONSUM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1105,
+       "close30": 1071.1,
+       "pct": -4.77,
+       "prevC": {
+        "lo": 1116.6,
+        "hi": 1121
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "1070PE: no buyer or seller",
+        "1080PE: no buyer or seller",
+        "1060PE: gap 53.0%, buyers 1100, sellers 550"
+       ],
+       "reason": "rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)"
+      },
+      {
+       "rank": 2,
+       "name": "HAL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5598,
+       "close30": 5508,
+       "pct": -2.43,
+       "prevC": {
+        "lo": 5604.5,
+        "hi": 5617
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5500PE: gap 6.4%, buyers 150, sellers 450",
+        "5550PE: no buyer or seller",
+        "5450PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (5500PE: gap 6.4%, buyers 150, sellers 450; 5550PE: no buyer or seller; 5450PE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "JSWENERGY",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 475.2,
+       "close30": 474,
+       "pct": -1.47,
+       "prevC": {
+        "lo": 473.75,
+        "hi": 477
+       },
+       "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+      },
+      {
+       "rank": 4,
+       "name": "PHOENIXLTD",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2345,
+       "close30": 2353.8,
+       "pct": -1.31,
+       "prevC": {
+        "lo": 2342,
+        "hi": 2348.8
+       },
+       "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+      },
+      {
+       "rank": 5,
+       "name": "MARICO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 951.2,
+       "close30": 946.6,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 952.35,
+        "hi": 956.1
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "950PE: no buyer or seller",
+        "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+        "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+      }
+     ],
+     "next": {
+      "rank": 45,
+      "name": "BHEL",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 452,
+      "close30": 450.6,
+      "pct": -0.62,
+      "prevC": {
+       "lo": 449.6,
+       "hi": 451.45
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "450PE: gap 0.9%, buyers 1250, sellers 1250 ok"
+      ],
+      "strike": 450,
+      "opt": "BHEL27JAN450PE",
+      "lot": 1250,
+      "gap": 0.9,
+      "hi": 16.05,
+      "lo": 15.8,
+      "reason": "rule 7: option did not go above 16.05 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "COROMANDEL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2090,
+       "close30": 2099,
+       "pct": 0.91,
+       "prevC": {
+        "lo": 2083.6,
+        "hi": 2091.9
+       },
+       "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+      },
+      {
+       "rank": 2,
+       "name": "BAJAJ-AUTO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10371,
+       "close30": 10413,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 10329,
+        "hi": 10350
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+        "10500CE: gap 4.5%, buyers 75, sellers 75",
+        "10300CE: gap 8.9%, buyers 225, sellers 300"
+       ],
+       "reason": "rule 6: too few buyers/sellers (10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet; 10500CE: gap 4.5%, buyers 75, sellers 75; 10300CE: gap 8.9%, buyers 225, sellers 300)"
+      },
+      {
+       "rank": 3,
+       "name": "MFSL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1402.3,
+       "close30": 1412.2,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 1400,
+        "hi": 1404
+       },
+       "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+      },
+      {
+       "rank": 4,
+       "name": "TVSMOTOR",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4245,
+       "close30": 4276.9,
+       "pct": 0.63,
+       "prevC": {
+        "lo": 4231.5,
+        "hi": 4248
+       },
+       "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+      },
+      {
+       "rank": 5,
+       "name": "INDIGO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5352.5,
+       "close30": 5325,
+       "pct": 0.6,
+       "prevC": {
+        "lo": 5268.5,
+        "hi": 5280
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5300PE: gap 3.1%, buyers 150, sellers 300",
+        "5350PE: gap 8.1%, buyers 150, sellers 150, not traded yet",
+        "5250PE: gap 4.0%, buyers 150, sellers 150"
+       ],
+       "reason": "rule 6: too few buyers/sellers (5300PE: gap 3.1%, buyers 150, sellers 300; 5350PE: gap 8.1%, buyers 150, sellers 150, not traded yet; 5250PE: gap 4.0%, buyers 150, sellers 150)"
+      }
+     ],
+     "next": {
+      "rank": 11,
+      "name": "HDFCBANK",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 861.4,
+      "close30": 861.6,
+      "pct": 0.47,
+      "prevC": {
+       "lo": 857.6,
+       "hi": 859.1
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "860CE: gap 0.9%, buyers 750, sellers 750 ok"
+      ],
+      "strike": 860,
+      "opt": "HDFCBANK27JAN860CE",
+      "lot": 750,
+      "gap": 0.9,
+      "hi": 23.35,
+      "lo": 22.65,
+      "reason": "rule 7: option did not go above 23.35 by 09:16"
+     }
+    }
+   }
+  ],
+  [
+   3,
+   {
+    "stocks": 217,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "TATACONSUM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1105,
+       "close30": 1071.1,
+       "pct": -4.77,
+       "prevC": {
+        "lo": 1116.6,
+        "hi": 1121
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "1070PE: no buyer or seller",
+        "1080PE: no buyer or seller",
+        "1060PE: gap 53.0%, buyers 1100, sellers 550"
+       ],
+       "reason": "rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)"
+      },
+      {
+       "rank": 2,
+       "name": "HAL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5598,
+       "close30": 5508,
+       "pct": -2.43,
+       "prevC": {
+        "lo": 5604.5,
+        "hi": 5617
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5500PE: gap 6.4%, buyers 150, sellers 450",
+        "5550PE: no buyer or seller",
+        "5450PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (5500PE: gap 6.4%, buyers 150, sellers 450; 5550PE: no buyer or seller; 5450PE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "JSWENERGY",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 475.2,
+       "close30": 474,
+       "pct": -1.47,
+       "prevC": {
+        "lo": 473.75,
+        "hi": 477
+       },
+       "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+      },
+      {
+       "rank": 4,
+       "name": "PHOENIXLTD",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2345,
+       "close30": 2353.8,
+       "pct": -1.31,
+       "prevC": {
+        "lo": 2342,
+        "hi": 2348.8
+       },
+       "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+      },
+      {
+       "rank": 5,
+       "name": "MARICO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 951.2,
+       "close30": 946.6,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 952.35,
+        "hi": 956.1
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "950PE: no buyer or seller",
+        "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+        "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+      }
+     ],
+     "next": {
+      "rank": 22,
+      "name": "WAAREEENER",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 1952.1,
+      "close30": 1943.7,
+      "pct": -0.78,
+      "prevC": {
+       "lo": 1954,
+       "hi": 1959.9
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "1940PE: gap 2.1%, buyers 225, sellers 225 ok"
+      ],
+      "strike": 1940,
+      "opt": "WAAREEENER27JAN1940PE",
+      "lot": 225,
+      "gap": 2.1,
+      "hi": 84,
+      "lo": 80.95,
+      "reason": "rule 7: option did not go above 84 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "COROMANDEL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2090,
+       "close30": 2099,
+       "pct": 0.91,
+       "prevC": {
+        "lo": 2083.6,
+        "hi": 2091.9
+       },
+       "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+      },
+      {
+       "rank": 2,
+       "name": "BAJAJ-AUTO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 10371,
+       "close30": 10413,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 10329,
+        "hi": 10350
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+        "10500CE: gap 4.5%, buyers 75, sellers 75",
+        "10300CE: gap 8.9%, buyers 225, sellers 300"
+       ],
+       "reason": "rule 6: too few buyers/sellers (10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet; 10500CE: gap 4.5%, buyers 75, sellers 75; 10300CE: gap 8.9%, buyers 225, sellers 300)"
+      },
+      {
+       "rank": 3,
+       "name": "MFSL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1402.3,
+       "close30": 1412.2,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 1400,
+        "hi": 1404
+       },
+       "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+      },
+      {
+       "rank": 4,
+       "name": "TVSMOTOR",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4245,
+       "close30": 4276.9,
+       "pct": 0.63,
+       "prevC": {
+        "lo": 4231.5,
+        "hi": 4248
+       },
+       "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+      },
+      {
+       "rank": 5,
+       "name": "INDIGO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5352.5,
+       "close30": 5325,
+       "pct": 0.6,
+       "prevC": {
+        "lo": 5268.5,
+        "hi": 5280
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5300PE: gap 3.1%, buyers 150, sellers 300",
+        "5350PE: gap 8.1%, buyers 150, sellers 150, not traded yet",
+        "5250PE: gap 4.0%, buyers 150, sellers 150"
+       ],
+       "reason": "rule 6: too few buyers/sellers (5300PE: gap 3.1%, buyers 150, sellers 300; 5350PE: gap 8.1%, buyers 150, sellers 150, not traded yet; 5250PE: gap 4.0%, buyers 150, sellers 150)"
+      }
+     ],
+     "next": {
+      "rank": 6,
+      "name": "MCX",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 3840,
+      "close30": 3850.9,
+      "pct": 0.6,
+      "prevC": {
+       "lo": 3820,
+       "hi": 3831.9
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "3850CE: no buyer or seller",
+       "3900CE: gap 2.2%, buyers 225, sellers 225 ok"
+      ],
+      "strike": 3900,
+      "opt": "MCX27JAN3900CE",
+      "lot": 225,
+      "gap": 2.2,
+      "hi": 146.15,
+      "lo": 139.25,
+      "inSec": 33356,
+      "buy": 149,
+      "stopPct": 6.5,
+      "why": "stop",
+      "outSec": 33533,
+      "sell": 138.65,
+      "net": -2451
+     }
+    }
+   }
+  ],
+  [
+   5,
+   {
+    "stocks": 217,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "TATACONSUM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1105,
+       "close30": 1071.1,
+       "pct": -4.77,
+       "prevC": {
+        "lo": 1116.6,
+        "hi": 1121
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "1070PE: no buyer or seller",
+        "1080PE: no buyer or seller",
+        "1060PE: gap 53.0%, buyers 1100, sellers 550"
+       ],
+       "reason": "rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)"
+      },
+      {
+       "rank": 2,
+       "name": "HAL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5598,
+       "close30": 5508,
+       "pct": -2.43,
+       "prevC": {
+        "lo": 5604.5,
+        "hi": 5617
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5500PE: gap 6.4%, buyers 150, sellers 450",
+        "5550PE: no buyer or seller",
+        "5450PE: no buyer or seller"
+       ],
+       "reason": "rule 6: too few buyers/sellers (5500PE: gap 6.4%, buyers 150, sellers 450; 5550PE: no buyer or seller; 5450PE: no buyer or seller)"
+      },
+      {
+       "rank": 3,
+       "name": "JSWENERGY",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 475.2,
+       "close30": 474,
+       "pct": -1.47,
+       "prevC": {
+        "lo": 473.75,
+        "hi": 477
+       },
+       "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+      },
+      {
+       "rank": 4,
+       "name": "PHOENIXLTD",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2345,
+       "close30": 2353.8,
+       "pct": -1.31,
+       "prevC": {
+        "lo": 2342,
+        "hi": 2348.8
+       },
+       "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+      },
+      {
+       "rank": 5,
+       "name": "MARICO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 951.2,
+       "close30": 946.6,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 952.35,
+        "hi": 956.1
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "950PE: no buyer or seller",
+        "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+        "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+      }
+     ],
+     "next": {
+      "rank": 22,
+      "name": "WAAREEENER",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 1952.1,
+      "close30": 1943.7,
+      "pct": -0.78,
+      "prevC": {
+       "lo": 1954,
+       "hi": 1959.9
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "1940PE: gap 2.1%, buyers 225, sellers 225 ok"
+      ],
+      "strike": 1940,
+      "opt": "WAAREEENER27JAN1940PE",
+      "lot": 225,
+      "gap": 2.1,
+      "hi": 84,
+      "lo": 80.95,
+      "reason": "rule 7: option did not go above 84 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "COROMANDEL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2090,
+       "close30": 2099,
+       "pct": 0.91,
+       "prevC": {
+        "lo": 2083.6,
+        "hi": 2091.9
+       },
+       "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+      },
+      {
+       "rank": 2,
+       "name": "BAJAJ-AUTO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 10371,
+       "close30": 10413,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 10329,
+        "hi": 10350
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+        "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+       ],
+       "strike": 10500,
+       "opt": "BAJAJ-AUTO27JAN10500CE",
+       "lot": 75,
+       "gap": 4.5,
+       "hi": 233.65,
+       "lo": 233.65,
+       "inSec": 33332,
+       "buy": 257.6,
+       "stopPct": 9.3,
+       "why": "+10%",
+       "outSec": 33494,
+       "sell": 279.95,
+       "net": 1580
+      },
+      {
+       "rank": 3,
+       "name": "MFSL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1402.3,
+       "close30": 1412.2,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 1400,
+        "hi": 1404
+       },
+       "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+      },
+      {
+       "rank": 4,
+       "name": "TVSMOTOR",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4245,
+       "close30": 4276.9,
+       "pct": 0.63,
+       "prevC": {
+        "lo": 4231.5,
+        "hi": 4248
+       },
+       "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+      },
+      {
+       "rank": 5,
+       "name": "INDIGO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 5352.5,
+       "close30": 5325,
+       "pct": 0.6,
+       "prevC": {
+        "lo": 5268.5,
+        "hi": 5280
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5300PE: gap 3.1%, buyers 150, sellers 300 ok"
+       ],
+       "strike": 5300,
+       "opt": "INDIGO27JAN5300PE",
+       "lot": 150,
+       "gap": 3.1,
+       "hi": 140.45,
+       "lo": 133.65,
+       "inSec": 33358,
+       "buy": 141.7,
+       "stopPct": 5.7,
+       "why": "stop",
+       "outSec": 33520,
+       "sell": 132.55,
+       "net": -1467
+      }
+     ],
+     "next": {
+      "rank": 2,
+      "name": "BAJAJ-AUTO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 10371,
+      "close30": 10413,
+      "pct": 0.71,
+      "prevC": {
+       "lo": 10329,
+       "hi": 10350
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+       "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+      ],
+      "strike": 10500,
+      "opt": "BAJAJ-AUTO27JAN10500CE",
+      "lot": 75,
+      "gap": 4.5,
+      "hi": 233.65,
+      "lo": 233.65,
+      "inSec": 33332,
+      "buy": 257.6,
+      "stopPct": 9.3,
+      "why": "+10%",
+      "outSec": 33494,
+      "sell": 279.95,
+      "net": 1580
+     }
+    }
+   }
+  ],
+  [
+   8,
+   {
+    "stocks": 217,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "TATACONSUM",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1105,
+       "close30": 1071.1,
+       "pct": -4.77,
+       "prevC": {
+        "lo": 1116.6,
+        "hi": 1121
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "1070PE: no buyer or seller",
+        "1080PE: no buyer or seller",
+        "1060PE: gap 53.0%, buyers 1100, sellers 550"
+       ],
+       "reason": "rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)"
+      },
+      {
+       "rank": 2,
+       "name": "HAL",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5598,
+       "close30": 5508,
+       "pct": -2.43,
+       "prevC": {
+        "lo": 5604.5,
+        "hi": 5617
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5500PE: gap 6.4%, buyers 150, sellers 450 ok"
+       ],
+       "strike": 5500,
+       "opt": "HAL27JAN5500PE",
+       "lot": 150,
+       "gap": 6.4,
+       "hi": 154.2,
+       "lo": 124.2,
+       "reason": "rule 7: option did not go above 154.2 by 09:16"
+      },
+      {
+       "rank": 3,
+       "name": "JSWENERGY",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 475.2,
+       "close30": 474,
+       "pct": -1.47,
+       "prevC": {
+        "lo": 473.75,
+        "hi": 477
+       },
+       "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+      },
+      {
+       "rank": 4,
+       "name": "PHOENIXLTD",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2345,
+       "close30": 2353.8,
+       "pct": -1.31,
+       "prevC": {
+        "lo": 2342,
+        "hi": 2348.8
+       },
+       "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+      },
+      {
+       "rank": 5,
+       "name": "MARICO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 951.2,
+       "close30": 946.6,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 952.35,
+        "hi": 956.1
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "950PE: no buyer or seller",
+        "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+        "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+      }
+     ],
+     "next": {
+      "rank": 2,
+      "name": "HAL",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 5598,
+      "close30": 5508,
+      "pct": -2.43,
+      "prevC": {
+       "lo": 5604.5,
+       "hi": 5617
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "5500PE: gap 6.4%, buyers 150, sellers 450 ok"
+      ],
+      "strike": 5500,
+      "opt": "HAL27JAN5500PE",
+      "lot": 150,
+      "gap": 6.4,
+      "hi": 154.2,
+      "lo": 124.2,
+      "reason": "rule 7: option did not go above 154.2 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "COROMANDEL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2090,
+       "close30": 2099,
+       "pct": 0.91,
+       "prevC": {
+        "lo": 2083.6,
+        "hi": 2091.9
+       },
+       "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+      },
+      {
+       "rank": 2,
+       "name": "BAJAJ-AUTO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 10371,
+       "close30": 10413,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 10329,
+        "hi": 10350
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+        "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+       ],
+       "strike": 10500,
+       "opt": "BAJAJ-AUTO27JAN10500CE",
+       "lot": 75,
+       "gap": 4.5,
+       "hi": 233.65,
+       "lo": 233.65,
+       "inSec": 33332,
+       "buy": 257.6,
+       "stopPct": 9.3,
+       "why": "+10%",
+       "outSec": 33494,
+       "sell": 279.95,
+       "net": 1580
+      },
+      {
+       "rank": 3,
+       "name": "MFSL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1402.3,
+       "close30": 1412.2,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 1400,
+        "hi": 1404
+       },
+       "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+      },
+      {
+       "rank": 4,
+       "name": "TVSMOTOR",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4245,
+       "close30": 4276.9,
+       "pct": 0.63,
+       "prevC": {
+        "lo": 4231.5,
+        "hi": 4248
+       },
+       "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+      },
+      {
+       "rank": 5,
+       "name": "INDIGO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 5352.5,
+       "close30": 5325,
+       "pct": 0.6,
+       "prevC": {
+        "lo": 5268.5,
+        "hi": 5280
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5300PE: gap 3.1%, buyers 150, sellers 300 ok"
+       ],
+       "strike": 5300,
+       "opt": "INDIGO27JAN5300PE",
+       "lot": 150,
+       "gap": 3.1,
+       "hi": 140.45,
+       "lo": 133.65,
+       "inSec": 33358,
+       "buy": 141.7,
+       "stopPct": 5.7,
+       "why": "stop",
+       "outSec": 33520,
+       "sell": 132.55,
+       "net": -1467
+      }
+     ],
+     "next": {
+      "rank": 2,
+      "name": "BAJAJ-AUTO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 10371,
+      "close30": 10413,
+      "pct": 0.71,
+      "prevC": {
+       "lo": 10329,
+       "hi": 10350
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+       "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+      ],
+      "strike": 10500,
+      "opt": "BAJAJ-AUTO27JAN10500CE",
+      "lot": 75,
+      "gap": 4.5,
+      "hi": 233.65,
+      "lo": 233.65,
+      "inSec": 33332,
+      "buy": 257.6,
+      "stopPct": 9.3,
+      "why": "+10%",
+      "outSec": 33494,
+      "sell": 279.95,
+      "net": 1580
+     }
+    }
+   }
+  ],
+  [
+   100,
+   {
+    "stocks": 217,
+    "losers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "TATACONSUM",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1105,
+       "close30": 1071.1,
+       "pct": -4.77,
+       "prevC": {
+        "lo": 1116.6,
+        "hi": 1121
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "1070PE: no buyer or seller",
+        "1080PE: no buyer or seller",
+        "1060PE: gap 53.0%, buyers 1100, sellers 550 ok"
+       ],
+       "strike": 1060,
+       "opt": "TATACONSUM27JAN1060PE",
+       "lot": 550,
+       "gap": 53,
+       "hi": 27.05,
+       "lo": 26.75,
+       "reason": "rule 7: option did not go above 27.05 by 09:16"
+      },
+      {
+       "rank": 2,
+       "name": "HAL",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "no entry",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 5598,
+       "close30": 5508,
+       "pct": -2.43,
+       "prevC": {
+        "lo": 5604.5,
+        "hi": 5617
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5500PE: gap 6.4%, buyers 150, sellers 450 ok"
+       ],
+       "strike": 5500,
+       "opt": "HAL27JAN5500PE",
+       "lot": 150,
+       "gap": 6.4,
+       "hi": 154.2,
+       "lo": 124.2,
+       "reason": "rule 7: option did not go above 154.2 by 09:16"
+      },
+      {
+       "rank": 3,
+       "name": "JSWENERGY",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 475.2,
+       "close30": 474,
+       "pct": -1.47,
+       "prevC": {
+        "lo": 473.75,
+        "hi": 477
+       },
+       "reason": "rule 3: opened 475.2 inside yesterday's last 15-min candle 473.75-477"
+      },
+      {
+       "rank": 4,
+       "name": "PHOENIXLTD",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2345,
+       "close30": 2353.8,
+       "pct": -1.31,
+       "prevC": {
+        "lo": 2342,
+        "hi": 2348.8
+       },
+       "reason": "rule 3: opened 2345 inside yesterday's last 15-min candle 2342-2348.8"
+      },
+      {
+       "rank": 5,
+       "name": "MARICO",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "ok",
+        "4": "?",
+        "5": "ok",
+        "6": "NO",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 951.2,
+       "close30": 946.6,
+       "pct": -1.23,
+       "prevC": {
+        "lo": 952.35,
+        "hi": 956.1
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "950PE: no buyer or seller",
+        "940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet",
+        "960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet"
+       ],
+       "reason": "rule 6: too few buyers/sellers (950PE: no buyer or seller; 940PE: gap 21.0%, buyers 1200, sellers 1200, not traded yet; 960PE: gap 15.6%, buyers 1200, sellers 1200, not traded yet)"
+      }
+     ],
+     "next": {
+      "rank": 1,
+      "name": "TATACONSUM",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "no entry",
+       "8": "?",
+       "9": "?",
+       "10": "?"
+      },
+      "status": "no trade",
+      "open": 1105,
+      "close30": 1071.1,
+      "pct": -4.77,
+      "prevC": {
+       "lo": 1116.6,
+       "hi": 1121
+      },
+      "side": "PE",
+      "colour": "red",
+      "tried": [
+       "1070PE: no buyer or seller",
+       "1080PE: no buyer or seller",
+       "1060PE: gap 53.0%, buyers 1100, sellers 550 ok"
+      ],
+      "strike": 1060,
+      "opt": "TATACONSUM27JAN1060PE",
+      "lot": 550,
+      "gap": 53,
+      "hi": 27.05,
+      "lo": 26.75,
+      "reason": "rule 7: option did not go above 27.05 by 09:16"
+     }
+    },
+    "gainers": {
+     "top": [
+      {
+       "rank": 1,
+       "name": "COROMANDEL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 2090,
+       "close30": 2099,
+       "pct": 0.91,
+       "prevC": {
+        "lo": 2083.6,
+        "hi": 2091.9
+       },
+       "reason": "rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9"
+      },
+      {
+       "rank": 2,
+       "name": "BAJAJ-AUTO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 10371,
+       "close30": 10413,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 10329,
+        "hi": 10350
+       },
+       "side": "CE",
+       "colour": "green",
+       "tried": [
+        "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+        "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+       ],
+       "strike": 10500,
+       "opt": "BAJAJ-AUTO27JAN10500CE",
+       "lot": 75,
+       "gap": 4.5,
+       "hi": 233.65,
+       "lo": 233.65,
+       "inSec": 33332,
+       "buy": 257.6,
+       "stopPct": 9.3,
+       "why": "+10%",
+       "outSec": 33494,
+       "sell": 279.95,
+       "net": 1580
+      },
+      {
+       "rank": 3,
+       "name": "MFSL",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 1402.3,
+       "close30": 1412.2,
+       "pct": 0.71,
+       "prevC": {
+        "lo": 1400,
+        "hi": 1404
+       },
+       "reason": "rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404"
+      },
+      {
+       "rank": 4,
+       "name": "TVSMOTOR",
+       "rules": {
+        "1": "?",
+        "2": "ok",
+        "3": "NO",
+        "4": "?",
+        "5": "?",
+        "6": "?",
+        "7": "?",
+        "8": "?",
+        "9": "?",
+        "10": "?"
+       },
+       "status": "no trade",
+       "open": 4245,
+       "close30": 4276.9,
+       "pct": 0.63,
+       "prevC": {
+        "lo": 4231.5,
+        "hi": 4248
+       },
+       "reason": "rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248"
+      },
+      {
+       "rank": 5,
+       "name": "INDIGO",
+       "rules": {
+        "1": "ok",
+        "2": "ok",
+        "3": "ok",
+        "4": "ok",
+        "5": "ok",
+        "6": "ok",
+        "7": "ok",
+        "8": "ok",
+        "9": "ok",
+        "10": "ok"
+       },
+       "status": "trade",
+       "open": 5352.5,
+       "close30": 5325,
+       "pct": 0.6,
+       "prevC": {
+        "lo": 5268.5,
+        "hi": 5280
+       },
+       "side": "PE",
+       "colour": "red",
+       "tried": [
+        "5300PE: gap 3.1%, buyers 150, sellers 300 ok"
+       ],
+       "strike": 5300,
+       "opt": "INDIGO27JAN5300PE",
+       "lot": 150,
+       "gap": 3.1,
+       "hi": 140.45,
+       "lo": 133.65,
+       "inSec": 33358,
+       "buy": 141.7,
+       "stopPct": 5.7,
+       "why": "stop",
+       "outSec": 33520,
+       "sell": 132.55,
+       "net": -1467
+      }
+     ],
+     "next": {
+      "rank": 2,
+      "name": "BAJAJ-AUTO",
+      "rules": {
+       "1": "ok",
+       "2": "ok",
+       "3": "ok",
+       "4": "ok",
+       "5": "ok",
+       "6": "ok",
+       "7": "ok",
+       "8": "ok",
+       "9": "ok",
+       "10": "ok"
+      },
+      "status": "trade",
+      "open": 10371,
+      "close30": 10413,
+      "pct": 0.71,
+      "prevC": {
+       "lo": 10329,
+       "hi": 10350
+      },
+      "side": "CE",
+      "colour": "green",
+      "tried": [
+       "10400CE: gap 7.4%, buyers 150, sellers 75, not traded yet",
+       "10500CE: gap 4.5%, buyers 75, sellers 75 ok"
+      ],
+      "strike": 10500,
+      "opt": "BAJAJ-AUTO27JAN10500CE",
+      "lot": 75,
+      "gap": 4.5,
+      "hi": 233.65,
+      "lo": 233.65,
+      "inSec": 33332,
+      "buy": 257.6,
+      "stopPct": 9.3,
+      "why": "+10%",
+      "outSec": 33494,
+      "sell": 279.95,
+      "net": 1580
+     }
+    }
+   }
+  ]
+ ]
+}

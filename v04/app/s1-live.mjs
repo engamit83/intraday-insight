@@ -48,11 +48,10 @@ export function parseInstruments(text) {
   }
   return out
 }
-// A3: nearest stock-option expiry; if it is <= 7 calendar days away, the next one
+// nearest stock-option expiry (30 Dec 2026: the old "next month in the last week" switch was in no script -> removed, v04/RULES.md F4)
 export function chooseExpiry(expiries, today) {
   const e = [...new Set(expiries.filter((x) => x && x >= today))].sort(); if (!e.length) return null
-  const days = (Date.parse(e[0]) - Date.parse(today)) / 86400_000
-  return days <= 7 && e[1] ? e[1] : e[0]
+  return e[0]
 }
 export function nearestStrikes(sorted, price, band) {
   if (!sorted.length || !(price > 0)) return []
@@ -262,7 +261,7 @@ export function summary(trades) {
 // ---------- self test (no network) ----------
 function selftest() {
   const assert = (c, m) => { if (!c) { console.log('SELFTEST FAIL: ' + m); process.exit(1) } }
-  assert(chooseExpiry(['2026-12-29', '2027-01-26', '2027-02-23'], '2026-12-28') === '2027-01-26', 'final week -> next month')
+  assert(chooseExpiry(['2026-12-29', '2027-01-26', '2027-02-23'], '2026-12-28') === '2026-12-29', 'nearest expiry')
   assert(chooseExpiry(['2027-01-26', '2027-02-23'], '2027-01-05') === '2027-01-26', 'normal -> current month')
   assert(JSON.stringify(nearestStrikes([90, 95, 100, 105, 110, 115], 101, 2)) === '[90,95,100,105,110]', 'nearestStrikes')
   assert(byDistance([90, 100, 110], 104)[0] === 100, 'byDistance')
