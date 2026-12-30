@@ -66,3 +66,4 @@
 - 30 Dec 14:5x AMIT 14:52: ONE strategy from both scripts (podcast overall + reviewer exact), then check + remove the reviewer's cons. RULES.md rebuilt (13 rules, 5 open points, 5 cons). S1-R (Rajesh only) dropped.
 - 30 Dec 15:1x AMIT 15:00: all scripts re-analysed. Same strategy, repair needed. NEW FAULT F1: first option candle wrong in 44 of 90 live trades. RULES.md updated; fixes after 15:30.
 - 30 Dec 15:1x AMIT 15:06-15:08: 10 rules LOCKED in RULES.md; repeat every check until two results match.
+- 30 Dec 15:1x AMIT 15:12: 10 rules put at the top of CLAUDE.md (loaded automatically), every V0.4 answer ends with a '10 rules' line.

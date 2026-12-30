@@ -1,4 +1,10 @@
 # Instructions for Claude (read first, every session)
+> **V0.4 ONLY (chat "nazdaq") - THE 10 LOCKED RULES, check EVERY V0.4 answer against them (Amit 30 Dec 15:12; full page v04/RULES.md; other versions ignore this block):**
+> 1 liquid stock options only | 2 first stock on the F&O gainers/losers list after 9:15 (losers preferred) | 3 skip if it opened inside yesterday's last candle | 4 wait 30 s |
+> 5 first 30-s candle red = put, green = call | 6 at-the-money, low liquidity = next strike | 7 buy above the option's first 30-s HIGH, by 9:16 | 8 stop = LOW of that candle |
+> 9 sell at +10% or by 9:30 | 10 one lot, max 2. Only Amit's own words change them.
+> Every V0.4 answer about rules, trades or results ENDS with one line: "10 rules: checked" or "10 rules: NOT checked - (which)". Numbers only from the program or recorded data.
+
 RULE 0 — BASE INTENT (owner, 22 Oct 2026): **maximum profit with almost no loss.** Keep it in mind at all times. Act as the market expert:
 analyse every trading day with ALL the data we have, self-improve towards this goal without being reminded, test every idea on data
 (it must beat costs), and bring proposals with full numbers; only the owner's "do it" changes live rules. Then read PROGRESS.md
