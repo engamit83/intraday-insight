@@ -111,3 +111,7 @@ For S1-R: a stock that opens AT its price limit cannot fall below its open until
 ### 30 Dec by Rajesh's rules [TICK] (Amit 14:10-14:16)
 LOSERS: DIXON break of open 09:24:56 (too late), LAURUSLABS put gap 8.2% at 09:16 (7.8% at the break; if accepted -2,805), BSE put 4150/4200 never above its first-minute high, KAYNES put gaps 8-28% -> NO TRADE (5% limit = ours).
 GAINERS mirror: the first five on the list had no usable option at 09:15:30; INDIGO 5400 CE gap 1.1%, crossed its first-minute high 181.40 at 09:16:31, buy 181.85, best 198.00 (target 200.04 missed), sold 183.75 at 09:30 -> +173 net.
+### CORRECTION 30 Dec 14:3x (Amit 14:22 "did u use all this rules?") -> NO, not all [TICK]
+The 14:10-14:18 answers skipped "first five gainers" because of the OLD weak check at 09:15:30. Full run of both lists (top 10 each, break of open, nearest 3 strikes, gap <= 5%, first-minute high crossed by 09:19):
+LOSERS: still no trade in the top 10. GAINERS: IRFC (#3) 78 CE crossed 09:16:02 (gap 2.0%), buy 2.93, stop (first-minute low) 09:18:03, sold 2.77 = loss; KPITTECH (#4) 550 CE crossed 09:16:01, buy 23.40, target 09:16:43, sold 24.30, but it opened at yesterday's close (539.65 vs about 539.6) so probably inside the last candle. Both come BEFORE INDIGO (#6), so "INDIGO +173" is NOT confirmed as his pick.
+NOT YET CHECKED for IRFC / KPITTECH: slow-stock rule and yesterday's last candle (needs yesterday's 15:29 candle + 10-day ranges from Zerodha). To do in the 15:35 build.

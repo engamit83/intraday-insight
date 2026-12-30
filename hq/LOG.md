@@ -60,3 +60,4 @@
 - 30 Dec 12:5x AMIT 12:47: no trading questions, tell him what to do. HQ builds S1-R (exact Rajesh) today 15:35; Claude's own choices labelled.
 - 30 Dec 12:5x AMIT 12:53: the 3 gaps in Rajesh's rules are filled from TEST RESULTS, not Claude's opinion. Part of the 15:35 S1-R build.
 - 30 Dec 14:2x AMIT 14:16: also test the gainers mirror of S1-R, separately. 30 Dec by his rules: losers no trade, gainers INDIGO +173.
+- 30 Dec 14:3x HQ CORRECTION: gainers pick by his rules today is open (IRFC came before INDIGO); INDIGO +173 not confirmed. Told Amit.
