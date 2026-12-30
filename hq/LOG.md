@@ -58,3 +58,4 @@
 - 30 Dec 12:2x HQ: Amit 12:25 = exact replica first, tailor later. Differences listed, pending block in START-HERE; install after 15:30.
 - 30 Dec 12:4x AMIT 12:26: S1 must be an EXACT copy of Rajesh first, tailor later. HQ re-read the full podcast: 5 differences (first script only, one trade, break of open price, depth check, option 1-minute high / later entry). Live program not changed; waiting for Amit's answers on 4 points he never states.
 - 30 Dec 12:5x AMIT 12:47: no trading questions, tell him what to do. HQ builds S1-R (exact Rajesh) today 15:35; Claude's own choices labelled.
+- 30 Dec 12:5x AMIT 12:53: the 3 gaps in Rajesh's rules are filled from TEST RESULTS, not Claude's opinion. Part of the 15:35 S1-R build.
