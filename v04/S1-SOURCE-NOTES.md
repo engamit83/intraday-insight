@@ -103,3 +103,7 @@ OPEN - ASK AMIT, not decided: stop level; exit +10% or hold to 9:25-9:30; what c
 ### Added 30 Dec 12:4x (Amit 12:38: "as per the rajesh which is the best trade to enter")
 - His "perfect trade" = WAAREE (50:26-52:45). Extra sign he points out twice: the OPTION's open and low are almost the same (53 / 52.95 at 51:54; 60 / 60 at 48:03) = it goes straight up. He describes it, he does not state it as a must. Our S1 does not check it. ASK AMIT, not decided.
 - 31:22-31:37: cheap or expensive does not matter; the option that is there on time, in the right formation, is the best one.
+### DIXON 30 Dec by Rajesh's rules [TICK, checked 14:0x] (Amit 13:55-14:00)
+Opened 10,908 = exactly the -10% price limit (prev close 12,120), rose to 11,388, back at 10,908 at 09:18, stuck there with 0 buyers and 51,000-58,000 shares for sale; first trade BELOW the open 09:24:56, after his 4th minute -> NO TRADE.
+11000 PE (lot 50): first minute open/high 582.10, low about 391, close 399.95 (own ticks only from 09:15:20). At the break it traded about 643, next minute high 729 (+13%); its buyer/seller list was frozen for those seconds, so a real fill price is unknown.
+For S1-R: a stock that opens AT its price limit cannot fall below its open until the limit is widened -> record such cases. Real strike step = 250, nearest strike to 10,908 = 11,000.
