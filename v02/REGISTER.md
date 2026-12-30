@@ -944,3 +944,13 @@ real live trade with a Zerodha-era book file; S2 was dry-run once (E3). Every pa
 (c) S2 SCORER on 29 Dec (kday-2026-12-29 now packed; s2_shadow.py unchanged): E3 checks 1 + 2 must hold (every live tradable candidate in the scorer's universe with atr20 / to20 / pclose
     within 1%; scorer's H12 qualifiers = the live SELECTED list, which was empty). Picks / R printed as implementation output only, not S2 evidence.
 Data (all read only, ~110 MB): 10 kite day files, 2 book files, 2 trades files, 30 kday packs, 29 Dec live log + candidates, 29 Dec news-live / rss-night files.
+### E4 RESULT (run 30 Dec 2026 ~20:0x IST, spec 75377ec unchanged; scripts unchanged) - PASS (all three). Nothing to fix before the season.
+(a) 30 Dec, first T6 day: live 'open = pre-open price' = Zerodha official 09:15 open for 10/10 candidates (ADANIPOWER 186.89, KFINTECH 990, NAM-INDIA 968.1, IDFCFIRSTB 79.94,
+    POONAWALLA 518.4, MPHASIS 2263, ADANIENSOL 1255, ANANDRATHI 2484.9, WAAREEENER 1915.5, M&MFIN 261.05); reactions |gap|/ATR20 0.03-0.18 (largest ADANIENSOL 0.183, NAM-INDIA 0.163),
+    none >= 0.5 -> live 'SELECTED 0, 0 trades' is correct. Live day: 23 results events (evening of 29 Dec), 10 tradable, 0 trades.
+(b) S1 on the 2 live trades: both have a book row < 1 min before entry (Zerodha-era book file format read without change). BELRISE BUY OBI +0.50 (agree +0.50) keep; TARIL SELL OBI -0.18
+    (agree +0.18) keep. Implementation output only, not S1 evidence.
+(c) S2 on 29 Dec: CHECK1 all 6 live tradable candidates identical (atr20 / to20 / pclose deviation 0.0%); CHECK2 scorer H12 qualifiers none = live SELECTED none; res universe 6 of 22 events,
+    oth 5; S2 picks none (best pred 0.068). 30 Dec can be scored after tomorrow's 09:05 pack.
+Readiness for the Jan 2027 season: live event capture (T3 + H29 fallback), holidays (E2a), fills (T4), open (T6), S1 and S2 scorers all checked on real live days. E4 = implementation check, not counted.
+V0.2 hypotheses tried: 56, survivors 3.
