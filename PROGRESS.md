@@ -3528,3 +3528,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - Baseline archived AFTER-2026-12-29 (= Wed 30 Dec morning baseline).
 - WAITING FOR AMIT: Sharekhan-backup feed install (asked 28 Dec 21:14); M1/M2 market-adaptive exits; hint replay of 28 Dec.
 - 29 Dec 17:0x APP BUILD (daily block): false 09:20 feed alert fixed (check from 09:25) + "feed is back" message; V0 days/trades now readable by Amit's account only (before: anyone who signed up); Manual Trades + Dashboard links on phones; order guard for steps 7/8 (paper only, not connected). 2.5 of 5 credits used. Engine, feed, trading rules untouched. Laptop copy of the .md files NOT done (folders not attached) -> next link. Details + open questions: APP-BUILD.md 29 Dec.
+- 30 Dec 08:5x V0.1: night 29 Dec COVERED (late poll 23:59), config OK -> 30 Dec ADMISSIBLE for Alpha #1 (paper); certification after the close if replay = live. Nights covered 3 of 9; certified days 0.
