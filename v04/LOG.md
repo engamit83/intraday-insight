@@ -54,3 +54,4 @@
 - 29 Dec 17:1x HQ: separate report for every minute 09:20-09:25 (Amit 17:15), 5.1-5.6 in RULE-REPORTS.md. No program change.
 - 29 Dec 17:2x HQ: s1-past-all-tests built (all rules, main + background, past); main 95/95 reproduced. WAITING FOR AMIT: laptop locked - unlock it, or double-click D:\intraday\intraday-insight\v04\tools\s1-past-all-tests.bat (654 background trades).
 - 29 Dec 17:4x HQ: full-day option recorder built, tested on a fake server, installed (run-s1-live.bat line added, backup run-s1-live-before-dayrec.bat). S1 program unchanged (f2fb7f20). First run 30 Dec.
+- 30 Dec 09:5x HQ: daily S1 report sent. MAIN 6 trades, 2 wins, -9,948 (running -13,866 in 2 days, 8 trades, 2 wins); BACKGROUND 64, 33 wins, -7,073 (running -20,194); replay = live 70/70; Rs 1 lakh version -2,254 (running -6,172). Day 1 of 15 counted. Full-day recorder connected 09:39:51, disk 795 GB free.
