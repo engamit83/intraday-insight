@@ -69,7 +69,7 @@ export default function Login() {
           <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
             <TrendingUp className="h-6 w-6 text-primary" />
           </div>
-          <span className="text-2xl font-bold text-foreground">TradeAI</span>
+          <span className="text-2xl font-bold text-foreground">TRD App</span>
         </div>
 
         {/* Auth Card */}
@@ -164,7 +164,7 @@ export default function Login() {
         </div>
 
         <p className="text-center text-sm text-muted-foreground mt-4">
-          Secure AI-powered trading signals
+          Paper trades only. No real money is used.
         </p>
       </div>
     </div>
