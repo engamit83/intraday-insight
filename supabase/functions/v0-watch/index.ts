@@ -23,9 +23,13 @@ Deno.serve(async (req) => {
   const now = Date.now()
   const day = new Date(now + 330 * 60_000).toISOString().slice(0, 10)
   const lastSent = (key: string) => sb.from('system_logs').select('created_at').eq('source', 'notify').eq('message', `${key}-${day}`).order('created_at', { ascending: false }).limit(1).maybeSingle()
+  // alerts go to one phone (Amit's), so they are about his engine only: the user of the 'feed' token
+  const { data: own, error: ownErr } = await sb.from('internal_job_tokens').select('user_id').eq('name', 'feed').maybeSingle()
+  const owner = (own as { user_id?: string } | null)?.user_id
+  if (ownErr || !owner) return json({ error: 'owner unknown' }, 500)
   const [k, d, off, back] = await Promise.all([
     sb.from('kite_session').select('saved_at').eq('id', 1).maybeSingle(),
-    sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count').eq('day', day).maybeSingle(),
+    sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count').eq('user_id', owner).eq('day', day).maybeSingle(),
     lastSent('feed-off'), lastSent('feed-back'),
   ])
   const at = (r: { data: { created_at: string } | null }) => (r.data ? Date.parse(r.data.created_at) : null)
