@@ -27,6 +27,8 @@ Third script (26-min clip) = same words as podcast 12:32-51:03, no extra rule (w
 RULE 3 DETAIL (30 Dec 15:3x, tools/rule3-candle-length.py) [PODCAST + DATA]: "last candle" = 15-MINUTE candle 15:15-15:30, not 15:29. Evidence: he switches to the 15-min chart (P32:33) and the prices he reads for 1 Feb (P36:05: 18990 / 19000 / 18630) = POWERINDIA real 09:15-09:30 candle exactly; no change of chart said before 43:14; Bajaj Finance 1 Feb open 930.8 is inside (926.25-933). That example fits every length, so it alone proves nothing.
 F7 live program uses the 15:29 1-min candle -> change to 15:15-15:30. Effect 29+30 Dec: main 8/8 outside either way (no change); background inside 31 of 82 instead of 22 (1 no data). STILL OPEN: full low-high (used) or only open-close; his example fits both.
 
+SEPARATE TEST "5+5" (AMIT 30 Dec 15:34: "we will make a chnage a bit or a seperte test, where we will take as before 5 +5 stocks gainers and losses - and apply all rules on these stocks"): top 5 gainers + top 5 losers after 9:15, rules 1 and 3-10 on each stock, one lot each; gainers and losers shown separately. Runs next to the main "first stock" version, never mixed. CLAUDE'S READING (told to Amit 15:35): a stock that fails a rule is dropped, not replaced by number 6.
+
 ## THE REVIEWER'S CONS - each: is it true on our data? then how to remove it
 C1 needs very fast action (R5:16) | C2 stops are big: one stop can take 2-3 wins (R5:30-5:56, R7:48) | C3 very hard by hand (R6:05) | C4 poor option liquidity in the first 30 s (R6:27) | C5 only 1-2 lots (R6:48)
 
