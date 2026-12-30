@@ -80,3 +80,23 @@ Still not in any transcript -> ASSUMPTIONS for v1 (Amit asked HQ to choose): doj
 1-MINUTE MAPPING (past data, approximation only): stock + option first candle = 09:15:00-09:15:59; entry only if the 09:16 candle breaks the option's first-candle high (fill = that high, or the 09:16 open if higher); stop/target/09:30 on 1-min candles.
 Data: past = Kite 1-min candles of ACTIVE option contracts only (Dec expiry data is lost after expiry - download first); live = record option ticks 09:14-09:35 and build 30-s candles.
 Open before running: Amit's OK on this spec, the Dec download, and how live option ticks are recorded (V0 feed vs separate recorder).
+
+## RE-READ 30 Dec 2026 12:3x (Amit 12:26: exact copy, not an inch missed) - full podcast, minute marks
+RAJESH'S OWN WORDS vs OUR LIVE S1
+| # | Rajesh (time in the podcast) | Our S1 now | Same? |
+|---|---|---|---|
+| 1 | NSE gainers/losers, F&O securities; "I like selling" -> losers list; after 9:15 take the FIRST script that comes (18:31-19:28) | top 5 gainers + top 5 losers | NO |
+| 2 | One trade, book it, "good night"; warns against a 2nd and 3rd trade (17:36, 1:09:07, 1:12:16) | up to 10 trades a day | NO |
+| 3 | skip slow stocks, Concor (19:28) | skipped, our cut = Concor's 10-day range | yes, number is ours |
+| 4 | wait 30 seconds, fixed (20:14) | same | YES |
+| 5 | trigger = after that the stock BREAKS ITS OPEN PRICE (made a high, then broke the open downwards -> put) (20:33-20:56); also "first candle red stays red 15 min" (28:18) | colour of the first 30-s candle | NO, close |
+| 6 | open inside the previous day's last candle -> no entry; must open outside it (43:14, 43:47) | same | YES |
+| 7 | ATM only, never OTM (29:59) | same | YES |
+| 8 | looks at depth; 3000 had no liquidity -> 3100 (51:28) | only checks that a buyer and a seller exist | NO, too weak |
+| 9 | option entry above its first ONE-MINUTE candle's high (56, second candle opened 65) (51:54-52:05); entry usually 9:15:40-9:16 (15:57); even the 4th minute was a valid entry (50:35) | above the first 30-s high, only until 9:16 | NO |
+| 10 | exit: "10% a day", book it when it is there (2:12, 4:42); on the charts he stays until 9:25-9:30 and is then out whatever happens (50:53, 48:41) | +10%, else 9:30 | mostly |
+| 11 | stop loss exists, leave at the stop (49:01); LEVEL NOT GIVEN | option's first-candle low (reviewer) | not from him |
+| 12 | single lot (52:52) | same | YES |
+CORRECTION: on 30 Dec 10:4x HQ told Amit that +10% came only from the reviewer. Wrong: Rajesh also says 10% a day.
+He also says the paid course adds pivot points for entry/exit (1:13:38) - not explained, so we cannot copy that part.
+OPEN - ASK AMIT, not decided: stop level; exit +10% or hold to 9:25-9:30; what counts as "no liquidity"; what if the first losers script gives no entry.

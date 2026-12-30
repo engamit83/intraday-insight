@@ -56,3 +56,4 @@
 - 29 Dec 17:4x HQ: full-day option recorder built, tested on a fake server, installed (run-s1-live.bat line added, backup run-s1-live-before-dayrec.bat). S1 program unchanged (f2fb7f20). First run 30 Dec.
 - 30 Dec 09:5x HQ: daily S1 report sent. MAIN 6 trades, 2 wins, -9,948 (running -13,866 in 2 days, 8 trades, 2 wins); BACKGROUND 64, 33 wins, -7,073 (running -20,194); replay = live 70/70; Rs 1 lakh version -2,254 (running -6,172). Day 1 of 15 counted. Full-day recorder connected 09:39:51, disk 795 GB free.
 - 30 Dec 12:2x HQ: Amit 12:25 = exact replica first, tailor later. Differences listed, pending block in START-HERE; install after 15:30.
+- 30 Dec 12:4x AMIT 12:26: S1 must be an EXACT copy of Rajesh first, tailor later. HQ re-read the full podcast: 5 differences (first script only, one trade, break of open price, depth check, option 1-minute high / later entry). Live program not changed; waiting for Amit's answers on 4 points he never states.
