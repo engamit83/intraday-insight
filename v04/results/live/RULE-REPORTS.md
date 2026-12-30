@@ -182,3 +182,10 @@ Daily live tests already cover both. Past main trades: done (95, numbers in each
 ---
 ## OVERALL THOUGHT (Claude, 29 Dec)
 Main trades are few (2 on 29 Dec, about 4 a day in the past test), so 15 days give roughly 30-70 main trades: enough to see a direction, probably not enough for proof. Background trades give more evidence; the main trades decide. If a rule is still unclear on day 15, the honest answer is "test longer", not a guess.
+
+## CHECK 30 Dec 14:4x (Amit 14:33): "opened inside yesterday's last candle = no trade" [TICK + V0 15:29 candles, a separate source]
+MAIN: 8 of 8 trades opened outside -> rule followed on both days.
+BACKGROUND: rule was NOT applied (the program applies slow + last-candle rules only to MAIN; the label "qualifying stocks" was wrong). 29 Dec 3 of 18 inside (-851), 30 Dec 19 of 64 inside (-13,385), UJJIVANSFB no candle (-2,576).
+Inside together: 22 trades, 9 wins, -14,236. Outside: 59 trades, 29 wins, -3,383. Slow-stock rule was not applied to the background either; how many were slow is not checked yet.
+All background totals and background rule tests so far include these trades. TO DO after 15:30: background = only stocks that pass both rules; old totals re-counted.
+Also: KPITTECH 30 Dec opened 539.65, candle 539.75-541 -> just OUTSIDE (earlier "probably inside" was wrong). IRFC outside. Slow rule for both not checked yet.
