@@ -931,3 +931,16 @@ DECISION (frozen rule met: 100% >= 99% on every day): INSTALLED 29 Dec ~20:2x IS
 21 Dec identical (BELRISE +1.77R), 22 Dec TARIL not selected (official gap -0.36 ATR; the live trade was -0.65R), 23 + 24 Dec 0 trades both. Old-code replay = the live record exactly.
 LIVE RECORD KEPT AS TRADED (no rewrite): 2 trades +1.12R; the TARIL trade is marked 'taken by the first-tick open, not an H12 trade under the corrected open'.
 Laptop v02-live.mjs md5 5e6d2ad0 (22,266 b); backup v02-live-before-t6.mjs (md5 ab40e2d4). Undo = copy the backup over v02-live.mjs. Live from 30 Dec. T6 = measurement, not counted.
+
+## E4 - JAN-SEASON READINESS DRY RUN 2 (registered 30 Dec 2026 ~19:5x IST by the daily session, BEFORE any of the files below is loaded; implementation checks, not counted)
+Why: the Jan 2027 results season (first large reporters ~9-15 Jan) is the first real test of the live program and of both shadows. T6 went live today; S1 has never been run on a
+real live trade with a Zerodha-era book file; S2 was dry-run once (E3). Every part must be proven working BEFORE the season, not discovered broken in it.
+(a) FIRST T6 DAY (30 Dec): for the 10 'tradable candidates' (cands-live-2026-12-30.json), Zerodha's official open = open of the 09:15 candle in V0's data\kite\day\2026-12-30\SYM.csv
+    (read only). PASS = the 'open = pre-open price' values in today's v02-live log equal the official open for 10/10, and |open/pclose - 1| / atr20 (live atr20 + pclose) < 0.5 for
+    every candidate (so 'SELECTED 0' was right). Any miss -> written here and fixed outside market hours before 4 Jan.
+(b) S1 IMPLEMENTATION (s1_book_shadow.py, unchanged) on the 2 live trades (trades-live-2026-12-21.csv BELRISE, -22.csv TARIL) with V0's book-2026-12-21/22.csv (read only).
+    PASS = both trades get a book row <= 3 min before entry and an OBI value (not 'no data'); a format error = fix the script before January. OBI / keep-skip printed as
+    implementation output only - NOT S1 evidence (S1 counts live trades from the Jan season, spec 12 Dec).
+(c) S2 SCORER on 29 Dec (kday-2026-12-29 now packed; s2_shadow.py unchanged): E3 checks 1 + 2 must hold (every live tradable candidate in the scorer's universe with atr20 / to20 / pclose
+    within 1%; scorer's H12 qualifiers = the live SELECTED list, which was empty). Picks / R printed as implementation output only, not S2 evidence.
+Data (all read only, ~110 MB): 10 kite day files, 2 book files, 2 trades files, 30 kday packs, 29 Dec live log + candidates, 29 Dec news-live / rss-night files.
