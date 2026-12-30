@@ -1,18 +1,31 @@
-# V0.4 ONE PAGE - read this BEFORE every answer, test or report (created 30 Dec 2026 14:4x after Amit 14:40: "how can i make u do things better without forgetting important information")
-GOAL (Amit): test Rajesh's strategy exactly -> find its flaws -> fix them one by one -> only then think about money. PAPER ONLY.
+# V0.4 ONE PAGE - read this BEFORE every answer, test or report (Amit 30 Dec 14:40; rebuilt 14:5x after Amit 14:52)
+OUR WORK (Amit 14:52): 1 make exact rules from BOTH scripts (podcast = overall, reviewer = exact details) -> 2 check whether the reviewer's cons are true -> 3 remove them with testing. PAPER ONLY.
+P = Rajesh podcast minute, R = reviewer minute.
 
-## The 17 rules (podcast minute) - every trade is checked against ALL of them
-1 stock options only (14:15) | 2 Rs 40-70k (15:40) | 3 NSE gainers/losers, F&O, after 9:15 (18:21) | 4 first stock on the list, he prefers losers (18:56, 19:22)
-5 not slow, like Concor (19:28) | 6 open not inside yesterday's last candle (43:14) | 7 wait 30 s (20:14) | 8 stock breaks its opening price: below = put, above = call (20:33, 44:27)
-9 at-the-money (29:59) | 10 not enough buyers/sellers = next strike (51:28) | 11 option above its first-minute high (52:05) | 12 entry by about the 4th minute (15:57, 50:35)
-13 take about 10% (2:12, 4:42) | 14 out by 9:25-9:30 (50:53) | 15 stop-loss, leave when hit (49:01) | 16 one lot (52:52) | 17 one trade a day (17:36)
-NOT FROM RAJESH, to be filled from testing (Amit 12:53): stop level | how much liquidity is enough | first stock gives no entry.
-Sign only, not a rule: option open and low almost the same (48:03, 51:54).
+## THE STRATEGY
+1 stock options only, no index (R1:16, P14:15)
+2 stocks: NSE gainers/losers list, F&O, after 9:15, first on the list; he prefers losers (P18:21-19:22); only stocks with liquid options (R1:22, R6:27)
+3 skip slow stocks like Concor (P19:28)
+4 no trade if it opened inside yesterday's last candle (P43:14)
+5 wait for the first 30 seconds (P20:14, R1:29)
+6 side: first 30-s candle red = put, green = call (R1:51) = price below / above its open (P20:33)
+7 at-the-money strike at the close of that candle (R2:10, P29:59); not enough buyers/sellers = next strike (P51:28)
+8 buy when the option breaks the high of its own first 30-s candle (R2:34). Rajesh shows the 1-minute candle only because he has no 30-s chart (P26:25)
+9 entry between 9:15:30 and 9:16 (R2:42, P15:57)
+10 stop = low of that same option candle (R3:58; P49:01 says a stop exists)
+11 target +10% (R2:49, P2:12)
+12 out by 9:30 (R0:16, P50:53)
+13 1 lot, at most 2 (P52:52, R6:48)
+OPEN, decided by testing: how much liquidity is enough | one trade a day (P17:36) or several stocks (R5:24) | how many from the list | exact line for slow | first stock gives no entry.
+NOT IN ANY SCRIPT, ours: next month's option near expiry; no trade if the first candle has no colour.
 
-## How Claude answers (no exceptions)
+## THE REVIEWER'S CONS - each: is it true on our data? then how to remove it
+C1 needs very fast action (R5:16) | C2 stops are big: one stop can take 2-3 wins (R5:30-5:56, R7:48) | C3 very hard by hand (R6:05) | C4 poor option liquidity in the first 30 s (R6:27) | C5 only 1-2 lots (R6:48)
+
+## HOW CLAUDE ANSWERS (no exceptions)
 A. Numbers and picks come only from the program or a script run on recorded data, never from memory or by eye.
-B. Each trade shows the 17 rules as passed / failed / NOT CHECKED. One NOT CHECKED -> "not confirmed", no result given.
-C. Every statement is one of: RAJESH (minute) / FROM TESTING (numbers) / CLAUDE'S SUGGESTION. Nothing unlabelled.
-D. What a report does NOT cover is written at its top, not found later by Amit.
-E. No new idea, test or variant before the exact version is running, unless Amit asks.
+B. Each trade shows the 13 rules as passed / failed / NOT CHECKED. One NOT CHECKED -> "not confirmed", no result given.
+C. Every statement is one of: PODCAST (minute) / REVIEWER (minute) / FROM TESTING (numbers) / CLAUDE'S SUGGESTION.
+D. What a report does NOT cover is written at its top.
+E. No new idea or variant outside the open points and the 5 cons, unless Amit asks.
 F. A wrong number is corrected in the next message, with what it changes.

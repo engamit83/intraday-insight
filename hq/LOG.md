@@ -63,3 +63,4 @@
 - 30 Dec 14:3x HQ CORRECTION: gainers pick by his rules today is open (IRFC came before INDIGO); INDIGO +173 not confirmed. Told Amit.
 - 30 Dec 14:4x HQ: last-candle rule checked for all 90 live trades: main 8/8 OK, background NOT filtered (22 of 82 inside). Fix + recount after 15:30.
 - 30 Dec 14:4x AMIT 14:40: wants the strategy tested properly without forgotten rules. v04/RULES.md (one page) created, read before every answer.
+- 30 Dec 14:5x AMIT 14:52: ONE strategy from both scripts (podcast overall + reviewer exact), then check + remove the reviewer's cons. RULES.md rebuilt (13 rules, 5 open points, 5 cons). S1-R (Rajesh only) dropped.
