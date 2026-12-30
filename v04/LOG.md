@@ -62,3 +62,4 @@
 - 30 Dec 14:2x AMIT 14:16: also test the gainers mirror of S1-R, separately. 30 Dec by his rules: losers no trade, gainers INDIGO +173.
 - 30 Dec 14:3x HQ CORRECTION: gainers pick by his rules today is open (IRFC came before INDIGO); INDIGO +173 not confirmed. Told Amit.
 - 30 Dec 14:4x HQ: last-candle rule checked for all 90 live trades: main 8/8 OK, background NOT filtered (22 of 82 inside). Fix + recount after 15:30.
+- 30 Dec 14:4x AMIT 14:40: wants the strategy tested properly without forgotten rules. v04/RULES.md (one page) created, read before every answer.

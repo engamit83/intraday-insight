@@ -1,4 +1,5 @@
 # V0.4 "STRATEGIES" - start here
+**FIRST READ v04/RULES.md (one page: the goal, the 17 rules, how to answer) - before every answer, test or report.**
 **WHO WORKS ON V0.4 (Amit 28 Dec 12:26): the HQ chat "nazdaq" does ALL V0.4 work (and is also HQ for now). The separate V0.4 chat does NOT work on V0.4.**
 **THE RULES = the 'S1 FINAL' block at the top of v04/STRATEGIES.md (Amit 12:24).**
  (owner Amit, created by HQ 28 Dec 2026 00:34 IST)
