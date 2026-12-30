@@ -3530,3 +3530,12 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 29 Dec 17:0x APP BUILD (daily block): false 09:20 feed alert fixed (check from 09:25) + "feed is back" message; V0 days/trades now readable by Amit's account only (before: anyone who signed up); Manual Trades + Dashboard links on phones; order guard for steps 7/8 (paper only, not connected). 2.5 of 5 credits used. Engine, feed, trading rules untouched. Laptop copy of the .md files NOT done (folders not attached) -> next link. Details + open questions: APP-BUILD.md 29 Dec.
 - 30 Dec 08:5x V0.1: night 29 Dec COVERED (late poll 23:59), config OK -> 30 Dec ADMISSIBLE for Alpha #1 (paper); certification after the close if replay = live. Nights covered 3 of 9; certified days 0.
 - 30 Dec 15:5x V0.1: 30 Dec = first day meeting all V6 conditions (night covered, config OK, replay = live identical); Copilot confirmation pending (R-033 unsent, app closed). Alpha #1 paper: CGCL BUY (Tier 2) 222.54 -> 215.70, stop, -1.17R after cost; Tier 1 no trades.
+
+### 30 Dec 16:00 DAILY REVIEW - V0
+- Phone login 08:09 -> feed on by itself 09:00:09. Live: 0 trades, Rs 0. 10 picks: PWL, MANAPPURAM, TATACOMM SELL skipped by C (78.6-81.4% up); ABCAPITAL, TRENT, WOCKPHARMA, BAJAJFINSV, SBICARD BUY stopped by the trap filter (Nifty +0.32% by 09:20); INOXWIND, GMDCLTD no entry. Nifty closed -0.68%.
+- Live since rule C (21 Dec): 6 trading days with a feed at 09:20, 9 trades, -1,300, 2 losing days (23, 24 Dec), none since.
+- EXACT: replay (own picks, baseline AFTER-2026-12-29) = live and = live shadow program on all 24. Grid STEP/OLD/T07/SIMPLE/R2S/FXNOW: C + E2 all 0; NOC -2,205/-2,205/-2,205/+2,083/-2,004/-1,373; C2 +2,291/+45/+2,291/+3,168/+45/+310. 11-day board -> FINDINGS X12e.
+- Recorders: LATE 219 trades +95,541 -> 33 days, 4,736, -8,56,177. PRE-OPEN 10 trades -11,883 -> 32 days, 320, -73,789.
+- FEED OUTAGES (laptop internet): ~11:19-11:41 (22 min) and ~14:05-14:08. Third day in a row with a drop at ~11:20 (28 Dec 11:20-11:22, 29 Dec 11:23-11:27). Not a clean V1 day. Amit asked to check router / power.
+- 09:20 false feed-off alert gone after the 29 Dec fix.
+- WAITING FOR AMIT: Sharekhan-backup feed install; market-adaptive exits test (M1/M2); internet/router check; delete old app candles; step 5 (own Kite key per user or one).
