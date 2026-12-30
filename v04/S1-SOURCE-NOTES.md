@@ -107,3 +107,7 @@ OPEN - ASK AMIT, not decided: stop level; exit +10% or hold to 9:25-9:30; what c
 Opened 10,908 = exactly the -10% price limit (prev close 12,120), rose to 11,388, back at 10,908 at 09:18, stuck there with 0 buyers and 51,000-58,000 shares for sale; first trade BELOW the open 09:24:56, after his 4th minute -> NO TRADE.
 11000 PE (lot 50): first minute open/high 582.10, low about 391, close 399.95 (own ticks only from 09:15:20). At the break it traded about 643, next minute high 729 (+13%); its buyer/seller list was frozen for those seconds, so a real fill price is unknown.
 For S1-R: a stock that opens AT its price limit cannot fall below its open until the limit is widened -> record such cases. Real strike step = 250, nearest strike to 10,908 = 11,000.
+
+### 30 Dec by Rajesh's rules [TICK] (Amit 14:10-14:16)
+LOSERS: DIXON break of open 09:24:56 (too late), LAURUSLABS put gap 8.2% at 09:16 (7.8% at the break; if accepted -2,805), BSE put 4150/4200 never above its first-minute high, KAYNES put gaps 8-28% -> NO TRADE (5% limit = ours).
+GAINERS mirror: the first five on the list had no usable option at 09:15:30; INDIGO 5400 CE gap 1.1%, crossed its first-minute high 181.40 at 09:16:31, buy 181.85, best 198.00 (target 200.04 missed), sold 183.75 at 09:30 -> +173 net.
