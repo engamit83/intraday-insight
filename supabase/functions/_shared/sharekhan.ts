@@ -12,6 +12,8 @@
 //    codes (e.g. INFY and ICICIBANK both 1594). Codes are resolved from the
 //    scripcodes table (synced from Sharekhan's own master list) instead.
 
+// @ts-ignore - esm.sh serves crypto-js with a default export at runtime; the
+// @types/crypto-js declaration uses `export =`, so a default import type-errors.
 import CryptoJS from 'https://esm.sh/crypto-js@4.1.1'
 import type { Candle } from './indicators.ts'
 

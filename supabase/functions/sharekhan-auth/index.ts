@@ -28,6 +28,8 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+// @ts-ignore - esm.sh serves crypto-js with a default export at runtime; the
+// @types/crypto-js declaration uses `export =`, so a default import type-errors.
 import CryptoJS from "https://esm.sh/crypto-js@4.1.1";
 
 const corsHeaders = {

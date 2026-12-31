@@ -22,6 +22,8 @@
 // over HTTPS, and is never written to logs.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+// @ts-ignore - esm.sh serves crypto-js with a default export at runtime; the
+// @types/crypto-js declaration uses `export =`, so a default import type-errors.
 import CryptoJS from 'https://esm.sh/crypto-js@4.1.1'
 import { corsHeaders } from '../_shared/auth.ts'
 import { loadStoredSharekhanToken, resolveScripCodes, fetchCandles, delay } from '../_shared/sharekhan.ts'

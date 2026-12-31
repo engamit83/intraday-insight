@@ -10,6 +10,8 @@
 // The access token is never logged and never shown on the page.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1'
+// @ts-ignore - esm.sh serves crypto-js with a default export at runtime; the
+// @types/crypto-js declaration uses `export =`, so a default import type-errors.
 import CryptoJS from 'https://esm.sh/crypto-js@4.1.1'
 
 // Plain text on purpose: Supabase rewrites text/html to text/plain on the default domain (docs: Edge Functions limits), so the phone shows these lines as they are.
