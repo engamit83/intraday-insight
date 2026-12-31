@@ -39,6 +39,14 @@ RULES 7+8 CANDLE CONFIRMED 31 Dec: high/low = the wider of the exchange field an
 
 AMIT 31 Dec 10:03: "I have taken 5% but will u be able to find out enough number of buyers n sellers ... will u able to find out from test" -> gap limit 5% = accepted by Amit; "enough buyers and sellers" tested daily: at least 1 / 2 / 3 / 5 lots waiting on both sides at 09:15:30 (live uses 1 lot). Other gap limits stay as a report line only.
 
+WHAT THE SCRIPTS SAY ABOUT "ENOUGH BUYERS AND SELLERS" (AMIT 31 Dec 10:48 "interate thru the scripts and see if we have the answer always refer the spec"; both scripts searched 31 Dec):
+- NO NUMBER in either script (no lots, no gap %).
+- R1:22 choose stocks that are well liquid, whose option contracts are liquid and move well; R6:27-6:41 trouble comes when you do not choose stocks whose options are USUALLY liquid -> liquidity is a STOCK CHOICE MADE BEFOREHAND. We check it only at 09:15:30 = GAP IN OUR RULE 1, to test: a list of usually liquid option stocks made from earlier days.
+- P51:28 at WAAREE 3000 he sees no depth (price stands still: 3, 3, 3...) -> takes 3100. = our "next strike".
+- P52:05-52:13 option high 56, no depth, he gets in only at 65 and still earns (91-100) -> a worse price is accepted, trade not dropped. P52:37 "even 30 of the 40 is fine".
+- P52:52, R6:48 only 1 lot (2 at most) because of this.
+SIGN NOT IN OUR RULES: P47:55-48:26 + P51:54 the good option has OPEN = LOW (almost same) -> keeps rising. First look, 61 trades, tools/r10-open-low.py: low within 0.2% of open 28 trades 12 wins -6,677 | 1% 37 / 19 / +2,039 | 2% 41 / 23 / +5,186 | more than 2% 20 / 10 / -7,895 -> unclear, test further; he describes it on charts, does not call it a must.
+
 ## THE REVIEWER'S CONS (script re-read 30 Dec 16:0x, AMIT 16:02 "note that down properly") and what our data says so far [TICK, 29+30 Dec, all F&O stocks that passed the 10 rules: 48 trades, 26 wins, -9,936; TWO DAYS = far too few to decide]
 C1 needs fast action, also in several stocks (R5:16-5:30): buy signal comes 6-12 s after 09:15:30 -> TRUE by hand, no problem for a program (buying 5 s late cost -0.2% / +1.2% on the two days)
 C2 stops are big, one stop can take the profit of 2-3 trades, "big red flag" (R5:30-5:56); risk bigger than the 10% reward (R7:39-7:56): average win 1,283, average loss 1,969 = one loss takes about 1.5 wins -> TRUE, smaller than he says
