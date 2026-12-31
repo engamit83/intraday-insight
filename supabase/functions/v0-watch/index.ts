@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
   if (ownErr || !owner) return json({ error: 'owner unknown' }, 500)
   const [k, d, off, back] = await Promise.all([
     sb.from('kite_session').select('saved_at').eq('id', 1).maybeSingle(),
-    sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count').eq('user_id', owner).eq('day', day).maybeSingle(),
+    sb.from('v0_days').select('updated_at, net_rs, open_count, closed_count, picks').eq('user_id', owner).eq('day', day).maybeSingle(),
     lastSent('feed-off'), lastSent('feed-back'),
   ])
   const at = (r: { data: { created_at: string } | null }) => (r.data ? Date.parse(r.data.created_at) : null)

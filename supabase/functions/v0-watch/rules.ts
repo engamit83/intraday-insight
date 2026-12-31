@@ -1,9 +1,16 @@
 // Pure decision for v0-watch (no network), so it can be tested at any clock time.
-export type DayRow = { updated_at: string; net_rs: number | null; open_count: number | null; closed_count: number | null }
+export type DayRow = { updated_at: string; net_rs: number | null; open_count: number | null; closed_count: number | null; picks?: { why?: string }[] | null }
 export type Alert = { key: string; text: string; everyMin: number }
 // NSE weekday holidays. Add new years here AND in the laptop's data\nse-holidays.json.
 export const HOLIDAYS = new Set([ // 2027: NSE circular CMTR78111 (22 Dec 2026)
   '2026-12-25', '2027-01-26', '2027-03-10', '2027-03-22', '2027-03-26', '2027-04-14', '2027-04-15', '2027-04-19', '2027-05-17', '2027-06-16', '2027-10-29'])
+
+// 31 Dec: a day without trades says why, in the engine's own reasons (nothing is added when the laptop sent no reasons)
+const WORDS: [string, string][] = [['market', 'market against'], ['trap', 'trap filter'], ['circuit', 'circuit limit'], ['none', 'no break'], ['other', 'other rule']]
+export function whyNoTrade(picks?: { why?: string }[] | null): string {
+  if (!picks?.length || !picks.every((p) => p.why)) return ''
+  return ` ${picks.length} stocks picked: ${WORDS.map(([k, w]) => [picks.filter((p) => p.why === k).length, w]).filter(([c]) => c).map(([c, w]) => `${c} ${w}`).join(', ')}.`
+}
 
 // offAt / backAt = when today's last 'feed off' / 'feed back' message was sent (null = none today)
 export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string; offAt?: number | null; backAt?: number | null }): Alert | null {
@@ -26,7 +33,7 @@ export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow 
   }
   if (m >= 940 && m <= 960 && i.dayRow) {
     const n = Math.round(i.dayRow.net_rs ?? 0), c = i.dayRow.closed_count ?? 0, o = i.dayRow.open_count ?? 0
-    return { key: `day-result-${day}`, everyMin: 600, text: c + o === 0 ? '📄 Today: no paper trades.' : `${n >= 0 ? '✅' : '🔻'} Today: ${n >= 0 ? '+' : '-'}₹${Math.abs(n).toLocaleString('en-IN')} net, ${c} closed trade${c === 1 ? '' : 's'}${o ? `, ${o} still open` : ''} (paper money)` }
+    return { key: `day-result-${day}`, everyMin: 600, text: c + o === 0 ? `📄 Today: no paper trades.${whyNoTrade(i.dayRow.picks)}` : `${n >= 0 ? '✅' : '🔻'} Today: ${n >= 0 ? '+' : '-'}₹${Math.abs(n).toLocaleString('en-IN')} net, ${c} closed trade${c === 1 ? '' : 's'}${o ? `, ${o} still open` : ''} (paper money)` }
   }
   return null
 }

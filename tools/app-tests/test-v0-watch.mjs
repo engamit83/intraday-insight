@@ -1,6 +1,6 @@
 // clock tests for supabase/functions/v0-watch/rules.ts - run: node --experimental-strip-types tools/app-tests/test-v0-watch.mjs
 import assert from 'node:assert/strict'
-import { decide } from '../../supabase/functions/v0-watch/rules.ts'
+import { decide, whyNoTrade } from '../../supabase/functions/v0-watch/rules.ts'
 const at = (t, d = '2026-12-30') => Date.parse(`${d}T${t}:00+05:30`)
 const go = (t, { login = '08:12', post = null, d = '2026-12-30', row, off = null, back = null } = {}) => decide({ now: at(t, d), savedAt: login ? at(login, d) : null,
   dayRow: post || row ? { updated_at: new Date(at(post ?? t, d)).toISOString(), net_rs: 0, open_count: 0, closed_count: 0, ...row } : null, loginUrl: 'L', offAt: off && at(off, d), backAt: back && at(back, d) })
@@ -17,4 +17,8 @@ const cases = [
   ['Saturday', go('11:00', { d: '2027-01-02' }), null], ['holiday 26 Jan', go('11:00', { d: '2027-01-26' }), null],
 ]
 for (const [n, a, want] of cases) assert.equal(key(a), want, n)
+const quiet = (picks) => go('15:40', { row: { updated_at: new Date(at('15:39')).toISOString(), net_rs: 0, open_count: 0, closed_count: 0, picks } }).text
+assert.equal(quiet([{ why: 'trap' }, { why: 'trap' }, { why: 'none' }, { why: 'market' }]), '📄 Today: no paper trades. 4 stocks picked: 1 market against, 2 trap filter, 1 no break.')
+for (const p of [undefined, null, [], [{}, { why: 'trap' }]]) assert.equal(quiet(p), '📄 Today: no paper trades.', 'no reasons sent = nothing added')
+assert.equal(whyNoTrade([{ why: 'other' }]), ' 1 stocks picked: 1 other rule.')
 console.log(`v0-watch ${cases.length}/${cases.length} OK`)

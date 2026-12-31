@@ -18,13 +18,21 @@ const log = (s) => { try { fs.appendFileSync(path.join(HERE, `v0-upload-${DAY}.l
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const secIst = () => { const d = nowIst(); return d.getUTCHours() * 3600 + d.getUTCMinutes() * 60 }
 
+// 31 Dec (Amit 09:27: the Trades screen looked broken because it was empty): why each of today's stocks was not traded.
+// Only words the live engine already wrote in sip-state (skipWhy, breadthSkip). 'none' = the engine noted no reason: still waiting, or no break by 10:15 (the screen decides by the clock).
+export function whyOf(p, tradedSyms) {
+  if (tradedSyms.has(p.sym)) return 'traded'
+  if (p.breadthSkip) return 'market'
+  const w = Object.keys(p.skipWhy ?? {})
+  return w.some((x) => x.startsWith('trap filter')) ? 'trap' : w.some((x) => x.startsWith('circuit')) ? 'circuit' : w.length ? 'other' : 'none'
+}
 export function buildPayload(day, st) {
   const by = new Map()
   for (const t of st.closed ?? []) by.set(`${t.sym}|${t.inTs}`, { ...t, open: false })
   for (const t of st.trades ?? []) { const k = `${t.sym}|${t.inTs}`; const o = by.get(k); if (o) o.re = !!t.re; else if (t.inTs) by.set(k, { ...t, open: t.exit == null, re: !!t.re }) }
   const trades = [...by.values()].map((t) => ({ sym: t.sym, dir: t.dir, re: !!t.re, entry: t.entry, inTs: t.inTs, stop: t.stop, qty: t.qty, exit: t.exit ?? null, outTs: t.outTs ?? null,
     reason: t.reason ?? null, netRs: t.netRs ?? null, R: t.R ?? null, lastPrice: t.lastPrice ?? null, open: !!t.open, breadth: t.breadth ?? null }))
-  return { day, status: typeof st.status === 'string' ? st.status : null, picks: (st.picks ?? []).map((p) => ({ sym: p.sym, dir: p.dir })), trades }
+  return { day, status: typeof st.status === 'string' ? st.status : null, picks: (st.picks ?? []).map((p) => ({ sym: p.sym, dir: p.dir, why: whyOf(p, new Set(trades.map((t) => t.sym))) })), trades }
 }
 
 async function main() {

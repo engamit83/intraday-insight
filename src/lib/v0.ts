@@ -1,7 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 
 // V0 live paper data sent by the laptop (tables v0_days / v0_trades, owner 28 Dec). Shared by Dashboard, Live Trades, Performance.
-export type V0Day = { day: string; status: string | null; picks: { sym: string; dir: string }[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
+export type V0Pick = { sym: string; dir: string; why?: string };
+export type V0Day = { day: string; status: string | null; picks: V0Pick[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
 export type V0Trade = { id: string; day: string; symbol: string; dir: string; reentry: boolean; entry: number | null; entry_time: string | null; exit: number | null;
   exit_time: string | null; reason: string | null; net_rs: number | null; last_price: number | null; is_open: boolean; qty: number | null };
 
@@ -27,4 +28,14 @@ export function streakNoLoss(days: V0Day[]): number {
   let n = 0;
   for (const d of days) { if (d.closed_count === 0 && d.open_count === 0) continue; if (d.net_rs < 0) break; n++; }
   return n;
+}
+
+// Why a picked stock was (not) traded. The laptop sends the live engine's own reason; entries are possible until 10:15 IST.
+const WHY: Record<string, string> = { traded: "Traded", market: "Market against", trap: "Trap filter", circuit: "Too close to circuit limit", other: "Stopped by another rule" };
+export function pickReason(p: V0Pick, day: string, updatedAt: string, now = Date.now()): string | null {
+  if (!p.why) return null; // days before 1 Jan 2027: the reason was not sent
+  if (p.why !== "none") return WHY[p.why] ?? null;
+  const end = Date.parse(`${day}T10:15:00+05:30`);
+  if (now < end) return "Waiting for the break";
+  return Date.parse(updatedAt) >= end ? "No break by 10:15" : "Not known (laptop stopped sending)";
 }

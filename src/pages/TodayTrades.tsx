@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
+import { pickReason, type V0Pick } from "@/lib/v0";
 
 // Today's LIVE V0 paper trades, sent by the laptop (owner 28 Dec 18:14: check the trades from the phone). Real data only.
-type Day = { day: string; status: string | null; picks: { sym: string; dir: string }[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
+type Day = { day: string; status: string | null; picks: V0Pick[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
 type Trade = { id: string; symbol: string; dir: string; reentry: boolean; entry: number | null; entry_time: string | null; exit: number | null;
   exit_time: string | null; reason: string | null; net_rs: number | null; last_price: number | null; is_open: boolean; qty: number | null };
 
@@ -67,11 +68,11 @@ export default function TodayTrades() {
               <div><p className="text-xs text-muted-foreground">Day result</p><p className={`text-lg font-bold ${tone(Number(day.net_rs))}`}>{rs(Number(day.net_rs))}</p></div>
               <div><p className="text-xs text-muted-foreground">Closed / open</p><p className="text-lg font-bold text-foreground">{day.closed_count} / {day.open_count}</p></div>
               <div><p className="text-xs text-muted-foreground">Last {days.length} days</p><p className={`text-lg font-bold ${tone(total)}`}>{rs(total)}</p></div>
-              <p className="col-span-3 text-xs text-muted-foreground">Updated {hm(day.updated_at)} · picks: {day.picks.map((p) => `${p.sym} ${p.dir}`).join(", ") || "none"}</p>
+              <p className="col-span-3 text-xs text-muted-foreground">Updated {hm(day.updated_at)}</p>
             </div>
           )}
           <div className="space-y-2">
-            {trades.length === 0 && <p className="text-muted-foreground text-sm">No trades on this day.</p>}
+            {trades.length === 0 && <p className="text-muted-foreground text-sm">No trades on this day. The stocks watched are listed below.</p>}
             {trades.map((t) => (
               <div key={t.id} className="glass-card rounded-lg p-3 flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -82,6 +83,17 @@ export default function TodayTrades() {
               </div>
             ))}
           </div>
+          {day && (
+            <div className="glass-card rounded-xl p-4 mt-4">
+              <h2 className="font-semibold text-foreground mb-2">Stocks picked at 09:20</h2>
+              {day.picks.length === 0 && <p className="text-sm text-muted-foreground">{day.status?.startsWith("skipped") ? "None: the feed started after 09:15." : "None."}</p>}
+              {day.picks.map((p) => (
+                <div key={p.sym} className="flex justify-between gap-2 text-sm py-1.5 border-b border-border last:border-0">
+                  <span className="text-foreground truncate min-w-0">{p.sym} <span className={p.dir === "BUY" ? "text-bullish" : "text-bearish"}>{p.dir}</span></span>
+                  <span className="text-muted-foreground text-right shrink-0">{pickReason(p, day.day, day.updated_at) ?? ""}</span>
+                </div>))}
+            </div>
+          )}
           <p className="text-xs text-muted-foreground mt-4">Paper trades only - no real orders. Updates every minute while the market is open.</p>
         </>
       )}

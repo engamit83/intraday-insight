@@ -1,12 +1,13 @@
 // v0-trades - the laptop sends the live V0 paper trades here (owner 28 Dec 18:14: check the trades from the phone).
 // Auth: header x-job-token = the 'feed' token the laptop already uses for feed-gateway (internal_job_tokens); another user's engine = 'feed-...'.
-// POST { day: 'YYYY-MM-DD', status, picks: [{sym,dir}], trades: [{ sym, dir, re, entry, inTs, stop, qty, exit, outTs, reason, netRs, R, lastPrice, open, breadth }] }
+// POST { day: 'YYYY-MM-DD', status, picks: [{sym,dir,why?}], trades: [{ sym, dir, re, entry, inTs, stop, qty, exit, outTs, reason, netRs, R, lastPrice, open, breadth }] }
 // Paper only: nothing here places orders. Only this function writes v0_days / v0_trades.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { corsHeaders } from '../_shared/auth.ts'
 
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 function same(a: string, b: string) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0 }
+const WHY = new Set(['traded', 'market', 'trap', 'circuit', 'other', 'none']) // why a picked stock was (not) traded, 31 Dec; an older laptop file sends none of these
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const ts = (v: unknown) => (typeof v === 'number' && v > 1e12 ? new Date(v).toISOString() : null)
 
@@ -34,7 +35,7 @@ Deno.serve(async (req) => {
   }))
   if (rows.length) { const { error } = await sb.from('v0_trades').upsert(rows, { onConflict: 'user_id,id' }); if (error) return json({ error: error.message }, 500) }
   const closed = rows.filter((r: any) => !r.is_open)
-  const picks = Array.isArray(b.picks) ? b.picks.slice(0, 20).map((p: any) => ({ sym: String(p?.sym ?? '').slice(0, 30), dir: p?.dir === 'SELL' ? 'SELL' : 'BUY' })) : []
+  const picks = Array.isArray(b.picks) ? b.picks.slice(0, 20).map((p: any) => ({ sym: String(p?.sym ?? '').slice(0, 30), dir: p?.dir === 'SELL' ? 'SELL' : 'BUY', ...(WHY.has(p?.why) ? { why: p.why } : {}) })) : []
   const { error } = await sb.from('v0_days').upsert({ user_id: me.user_id, day: b.day, status: typeof b.status === 'string' ? b.status.slice(0, 200) : null, picks,
     net_rs: closed.reduce((s: number, r: any) => s + (r.net_rs ?? 0), 0), open_count: rows.length - closed.length, closed_count: closed.length, updated_at: new Date().toISOString() }, { onConflict: 'user_id,day' })
   if (error) return json({ error: error.message }, 500)
