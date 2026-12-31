@@ -56,7 +56,8 @@ export function runStock(name, d, chain, prevC, lot, gapMax = GAP) {
     if (ok) { o = { k, c, q, gap }; break }
   }
   if (!o) return no(6, `too few buyers/sellers (${r.tried.join('; ') || 'no option recorded'})`)
-  Object.assign(r, { strike: o.k, opt: o.c.sym, lot, gap: +o.gap.toFixed(1), hi: o.q.high, lo: o.q.low }); r.rules[1] = r.rules[6] = 'ok' // the exchange's own high/low of the option at 09:15:30
+  const seen = o.c.t.filter((t) => t.sec < DEC && t.vol > 0).map((t) => t.px) // the exchange's high/low field can lag the last trade by a second or more (found 31 Dec), so both are used
+  Object.assign(r, { strike: o.k, opt: o.c.sym, lot, gap: +o.gap.toFixed(1), hi: Math.max(o.q.high, ...seen), lo: Math.min(o.q.low, ...seen) }); r.rules[1] = r.rules[6] = 'ok' // the exchange's own high/low of the option at 09:15:30
   let i = o.c.t.findIndex((t) => t.sec >= DEC && t.sec <= LAST && t.px > r.hi)
   if (i < 0) { r.reason = `rule 7: option did not go above ${r.hi} by 09:16`; r.rules[4] = 'ok'; r.rules[7] = 'no entry'; return r }
   const e = o.c.t[i]; r.rules[4] = r.rules[7] = r.rules[10] = 'ok'
@@ -168,10 +169,10 @@ async function main() {
   for (const [n, l] of Object.entries(inp.lots)) lots.set(n, l)
   const cf = [path.join(dir, `contracts-${DAY}.csv`), A.contracts].find((f) => f && fs.existsSync(f)); if (cf) for (const l of fs.readFileSync(cf, 'utf8').trim().split(/\r?\n/).slice(1)) { const p = csvSplit(l); if (!(lots.get(p[2]) > 0)) lots.set(p[2], +p[6]) }
   const noLot = [...D.st.keys()].filter((s) => !(lots.get(s) > 0)); if (noLot.length) console.log(`lot size unknown for ${noLot.length} stocks (not traded): ${noLot.slice(0, 20).join(' ')}`)
-  let same = 0, n = 0, seen = 0, seenBad = 0; for (const [s, c] of Object.entries(inp.optMin)) { const a = D.op.get(s)?.t ?? [], q = lastBefore(a, LAST); if (!q || !(q.vol > 0)) continue; n++; if (Math.abs(q.high - c.hi) < 0.011 && Math.abs(q.low - c.lo) < 0.011) same++
-    const pr = a.filter((t) => t.sec < LAST && t.vol > 0).map((t) => t.px); seen++; if (Math.max(...pr) < c.hi - 0.011 || Math.min(...pr) > c.lo + 0.011) seenBad++ }
+  let same = 0, n = 0, seen = 0, seenBad = 0; for (const [s, c] of Object.entries(inp.optMin)) { const a = D.op.get(s)?.t ?? [], q = lastBefore(a, LAST); if (!q || !(q.vol > 0)) continue; n++; const pr = a.filter((t) => t.sec < LAST && t.vol > 0).map((t) => t.px)
+    if (Math.max(q.high, ...pr) >= c.hi - 0.011 && Math.min(q.low, ...pr) <= c.lo + 0.011) same++; seen++; if (Math.max(...pr) < c.hi - 0.011 || Math.min(...pr) > c.lo + 0.011) seenBad++ }
   const prev = new Map(Object.entries(inp.prev)), byGap = [2, 3, 5, 8, 100].map((g) => [g, runDay(D, prev, lots, g)]), res = byGap.find(([g]) => g === GAP)[1]
-  const notes = [`${res.stocks} F&O stocks; yesterday's 15:15-15:30 candle known for ${prev.size}; option candle check vs Zerodha 1-minute: exchange field right ${same} of ${n}${n ? `, old way (received prices only) wrong ${seenBad} of ${seen}` : ' (not done)'}`]
+  const notes = [`${res.stocks} F&O stocks; yesterday's 15:15-15:30 candle known for ${prev.size}; option candle check vs Zerodha 1-minute: our candle holds Zerodha's full high-low on ${same} of ${n}${n ? `, old way (received prices only) wrong ${seenBad} of ${seen}` : ' (not done)'}`]
   const txt = report(DAY, res, byGap, notes); fs.writeFileSync(path.join(A.out || dir, `r10-report-${DAY}.txt`), txt); fs.writeFileSync(path.join(A.out || dir, `r10-trades-${DAY}.json`), JSON.stringify({ day: DAY, gapLimit: GAP, res, byGap }, null, 1)); console.log(txt)
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.log('ERROR ' + String(e.message)); process.exitCode = 1 })

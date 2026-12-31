@@ -35,6 +35,8 @@ Two separately written programs (JS + tools/r10-second-check.py) agree on all 20
 RESULT [TICK]: MAIN no trade on both days (29 TATACONSUM rule 6, 30 DIXON rule 7); MIRROR no trade (29 COROMANDEL rule 3, 30 BANDHANBNK rule 6); 5+5 = 3 trades, 1 win, -5,582 (29: BAJAJ-AUTO +1,580, INDIGO -1,467; 30: BSE -5,695). 29 Dec used the January option because the December one (expiry day) was not recorded.
 F4 also fixed in s1-live.mjs: nearest expiry always (first effect ~18 Jan). Undo: *-before-10rules files in app.
 
+RULES 7+8 CANDLE CONFIRMED 31 Dec: high/low = the wider of the exchange field and the received prices, equal to or holding Zerodha's own 1-minute candle on 76 of 76 options. F1 confirmed (old way wrong on 51 of 76). Running results: results/live/R10.md.
+
 ## THE REVIEWER'S CONS (script re-read 30 Dec 16:0x, AMIT 16:02 "note that down properly") and what our data says so far [TICK, 29+30 Dec, all F&O stocks that passed the 10 rules: 48 trades, 26 wins, -9,936; TWO DAYS = far too few to decide]
 C1 needs fast action, also in several stocks (R5:16-5:30): buy signal comes 6-12 s after 09:15:30 -> TRUE by hand, no problem for a program (buying 5 s late cost -0.2% / +1.2% on the two days)
 C2 stops are big, one stop can take the profit of 2-3 trades, "big red flag" (R5:30-5:56); risk bigger than the 10% reward (R7:39-7:56): average win 1,283, average loss 1,969 = one loss takes about 1.5 wins -> TRUE, smaller than he says

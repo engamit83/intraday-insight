@@ -189,3 +189,18 @@ BACKGROUND: rule was NOT applied (the program applies slow + last-candle rules o
 Inside together: 22 trades, 9 wins, -14,236. Outside: 59 trades, 29 wins, -3,383. Slow-stock rule was not applied to the background either; how many were slow is not checked yet.
 All background totals and background rule tests so far include these trades. TO DO after 15:30: background = only stocks that pass both rules; old totals re-counted.
 Also: KPITTECH 30 Dec opened 539.65, candle 539.75-541 -> just OUTSIDE (earlier "probably inside" was wrong). IRFC outside. Slow rule for both not checked yet.
+
+## 31 Dec 2026 (day 2) - ALL OLD-VERSION RULE TESTS IN ONE TABLE (old version does NOT follow the 10 rules)
+| Rule | Main (live +4836) | Background (live -37099) | Claude's thought 31 Dec |
+|---|---|---|---|
+| GAP5 | 7256 | -8898 | best again: the 10 rules already contain a gap limit |
+| SIDE | 4836 | -43163 | no change in main, worse in background (3 winners skipped) |
+| BE5 | 4836 | -41857 | worse in background, 2 winners lost |
+| CAP10 | -298 | -36796 | worse in main: YESBANK, GROWW stopped too early |
+| T0920 | 3980 | -36378 | worse in main |
+| T0921 | 3519 | -46266 | worse |
+| T0922 | 2772 | -49975 | worse |
+| T0923 | 2772 | -51564 | worse |
+| T0924 | 3651 | -47786 | worse |
+| T0925 | 3651 | -46209 | worse |
+Examples: HAVELLS gap 11.35% -2,289 (skipped by GAP5); COFORGE background +3,904 -> 3,429 at 09:20. AMIT'S THOUGHT: -

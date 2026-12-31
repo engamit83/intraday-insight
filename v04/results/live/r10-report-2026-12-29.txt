@@ -1,5 +1,5 @@
 V0.4 THE 10 RULES - 2026-12-29 - PAPER ONLY (gap limit 5% = provisional, testing decides)
-217 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: exchange field right 0 of 0 (not done)
+217 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: our candle holds Zerodha's full high-low on 0 of 0 (not done)
 
 MAIN (first loser):
   #1 TATACONSUM -4.77% | NO TRADE - rule 6: too few buyers/sellers (1070PE: no buyer or seller; 1080PE: no buyer or seller; 1060PE: gap 53.0%, buyers 1100, sellers 550)
@@ -15,7 +15,7 @@ MIRROR (first gainer):
 
 5+5 gainers: 2 trades, 1 wins, Rs +113
   #1 COROMANDEL 0.91% | NO TRADE - rule 3: opened 2090 inside yesterday's last 15-min candle 2083.6-2091.9
-  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-233.65 gap 4.5% | buy 257.6 09:15:32 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
+  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-250.4 gap 4.5% | buy 257.6 09:15:33 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
   #3 MFSL 0.71% | NO TRADE - rule 3: opened 1402.3 inside yesterday's last 15-min candle 1400-1404
   #4 TVSMOTOR 0.63% | NO TRADE - rule 3: opened 4245 inside yesterday's last 15-min candle 4231.5-4248
   #5 INDIGO 0.6% red | INDIGO27JAN5300PE lot 150 | candle 133.65-140.45 gap 3.1% | buy 141.7 09:15:58 sell 132.55 09:18:40 (stop) stop 5.7% | Rs -1467 | rules 1-10 passed
@@ -35,14 +35,14 @@ BACKGROUND (every F&O stock that passed all rules, to learn from more trades): 1
   G5 no move: still losing at 09:30: 1 trades, Rs -2266 (PERSISTENT)
 
 REVIEWER'S CONS checked on these background trades:
-  C1/C3 speed: buy signal 6 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average -0.3 / -0.2 / -0.9% more
+  C1/C3 speed: buy signal 8 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average -0.1 / -0.2 / -0.8% more
   C2 big stop: average stop 8.0% away against a 10% target; stop > 10% in 1 of 11; average win Rs 1172, average loss Rs -1767, right 3 of 11
   C4 liquidity: 98 of 124 stocks had no good option at 09:15:30
   C5 size: sellers at our buy price 1.0 lots (middle trade); fewer than 2 lots in 10 of 11
 
 TEST "next on the list if the first fails":
   losers:  #22 WAAREEENER -0.78% | NO TRADE - rule 7: option did not go above 84 by 09:16
-  gainers:  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-233.65 gap 4.5% | buy 257.6 09:15:32 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
+  gainers:  #2 BAJAJ-AUTO 0.71% green | BAJAJ-AUTO27JAN10500CE lot 75 | candle 233.65-250.4 gap 4.5% | buy 257.6 09:15:33 sell 279.95 09:18:14 (+10%) stop 9.3% | Rs +1580 | rules 1-10 passed
 
 TEST liquidity limit (gap):
     2% | first loser no trade | first gainer no trade | 5+5 0 trades Rs 0

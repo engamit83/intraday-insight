@@ -1,0 +1,94 @@
+V0.4 S1 LIVE PAPER - 2026-12-31 (expiry 2027-01-25) - PAPER ONLY
+Rules = S1 FINAL (Amit 28 Dec 12:24): top 5 gainers + 5 losers at 09:15:30, skip slow (avg 10-day range <= CONCOR's 2.22%), skip if open inside yesterday's last candle, green=CALL / red=PUT, ATM or next liquid strike, entry above the option's first 30-s high by 09:16 at the ask, stop its low / +10% / 09:30 at the bid, 1 lot, full costs.
+
+S1 FINAL (the result)              trades   8 | wins 4 (50%) | gross 5753 | costs 917 | NET Rs 4836
+all qualifying stocks (rank study) trades  44 | wins 13 (30%) | gross -27739 | costs 4524 | NET Rs -32263
+
+Capital: full plan used Rs 223939 | Rs 1 lakh version: 4 trades, used Rs 99882, net Rs 1664
+
+=== MAIN: 8 trades, 4 wins, net Rs 4836 ===
+  F price gap: 4 trades, Rs -4416 (HAVELLS, YESBANK, GROWW, BAJFINANCE)
+  - loser #1 CUPID -6.386% CUPID27JAN280PE buy 50.3 @09:15:33 sell 53.15 @09:15:43 (target, held 10 s) net Rs 3224 | option best 13.9%, stock our way 1.59%, gap 0.7%, stop 24.65%
+  - gainer #1 KEI +7.512% KEI27JAN3700CE buy 179.85 @09:15:30 sell 196.85 @09:15:59 (target, held 29 s) net Rs 2848 | option best 10.8%, stock our way 0.91%, gap 3.11%, stop 34.22%
+  - gainer #2 NATIONALUM +3.776% NATIONALUM27JAN280CE buy 12.55 @09:15:32 sell 13.75 @09:16:04 (target, held 32 s) net Rs 2143 | option best 11.2%, stock our way 0.51%, gap 1.59%, stop 6.77%
+  - gainer #4 VEDL +3.114% VEDL27JAN225CE buy 8.39 @09:15:59 sell 8.96 @09:16:17 (target, held 18 s) net Rs 1037 | option best 10.0%, stock our way 0.57%, gap 2.26%, stop 17.16%
+  - loser #4 GROWW -2.627% GROWW27JAN250PE buy 11.91 @09:15:35 sell 11.9 @09:30:14 (time 09:30, held 879 s) net Rs -131 | option best 5.0%, stock our way 1.39%, gap 46.43%, stop 22.25% | LOSS F price gap [loser list, stop > 20%]
+  - loser #5 BAJFINANCE -2.591% BAJFINANCE27JAN1090PE buy 27.9 @09:15:31 sell 26.75 @09:15:31 (target, held 0 s) net Rs -957 | option best n/a%, stock our way 0%, gap 4.12%, stop 1.08% | LOSS F price gap [loser list]
+  - loser #2 YESBANK -3.134% YESBANK27JAN21PE buy 0.82 @09:15:41 sell 0.79 @09:16:43 (target, held 62 s) net Rs -1039 | option best 9.8%, stock our way 1.18%, gap 3.66%, stop 20.73% | LOSS F price gap [loser list, stop > 20%]
+  - gainer #3 HAVELLS +3.586% HAVELLS27JAN1050CE buy 38.75 @09:15:41 sell 34.35 @09:15:46 (stop, held 5 s) net Rs -2289 | option best -1.9%, stock our way 0.19%, gap 11.35%, stop 6.45% | LOSS F price gap
+
+=== BACKGROUND: 36 trades, 9 wins, net Rs -37099 ===
+  F price gap: 12 trades, Rs -17141 (AUBANK, BOSCHLTD, HCLTECH, JIOFIN, KAYNES, KFINTECH, LT, MOTHERSON, PGEL, SUNPHARMA, TCS, UPL)
+  C rose >= 5% then came back: 1 trades, Rs -2531 (GVT&D)
+  D small rise 2-5% then fell: 2 trades, Rs -2019 (INDIGO, POWERGRID)
+  E false break (rose < 2%): 12 trades, Rs -38223 (BAJAJ-AUTO, EICHERMOT, INDHOTEL, IRFC, LENSKART, LTF, PFC, POWERINDIA, RBLBANK, SWIGGY, TVSMOTOR, UNIONBANK)
+  - ATHERENERG +0.162% ATHERENERG27JAN2100PE buy 99.5 @09:15:47 sell 112.8 @09:19:04 (target, held 197 s) net Rs 4843 | option best 14.8%, stock our way 0.71%, gap 9.1%, stop 1.26%
+  - COFORGE -1.004% COFORGE27JAN2260PE buy 91.65 @09:15:33 sell 100.2 @09:26:35 (target, held 662 s) net Rs 3904 | option best 10.3%, stock our way 1.19%, gap 11.07%, stop 5.95%
+  - KOTAKBANK +0.849% KOTAKBANK27JAN510CE buy 16 @09:15:59 sell 17.5 @09:29:42 (target, held 823 s) net Rs 2872 | option best 10.6%, stock our way 0.68%, gap 2.5%, stop 6.25%
+  - PERSISTENT +0.008% PERSISTENT27JAN6200PE buy 239.35 @09:15:37 sell 262.3 @09:25:47 (target, held 610 s) net Rs 2745 | option best 13.5%, stock our way 0.94%, gap 11.16%, stop 4.05%
+  - ICICIBANK +1.259% ICICIBANK27JAN1630CE buy 40.75 @09:15:30 sell 44.75 @09:16:15 (target, held 45 s) net Rs 2680 | option best 10.9%, stock our way 0.34%, gap 1.96%, stop 3.44%
+  - HDFCLIFE -0.043% HDFCLIFE27JAN580PE buy 18.2 @09:16:00 sell 20.2 @09:19:35 (target, held 215 s) net Rs 2101 | option best 12.6%, stock our way 0.65%, gap 6.32%, stop 4.95%
+  - APOLLOHOSP +0.848% APOLLOHOSP27JAN9500CE buy 232.85 @09:15:36 sell 257.35 @09:16:32 (target, held 56 s) net Rs 1746 | option best 12.1%, stock our way 0.55%, gap 3.29%, stop 2.34%
+  - POLYCAB +7.741% POLYCAB27JAN7300CE buy 280 @09:15:53 sell 301.7 @09:27:55 (target, held 722 s) net Rs 1528 | option best 10.3%, stock our way 0.75%, gap 1.14%, stop 35.34%
+  - COALINDIA -0.87% COALINDIA27JAN380CE buy 8.6 @09:15:55 sell 8.95 @09:16:18 (target, held 23 s) net Rs 397 | option best 11.0%, stock our way 0.39%, gap 2.33%, stop 11.05%
+  - SWIGGY -1.585% SWIGGY27JAN200PE buy 10.48 @09:15:31 sell 10.32 @09:15:42 (stop, held 11 s) net Rs -402 | option best 1.1%, stock our way -0.26%, gap 1.53%, stop 0.38% | LOSS E false break (rose < 2%) [loser list]
+  - TCS +1.916% TCS27JAN2500CE buy 72.1 @09:15:30 sell 70.75 @09:30:00 (time 09:30, held 870 s) net Rs -427 | option best 9.5%, stock our way 0.06%, gap 0.83%, stop 9.29% | LOSS F price gap
+  - POWERGRID -1.754% POWERGRID27JAN270PE buy 6.8 @09:15:40 sell 6.6 @09:16:13 (stop, held 33 s) net Rs -457 | option best 2.2%, stock our way -0.17%, gap 2.94%, stop 4.41% | LOSS D small rise 2-5% then fell [loser list]
+  - PFC -0.345% PFC27JAN305PE buy 9 @09:15:33 sell 8.75 @09:16:08 (stop, held 35 s) net Rs -460 | option best -1.1%, stock our way -0.13%, gap 6.67%, stop 2.78% | LOSS E false break (rose < 2%) [loser list]
+  - AUBANK -2.421% AUBANK27JAN960PE buy 33.2 @09:15:30 sell 31.95 @09:15:42 (target, held 12 s) net Rs -710 | option best 12.5%, stock our way 0.61%, gap 3.77%, stop 2.56% | LOSS F price gap [loser list]
+  - HCLTECH +0.795% HCLTECH27JAN1400CE buy 49.95 @09:15:54 sell 48.25 @09:15:59 (stop, held 5 s) net Rs -773 | option best 1.2%, stock our way 0.02%, gap 2.8%, stop 1.3% | LOSS F price gap
+  - SUNPHARMA -2.171% SUNPHARMA27JAN2160PE buy 45.7 @09:15:43 sell 43.65 @09:16:05 (stop, held 22 s) net Rs -801 | option best 2.0%, stock our way -0.06%, gap 5.47%, stop 1.97% | LOSS F price gap [loser list]
+  - JIOFIN -0.436% JIOFIN27JAN195PE buy 5.61 @09:15:39 sell 5.24 @09:15:44 (stop, held 5 s) net Rs -946 | option best -0.7%, stock our way -0.04%, gap 6.6%, stop 3.74% | LOSS F price gap [loser list]
+  - KAYNES +0.417% KAYNES27JAN2400CE buy 121.65 @09:15:47 sell 113.15 @09:15:57 (stop, held 10 s) net Rs -1363 | option best -1.8%, stock our way 0.22%, gap 6.99%, stop 2.42% | LOSS F price gap
+  - RBLBANK -0.735% RBLBANK27JAN410PE buy 15.4 @09:15:50 sell 14.4 @09:22:00 (stop, held 370 s) net Rs -1366 | option best 1.6%, stock our way -0.14%, gap 1.95%, stop 0.65% | LOSS E false break (rose < 2%) [loser list]
+  - UNIONBANK -0.529% UNIONBANK27JAN200PE buy 8.72 @09:15:35 sell 8.43 @09:16:16 (stop, held 41 s) net Rs -1419 | option best 0.1%, stock our way -0.25%, gap 1.83%, stop 3.67% | LOSS E false break (rose < 2%) [loser list]
+  - UPL +0.875% UPL27JAN470CE buy 15.5 @09:15:49 sell 14.5 @09:19:46 (stop, held 237 s) net Rs -1449 | option best 1.0%, stock our way 0.19%, gap 4.19%, stop 4.52% | LOSS F price gap
+  - MOTHERSON -1.44% MOTHERSON27JAN165PE buy 5.79 @09:15:32 sell 5.57 @09:15:32 (target, held 0 s) net Rs -1482 | option best n/a%, stock our way 0%, gap 3.8%, stop 2.94% | LOSS F price gap [loser list]
+  - INDIGO -0.634% INDIGO27JAN5350PE buy 157.2 @09:15:31 sell 147.45 @09:20:48 (stop, held 317 s) net Rs -1563 | option best 4.5%, stock our way -0.32%, gap 3.72%, stop 2.19% | LOSS D small rise 2-5% then fell [loser list]
+  - BAJAJ-AUTO -0.5% BAJAJ-AUTO27JAN10200PE buy 193.25 @09:15:30 sell 171.6 @09:16:35 (stop, held 65 s) net Rs -1702 | option best -0.5%, stock our way -0.29%, gap 29.24%, stop 9.31% | LOSS E false break (rose < 2%) [loser list]
+  - IRFC -0.282% IRFC27JAN75PE buy 3.7 @09:15:32 sell 3.44 @09:16:11 (stop, held 39 s) net Rs -1777 | option best -2.7%, stock our way -0.28%, gap 8.38%, stop 7.57% | LOSS E false break (rose < 2%) [loser list]
+  - BOSCHLTD -0.535% BOSCHLTD27JAN2800PE buy 112.2 @09:15:32 sell 106.35 @09:17:27 (stop, held 115 s) net Rs -1878 | option best 4.3%, stock our way 0.18%, gap 11.9%, stop 1.96% | LOSS F price gap [loser list]
+  - KFINTECH -0.76% KFINTECH27JAN1000CE buy 27.25 @09:15:31 sell 24.05 @09:15:45 (stop, held 14 s) net Rs -1921 | option best 1.3%, stock our way -0.05%, gap 11.74%, stop 5.5% | LOSS F price gap [loser list]
+  - PGEL -1.9% PGEL27JAN520PE buy 24.9 @09:15:38 sell 22.95 @09:15:38 (target, held 0 s) net Rs -1952 | option best n/a%, stock our way 0%, gap 7.83%, stop 7.63% | LOSS F price gap [loser list]
+  - LTF -0.235% LTF27JAN255PE buy 9.4 @09:15:30 sell 8.55 @09:16:12 (stop, held 42 s) net Rs -2006 | option best -3.7%, stock our way -0.33%, gap 6.91%, stop 10.64% | LOSS E false break (rose < 2%) [loser list]
+  - POWERINDIA +2.421% POWERINDIA27JAN29500CE buy 1391.3 @09:15:30 sell 1315.55 @09:15:57 (stop, held 27 s) net Rs -2019 | option best -5.7%, stock our way -0.44%, gap 5.44%, stop 15.87% | LOSS E false break (rose < 2%)
+  - GVT&D +2.651% GVT&D27JAN4000CE buy 150.2 @09:15:50 sell 130.65 @09:19:56 (stop, held 246 s) net Rs -2531 | option best 6.5%, stock our way -0.7%, gap 2.66%, stop 10.92% | LOSS C rose >= 5% then came back
+  - LENSKART -2.497% LENSKART27JAN730PE buy 29.75 @09:15:49 sell 26.2 @09:21:29 (stop, held 340 s) net Rs -2667 | option best -2.5%, stock our way -0.39%, gap 14.62%, stop 14.29% | LOSS E false break (rose < 2%) [loser list]
+  - LT -0.17% LT27JAN4200PE buy 93.25 @09:15:31 sell 74.05 @09:15:42 (stop, held 11 s) net Rs -3439 | option best -1.3%, stock our way 0.03%, gap 20.59%, stop 8.31% | LOSS F price gap [loser list]
+  - TVSMOTOR -2.304% TVSMOTOR27JAN4300PE buy 165 @09:15:51 sell 134.1 @09:30:00 (time 09:30, held 849 s) net Rs -5512 | option best -5.2%, stock our way -0.38%, gap 19.3%, stop 27.97% | LOSS E false break (rose < 2%) [loser list, stop > 20%]
+  - INDHOTEL -0.783% INDHOTEL27JAN900PE buy 23.35 @09:15:43 sell 17.9 @09:17:42 (stop, held 119 s) net Rs -5542 | option best 0.9%, stock our way -1.23%, gap 2.57%, stop 20.99% | LOSS E false break (rose < 2%) [loser list, stop > 20%]
+  - EICHERMOT -1.094% EICHERMOT27JAN8300PE buy 310.45 @09:15:38 sell 177.9 @09:16:12 (stop, held 34 s) net Rs -13350 | option best -35.5%, stock our way -0.56%, gap 38.91%, stop 40.68% | LOSS E false break (rose < 2%) [loser list, stop > 20%]
+
+Count only: gap > 3% = 29 trades, net Rs -33227, of which winners 6
+Count only: gap > 5% = 21 trades, net Rs -30621, of which winners 4
+
+BACKGROUND TESTS OF THE FIXES (same trades, one rule changed at a time; live rule unchanged):
+  check: replay = live on 44 of 44 trades
+  MAIN: live rule Rs 4836 (8 trades)
+    1 skip if gap > 5%                   Rs    7256 (+2420) | HAVELLS -2289 -> skipped, GROWW -131 -> skipped
+    2 skip if candle against the list    Rs    4836 (+0)
+    3 at +5% stop to the buy price       Rs    4836 (+0)
+    4 stop at most -10%                  Rs    -298 (-5134) | YESBANK -1039 -> -2901, GROWW -131 -> -3403
+    5 sell by 09:20                      Rs    3980 (-856) | GROWW -131 -> -987
+      sell by 09:21                      Rs    3519 (-1317)
+      sell by 09:22                      Rs    2772 (-2064)
+      sell by 09:23                      Rs    2772 (-2064)
+      sell by 09:24                      Rs    3651 (-1186)
+      sell by 09:25                      Rs    3651 (-1186)
+      sell by 09:18 (extra)              Rs    1235 (-3601)
+      sell by 09:19 (extra)              Rs    2267 (-2569)
+  BACKGROUND: live rule Rs -37099 (36 trades)
+    1 skip if gap > 5%                   Rs   -8898 (+28201) | ATHERENERG 4843 -> skipped, BAJAJ-AUTO -1702 -> skipped, BOSCHLTD -1878 -> skipped, COFORGE 3904 -> skipped, EICHERMOT -13350 -> skipped, HDFCLIFE 2101 -> skipped, IRFC -1777 -> skipped, JIOFIN -946 -> skipped, KAYNES -1363 -> skipped, KFINTECH -1921 -> skipped, LENSKART -2667 -> skipped, LT -3439 -> skipped, LTF -2006 -> skipped, PERSISTENT 2745 -> skipped, PFC -460 -> skipped, PGEL -1952 -> skipped, POWERINDIA -2019 -> skipped, SUNPHARMA -801 -> skipped, TVSMOTOR -5512 -> skipped
+    2 skip if candle against the list    Rs  -43163 (-6065) | ATHERENERG 4843 -> skipped, COALINDIA 397 -> skipped, KFINTECH -1921 -> skipped, PERSISTENT 2745 -> skipped
+    3 at +5% stop to the buy price       Rs  -41857 (-4758) | COFORGE 3904 -> -553, GVT&D -2531 -> -796, POLYCAB 1528 -> -883, TCS -427 -> -52
+    4 stop at most -10%                  Rs  -36796 (+303) | EICHERMOT -13350 -> -12177, GVT&D -2531 -> -2088, INDHOTEL -5542 -> -2897, POLYCAB 1528 -> -2264, TVSMOTOR -5512 -> -5678
+    5 sell by 09:20                      Rs  -36378 (+721) | COFORGE 3904 -> 3429, INDIGO -1563 -> -65, KOTAKBANK 2872 -> 476, LENSKART -2667 -> -2016, PERSISTENT 2745 -> 1011, POLYCAB 1528 -> -56, RBLBANK -1366 -> 34, TCS -427 -> -289, TVSMOTOR -5512 -> -2290
+      sell by 09:21                      Rs  -46266 (-9167)
+      sell by 09:22                      Rs  -49975 (-12877)
+      sell by 09:23                      Rs  -51564 (-14465)
+      sell by 09:24                      Rs  -47786 (-10687)
+      sell by 09:25                      Rs  -46209 (-9110)
+      sell by 09:18 (extra)              Rs  -49503 (-12404)
+      sell by 09:19 (extra)              Rs  -43565 (-6466)
+
+Notes: 44 stocks traded in total; 1 trades used a strike subscribed late (first candle may be incomplete); P4 data for 224 stocks, slow data for 224.

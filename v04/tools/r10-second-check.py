@@ -32,7 +32,7 @@ for day,p in(('2026-12-29','2026-12-28'),('2026-12-30','2026-12-29')):
                     q=[r for s,r in X[sy] if s<30]
                     if not q:continue
                     q=q[-1];b,a=float(q['b1p']),float(q['a1p'])
-                    if int(q['vol'])>0 and b>0 and a>0 and (a-b)/a<=.05 and int(q['b1q'])>=LOT[n] and int(q['a1q'])>=LOT[n]:pick=(sy,float(q['high']),float(q['low']));break
+                    if int(q['vol'])>0 and b>0 and a>0 and (a-b)/a<=.05 and int(q['b1q'])>=LOT[n] and int(q['a1q'])>=LOT[n]:P=[float(r["ltp"]) for s,r in X[sy] if s<30 and int(r["vol"])>0];pick=(sy,max([float(q["high"])]+P),min([float(q["low"])]+P));break
                 if not pick:msg='r6 '+' '.join(sy for _,_,sy in K)
                 else:
                     sy,hi,lo=pick;buy=None;msg='r7 '+sy

@@ -1,5 +1,5 @@
 V0.4 THE 10 RULES - 2026-12-30 - PAPER ONLY (gap limit 5% = provisional, testing decides)
-224 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: exchange field right 0 of 0 (not done)
+224 F&O stocks; yesterday's 15:15-15:30 candle known for 515; option candle check vs Zerodha 1-minute: our candle holds Zerodha's full high-low on 0 of 0 (not done)
 
 MAIN (first loser):
   #1 DIXON -6.71% | NO TRADE - rule 7: option did not go above 789.3 by 09:16
@@ -35,7 +35,7 @@ BACKGROUND (every F&O stock that passed all rules, to learn from more trades): 3
   G5 no move: still losing at 09:30: 2 trades, Rs -4332 (TECHM, HCLTECH)
 
 REVIEWER'S CONS checked on these background trades:
-  C1/C3 speed: buy signal 12 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average 0.7 / 1.2 / 1.5% more
+  C1/C3 speed: buy signal 13 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average 0.9 / 1.4 / 1.7% more
   C2 big stop: average stop 9.6% away against a 10% target; stop > 10% in 15 of 37; average win Rs 1298, average loss Rs -2085, right 23 of 37
   C4 liquidity: 78 of 143 stocks had no good option at 09:15:30
   C5 size: sellers at our buy price 1.0 lots (middle trade); fewer than 2 lots in 24 of 37

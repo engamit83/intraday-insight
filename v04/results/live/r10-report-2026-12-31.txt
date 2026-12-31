@@ -1,0 +1,52 @@
+V0.4 THE 10 RULES - 2026-12-31 - PAPER ONLY (gap limit 5% = provisional, testing decides)
+224 F&O stocks; yesterday's 15:15-15:30 candle known for 224; option candle check vs Zerodha 1-minute: our candle holds Zerodha's full high-low on 76 of 76, old way (received prices only) wrong 51 of 76
+
+MAIN (first loser):
+  #1 CUPID -6.39% red | CUPID27JAN280PE lot 1200 | candle 36.75-49.85 gap 3.8% | buy 50.3 09:15:33 sell 53.15 09:15:43 (+10%) stop 26.9% | Rs +3224 | rules 1-10 passed
+MIRROR (first gainer):
+  #1 POLYCAB 7.74% green | POLYCAB27JAN7300CE lot 75 | candle 181.05-274.2 gap 3.4% | buy 280 09:15:53 sell 301.7 09:27:55 (+10%) stop 35.3% | Rs +1528 | rules 1-10 passed
+
+5+5 losers: 1 trades, 1 wins, Rs +3224
+  #1 CUPID -6.39% red | CUPID27JAN280PE lot 1200 | candle 36.75-49.85 gap 3.8% | buy 50.3 09:15:33 sell 53.15 09:15:43 (+10%) stop 26.9% | Rs +3224 | rules 1-10 passed
+  #2 VOLTAS -4.27% | NO TRADE - rule 6: too few buyers/sellers (1060PE: no buyer or seller; 1080PE: no buyer or seller; 1040PE: no buyer or seller)
+  #3 SYRMA -3.33% | NO TRADE - rule 3: opened 1650 inside yesterday's last 15-min candle 1621.1-1699
+  #4 YESBANK -3.13% | NO TRADE - rule 6: too few buyers/sellers (21PE: gap 6.3%, buyers 31100, sellers 31100; 22PE: no buyer or seller; 20PE: no buyer or seller)
+  #5 BLUESTARCO -2.93% | NO TRADE - rule 6: too few buyers/sellers (1560PE: no buyer or seller; 1540PE: gap 41.7%, buyers 350, sellers 350, not traded yet; 1580PE: no buyer or seller)
+
+5+5 gainers: 4 trades, 4 wins, Rs +7556
+  #1 POLYCAB 7.74% green | POLYCAB27JAN7300CE lot 75 | candle 181.05-274.2 gap 3.4% | buy 280 09:15:53 sell 301.7 09:27:55 (+10%) stop 35.3% | Rs +1528 | rules 1-10 passed
+  #2 KEI 7.51% green | KEI27JAN3700CE lot 175 | candle 110-179.85 gap 3.1% | buy 179.85 09:15:30 sell 196.85 09:15:59 (+10%) stop 38.8% | Rs +2848 | rules 1-10 passed
+  #3 NATIONALUM 3.78% green | NATIONALUM27JAN280CE lot 1875 | candle 11.7-12.7 gap 1.6% | buy 12.55 09:15:32 sell 13.75 09:16:04 (+10%) stop 6.8% | Rs +2143 | rules 1-10 passed
+  #4 HAVELLS 3.59% | NO TRADE - rule 6: too few buyers/sellers (1050CE: gap 11.4%, buyers 500, sellers 500; 1060CE: gap 36.1%, buyers 1000, sellers 500, not traded yet; 1040CE: gap 9.0%, buyers 1000, sellers 1500)
+  #5 VEDL 3.11% green | VEDL27JAN225CE lot 1975 | candle 6.38-8.43 gap 2% | buy 8.39 09:15:59 sell 8.96 09:16:17 (+10%) stop 24% | Rs +1037 | rules 1-10 passed
+
+5+5 LOSS GROUPS:
+  G1 price gap: stock was not against us, option still lost: 0 trades, Rs 0
+  G2 gave back: was up 5% or more, then lost: 0 trades, Rs 0
+  G3 big stop: stop more than 10% away: 0 trades, Rs 0
+  G4 false break: small stop hit soon, never up 5%: 0 trades, Rs 0
+  G5 no move: still losing at 09:30: 0 trades, Rs 0
+
+BACKGROUND (every F&O stock that passed all rules, to learn from more trades): 13 trades, 7 wins, Rs +7227
+  G1 price gap: stock was not against us, option still lost: 3 trades, Rs -2440 (BAJFINANCE, HCLTECH, AUBANK)
+  G2 gave back: was up 5% or more, then lost: 0 trades, Rs 0
+  G3 big stop: stop more than 10% away: 1 trades, Rs -1405 (POWERGRID)
+  G4 false break: small stop hit soon, never up 5%: 2 trades, Rs -2785 (UNIONBANK, RBLBANK)
+  G5 no move: still losing at 09:30: 0 trades, Rs 0
+
+REVIEWER'S CONS checked on these background trades:
+  C1/C3 speed: buy signal 5 s after 09:15:30 (middle trade); buying 2 / 5 / 10 s late costs on average 0.5 / 1.4 / 2.2% more
+  C2 big stop: average stop 14.8% away against a 10% target; stop > 10% in 7 of 13; average win Rs 1980, average loss Rs -1105, right 7 of 13
+  C4 liquidity: 112 of 154 stocks had no good option at 09:15:30
+  C5 size: sellers at our buy price 1.0 lots (middle trade); fewer than 2 lots in 9 of 13
+
+TEST "next on the list if the first fails":
+  losers:  #1 CUPID -6.39% red | CUPID27JAN280PE lot 1200 | candle 36.75-49.85 gap 3.8% | buy 50.3 09:15:33 sell 53.15 09:15:43 (+10%) stop 26.9% | Rs +3224 | rules 1-10 passed
+  gainers:  #1 POLYCAB 7.74% green | POLYCAB27JAN7300CE lot 75 | candle 181.05-274.2 gap 3.4% | buy 280 09:15:53 sell 301.7 09:27:55 (+10%) stop 35.3% | Rs +1528 | rules 1-10 passed
+
+TEST liquidity limit (gap):
+    2% | first loser no trade | first gainer no trade | 5+5 2 trades Rs +3180
+    3% | first loser no trade | first gainer Rs +1848 | 5+5 3 trades Rs +5028
+    5% | first loser Rs +3224 | first gainer Rs +1528 | 5+5 5 trades Rs +10780
+    8% | first loser Rs +3224 | first gainer Rs +1528 | 5+5 6 trades Rs +9741
+  100% | first loser Rs +3224 | first gainer Rs +1528 | 5+5 7 trades Rs +4558
