@@ -25,10 +25,11 @@ export async function loadTicks(file) { // -> per symbol list of ticks 09:15:00-
   let first = true
   for await (const line of rl) {
     if (first) { first = false; continue }
-    const p = line.split(',', 36); if (p.length < 18 || !p[17]) continue
+    const p = line.split(',', 48); if (p.length < 18 || !p[17]) continue
     const sec = (+p[17] + 19800) % 86400; if (sec < OPEN || sec > T(9, 31)) continue
     const t = { sec, px: +p[3], vol: +p[6], open: +p[9], high: +p[10], low: +p[11], prev: +p[12], bq: +p[18] || 0, bid: +p[19] || 0, aq: +p[33] || 0, ask: +p[34] || 0 }
     const o = parseOpt(p[2]), m = o ? op : st
+    if (o) { t.b = [18, 21, 24, 27, 30].map((i) => [+p[i] || 0, +p[i + 1] || 0]); t.a = [33, 36, 39, 42, 45].map((i) => [+p[i] || 0, +p[i + 1] || 0]) } // 5 best buyers / sellers: [quantity, price]
     if (!m.has(p[2])) m.set(p[2], { info: o, t: [] }); m.get(p[2]).t.push(t)
   }
   return { st, op }
@@ -70,6 +71,11 @@ export function runStock(name, d, chain, prevC, lot, gapMax = GAP, minLots = 1) 
   const bt = o.c.t.filter((t) => t.sec > r.inSec && t.sec < r.outSec), stockAt = (sec) => lastBefore(d.t, sec + 1)?.px
   r.best = +(100 * (Math.max(r.buy, ...bt.map((t) => t.px)) / r.buy - 1)).toFixed(1)
   r.stockMove = +((r.side === 'CE' ? 1 : -1) * 100 * (stockAt(r.outSec) / stockAt(r.inSec) - 1)).toFixed(2)
+  // DAILY TEST C (Amit 31 Dec 10:11): the same trade with 2 lots, filled from the buyers / sellers really waiting at that second; and the money used
+  const fill = (lv, q, px) => { let g = 0, v = 0; for (const [n, p] of lv ?? []) { const t = p > 0 ? Math.min(n, q - g) : 0; g += t; v += t * p } return { px: g ? v / g : px, full: g >= q } }
+  { const q = 2 * lot, b = fill(e.a, q, r.buy); const t2 = +(b.px * 1.1).toFixed(2); let y = null; for (let j = o.c.t.indexOf(e) + 1; j < o.c.t.length; j++) { const t = o.c.t[j]; if (t.px <= r.lo || t.px >= t2 || t.sec >= OUT) { y = t; break } } y ??= o.c.t.at(-1)
+    const z = fill(y.b, q, y.bid > 0 ? y.bid : y.px); r.two = { buy: +b.px.toFixed(2), sell: +z.px.toFixed(2), outSec: y.sec, full: b.full && z.full, cap: Math.round(b.px * q), risk: Math.round((b.px - r.lo) * q), net: Math.round((z.px - b.px) * q - costs(b.px * q, z.px * q)) } }
+  r.cap = Math.round(r.buy * lot); r.risk = Math.round((r.buy - r.lo) * lot)
   r.askLots = +(e.aq / lot).toFixed(1); r.late = [2, 5, 10].map((n) => { const t = o.c.t.find((x) => x.sec >= r.inSec + n); return t?.ask > 0 ? +(100 * (t.ask / r.buy - 1)).toFixed(1) : null })
   r.group = groupOf(r); return r
 }
@@ -104,6 +110,11 @@ export function runDay({ st, op }, prev, lots, gapMax = GAP, minLots = 1) {
   return res
 }
 const isT = (r) => r?.status === 'trade', net = (a) => a.filter(isT).reduce((s, r) => s + r.net, 0), rs = (n) => `Rs ${n > 0 ? '+' : ''}${n}`
+// most money in use at the same moment
+const peak = (tr, two) => { const ev = tr.flatMap((r) => { const c = two ? r.two.cap : r.cap; return [[r.inSec, 1, c], [two ? r.two.outSec : r.outSec, 0, -c]] }).sort((a, b) => a[0] - b[0] || b[1] - a[1]); let u = 0, m = 0; for (const [, , c] of ev) { u += c; m = Math.max(m, u) } return m }
+export function capLines(tr) { if (!tr.length) return ['  no trades']; const sum = (f) => tr.reduce((a, r) => a + f(r), 0)
+  return [...tr.map((r) => `  ${r.name}: 1 lot money Rs ${r.cap}, loss if stop hit Rs ${r.risk}, result ${rs(r.net)} | 2 lots money Rs ${r.two.cap}, loss if stop hit Rs ${r.two.risk}, buy ${r.two.buy} sell ${r.two.sell}, result ${rs(r.two.net)}${r.two.full ? '' : ' (NOT enough buyers/sellers for 2 lots)'}`),
+    `  TOTAL 1 lot: money of all trades Rs ${sum((r) => r.cap)}, most in use at once Rs ${peak(tr)}, result ${rs(sum((r) => r.net))}`, `  TOTAL 2 lots: money of all trades Rs ${sum((r) => r.two.cap)}, most in use at once Rs ${peak(tr, 1)}, result ${rs(sum((r) => r.two.net))}`] }
 export function report(DAY, res, byGap, notes) {
   const show = (r) => { const q = Object.entries(r.rules).filter(([, v]) => v !== 'ok').map(([k, v]) => `${k} ${v}`)
     return isT(r) ? `  #${r.rank} ${r.name} ${r.pct}% ${r.colour} | ${r.opt} lot ${r.lot} | candle ${r.lo}-${r.hi} gap ${r.gap}% | buy ${r.buy} ${hms(r.inSec)} sell ${r.sell} ${hms(r.outSec)} (${r.why}) stop ${r.stopPct}% | ${rs(r.net)} | rules 1-10 passed`
@@ -113,6 +124,7 @@ export function report(DAY, res, byGap, notes) {
   for (const k of ['losers', 'gainers']) L.push(`5+5 ${k}: ${res[k].top.filter(isT).length} trades, ${res[k].top.filter((r) => isT(r) && r.net > 0).length} wins, ${rs(net(res[k].top))}`, ...res[k].top.map(show), '')
   const five = [...res.losers.top, ...res.gainers.top].filter(isT), allT = res.all.filter(isT)
   L.push(`5+5 LOSS GROUPS:`, ...groupLines(five), '', `BACKGROUND (every F&O stock that passed all rules, to learn from more trades): ${allT.length} trades, ${allT.filter((r) => r.net > 0).length} wins, ${rs(net(allT))}`, ...groupLines(allT), '', "REVIEWER'S CONS checked on these background trades:", ...consLines(res.all), '')
+  L.push('TEST 1 LOT AGAINST 2 LOTS + MONEY USED (5+5):', ...capLines(five), '')
   L.push('TEST "next on the list if the first fails":', ...['losers', 'gainers'].map((k) => res[k].next ? `  ${k}:` + show(res[k].next) : `  ${k}: none`), '', 'TEST liquidity limit (gap):')
   for (const [g, x] of byGap) L.push(`  ${String(g).padStart(3)}% | first loser ${isT(x.losers.top[0]) ? rs(x.losers.top[0].net) : 'no trade'} | first gainer ${isT(x.gainers.top[0]) ? rs(x.gainers.top[0].net) : 'no trade'} | 5+5 ${[...x.losers.top, ...x.gainers.top].filter(isT).length} trades ${rs(net([...x.losers.top, ...x.gainers.top]))}`)
   return L.join('\n') + '\n'
