@@ -36,7 +36,7 @@ export async function loadTicks(file) { // -> per symbol list of ticks 09:15:00-
 const lastBefore = (a, sec) => { let r = null; for (const t of a) { if (t.sec >= sec) break; r = t } return r }
 
 // One stock through rules 3-10. prevC = yesterday's 15:15-15:30 candle {hi, lo}; lots: Map name->lot. Everything up to the entry uses data before that second.
-export function runStock(name, d, chain, prevC, lot, gapMax = GAP) {
+export function runStock(name, d, chain, prevC, lot, gapMax = GAP, minLots = 1) {
   const r = { name, rules: { 1: '?', 2: 'ok', 3: '?', 4: '?', 5: '?', 6: '?', 7: '?', 8: '?', 9: '?', 10: '?' }, status: 'no trade' }
   const no = (rule, why) => { r.rules[rule] = 'NO'; r.reason = `rule ${rule}: ${why}`; return r }
   const f = lastBefore(d.t, DEC); if (!f) return no(4, 'no stock price in the first 30 s')
@@ -51,7 +51,7 @@ export function runStock(name, d, chain, prevC, lot, gapMax = GAP) {
   const order = byDistance([...(chain?.get(r.side)?.keys() ?? [])].sort((a, b) => a - b), f.px).slice(0, 3); let o = null; r.tried = []
   for (const k of order) { // at-the-money first, then the next nearest
     const c = chain.get(r.side).get(k), q = lastBefore(c.t, DEC), gap = q?.bid > 0 && q?.ask > 0 ? 100 * (q.ask - q.bid) / q.ask : null
-    const ok = q && q.vol > 0 && gap != null && gap <= gapMax && q.bq >= lot && q.aq >= lot
+    const ok = q && q.vol > 0 && gap != null && gap <= gapMax && q.bq >= lot * minLots && q.aq >= lot * minLots
     r.tried.push(`${k}${r.side}: ${gap == null ? 'no buyer or seller' : `gap ${gap.toFixed(1)}%, buyers ${q.bq}, sellers ${q.aq}${q.vol > 0 ? '' : ', not traded yet'}${q.bq < lot || q.aq < lot ? `, less than 1 lot of ${lot}` : ''}`}${ok ? ' ok' : ''}`)
     if (ok) { o = { k, c, q, gap }; break }
   }
@@ -91,10 +91,10 @@ export function consLines(all) {
     `  C4 liquidity: ${r6} of ${r6 + r6ok} stocks had no good option at 09:15:30`,
     `  C5 size: sellers at our buy price ${f(med(tr.map((r) => r.askLots)))} lots (middle trade); fewer than 2 lots in ${tr.filter((r) => r.askLots < 2).length} of ${tr.length}`] }
 
-export function runDay({ st, op }, prev, lots, gapMax = GAP) {
+export function runDay({ st, op }, prev, lots, gapMax = GAP, minLots = 1) {
   const chains = new Map(); for (const [sym, o] of op) { o.sym = sym; if (!chains.has(o.info.name)) chains.set(o.info.name, new Map([['CE', new Map()], ['PE', new Map()]])); chains.get(o.info.name).get(o.info.type).set(o.info.strike, o) }
   const list = []; for (const [n, d] of st) { const f = lastBefore(d.t, DEC); if (f && f.prev > 0) list.push({ n, pct: f.px / f.prev - 1 }) }
-  const one = (n) => runStock(n, st.get(n), chains.get(n), prev.get(n), lots.get(n) ?? 0, gapMax)
+  const one = (n) => runStock(n, st.get(n), chains.get(n), prev.get(n), lots.get(n) ?? 0, gapMax, minLots)
   const res = { stocks: list.length, all: list.map((x) => ({ rank: 0, ...one(x.n) })) }
   for (const [key, s] of [['losers', 1], ['gainers', -1]]) {
     const l = list.filter((x) => s * x.pct < 0).sort((a, b) => s * (a.pct - b.pct)); const top = l.slice(0, 5).map((x, i) => ({ rank: i + 1, ...one(x.n) }))
@@ -171,8 +171,8 @@ async function main() {
   const noLot = [...D.st.keys()].filter((s) => !(lots.get(s) > 0)); if (noLot.length) console.log(`lot size unknown for ${noLot.length} stocks (not traded): ${noLot.slice(0, 20).join(' ')}`)
   let same = 0, n = 0, seen = 0, seenBad = 0; for (const [s, c] of Object.entries(inp.optMin)) { const a = D.op.get(s)?.t ?? [], q = lastBefore(a, LAST); if (!q || !(q.vol > 0)) continue; n++; const pr = a.filter((t) => t.sec < LAST && t.vol > 0).map((t) => t.px)
     if (Math.max(q.high, ...pr) >= c.hi - 0.011 && Math.min(q.low, ...pr) <= c.lo + 0.011) same++; seen++; if (Math.max(...pr) < c.hi - 0.011 || Math.min(...pr) > c.lo + 0.011) seenBad++ }
-  const prev = new Map(Object.entries(inp.prev)), byGap = [2, 3, 5, 8, 100].map((g) => [g, runDay(D, prev, lots, g)]), res = byGap.find(([g]) => g === GAP)[1]
+  const prev = new Map(Object.entries(inp.prev)), byGap = [2, 3, 5, 8, 100].map((g) => [g, runDay(D, prev, lots, g)]), res = byGap.find(([g]) => g === GAP)[1], byLots = [1, 2, 3, 5].map((n) => [n, runDay(D, prev, lots, GAP, n)])
   const notes = [`${res.stocks} F&O stocks; yesterday's 15:15-15:30 candle known for ${prev.size}; option candle check vs Zerodha 1-minute: our candle holds Zerodha's full high-low on ${same} of ${n}${n ? `, old way (received prices only) wrong ${seenBad} of ${seen}` : ' (not done)'}`]
-  const txt = report(DAY, res, byGap, notes); fs.writeFileSync(path.join(A.out || dir, `r10-report-${DAY}.txt`), txt); fs.writeFileSync(path.join(A.out || dir, `r10-trades-${DAY}.json`), JSON.stringify({ day: DAY, gapLimit: GAP, res, byGap }, null, 1)); console.log(txt)
+  const f5 = (x) => [...x.losers.top, ...x.gainers.top].filter(isT), txt = report(DAY, res, byGap, notes) + `\nTEST buyers AND sellers waiting at 09:15:30 (gap limit ${GAP}%):\n` + byLots.map(([n, x]) => { const a = x.all.filter(isT); return `  at least ${n} lot${n > 1 ? 's' : ''} | 5+5 ${f5(x).length} trades ${rs(net(f5(x)))} | all stocks ${a.length} trades, ${a.filter((r) => r.net > 0).length} wins, ${rs(net(a))}` }).join('\n') + '\n'; fs.writeFileSync(path.join(A.out || dir, `r10-report-${DAY}.txt`), txt); fs.writeFileSync(path.join(A.out || dir, `r10-trades-${DAY}.json`), JSON.stringify({ day: DAY, gapLimit: GAP, res, byGap }, null, 1)); console.log(txt)
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((e) => { console.log('ERROR ' + String(e.message)); process.exitCode = 1 })
