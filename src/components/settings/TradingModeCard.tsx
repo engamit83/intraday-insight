@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { REAL_MONEY_BUILT, RealMoneySwitch } from "./RealMoneySwitch";
 
 // Paper/real mode (APP-BUILD step 7a, Amit 28 Dec 18:48). Paper is the only mode that exists; the database refuses anything else for now.
 // The limits are saved per user and will apply to real-money mode only - the card says so, nothing here pretends to act on paper trades.
@@ -23,13 +24,18 @@ export function TradingModeCard() {
   const [v, setV] = useState<Values>(EMPTY);
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [saving, setSaving] = useState(false);
+  // what is really saved in the database (the switch looks at this, never at half-typed boxes)
+  const [saved, setSaved] = useState<Record<Key, number | null>>({ max_loss_rs: null, max_trades: null, max_capital_rs: null });
+  const [dates, setDates] = useState<{ real_on_date: string | null; stopped_on: string | null }>({ real_on_date: null, stopped_on: null });
 
   useEffect(() => {
     if (!user) return;
-    supabase.from("v0_trading_prefs" as never).select("max_loss_rs, max_trades, max_capital_rs").eq("user_id", user.id).maybeSingle().then(({ data, error }) => {
+    supabase.from("v0_trading_prefs" as never).select("max_loss_rs, max_trades, max_capital_rs, real_on_date, stopped_on").eq("user_id", user.id).maybeSingle().then(({ data, error }) => {
       if (error) return setState("error");
-      const d = (data ?? {}) as Partial<Record<Key, number | null>>;
+      const d = (data ?? {}) as Partial<Record<Key, number | null>> & { real_on_date?: string | null; stopped_on?: string | null };
       setV({ max_loss_rs: d.max_loss_rs?.toString() ?? "", max_trades: d.max_trades?.toString() ?? "", max_capital_rs: d.max_capital_rs?.toString() ?? "" });
+      setSaved({ max_loss_rs: d.max_loss_rs ?? null, max_trades: d.max_trades ?? null, max_capital_rs: d.max_capital_rs ?? null });
+      setDates({ real_on_date: d.real_on_date ?? null, stopped_on: d.stopped_on ?? null });
       setState("ready");
     });
   }, [user]);
@@ -50,7 +56,10 @@ export function TradingModeCard() {
     const { error } = await supabase.from("v0_trading_prefs" as never).upsert(row as never, { onConflict: "user_id" });
     setSaving(false);
     if (error) toast.error("Limits were not saved. Please try again.");
-    else toast.success("Limits saved");
+    else {
+      setSaved({ max_loss_rs: row.max_loss_rs as number | null, max_trades: row.max_trades as number | null, max_capital_rs: row.max_capital_rs as number | null });
+      toast.success("Limits saved");
+    }
   };
 
   return (
@@ -60,11 +69,9 @@ export function TradingModeCard() {
           <Bot className="h-4 w-4 text-primary" />
           <h4 className="font-medium text-foreground">Trading mode</h4>
         </div>
-        <span className="rounded-full bg-bullish/15 px-3 py-1 text-sm font-medium text-bullish">Paper</span>
+        {!REAL_MONEY_BUILT && <span className="rounded-full bg-bullish/15 px-3 py-1 text-sm font-medium text-bullish">Paper</span>}
       </div>
-      <p className="text-xs text-muted-foreground">
-        All trades are paper trades. Real-money trading is not built yet, so it cannot be turned on.
-      </p>
+      {!REAL_MONEY_BUILT && <p className="text-xs text-muted-foreground">All trades are paper trades. Real-money trading is not built yet, so it cannot be turned on.</p>}
       <div className="space-y-3">
         <p className="text-sm text-foreground">Daily limits for real-money trading later. They do not change paper trades.</p>
         {state === "loading" && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />}
@@ -83,6 +90,9 @@ export function TradingModeCard() {
               {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Save limits
             </Button>
+            {REAL_MONEY_BUILT && user && (
+              <RealMoneySwitch userId={user.id} limits={saved} realOn={dates.real_on_date} stoppedOn={dates.stopped_on} onChange={(x) => setDates((d) => ({ ...d, ...x }))} />
+            )}
           </>
         )}
       </div>
