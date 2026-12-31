@@ -3541,3 +3541,4 @@ To do (Amit 08:19): phone login for Zerodha via a Supabase function (see CLAUDE.
 - 09:20 false feed-off alert gone after the 29 Dec fix.
 - WAITING FOR AMIT: Sharekhan-backup feed install; market-adaptive exits test (M1/M2); internet/router check; delete old app candles; step 5 (own Kite key per user or one).
 - 30 Dec 17:2x APP BUILD (daily block): phone alerts proven on today's real outage (step 6 done); each user's engine writes only his own V0 rows + old engine tables owner-only (deployed, live check OK, no row changed); order desk + paper broker for steps 7/8 (paper only, not connected); GitHub tests green again (test file only); login screen text fixed. 1.1 of 5 credits used. Engine, feed, trading rules untouched. Laptop copy of the .md files NOT done (folders not attached). Details: APP-BUILD.md 30 Dec.
+- 31 Dec 08:46 V0.1: laptop not linked (2 tries) -> night 30 Dec coverage and 31 Dec admissibility unknown yet; retry 09:15.
