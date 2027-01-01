@@ -87,3 +87,5 @@ Live paper H12: 28 Dec 34 results events, 6 tradable, 0 trades (V0 feed began 10
 | T6 which open does live use (4 Zerodha tick days) | 29 Dec | first live tick = official open only 12-36% of stocks; H12 qualifier wrong on ~1 in 3 (8 missed, 21 false of 40); pre-open last price = official open 100% | FIX INSTALLED | live open = pre-open price from 30 Dec; TARIL 22 Dec (-0.65R) was a first-tick artefact |
 Live paper H12: 29 Dec 22 results events, 6 tradable, 0 trades. Live total 2 trades, +1.12R, Rs +2,794 (TARIL would not be taken under the corrected open). V0.2 hypotheses tried: 56, survivors 3.
 Live paper H12: 24-31 Dec 0 trades (no candidate reacted >= 0.5 ATR; 31 Dec 15 events, 1 tradable). Live total 2 trades.
+| E6 K1 kill-rule + FE-B monitor (k1_monitor.py, read only on live trade files) | 1 Jan | self-test 4/4; live record n 2, mean +0.65R, drawdown 0.53R -> ALIVE, FE-B pending 2/100 | READY | run every daily session from the Jan season |
+Live paper H12: 1 Jan 12 results events, 3 tradable, 0 trades (best ASIANPAINT 0.44 ATR < 0.5). Live total 2 trades. V0.2 hypotheses tried: 56, survivors 3.

@@ -66,6 +66,7 @@
 - 1 Jan 08:49 (V0.2 daily session, fired late - market hours): live 31 Dec = 0 trades (15 results events, 1 tradable ATGL, no reaction). Light read-only run, nothing changed on the laptop. Hypotheses 56, survivors 3. Live record: 2 trades, +1.30R.
 
 - 1 Jan (V0.2, run by hand in market hours, light): live 1 Jan 0 trades (3 tradable, none moved enough - correct); S2 scorer checked on 30/31 Dec: matches live exactly (E5 PASS). 31 Dec evening news lost after 18:30 (laptop off). Hypotheses 56, survivors 3.
+- 1 Jan 19:4x (V0.2 daily session): live 1 Jan full day 0 trades (correct). New read-only K1 kill-rule / FE-B monitor (E6, v02/research/k1_monitor.py): live record 2 trades, +1.30R, ALIVE, FE-B 2/100. No laptop program changed. Hypotheses 56, survivors 3.
 ## 🎯 GOAL (owner 29 Oct 17:31): an app with UNLIMITED profit and ZERO loss - AI mindset, all angles, never divert (CLAUDE.md rule 0b.9). Every review ends with: what moved us closer, what is the next step.
 
 FEED AUTO-START FIXED 30 Oct 07:21 (owner 'do it' 29 Oct): fix-auto-feed.bat run on the laptop -> both IntradayFeed tasks: battery-blocked=False, start-if-missed=True, wake-laptop=True (logs\fix-auto-feed.txt). Verify the 09:00 start daily.

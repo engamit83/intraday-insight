@@ -974,3 +974,8 @@ ALIVE / DEAD (mean R below the threshold AT a checkpoint n is reached) / SUSPEND
 (PASS if mean R > 0) and the verdict written into SCOREBOARD - never re-judged. Check of the script (before use): on a synthetic file set (40 trades mean -0.30R -> DEAD at 40; 40 trades mean -0.20R -> ALIVE;
 drawdown 15R -> SUSPENDED; 100 trades mean +0.01R -> FE-B PASS) it must give exactly those verdicts; otherwise fix the script, not the thresholds.
 Thresholds are K1's, copied unchanged. Run by every daily session from the Jan season on; result line into SCOREBOARD + LOG.
+### E6 RESULT (run 1 Jan 2027 ~20:0x IST, spec 88dde90 unchanged) - READY
+Self-test PASS on all four synthetic cases. Honest note: the first try of the FE-B case used random numbers whose first 40 happened to average -0.32R, so the script (correctly) said DEAD at 40;
+the test input was replaced by an even +1.01/-0.99 series (mean +0.01R); the script and the thresholds were not changed.
+Live record 21 Dec 2026 - 1 Jan 2027 (9 trade files read): n 2 (BELRISE 21 Dec +1.84R, TARIL 22 Dec -0.53R), mean +0.651R, sum +1.30R, drawdown 0.53R -> ALIVE; next check at 40 trades
+(dead if mean < -0.28R); FE-B pending (2/100). Far too few trades to say anything about the edge - this only proves the check now runs by itself.
