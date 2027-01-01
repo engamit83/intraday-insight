@@ -102,10 +102,12 @@ check('candles exist for both stocks, 1min and 5min', () => {
 })
 check('the unrequested stock was ignored', () => assert.ok(![...received.saved.keys()].some((k) => k.includes('99999'))))
 check('candle numbers make sense', () => {
-  const r = [...received.saved.values()].find((x) => x.symbol === 'RELIANCE' && x.timeframe === '1min')
-  assert.ok(r.high >= r.low && r.high >= r.open && r.high >= r.close && r.low <= r.open && r.low <= r.close)
-  assert.ok(r.tick_count > 3 && r.open >= 1201 && r.close <= 1300)
-  assert.ok(r.volume > 0, 'volume should come from the running total')
+  // the test lasts 7.5 s, so it can cross a minute and give two candles (the first with only a few ticks): check each, count them together
+  const all = [...received.saved.values()].filter((x) => x.symbol === 'RELIANCE' && x.timeframe === '1min')
+  for (const r of all) assert.ok(r.high >= r.low && r.high >= r.open && r.high >= r.close && r.low <= r.open && r.low <= r.close)
+  for (const r of all) assert.ok(r.open >= 1201 && r.close <= 1300)
+  assert.ok(all.reduce((s, r) => s + r.tick_count, 0) > 3)
+  assert.ok(all.at(-1).volume > 0, 'volume should come from the running total')
 })
 check('no wrong-token calls', () => assert.equal(received.badAuth, 0))
 check('raw messages were saved for inspection', () => {

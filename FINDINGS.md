@@ -109,5 +109,6 @@ Evidence: [TICK] = live recorded ticks (decides); [OLD] = 5-year minute data (hi
 - N6 Idea (30 Nov, untested): trade flat >60 min with no progress -> exit near break-even (INDGN). [TICK, 1 case]
 
 ## SYSTEM
+- **S-KITE (1 Jan 2027) - ZERODHA API RULES [Zerodha forum / In The Money / Kite docs, read 1 Jan]:** one Kite app = one client ID (another ID gets "user is not enabled for the app"); several apps under one developer account; order-only Personal apps free, price data Rs 500 a month; since 1 Apr 2026 every API ORDER must come from a fixed registered internet address (prices from anywhere), spouse / dependent children / dependent parents may share it; market orders need a protection value; under 10 orders a second needs no exchange registration. Test site: sandbox.kite.trade (limit orders, no money). Sources: forum.kite.trade/t/15264, /t/15070, /t/14226; inthemoneybyzerodha.substack.com/p/sebi-algo-trading-changes-april-2026; kite.trade/docs/connect/v3/sandbox.
 - S1 (13 Dec) Lovable = storage + messenger only (live prices, logins); engine, rules, paper trades = laptop. Free plan: 30 build credits/month, 20 Cloud credits/month.
 - S2 Free Supabase = 500 MB database limit (then read-only); live_candles 1.86M rows would fill it -> keep only a few days of prices.
