@@ -204,3 +204,18 @@ Also: KPITTECH 30 Dec opened 539.65, candle 539.75-541 -> just OUTSIDE (earlier 
 | T0924 | 3651 | -47786 | worse |
 | T0925 | 3651 | -46209 | worse |
 Examples: HAVELLS gap 11.35% -2,289 (skipped by GAP5); COFORGE background +3,904 -> 3,429 at 09:20. AMIT'S THOUGHT: -
+
+## 1 Jan 2027 (day 3) - ALL OLD-VERSION RULE TESTS IN ONE TABLE (old version does NOT follow the 10 rules)
+| Rule | Main (live -24967) | Background (live -38812) | Claude's thought 1 Jan |
+|---|---|---|---|
+| GAP5 | 0 | -13499 | best again: all 5 main losers had a gap above 5% |
+| SIDE | -24967 | -28892 | no change in main, better in background |
+| BE5 | -24967 | -38575 | nearly no change |
+| CAP10 | -27524 | -38812 | worse in main (LODHA) |
+| T0920 | -24967 | -38458 | main: all sold before 09:20, no change |
+| T0921 | -24967 | -39538 | no help |
+| T0922 | -24967 | -39976 | no help |
+| T0923 | -24967 | -39337 | no help |
+| T0924 | -24967 | -39084 | no help |
+| T0925 | -24967 | -38155 | no help |
+Example: LODHA gap 25.06% -14,680 (skipped by GAP5). AMIT'S THOUGHT: -
