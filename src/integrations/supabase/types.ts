@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      broker_accounts: {
+        Row: {
+          access_token_enc: string | null
+          api_key: string
+          api_secret_enc: string
+          broker: string
+          client_id: string
+          login_state_hash: string | null
+          login_state_until: string | null
+          token_saved_at: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token_enc?: string | null
+          api_key: string
+          api_secret_enc: string
+          broker: string
+          client_id: string
+          login_state_hash?: string | null
+          login_state_until?: string | null
+          token_saved_at?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          access_token_enc?: string | null
+          api_key?: string
+          api_secret_enc?: string
+          broker?: string
+          client_id?: string
+          login_state_hash?: string | null
+          login_state_until?: string | null
+          token_saved_at?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "broker_accounts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "v0_members"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       daily_performance: {
         Row: {
           best_stock: string | null
@@ -854,6 +902,25 @@ export type Database = {
           picks?: NonNullable<Json>
           status?: string | null
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      v0_members: {
+        Row: {
+          created_at: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
           user_id?: string
         }
         Relationships: []
