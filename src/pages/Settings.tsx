@@ -6,6 +6,7 @@ import { ExternalLink, Loader2, CheckCircle, Key } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
+import { MyZerodhaCard } from "@/components/settings/MyZerodhaCard";
 import { TradingModeCard } from "@/components/settings/TradingModeCard";
 
 type SharekhanStatus = "checking" | "connected" | "disconnected" | "error";
@@ -18,6 +19,16 @@ export default function Settings() {
   const [status, setStatus] = useState<SharekhanStatus>("checking");
   const [connecting, setConnecting] = useState(false);
   const [kite, setKite] = useState<KiteStatus>({ state: "checking" });
+
+  // The price-feed logins (Zerodha + Sharekhan below) belong to the owner; a member connects his own account; a new sign-up sees neither.
+  const [role, setRole] = useState<"loading" | "owner" | "member" | "none" | "error">("loading");
+  useEffect(() => {
+    if (!user) return;
+    supabase.from("v0_members" as never).select("role").eq("user_id", user.id).maybeSingle().then(({ data, error }) => {
+      const found = (data as { role?: "owner" | "member" } | null)?.role;
+      setRole(error ? "error" : found ?? "none");
+    });
+  }, [user]);
 
   useEffect(() => {
     fetch(`${KITE_AUTH}?status=1`)
@@ -96,6 +107,16 @@ export default function Settings() {
 
         <TabsContent value="api">
           <div className="glass-card rounded-xl p-6 space-y-6">
+            {role === "loading" && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />}
+            {role === "none" && <p className="text-sm text-muted-foreground">Broker accounts are not open for your login yet. Ask Amit to add you.</p>}
+            {role === "member" && (
+              <>
+                <h3 className="text-lg font-semibold text-foreground">Your Zerodha account</h3>
+                <MyZerodhaCard />
+              </>
+            )}
+            {/* "error" keeps the owner's cards: the morning login must never disappear because one read failed */}
+            {(role === "owner" || role === "error") && (<>
             <h3 className="text-lg font-semibold text-foreground">
               Zerodha (Kite) Login
             </h3>
@@ -193,6 +214,8 @@ export default function Settings() {
                 </p>
               )}
             </div>
+
+            </>)}
 
             <TradingModeCard />
           </div>

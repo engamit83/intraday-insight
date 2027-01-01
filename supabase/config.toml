@@ -56,3 +56,6 @@ verify_jwt = false
 
 [functions.v0-watch]
 verify_jwt = false
+
+[functions.broker-connect]
+verify_jwt = false
