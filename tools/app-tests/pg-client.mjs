@@ -16,7 +16,7 @@ const chain = (t, verb, vals) => { const w = []; let cols = verb === 'select' ? 
   return q }
 export const createClient = () => ({
   auth: { getUser: async (tok) => /^jwt-/.test(tok) ? { data: { user: { id: tok.slice(4) } }, error: null } : { data: { user: null }, error: { message: 'bad token' } } },
-  from: (t) => ({ select: (c) => chain(t, 'select', c), update: (v) => chain(t, 'update', v), delete: () => chain(t, 'delete'),
+  from: (t) => ({ insert: async () => ({ data: null, error: null }), select: (c) => chain(t, 'select', c), update: (v) => chain(t, 'update', v), delete: () => chain(t, 'delete'),
   upsert: async (r, { onConflict }) => answer(() => { const list = [r].flat(), k = Object.keys(list[0])
     sql(`insert into public.${t} (${k}) values ${list.map((o) => `(${k.map((c) => lit(o[c]))})`)} on conflict (${onConflict}) do update set ${k.map((c) => `${c} = excluded.${c}`)}`); return null }),
 }) })

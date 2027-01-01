@@ -98,6 +98,17 @@ async function getUserIdFromAuth(req: Request): Promise<string | null> {
   return data?.user?.id ?? null;
 }
 
+// 1 Jan 2027: the newest saved Sharekhan login of ANY user is what the price feed would use, and sign-up is open, so only the
+// owner (v0_members) may make one. null = allowed.
+async function refuseNonOwner(userId: string): Promise<Response | null> {
+  const { data, error } = await supabaseAdmin().from("v0_members").select("role").eq("user_id", userId).maybeSingle();
+  if (!error && data?.role === "owner") return null;
+  return new Response(JSON.stringify({ error: error ? "Could not check your account. Please try again." : "Only the owner can connect Sharekhan." }), {
+    status: error ? 500 : 403,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
 // ========= BASE64URL (no padding) HELPERS =========
 function base64UrlDecode(input: string): Uint8Array<ArrayBuffer> {
   // Accept both standard (+/) and urlsafe (-_) alphabets, with or without
@@ -343,6 +354,9 @@ serve(async (req) => {
           });
         }
 
+        const refused = await refuseNonOwner(userId);
+        if (refused) return refused;
+
         const requestToken = body?.requestToken;
         if (!requestToken || typeof requestToken !== "string") {
           return new Response(
@@ -386,6 +400,9 @@ serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
+
+      const refused = await refuseNonOwner(userId);
+      if (refused) return refused;
 
       const params = new URLSearchParams({
         api_key: SHAREKHAN_API_KEY,

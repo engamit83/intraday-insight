@@ -2,7 +2,7 @@
 // Run: node --experimental-strip-types --import ./tools/app-tests/pg-register.mjs tools/app-tests/test-broker-connect.mjs
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { createHash } from 'node:crypto'
+import { createCipheriv, createHash, createSecretKey } from 'node:crypto'
 import { sql, rows } from './pg-client.mjs'
 import { loggedInToday, open } from '../../supabase/functions/broker-connect/kite.ts'
 const A = '00000000-0000-4000-8000-00000000000a', W = '00000000-0000-4000-8000-00000000000b', M = '00000000-0000-4000-8000-00000000000c', S = '00000000-0000-4000-8000-00000000000d'
@@ -57,6 +57,18 @@ const see = (role, uid, t) => { try { return rows(`select count(*)::int c from $
 ok([see('authenticated', W, 'v0_members'), see('authenticated', S, 'v0_members'), see('anon', '', 'v0_members')], [1, 0, 'refused'], 'who sees members')
 ok([see('authenticated', W, 'broker_accounts'), see('anon', '', 'broker_accounts')], ['refused', 'refused'], 'nobody reads the keys table from a browser')
 assert.throws(() => sql(`set role authenticated; set test.uid = '${S}'; insert into v0_members values ('${S}', 'owner')`), /permission denied/); n++
+// Sharekhan login (the spare price line): only the owner may start or finish one
+sql(`create table user_settings (user_id uuid primary key, sharekhan_access_token text, sharekhan_refresh_token text, sharekhan_token_generated_at timestamptz, sharekhan_token_expiry timestamptz, updated_at timestamptz)`)
+const SK = '0123456789abcdef0123456789abcdef', key = createSecretKey(Buffer.from(SK)), gcm = createCipheriv('aes-256-gcm', key, Buffer.alloc(16))
+const rt = Buffer.concat([gcm.update('REQ1|CUST9'), gcm.final(), gcm.getAuthTag()]).toString('base64')
+globalThis.Deno.env.get = (k) => (k === 'SHAREKHAN_API_SECRET' ? SK : 'x'); let asked = 0
+globalThis.fetch = async () => { asked++; return new Response(JSON.stringify({ status: 200, data: { token: 'SKTOKEN' } })) }
+await import('../../supabase/functions/sharekhan-auth/index.ts')
+ok([(await call(S, {}))[0], (await call(W, {}))[0], (await call(null, {}))[0], (await call(A, {}))[0]], [403, 403, 401, 200], 'who gets the Sharekhan login page')
+for (const who of [S, W]) ok(await call(who, { action: 'complete_login', requestToken: rt }), [403, { error: 'Only the owner can connect Sharekhan.' }], 'nobody else can replace the feed login')
+ok([asked, rows('select * from user_settings').length], [0, 0], 'nothing asked, nothing saved')
+ok(await call(A, { action: 'complete_login', requestToken: rt }), [200, { success: true }], 'the owner can still log in'); ok(rows('select user_id, sharekhan_access_token t from user_settings'), [{ user_id: A, t: 'sealed:7' }], 'saved for him')
+ok([(await call(A, { action: 'health' }))[1].status, (await call(S, { action: 'health' }))[1].status], ['AUTH_OK', 'AUTH_MISSING'], 'status as before')
 const t = (s) => Date.parse(s + '+05:30'), iso = (s) => new Date(t(s)).toISOString()
 ok([loggedInToday(iso('2027-01-01T05:59:00'), t('2027-01-01T09:00:00')), loggedInToday(iso('2027-01-01T06:01:00'), t('2027-01-01T09:00:00')), loggedInToday(iso('2026-12-31T08:00:00'), t('2027-01-01T05:00:00')), loggedInToday(null, 0)], [false, true, true, false], 'the 06:00 rule')
 console.log(`broker connect ${n}/${n} OK`)
