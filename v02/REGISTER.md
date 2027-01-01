@@ -959,3 +959,8 @@ V0.2 hypotheses tried: 56, survivors 3.
 Market hours -> light, read-only: kday packs 26 Nov-31 Dec (~50 MB), v02-live logs + cands 30/31 Dec, V0 news-live 28-30 Dec, V0.1 rss-night 28-31 Dec, kite-instruments 30/31 Dec, nse-names.json. No laptop write.
 Script s2_shadow.py unchanged (E3). Must hold: CHECK1 every live tradable candidate (30 Dec 10, 31 Dec 1) in the scorer's results universe with atr20 / to20 / pclose within 1%;
 CHECK2 scorer H12 qualifiers = live SELECTED (none on both days). Any failure -> written here and fixed before the season. S2 picks printed as implementation output only.
+### E5 RESULT (run 1 Jan 2027 ~10:0x IST, spec 6b51fd0 unchanged; s2_shadow.py unchanged) - PASS (both checks)
+CHECK1: 30 Dec 10/10 and 31 Dec 1/1 live tradable candidates in the scorer's results universe, atr20 / to20 / pclose identical (0.0%). CHECK2: scorer H12 qualifiers none on both days = live SELECTED none.
+Implementation output (NOT S2 evidence, pre-season): 30 Dec S2 picks ADANIPOWER BUY -1.15R, M&MFIN BUY -0.14R, IDFCFIRSTB BUY +0.48R, KFINTECH BUY -1.13R (sum -1.94R); 31 Dec none.
+Dry-run total so far (28 + 30 Dec): 7 S2 picks, -1.95R, on days H12 took no trade. Recorded for honesty only; S2 is judged from the Jan season on >= 100 live trades (spec of 18 Dec).
+Side facts: live 1 Jan 12 events, 3 tradable (ASIANPAINT 0.44 ATR, ELECON 0.31, ANANTRAJ 0.18) -> 0 trades correct. 31 Dec evening: both V0 news-live and V0.1 rss-night stopped at 18:30 (laptop off, New Year's Eve) -> filings 18:30-23:59 on 31 Dec not seen live; H29 calendar fallback added 0.
