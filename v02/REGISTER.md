@@ -954,3 +954,8 @@ Data (all read only, ~110 MB): 10 kite day files, 2 book files, 2 trades files, 
     oth 5; S2 picks none (best pred 0.068). 30 Dec can be scored after tomorrow's 09:05 pack.
 Readiness for the Jan 2027 season: live event capture (T3 + H29 fallback), holidays (E2a), fills (T4), open (T6), S1 and S2 scorers all checked on real live days. E4 = implementation check, not counted.
 V0.2 hypotheses tried: 56, survivors 3.
+
+## E5 - S2 SCORER ON 30 + 31 DEC (registered 1 Jan 2027 ~09:5x IST by the daily session, BEFORE any file below is loaded; implementation check, not counted, NOT S2 evidence)
+Market hours -> light, read-only: kday packs 26 Nov-31 Dec (~50 MB), v02-live logs + cands 30/31 Dec, V0 news-live 28-30 Dec, V0.1 rss-night 28-31 Dec, kite-instruments 30/31 Dec, nse-names.json. No laptop write.
+Script s2_shadow.py unchanged (E3). Must hold: CHECK1 every live tradable candidate (30 Dec 10, 31 Dec 1) in the scorer's results universe with atr20 / to20 / pclose within 1%;
+CHECK2 scorer H12 qualifiers = live SELECTED (none on both days). Any failure -> written here and fixed before the season. S2 picks printed as implementation output only.
