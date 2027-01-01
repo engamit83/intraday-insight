@@ -964,3 +964,13 @@ CHECK1: 30 Dec 10/10 and 31 Dec 1/1 live tradable candidates in the scorer's res
 Implementation output (NOT S2 evidence, pre-season): 30 Dec S2 picks ADANIPOWER BUY -1.15R, M&MFIN BUY -0.14R, IDFCFIRSTB BUY +0.48R, KFINTECH BUY -1.13R (sum -1.94R); 31 Dec none.
 Dry-run total so far (28 + 30 Dec): 7 S2 picks, -1.95R, on days H12 took no trade. Recorded for honesty only; S2 is judged from the Jan season on >= 100 live trades (spec of 18 Dec).
 Side facts: live 1 Jan 12 events, 3 tradable (ASIANPAINT 0.44 ATR, ELECON 0.31, ANANTRAJ 0.18) -> 0 trades correct. 31 Dec evening: both V0 news-live and V0.1 rss-night stopped at 18:30 (laptop off, New Year's Eve) -> filings 18:30-23:59 on 31 Dec not seen live; H29 calendar fallback added 0.
+
+## E6 - K1 KILL-RULE + FE-B MONITOR (registered 1 Jan 2027 ~19:5x IST by the daily session, BEFORE any trade file is read by the new script; tooling, not counted, no rule change)
+Why: K1 (27 Dec) says the kill rule is "checked at every weekly review", but nothing computes it. Before the Jan 2027 season the check must be mechanical, not by hand.
+Script v02/research/k1_monitor.py (cloud side, READ ONLY on the live trade files; the laptop live program is NOT changed). Input: every v02\app\data\trades-live-DAY.csv with DAY >= 2026-12-21
+(the frozen live record K1 names), every row counted exactly as written (no trade removed or re-priced - TARIL 22 Dec stays in although T6 showed it was a first-tick artefact; the record is the record).
+Output per run: n, mean R, SD, SE, sum R, peak-to-trough drawdown of cumulative R (in R), the next K1 checkpoint (40/80/120/200) and its threshold (-0.28/-0.18/-0.14/-0.09), status
+ALIVE / DEAD (mean R below the threshold AT a checkpoint n is reached) / SUSPENDED (drawdown >= 15R, at any n); FE-B: 'pending (n/100)' until n = 100, then judged ONCE on the first 100 trades
+(PASS if mean R > 0) and the verdict written into SCOREBOARD - never re-judged. Check of the script (before use): on a synthetic file set (40 trades mean -0.30R -> DEAD at 40; 40 trades mean -0.20R -> ALIVE;
+drawdown 15R -> SUSPENDED; 100 trades mean +0.01R -> FE-B PASS) it must give exactly those verdicts; otherwise fix the script, not the thresholds.
+Thresholds are K1's, copied unchanged. Run by every daily session from the Jan season on; result line into SCOREBOARD + LOG.
