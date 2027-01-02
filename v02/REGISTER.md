@@ -1003,3 +1003,5 @@ gone: 43 events / 14 symbols (not scorable). By year: 2022 81, 2023 83, 2024 250
 Step 2 tooling: v02/app/v02-pit-download.mjs tested in the cloud with a fake Zerodha (429 / 500 retries, 403 stop + resume, empty day, no duplicates on resume; the first try had a CSV-parse bug
 that found 0 instruments - fixed before install). v02-live.mjs: only a hook after main() (live mode, market day, lock holder) that waits to 16:15 and runs the download once; no trade code changed.
 Step 3 tooling: v02/research/d3_score.py (common.orb15 clean=True unchanged; grid rules as extract.py), checked on a synthetic 3-event file. No real minute data seen yet.
+D3 STEP 2 STATUS (2 Jan 2027 ~20:2x IST): NOT INSTALLED. The app's auto-mode safety check refused to copy v02-pit-download.mjs + the v02-live.mjs hook to the laptop (the program reads the Zerodha key/login,
+even though only in-program). The laptop v02-live.mjs is unchanged. Step 2 waits for Amit's explicit OK; nothing is worked around. Until then D3 stays open and H12 keeps its D2 status (bias possible, not proven).
