@@ -89,3 +89,5 @@ Live paper H12: 29 Dec 22 results events, 6 tradable, 0 trades. Live total 2 tra
 Live paper H12: 24-31 Dec 0 trades (no candidate reacted >= 0.5 ATR; 31 Dec 15 events, 1 tradable). Live total 2 trades.
 | E6 K1 kill-rule + FE-B monitor (k1_monitor.py, read only on live trade files) | 1 Jan | self-test 4/4; live record n 2, mean +0.65R, drawdown 0.53R -> ALIVE, FE-B pending 2/100 | READY | run every daily session from the Jan season |
 Live paper H12: 1 Jan 12 results events, 3 tradable, 0 trades (best ASIANPAINT 0.44 ATR < 0.5). Live total 2 trades. V0.2 hypotheses tried: 56, survivors 3.
+| D3 point-in-time re-score of H12 (survivorship, D2 follow-up) | 2 Jan | step 1: 776 missing-group events / 373 stocks requested (43 events gone); downloader + scorer tested | IN PROGRESS | download Mon 4 Jan 16:15, score at the evening session; frozen decision rule in REGISTER D3 |
+Live paper H12: 2 Jan Saturday, no market. Live total 2 trades. V0.2 hypotheses tried: 56, survivors 3.

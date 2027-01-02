@@ -996,3 +996,10 @@ DECISION RULE (frozen now): H12 stays the live rule if the point-in-time H12 sti
 If it fails that bar -> H12 is SUSPENDED in live paper at the next evening session (reported to Amit with numbers) and the survivor count drops. If the missing-group mean R is more than 2 SE below the covered
 research mean, that is written as a proven survivorship bias and every later V0.2 test must use a point-in-time universe. Nothing in the engine or the thresholds is changed after seeing the data.
 Limits stated now: the 12 gone symbols (40 events) cannot be scored; renamed stocks before the rename stay as in D2; Zerodha's back-adjusted prices (splits/dividends) move levels, not R (R is a ratio).
+### D3 STEP 1 RESULT (2 Jan 2027 ~20:1x IST, spec d768d34 unchanged; script v02/research/d3_request.py = d2 logic lines 1-44 unchanged + request writer)
+Bundle list = every symbol in v02\app\data\daily-cache.json (V0's current 494 stocks + indices; D2 used the minute-folder names - same list source, 511 names). Missing group 819 events / 387 symbols
+(D2: 827 / 388 - the 8-event difference comes from the list file; stated). On Zerodha now: 776 events / 373 symbols -> v02/research/d3-pit-request.csv (laptop copy v02\app\data\pit-request.csv);
+gone: 43 events / 14 symbols (not scorable). By year: 2022 81, 2023 83, 2024 250, 2025 153, 2026 209.
+Step 2 tooling: v02/app/v02-pit-download.mjs tested in the cloud with a fake Zerodha (429 / 500 retries, 403 stop + resume, empty day, no duplicates on resume; the first try had a CSV-parse bug
+that found 0 instruments - fixed before install). v02-live.mjs: only a hook after main() (live mode, market day, lock holder) that waits to 16:15 and runs the download once; no trade code changed.
+Step 3 tooling: v02/research/d3_score.py (common.orb15 clean=True unchanged; grid rules as extract.py), checked on a synthetic 3-event file. No real minute data seen yet.

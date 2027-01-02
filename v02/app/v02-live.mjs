@@ -231,6 +231,7 @@ async function main() {
   log(`V0.2 ${mode} ${DAY} start (rules frozen: V2-A + H12 no cap, feed-late guard)`)
   const hol = holidays(), wd = new Date(DAY + 'T00:00:00Z').getUTCDay()
   if (mode === 'live' && (hol.includes(DAY) || wd === 0 || wd === 6)) { log('market holiday / weekend - nothing to do'); doneToday = true; return }
+  if (mode === 'live') pitEligible = true   // D3: this copy holds the lock and it is a market day
   if (mode === 'live' || mode === 'pack') { try { packDays() } catch (e) { log('pack: error ignored ' + e.message) } if (mode === 'pack') return }
   if (mode === 'events') { const ev = resultsEvents(DAY); log(`events ${ev.size}: ${[...ev].map(([s, w]) => `${s} (${w})`).join('; ') || 'none'}`); return }   // check mode, no trading
   let cands = {}, force = arg('--force') ? arg('--force').split(',') : null
@@ -274,4 +275,12 @@ async function main() {
   doneToday = true
   log(`DONE ${eng.trades.length} trades, net Rs ${net.toFixed(0)}, R ${eng.trades.reduce((a, t) => a + t.R, 0).toFixed(2)}`)
 }
-main().catch((e) => { log('ERROR ' + (e.stack || e)); process.exitCode = 1 })
+// D3 (2 Jan 2027): after the live day has ended, run the one-time point-in-time download (v02-pit-download.mjs) from 16:15 IST - after V0's own 15:35 candle pull.
+// Trading is finished before this starts; an error here is logged and ignored. Undo = copy v02-live-before-pit.mjs back (or delete data\\pit-request.csv).
+let pitEligible = false
+main().then(async () => {
+  if (!pitEligible) return
+  try { const { pitPending, runPit } = await import('./v02-pit-download.mjs'); if (!pitPending()) return
+    while (istNow().slice(11, 19) < '16:15:00') await sleep(30000)
+    await runPit(log) } catch (e) { log('pit: error ignored ' + String(e.message).replace(/access_token=[^&\s]+/g, '***')) }
+}).catch((e) => { log('ERROR ' + (e.stack || e)); process.exitCode = 1 })
