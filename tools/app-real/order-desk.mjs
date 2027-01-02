@@ -16,7 +16,7 @@ export class OrderDesk {
     const g = decideOrder({ now, prefs, today, order: { kind: 'entry', qty, price } })
     if (g.mode === 'blocked') return this.#set(id, { state: 'blocked', why: g.why })
     if (!this.#broker(g.mode)) return this.#set(id, { state: 'blocked', why: 'no real broker connection exists' })
-    this.#set(id, { sym, side, mode: g.mode, want: qty, held: 0, out: 0, tries: 0, state: 'entering' }) // saved BEFORE sending: a crash here is found by recheck()
+    this.#set(id, { sym, side, mode: g.mode, want: qty, price, held: 0, out: 0, tries: 0, state: 'entering' }) // saved BEFORE sending: a crash here is found by recheck()
     return this.#send(id, { tag: `${id}-in`, sym, side, qty, price }, 'in')
   }
   async exit({ id, price }) { // never asks the guard: a position may always be closed

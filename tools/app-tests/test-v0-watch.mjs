@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import { decide, whyNoTrade } from '../../supabase/functions/v0-watch/rules.ts'
 const at = (t, d = '2026-12-30') => Date.parse(`${d}T${t}:00+05:30`)
-const go = (t, { login = '08:12', post = null, d = '2026-12-30', row, off = null, back = null } = {}) => decide({ now: at(t, d), savedAt: login ? at(login, d) : null,
-  dayRow: post || row ? { updated_at: new Date(at(post ?? t, d)).toISOString(), net_rs: 0, open_count: 0, closed_count: 0, ...row } : null, loginUrl: 'L', offAt: off && at(off, d), backAt: back && at(back, d) })
+const go = (t, { login = '08:12', post = null, d = '2026-12-30', row, off = null, back = null, open } = {}) => decide({ now: at(t, d), savedAt: login ? at(login, d) : null,
+  dayRow: post || row ? { updated_at: new Date(at(post ?? t, d)).toISOString(), net_rs: 0, open_count: 0, closed_count: 0, ...row } : null, loginUrl: 'L', offAt: off && at(off, d), backAt: back && at(back, d), open })
 const key = (a) => (a ? a.key.replace(/-\d{4}-\d\d-\d\d$/, '') : null)
 const cases = [
   ['08:25 before the window', go('08:25', { login: null }), null], ['08:30 no login', go('08:30', { login: null }), 'kite-off'], ['login 05:59 is dead', go('08:30', { login: '05:59' }), 'kite-off'],
@@ -21,4 +21,12 @@ const quiet = (picks) => go('15:40', { row: { updated_at: new Date(at('15:39')).
 assert.equal(quiet([{ why: 'trap' }, { why: 'trap' }, { why: 'none' }, { why: 'market' }]), '📄 Today: no paper trades. 4 stocks picked: 1 market against, 2 trap filter, 1 no break.')
 for (const p of [undefined, null, [], [{}, { why: 'trap' }]]) assert.equal(quiet(p), '📄 Today: no paper trades.', 'no reasons sent = nothing added')
 assert.equal(whyNoTrade([{ why: 'other' }]), ' 1 stocks picked: 1 other rule.')
-console.log(`v0-watch ${cases.length}/${cases.length} OK`)
+// 2 Jan: open trades in the outage messages, and a day result that is not complete says so
+const has = (a, s) => assert.ok(a.text.includes(s), a.text), not = (a, s) => assert.ok(!a.text.includes(s), a.text)
+has(go('13:20', { post: '13:07', open: ['FORCEMOT'] }), '1 paper trade open (FORCEMOT): stops are not watched'); has(go('13:20', { post: '13:07', open: ['A', 'B'] }), '2 paper trades open (A, B)')
+for (const open of [[], null, undefined]) not(go('13:20', { post: '13:07', open }), 'paper trade')
+const bk = (open) => go('13:30', { post: '13:29', off: '13:20', open })
+has(bk(['FORCEMOT']), 'Still 1 paper trade open (FORCEMOT).'); has(bk([]), 'No paper trade is open.'); not(bk(null), 'paper trade')
+const res = (post, off) => go('15:40', { off, row: { updated_at: new Date(at(post)).toISOString(), net_rs: 334, closed_count: 1 } })
+assert.equal(res('15:31').text, '✅ Today: +₹334 net, 1 closed trade (paper money)'); has(res('15:31', '13:15'), 'feed was off for a while'); has(res('13:07', '13:15'), 'at 13:07, so this may be incomplete')
+console.log(`v0-watch ${cases.length}/${cases.length} + messages OK`)

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2 } from "lucide-react";
-import { pickReason, type V0Pick } from "@/lib/v0";
+import { pickReason, staleNote, type V0Pick } from "@/lib/v0";
 
 // Today's LIVE V0 paper trades, sent by the laptop (owner 28 Dec 18:14: check the trades from the phone). Real data only.
 type Day = { day: string; status: string | null; picks: V0Pick[]; net_rs: number; open_count: number; closed_count: number; updated_at: string };
@@ -44,6 +44,7 @@ export default function TodayTrades() {
   }, [sel]);
 
   const day = days?.find((d) => d.day === sel);
+  const stale = day ? staleNote(day.day, day.updated_at) : null;
   const total = (days ?? []).reduce((s, d) => s + Number(d.net_rs || 0), 0);
 
   return (
@@ -71,13 +72,14 @@ export default function TodayTrades() {
               <p className="col-span-3 text-xs text-muted-foreground">Updated {hm(day.updated_at)}</p>
             </div>
           )}
+          {stale && <p role="alert" className="mb-4 rounded-lg border border-bearish/40 bg-bearish/10 p-3 text-sm text-bearish">{stale}</p>}
           <div className="space-y-2">
             {trades.length === 0 && <p className="text-muted-foreground text-sm">No trades on this day. The stocks watched are listed below.</p>}
             {trades.map((t) => (
               <div key={t.id} className="glass-card rounded-lg p-3 flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="font-semibold text-foreground truncate">{t.symbol} <span className={t.dir === "BUY" ? "text-bullish" : "text-bearish"}>{t.dir}</span>{t.reentry ? <span className="text-xs text-muted-foreground"> re-entry</span> : null}</p>
-                  <p className="text-xs text-muted-foreground">in {hm(t.entry_time)} @ {t.entry ?? "-"} · {t.is_open ? `open, now ${t.last_price ?? "-"}` : `out ${hm(t.exit_time)} @ ${t.exit ?? "-"} (${t.reason ?? ""})`}</p>
+                  <p className="text-xs text-muted-foreground">in {hm(t.entry_time)} @ {t.entry ?? "-"} · {t.is_open ? `open, ${stale ? "last seen" : "now"} ${t.last_price ?? "-"}` : `out ${hm(t.exit_time)} @ ${t.exit ?? "-"} (${t.reason ?? ""})`}</p>
                 </div>
                 <p className={`text-base font-bold shrink-0 ${t.is_open ? "text-muted-foreground" : tone(t.net_rs)}`}>{t.is_open ? "open" : rs(t.net_rs)}</p>
               </div>

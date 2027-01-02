@@ -5,12 +5,12 @@ import { useMarketStatus } from "@/hooks/useMarketStatus";
 // Real status only: market open/closed by the clock, feed live/off from the latest saved candle.
 // (The old always-green "LIVE", the fixed "3" notifications and the search box that did nothing were removed.)
 export function Header() {
-  const { marketOpen, feedLive, lastPriceAt } = useMarketStatus();
+  const { marketOpen, feed, lastPriceAt } = useMarketStatus();
   const last = lastPriceAt ? new Date(Date.parse(lastPriceAt) + 5.5 * 3600_000).toISOString().slice(11, 16) : null;
-  const feedText = feedLive ? "Feed live" : feedLive === null ? "Feed …" : marketOpen ? "Feed OFF" : "Feed off";
-  const feedClass = feedLive
+  const feedText = feed === null ? "Feed …" : { live: "Feed live", waiting: "Feed starts 09:20", off: "Feed OFF", closed: "Feed off" }[feed];
+  const feedClass = feed === "live"
     ? "bg-bullish/10 text-bullish"
-    : marketOpen && feedLive === false
+    : feed === "off"
       ? "bg-bearish/10 text-bearish"
       : "bg-secondary/50 text-muted-foreground";
 
@@ -25,8 +25,8 @@ export function Header() {
           className={`flex items-center gap-2 rounded-full px-3 py-1.5 ${feedClass}`}
           title={last ? `Last price saved at ${last} IST` : "No prices saved yet"}
         >
-          <div className={`h-2 w-2 rounded-full ${feedLive ? "bg-bullish animate-pulse" : marketOpen && feedLive === false ? "bg-bearish" : "bg-muted-foreground"}`} />
-          <span className="text-xs font-medium">{feedText}{!feedLive && last ? ` (last ${last})` : ""}</span>
+          <div className={`h-2 w-2 rounded-full ${feed === "live" ? "bg-bullish animate-pulse" : feed === "off" ? "bg-bearish" : "bg-muted-foreground"}`} />
+          <span className="text-xs font-medium">{feedText}{(feed === "off" || feed === "closed") && last ? ` (last ${last})` : ""}</span>
         </div>
 
         <Button variant="ghost" size="icon" className="rounded-full">

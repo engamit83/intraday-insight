@@ -12,8 +12,13 @@ export function whyNoTrade(picks?: { why?: string }[] | null): string {
   return ` ${picks.length} stocks picked: ${WORDS.map(([k, w]) => [picks.filter((p) => p.why === k).length, w]).filter(([c]) => c).map(([c, w]) => `${c} ${w}`).join(', ')}.`
 }
 
+// 2 Jan: an outage alert also says which paper trades are open, because nobody watches their stops meanwhile (1 Jan: FORCEMOT was open for 15 blind minutes)
+const names = (open: string[]) => `${open.length} paper trade${open.length === 1 ? '' : 's'} open (${open.join(', ')})`
+const hm = (ms: number) => new Date(ms + 330 * 60_000).toISOString().slice(11, 16)
+
+// open = symbols of today's open trades; null = could not be read, then the alert says nothing about them
 // offAt / backAt = when today's last 'feed off' / 'feed back' message was sent (null = none today)
-export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string; offAt?: number | null; backAt?: number | null }): Alert | null {
+export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow | null; loginUrl: string; offAt?: number | null; backAt?: number | null; open?: string[] | null }): Alert | null {
   const ist = new Date(i.now + 330 * 60_000), day = ist.toISOString().slice(0, 10), wd = ist.getUTCDay()
   if (wd === 0 || wd === 6 || HOLIDAYS.has(day)) return null
   const m = ist.getUTCHours() * 60 + ist.getUTCMinutes()
@@ -26,14 +31,17 @@ export function decide(i: { now: number; savedAt: number | null; dayRow: DayRow 
     const age = i.dayRow ? (i.now - Date.parse(i.dayRow.updated_at)) / 60_000 : null
     if (age !== null && age <= 6) {
       if (!i.offAt || (i.backAt && i.backAt > i.offAt) || age > 3) return null // 'back' only on a really fresh update
-      return { key: `feed-back-${day}`, everyMin: 4, text: '✅ Price feed is back. The laptop is sending again.' }
+      return { key: `feed-back-${day}`, everyMin: 4, text: `✅ Price feed is back. The laptop is sending again.${i.open ? (i.open.length ? ` Still ${names(i.open)}.` : ' No paper trade is open.') : ''}` }
     }
     return { key: `feed-off-${day}`, everyMin: 30, text: `⚠️ Price feed is OFF${age !== null ? ` (nothing from the laptop for ${Math.round(age)} min)` : ' (nothing from the laptop today)'}. `
+      + (i.open?.length ? `${names(i.open)}: stops are not watched until the feed is back. ` : '')
       + (loggedIn ? 'Zerodha login is OK: check that the laptop is on and online.' : `Zerodha is not logged in from the app: ${i.loginUrl}`) }
   }
   if (m >= 940 && m <= 960 && i.dayRow) {
     const n = Math.round(i.dayRow.net_rs ?? 0), c = i.dayRow.closed_count ?? 0, o = i.dayRow.open_count ?? 0
-    return { key: `day-result-${day}`, everyMin: 600, text: c + o === 0 ? `📄 Today: no paper trades.${whyNoTrade(i.dayRow.picks)}` : `${n >= 0 ? '✅' : '🔻'} Today: ${n >= 0 ? '+' : '-'}₹${Math.abs(n).toLocaleString('en-IN')} net, ${c} closed trade${c === 1 ? '' : 's'}${o ? `, ${o} still open` : ''} (paper money)` }
+    const last = Date.parse(i.dayRow.updated_at), early = last < Date.parse(`${day}T15:15:00+05:30`)
+    const note = early ? ` Last report from the laptop was at ${hm(last)}, so this may be incomplete.` : i.offAt ? ' The price feed was off for a while today.' : ''
+    return { key: `day-result-${day}`, everyMin: 600, text: (c + o === 0 ? `📄 Today: no paper trades.${whyNoTrade(i.dayRow.picks)}` : `${n >= 0 ? '✅' : '🔻'} Today: ${n >= 0 ? '+' : '-'}₹${Math.abs(n).toLocaleString('en-IN')} net, ${c} closed trade${c === 1 ? '' : 's'}${o ? `, ${o} still open` : ''} (paper money)`) + note }
   }
   return null
 }

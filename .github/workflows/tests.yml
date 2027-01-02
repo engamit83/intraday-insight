@@ -52,6 +52,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --experimental-strip-types tools/app-tests/test-v0-watch.mjs
-      - run: node tools/app-real/test-order-guard.mjs && node tools/app-real/test-order-desk.mjs && node tools/app-real/test-kite-broker.mjs
+      - run: node --experimental-strip-types tools/app-tests/test-app-signals.mjs
+      - run: node tools/app-real/test-order-guard.mjs && node tools/app-real/test-order-desk.mjs && node tools/app-real/test-kite-broker.mjs && node tools/app-real/test-day-book.mjs
       - run: node --experimental-strip-types --import ./tools/app-tests/pg-register.mjs tools/app-tests/test-v0-per-user.mjs
       - run: node --experimental-strip-types --import ./tools/app-tests/pg-register.mjs tools/app-tests/test-broker-connect.mjs

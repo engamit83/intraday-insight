@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { Loader2 } from "lucide-react";
 import { useMarketStatus } from "@/hooks/useMarketStatus";
-import { loadDays, loadTrades, rs, tone, hm, dayLabel, streakNoLoss, type V0Day, type V0Trade } from "@/lib/v0";
+import { loadDays, loadTrades, rs, tone, hm, dayLabel, streakNoLoss, staleNote, type V0Day, type V0Trade } from "@/lib/v0";
 
 // Dashboard = V0 live paper summary (owner 28 Dec 18:41: keep what is useful for V0 paper trading). Real data only.
 const KITE_AUTH = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/kite-auth`;
 
 export default function V0Dashboard() {
-  const { marketOpen, feedLive, lastPriceAt } = useMarketStatus();
+  const { feed, lastPriceAt } = useMarketStatus();
   const [days, setDays] = useState<V0Day[] | null>(null);
   const [open, setOpen] = useState<V0Trade[]>([]);
   const [kite, setKite] = useState<{ today: boolean; at: string | null } | null>(null);
@@ -27,6 +27,7 @@ export default function V0Dashboard() {
   }, []);
 
   const today = days?.[0];
+  const stale = today ? staleNote(today.day, today.updated_at) : null;
   const total = (days ?? []).reduce((s, d) => s + d.net_rs, 0);
   const traded = (days ?? []).filter((d) => d.closed_count + d.open_count > 0);
   const losing = traded.filter((d) => d.net_rs < 0).length;
@@ -37,7 +38,7 @@ export default function V0Dashboard() {
       {err && <p className="text-bearish text-sm mb-3">Could not load: {err}</p>}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
         <div className={card}><p className="text-xs text-muted-foreground">Feed</p>
-          <p className={`text-lg font-bold ${feedLive ? "text-bullish" : marketOpen ? "text-bearish" : "text-muted-foreground"}`}>{feedLive ? "Live" : marketOpen ? "OFF" : "Off (market closed)"}</p>
+          <p className={`text-lg font-bold ${feed === "live" ? "text-bullish" : feed === "off" ? "text-bearish" : "text-muted-foreground"}`}>{feed === null ? "…" : { live: "Live", waiting: "Starts 09:20", off: "OFF", closed: "Off (market closed)" }[feed]}</p>
           <p className="text-xs text-muted-foreground">{lastPriceAt ? `last ${hm(lastPriceAt)}` : "no data yet"}</p></div>
         <div className={card}><p className="text-xs text-muted-foreground">Zerodha login</p>
           {kite ? <p className={`text-lg font-bold ${kite.today ? "text-bullish" : "text-bearish"}`}>{kite.today ? "Today ✓" : "Not today"}</p> : <p className="text-lg text-muted-foreground">…</p>}
@@ -52,10 +53,11 @@ export default function V0Dashboard() {
       {!days && !err && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />}
       <div className={card}>
         <div className="flex items-center justify-between mb-2"><h2 className="font-semibold text-foreground">Open trades</h2><Link to="/today" className="text-xs text-primary">All trades →</Link></div>
+        {stale && <p role="alert" className="mb-2 text-xs text-bearish">{stale}</p>}
         {open.length === 0 ? <p className="text-sm text-muted-foreground">No open trade.</p> : open.map((t) => (
           <div key={t.id} className="flex justify-between text-sm py-1 border-b border-border last:border-0">
             <span className="text-foreground">{t.symbol} <span className={t.dir === "BUY" ? "text-bullish" : "text-bearish"}>{t.dir}</span></span>
-            <span className="text-muted-foreground">in {t.entry ?? "-"} · now {t.last_price ?? "-"}</span>
+            <span className="text-muted-foreground">in {t.entry ?? "-"} · {stale ? "last seen" : "now"} {t.last_price ?? "-"}</span>
           </div>))}
       </div>
       {/* phones have no sidebar: the way to the other screens */}

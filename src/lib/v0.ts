@@ -39,3 +39,10 @@ export function pickReason(p: V0Pick, day: string, updatedAt: string, now = Date
   if (now < end) return "Waiting for the break";
   return Date.parse(updatedAt) >= end ? "No break by 10:15" : "Not known (laptop stopped sending)";
 }
+
+// 2 Jan: old numbers must never look live. Says so while the market is open and the laptop is silent, and afterwards when its last report came before the 15:15 square-off.
+export function staleNote(day: string, updatedAt: string, now = Date.now()): string | null {
+  const at = (t: string) => Date.parse(`${day}T${t}:00+05:30`), upd = Date.parse(updatedAt);
+  if (now >= at("09:25") && now <= at("15:30")) return now - upd > 6 * 60_000 ? `No news from the laptop since ${hm(updatedAt)}. Prices and open trades here are old.` : null;
+  return now > at("15:30") && upd < at("15:15") ? `The laptop's last report was at ${hm(updatedAt)}. This day may be incomplete.` : null;
+}
