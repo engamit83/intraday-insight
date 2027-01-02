@@ -85,3 +85,4 @@
 2 Jan 17:5x - AMIT 17:50: 7 = floor; 7/8/9/10/11/12+ tested daily for the safest number. app/s1-rules10.mjs report line changed (test only), installed (market closed).
 2 Jan 18:0x - AMIT 17:58 solve the losses: step 1 big stops tested (14 versions), none passes; candidate puts max 5% stop goes to the daily test. No rule changed.
 2 Jan 18:0x - AMIT 18:07 "Ok do it": FREEZE to 19 Jan + report format with titles. v04/FREEZE.md.
+2 Jan 18:44 - AMIT 18:15/18:42 "U do the first option / do it now": 0-install-start-check.bat run on the laptop. Tasks V04-Start-Check (next Mon 4 Jan 08:47) and V04-OldDays-Once (Mon 4 Jan 15:45) Ready; selftest OK; dry run started nothing. Undo: app\uninstall-start-check.bat; schtasks /delete /f /tn V04-OldDays-Once. No rule or program changed (freeze kept).
