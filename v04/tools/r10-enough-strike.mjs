@@ -2,7 +2,7 @@
 // Usage: node r10-enough-strike.mjs LIVE_ROOT trades.json [...]   (yesterday's candle is taken from each day's trades file). GRID by strikes looked at too.
 import fs from 'node:fs'
 import { loadTicks, runDay } from '../app/s1-rules10.mjs'
-const [U, ...files] = process.argv.slice(2), tot = {}, V = []; for (const b of [0, 6, 7, 8, 10]) for (const k of [3, 5, 99]) V.push([`${b} buyers, ${k === 99 ? 'all' : k} strikes`, b, k])
+const [U, ...files] = process.argv.slice(2), tot = {}, V = []; for (const b of [0, 7, 8, 9, 10, 11, 12]) for (const k of [3]) V.push([`${b} buyers, ${k === 99 ? 'all' : k} strikes`, b, k])
 const D0 = process.env.OUT
 for (const f of files) {
   const J = JSON.parse(fs.readFileSync(f, 'utf8')), d = J.day, prev = new Map(J.res.all.filter((r) => r.prevC).map((r) => [r.name, r.prevC])), lots = new Map()
