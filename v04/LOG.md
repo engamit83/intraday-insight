@@ -77,3 +77,4 @@
 1 Jan 09:4x - programs started by themselves (08:50 / 09:00, phone login used). 10-rule day: no trade in Test 1, first gainer and 5+5; all stocks 9/2/-6,069; second program agrees. New s1-rules10.mjs ran on the laptop for the first time. Report given 09:5x, boards updated.
 1 Jan 10:3x - Amit 10:12: buyers/sellers per stock for 4 days in trading time (tools/r10-depth-by-stock.py, DEPTH-BY-STOCK.csv, R10.md). No rule changed.
 2 Jan 12:5x - auto-start install NOT done: Amit's Allow came Sat 11:45 / 12:39, laptop screen was locked. New: tools/0-install-start-check.bat (start check task + one-time task V04-OldDays-Once Mon 4 Jan 15:45, because Friday's Zerodha login has ended and the test needs a login). Use this instead of evening-31dec.bat. Busy-stock test run (R10.md).
+2 Jan 13:5x - AMIT 13:50: measure buyers/sellers every day and infer 'enough' from tests. New tools/r10-enough-infer.py, daily from Mon 4 Jan; CLAUDE.md + R10.md updated. No rule changed.
