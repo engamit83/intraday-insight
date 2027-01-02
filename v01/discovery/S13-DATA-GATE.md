@@ -12,3 +12,11 @@ GATE (fixed now, before any price is looked at): (1) exact dates from the exchan
  (4) for each, proof that intraday selling was possible that day (series EQ, not trade-for-trade, not in a 5% band); (5) overlapping expiries and same-day clusters marked; (6) a matched control: recent IPO, same age and liquidity, no expiry within 5 days.
 Missing data is reported per IPO, never filled in. First trading day on or after the expiry = event day; the day after = second, separately.
 Next step: list the circular numbers for all IPOs. Found so far only by search; a complete public list is not yet found. The NSE website API stays off limits.
+
+## BOUNDED SESSION, 2 Jan 2027 17:00 (Copilot R-034 Q2) -> proposed status: ON HOLD with a ready restart path (Copilot decides)
+Question 1, a reproducible official source: YES.
+ a) BSE: every IPO has a notice "Listing of Equity Shares of X" with an Annexure I. Newer ones state the anchor dates in words (example dated 17 Dec 2026: 2,34,80,753 shares until 14 Jan 2027, 2,34,80,764 until 15 Mar 2027). The notice also gives the allotment date and whether the share is trade-for-trade.
+ b) NSE: the second listing circular of each IPO ("Lock in upto" table). Seen for LG Electronics, Unicommerce, Emcure, Senores (2024-25) and Sagar Defence (Dec 2026); copies also on a broker's site under predictable names.
+Question 2, coverage >= 90%: NOT SHOWN. 6 IPOs seen out of several hundred. Collecting the rest is a large job (one document per IPO) and was not started.
+Question 3, >= 200 liquid stock-days where intraday selling was possible: NOT SHOWN.
+Rule given by Copilot: if coverage is inadequate, ON HOLD. By that rule it goes ON HOLD now. Restart needs: a list of mainboard IPOs 2022-26, then BSE Annexure I for each, in small parts.

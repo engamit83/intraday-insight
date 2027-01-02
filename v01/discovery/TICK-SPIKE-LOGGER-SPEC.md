@@ -23,3 +23,8 @@ Next: 2-3 full days, one per evening (each ~115 MB, Amit told first), then all r
 ## QUALITY CHECK 2 Jan 2027 (11 Dec file, separate Python code)
 Detection: the same 25 spikes found independently. Net columns: 50 of 50 rows match (25 spikes + 25 controls). Gross columns: 48 of 50; the other 2 are controls that had another tick in the same millisecond,
 where file order decides which price is "now" (logger uses file order, the check used the last one). Choice of the control stock itself was not re-derived. Still one partial morning: no market claim.
+
+## 3 FULL DAYS, 2 Jan 2027 (22 Dec, 30 Dec, 1 Jan; limits unchanged) - DESCRIPTIVE, 3 of the 15 days required
+1,290 spikes, 1,290 controls. Moments whose 15 minutes touch a price gap are left out of the averages (both groups).
+Left after that: 1,195 + 1,195. Average move in the spike direction after 1 / 5 / 15 min: -0.022% / -0.030% / -0.019% (controls -0.008% / -0.004% / -0.004%); after spread + 0.10% costs: -0.122% / -0.124% / -0.110%. No significance test. Ties: rule fixed = the file's own order decides which price is 'now' (repeatable); the 2 open differences of 11 Dec came from the checker using the other order.
+Net columns and controls were re-checked only on 11 Dec, not on these three days.
