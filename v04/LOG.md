@@ -83,3 +83,4 @@
 2 Jan 15:0x - AMIT 14:59-15:00: realism checks for 7 buyers (walk-forward +4,092, 1 lot taken +13,671, 1 s late -2,264). R10.md. No rule changed.
 2 Jan 17:4x - AMIT 17:31: rule 6 = 7 or more buyers, else next strike. app/s1-rules10.mjs changed (old rule 6 kept as daily test), selftest + 2-program check OK, installed on the laptop (market closed), first day Mon 4 Jan. Undo: copy app\s1-rules10-before-7buyers.mjs back.
 2 Jan 17:5x - AMIT 17:50: 7 = floor; 7/8/9/10/11/12+ tested daily for the safest number. app/s1-rules10.mjs report line changed (test only), installed (market closed).
+2 Jan 18:0x - AMIT 17:58 solve the losses: step 1 big stops tested (14 versions), none passes; candidate puts max 5% stop goes to the daily test. No rule changed.
