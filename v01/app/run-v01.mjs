@@ -1,7 +1,7 @@
 // run-v01.mjs - V0.1 day supervisor (PAPER ONLY, record-only shadows; Copilot = Research Director, see v01/GOVERNANCE.md).
 // Separate app from V0: reads V0 data READ ONLY (D:\intraday\live-feed\data: ticks, sip-state, kite day candles, holidays), writes only inside v01\app.
 // Each NSE trading day (IST): 08:35 events.mjs (retry 09:05 if not OK) -> config check (Risk #12); 09:10 alpha1 shadow-live + exit shadow (live);
-// 15:40 alpha1 replay (V5 replay = live check) + exit-shadow replay. Never places orders, never touches V0 files or processes.
+// 15:40 alpha1 replay (V5 replay = live check) + exit-shadow replay + feed-check (V6 price-gap check, Copilot R-033 Q3). Never places orders, never touches V0 files or processes.
 import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const V0 = process.env.V0_DIR ?? path.join(here, '..', '..', '..', 'live-feed'); process.env.V0_DIR = V0
@@ -21,7 +21,7 @@ async function tick() {
   if (hm >= '09:05' && hm < '09:12' && !done[k('events2')]) { done[k('events2')] = 1; let ok = false; try { ok = JSON.parse(fs.readFileSync(path.join(here, 'data', `events-${d}.json`), 'utf8')).status === 'OK' } catch {}
     if (!ok) { await run(['alpha1/events.mjs'], 'events'); await run(['alpha1/check-config.mjs'], 'config') } }
   if (hm >= '09:10' && hm < '15:30' && !done[k('live')]) { done[k('live')] = 1; run(['alpha1/shadow-live.mjs'], 'alpha1-live'); run(['exit-shadow.mjs'], 'exit-shadow-live') }
-  if (hm >= '15:40' && !done[k('replay')]) { done[k('replay')] = 1; await run(['alpha1/replay.mjs', d], 'alpha1-replay'); await run(['exit-shadow.mjs', d], 'exit-shadow-replay'); say('day complete') }
+  if (hm >= '15:40' && !done[k('replay')]) { done[k('replay')] = 1; await run(['alpha1/replay.mjs', d], 'alpha1-replay'); await run(['exit-shadow.mjs', d], 'exit-shadow-replay'); await run(['alpha1/feed-check.mjs', d], 'feed-check'); say('day complete') }
 }
 // Single-instance guard (9 Dec, after V0.1 was found stopped all day): a heartbeat file is refreshed every 30 s; a second copy started while the
 // heartbeat is fresh (< 120 s) exits at once and silently. Lets the Windows task "V0.1-Supervisor" re-launch V0.1 every 15 min safely (restart if it died).

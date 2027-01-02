@@ -19,3 +19,7 @@ The net columns, detection rule and controls were NOT recomputed separately. No 
 Result columns are 25 events in 20 minutes of one morning = a code check, NOT evidence for or against anything.
 Known limits: filings are matched by the RSS publication time and only when the link carries the symbol; outcomes near the file's end stay empty; no depth beyond the best bid/offer in this file.
 Next: 2-3 full days, one per evening (each ~115 MB, Amit told first), then all recorded days in the same way.
+
+## QUALITY CHECK 2 Jan 2027 (11 Dec file, separate Python code)
+Detection: the same 25 spikes found independently. Net columns: 50 of 50 rows match (25 spikes + 25 controls). Gross columns: 48 of 50; the other 2 are controls that had another tick in the same millisecond,
+where file order decides which price is "now" (logger uses file order, the check used the last one). Choice of the control stock itself was not re-derived. Still one partial morning: no market claim.
