@@ -2,7 +2,7 @@
 import json,gzip,sys,statistics as S
 U='/mnt/user-data/uploads/intraday-insight/v04/data/live';R=[]
 for f in sys.argv[1:]:
-    J=json.load(open(f));d=J['day'];W={x['opt']:x for x in dict((g,y) for g,y in J['byGap'])[100]['all'] if x['status']=='trade'};Q={}
+    J=json.load(open(f));d=J['day'];W={x['opt']:x for x in (J.get('noLimit') or dict((g,y) for g,y in J['byGap'])[100])['all'] if x['status']=='trade'};Q={}
     with gzip.open(f'{U}/{d}/ticks-{d}.csv.gz','rt') as h:
         H=next(h).strip().split(',');I={c:i for i,c in enumerate(H)}
         for l in h:

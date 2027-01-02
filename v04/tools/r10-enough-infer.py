@@ -3,7 +3,7 @@
 import json,sys,re,statistics as S
 T=[]
 for f in sys.argv[1:]:
-    J=json.load(open(f));A=dict((g,x) for g,x in J['byGap'])[100]
+    J=json.load(open(f));A=(J.get('noLimit') or dict((g,x) for g,x in J['byGap'])[100])
     top={x['name'] for k in('losers','gainers') for x in A[k]['top']}
     for x in A['all']:
         if x['status']!='trade':continue

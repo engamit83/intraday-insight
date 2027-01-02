@@ -8,7 +8,7 @@ P = Rajesh podcast minute, R = reviewer minute.
 3 skip if it opened inside yesterday's last candle (P43:14)
 4 wait for the first 30 seconds (P20:14)
 5 first 30-s candle red = put, green = call (R1:51, P20:33)
-6 at-the-money at the close of that candle; too few buyers/sellers = next strike (R2:10, P51:28)
+6 at-the-money at the close of that candle; AT LEAST 7 BUYERS WAITING for that option, if less = next strike that has 7 or more (R2:10, P51:28; the number 7 = AMIT 2 Jan 2027 17:31 from our testing, not from the scripts)
 7 buy when the option goes above the HIGH of its own first 30-s candle, by 9:16 (R2:34, R2:42)
 8 stop = LOW of that same option candle (R3:58)
 9 sell at +10%, or by 9:30 (R2:49, P50:53)
@@ -30,7 +30,8 @@ F7 live program uses the 15:29 1-min candle -> change to 15:15-15:30. Effect 29+
 SEPARATE TEST "5+5" (AMIT 30 Dec 15:34: "we will make a chnage a bit or a seperte test, where we will take as before 5 +5 stocks gainers and losses - and apply all rules on these stocks"): top 5 gainers + top 5 losers after 9:15, rules 1 and 3-10 on each stock, one lot each; gainers and losers shown separately. Runs next to the main "first stock" version, never mixed. CLAUDE'S READING (told to Amit 15:35): a stock that fails a rule is dropped, not replaced by number 6.
 
 REPAIR DONE 30 Dec 15:4x: app/s1-rules10.mjs (separate program, runs right after s1-live.mjs at ~09:42 on the morning's recorded ticks, second by second, no future data) -> r10-report-DAY.txt. Versions: MAIN first loser | MIRROR first gainer | 5+5 | tests NEXT (next on the list) and gap limit 2/3/5/8%.
-CLAUDE'S SETTINGS, not from the scripts, until testing decides: gap limit 5% + at least 1 lot of buyers and of sellers + option already traded; at most the 3 nearest strikes; open exactly on the candle edge = inside.
+RULE 6 CHANGED BY AMIT 2 Jan 2027 17:31: "Yes 7 buyers or more if less then we find strikes correct which has 7 buyers or more". First paper day Mon 4 Jan 2027. Exact check at 09:15:30: 7 or more buy orders on the 5 best prices together + 1 lot of buyers and of sellers + gap up to 5% + already traded; else the next nearest strike (at most 3 strikes = CLAUDE'S SETTING; 5 or all strikes tested 2 Jan: nearly the same, 17,328 against 17,823); none = no trade. Same for puts and calls. The rule 6 as it was before runs daily as "OLD RULE 6"; compared on new days at the 19 Jan review. Old minute data has no buyer count, so the old-days test cannot check it.
+CLAUDE'S SETTINGS, not from the scripts, until testing decides (30 Dec; 5% accepted by Amit 31 Dec): gap limit 5% + at least 1 lot of buyers and of sellers + option already traded; at most the 3 nearest strikes; open exactly on the candle edge = inside.
 Two separately written programs (JS + tools/r10-second-check.py) agree on all 20 stocks of 29 + 30 Dec. Third check with Zerodha's own 1-minute option candles: open (tools/r10-check-days.bat; also runs by itself every morning).
 RESULT [TICK]: MAIN no trade on both days (29 TATACONSUM rule 6, 30 DIXON rule 7); MIRROR no trade (29 COROMANDEL rule 3, 30 BANDHANBNK rule 6); 5+5 = 3 trades, 1 win, -5,582 (29: BAJAJ-AUTO +1,580, INDIGO -1,467; 30: BSE -5,695). 29 Dec used the January option because the December one (expiry day) was not recorded.
 F4 also fixed in s1-live.mjs: nearest expiry always (first effect ~18 Jan). Undo: *-before-10rules files in app.

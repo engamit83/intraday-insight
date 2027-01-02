@@ -28,6 +28,7 @@ for d in sys.argv[2:]:
             z0=next((j for j in range(y,len(tk)) if tk[j][0]>=tk[y][0]+late),len(tk)-1);z,ok2=walk(tk[z0][2],q,ah*q);C[k]['sell queue too short']+=not ok2
             if not z:z=tk[z0][1]
             v=(z-b)*q-cost(b*q,z*q);T[k]['all']+=v;C[k]['trades']+=1;C[k]['wins']+=v>0
+            T[k]['all '+d[8:]]+=v;T[k][x['side']]+=v
             if x['name'] in five:T[k]['5+5']+=v;T[k]['5+5 '+d[8:]]+=v;C[k]['5+5 trades']+=1;C[k]['5+5 wins']+=v>0
             row.append(round(v))
         if x['name'] in five:print(d[8:],x['name'],dict(zip(S,row)))
