@@ -80,3 +80,4 @@
 2 Jan 13:5x - AMIT 13:50: measure buyers/sellers every day and infer 'enough' from tests. New tools/r10-enough-infer.py, daily from Mon 4 Jan; CLAUDE.md + R10.md updated. No rule changed.
 2 Jan 13:5x - AMIT 13:54: show numbers of buyers/sellers, not only lots. tools/r10-orders-count.py, daily from Mon. No rule changed.
 2 Jan 14:0x - AMIT 14:00: definition of enough buyers from tests. tools/r10-enough-strike.mjs: 7 buyers best on 4 days (+17,823 vs -8,778 all stocks). Daily from Mon 4 Jan. No rule changed.
+2 Jan 15:0x - AMIT 14:59-15:00: realism checks for 7 buyers (walk-forward +4,092, 1 lot taken +13,671, 1 s late -2,264). R10.md. No rule changed.
