@@ -79,3 +79,4 @@
 2 Jan 12:5x - auto-start install NOT done: Amit's Allow came Sat 11:45 / 12:39, laptop screen was locked. New: tools/0-install-start-check.bat (start check task + one-time task V04-OldDays-Once Mon 4 Jan 15:45, because Friday's Zerodha login has ended and the test needs a login). Use this instead of evening-31dec.bat. Busy-stock test run (R10.md).
 2 Jan 13:5x - AMIT 13:50: measure buyers/sellers every day and infer 'enough' from tests. New tools/r10-enough-infer.py, daily from Mon 4 Jan; CLAUDE.md + R10.md updated. No rule changed.
 2 Jan 13:5x - AMIT 13:54: show numbers of buyers/sellers, not only lots. tools/r10-orders-count.py, daily from Mon. No rule changed.
+2 Jan 14:0x - AMIT 14:00: definition of enough buyers from tests. tools/r10-enough-strike.mjs: 7 buyers best on 4 days (+17,823 vs -8,778 all stocks). Daily from Mon 4 Jan. No rule changed.
