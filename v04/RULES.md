@@ -1,4 +1,5 @@
 # V0.4 ONE PAGE - read this BEFORE every answer, test or report (Amit 30 Dec 14:40; rebuilt 14:5x after Amit 14:52)
+FROZEN until 19 Jan 2027 (Amit 2 Jan 18:07): read v04/FREEZE.md - test list, daily steps, report format.
 OUR WORK (Amit 14:52): 1 make exact rules from BOTH scripts (podcast = overall, reviewer = exact details) -> 2 check whether the reviewer's cons are true -> 3 remove them with testing. PAPER ONLY.
 P = Rajesh podcast minute, R = reviewer minute.
 
