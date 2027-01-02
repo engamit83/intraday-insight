@@ -22,3 +22,10 @@ INDEPENDENT CHECK with Zerodha 1-minute candles (stop level rebuilt from ticks u
 So the recorded results of all 4 trades stand as observations. They stay NOT certified (Copilot decision). Limits of this check: candles do not show the bid/ask at which we would have filled.
 Known weakness: with an empty list the verdict only tests the ranking window; a day whose file ends early and has no list still says GAP OUTSIDE.
 Installed on the laptop 2 Jan (market closed): feed-check.mjs, run-v01.mjs (one extra step after the replay), MANIFEST.json together. Undo: run-v01-before-feedcheck.mjs, MANIFEST-before-feedcheck.json.
+
+## v2 - 2 Jan 2027 (Copilot R-034 'critical spec fix'; limits 15 s / 60 s / 95% unchanged)
+Separate verdicts: session (COMPLETE / GAPS / TRUNCATED), ranking, candidates, open trades. The day is CLEAN only if the file runs to 15:29:45, no critical window is hit, and - when there is no stock list - there is no market gap at all.
+Event completeness and replay = live stay separate checks. Nothing is called 'PASS' on its own.
+Real files: 30 Dec and 22 Dec NOT CLEAN (gap in window); 1 Jan NOT CLEAN (gap, no list); 11 Dec NOT CLEAN (truncated).
+Damage test on 22 Dec made continuous (run before the no-list line was added, which none of these 8 cases uses): intact -> clean; 14 s hole -> clean (below limit); 40 s hole with trades open -> not clean; one stock silent 2 min -> not clean;
+ first 20 s missing -> not clean; file stops 13:30 with list -> not clean; file stops 13:30 without list -> not clean; hole after the last exit -> clean. 8 of 8 as intended.
