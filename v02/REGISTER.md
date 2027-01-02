@@ -979,3 +979,20 @@ Self-test PASS on all four synthetic cases. Honest note: the first try of the FE
 the test input was replaced by an even +1.01/-0.99 series (mean +0.01R); the script and the thresholds were not changed.
 Live record 21 Dec 2026 - 1 Jan 2027 (9 trade files read): n 2 (BELRISE 21 Dec +1.84R, TARIL 22 Dec -0.53R), mean +0.651R, sum +1.30R, drawdown 0.53R -> ALIVE; next check at 40 trades
 (dead if mean < -0.28R); FE-B pending (2/100). Far too few trades to say anything about the edge - this only proves the check now runs by itself.
+
+## D3 - POINT-IN-TIME RE-SCORE OF H12 (the D2 follow-up)  (registered 2 Jan 2027 ~19:5x IST by the daily session, BEFORE any file below is loaded and BEFORE any missing-event minute data exists; data-correctness measurement of the live rule, not counted)  [OLD DATA 1-min + NSE daily + NSE announcements]
+Why: D2 found 23.5% of H12-type events (827, 388 symbols) are on stocks that are NOT in the minute bundle (V0's current list = survivorship), and their daily proxy was worse (-0.134R, z -1.63,
+not significant). The only clean answer is to score H12 on those events too, with the same engine. 376 of the 388 symbols are still listed, so their event-day minute candles can be pulled from Zerodha.
+STEP 1 (tonight, cloud): rebuild the D2 event list exactly as D2 (d2_survivor_timing.py logic: bhav-compact daily, to20 >= 25 cr, pclose >= 50, ATR20 from daily ranges, results event, |gap|/ATR20 >= 0.5,
+2022-01-01..2026-11-09), keep the 'missing' group (not 'rename', not 'covered'); write v02/app/data/pit-request.csv (sym, day, gap, atr20). Symbols not in the current Zerodha NSE instruments = 'gone' (counted, not scored).
+STEP 2 (laptop, Mon 4 Jan 2027 from 16:15 IST, after V0's own 15:35 candle pull and after V0.2's live day is DONE): new file v02/app/v02-pit-download.mjs, started once by v02-live.mjs at the end of a live day
+when pit-request.csv exists and pit-done.json does not; reads the Kite key + today's login IN-PROGRAM ONLY (same pattern as V0.4 s1-live.mjs; Claude never opens those files; nothing printed); only if the login
+is from today after 06:00; one 1-minute request per event day (09:15-15:30), >= 0.7 s apart, retries with back-off, resumable; writes only v02/app/data/pit/pit-minutes.csv + pit-progress.log + pit-done.json.
+No trade logic of v02-live is changed; the hook runs only after the live day has ended.
+STEP 3 (next evening session): score the downloaded events with the UNCHANGED research engine (common.orb15, clean=True, same cost 0.195%, stop 0.5 ATR20, trail 1.5/1.0, last entry 13:00, 15:14 exit),
+ATR20 from NSE daily ranges (the same formula as the bundle daily), entry from the minute bars only. Events whose day has < 30 minute bars are dropped and counted.
+READ-OUT: missing-group trades n, mean R, t, per year; POINT-IN-TIME H12 = research H12 trades (2,496, +0.105R) + missing-group trades, mean R, t, BUILD 22-24 / CHECK 25-26, years positive.
+DECISION RULE (frozen now): H12 stays the live rule if the point-in-time H12 still passes its own H12 bar (BUILD t >= 2, CHECK t >= 2, combined t >= 3.0, >= 4/5 years positive, top-5 < 50% of profit).
+If it fails that bar -> H12 is SUSPENDED in live paper at the next evening session (reported to Amit with numbers) and the survivor count drops. If the missing-group mean R is more than 2 SE below the covered
+research mean, that is written as a proven survivorship bias and every later V0.2 test must use a point-in-time universe. Nothing in the engine or the thresholds is changed after seeing the data.
+Limits stated now: the 12 gone symbols (40 events) cannot be scored; renamed stocks before the rename stay as in D2; Zerodha's back-adjusted prices (splits/dividends) move levels, not R (R is a ratio).
