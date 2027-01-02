@@ -2,6 +2,8 @@
 OUR WORK (Amit 14:52): 1 make exact rules from BOTH scripts (podcast = overall, reviewer = exact details) -> 2 check whether the reviewer's cons are true -> 3 remove them with testing. PAPER ONLY.
 P = Rajesh podcast minute, R = reviewer minute.
 
+AIM (AMIT 2 Jan 2027 17:56): "Our aim is trade every day plus not losing any trade of any day" -> each report shows days with a trade, losing trades, losing days.
+
 ## THE 10 RULES - LOCKED 30 Dec 2026 15:0x (given to Amit 15:07; he asked 15:08 "what will u do to not divert from this rules"). Changed ONLY by Amit's own words.
 1 only stock options, only liquid ones (R1:16, R1:22)
 2 after 9:15 the first stock on the F&O gainers/losers list; he prefers losers (P18:21-19:22). "First" = our reading of his words
