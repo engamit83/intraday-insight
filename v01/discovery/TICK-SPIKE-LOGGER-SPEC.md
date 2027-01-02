@@ -28,3 +28,8 @@ where file order decides which price is "now" (logger uses file order, the check
 1,290 spikes, 1,290 controls. Moments whose 15 minutes touch a price gap are left out of the averages (both groups).
 Left after that: 1,195 + 1,195. Average move in the spike direction after 1 / 5 / 15 min: -0.022% / -0.030% / -0.019% (controls -0.008% / -0.004% / -0.004%); after spread + 0.10% costs: -0.122% / -0.124% / -0.110%. No significance test. Ties: rule fixed = the file's own order decides which price is 'now' (repeatable); the 2 open differences of 11 Dec came from the checker using the other order.
 Net columns and controls were re-checked only on 11 Dec, not on these three days.
+
+## v1.1, 2 Jan 2027 (Copilot R-035 Q2) - detection and limits UNCHANGED
+Added columns: age of the quote at the spike and at each horizon. The old 27 columns are identical on all 3 full days. New spike-summary.py keeps every spike and shows the flags.
+Flags, 1,290 spikes: 96 near a feed gap, 34 with a quote older than 10 s (at the spike or 5 min later), 2 without a usable price.
+Move after 5 min: all -0.039%, no gap -0.029%, no gap + fresh quote -0.025%. After costs, all: -0.132%. Negative on each of the 3 days. Still 3 of 15 days, descriptive.

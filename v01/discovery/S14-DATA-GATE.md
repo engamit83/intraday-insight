@@ -9,3 +9,12 @@ GATE (all must hold; fixed now):
  5 Matched control defined: same stock size and turnover group, same day, no OFS within 5 trading days.
  6 Counted by independent (stock, event) and by day; same-day events form one cluster.
 FAIL of 1 or 3 -> ON HOLD, event list kept. Missing data is listed, never filled in.
+
+## RESULT 2 Jan 2027 19:3x -> ON HOLD (items 1 and 3 fail by the rule above). No price was looked at.
+Sources: Zerodha monthly OFS bulletins (Z), Chittorgarh yearly lists (C; 2025 = 32 records, 2026 = 33, 25 visible each; 2022-24 empty), one news report (N). List: S14-EVENTS-PARTIAL.csv.
+Events listed: 82 (Sep 2023 - Dec 2026, incomplete; 2022 to Aug 2023 not collected). Traded-value data found for 56. LIQUID (>= Rs 25 cr, 20-day average before T): 24 = 3 (part of 2023) + 4 (part of 2024) + 5 (2025) + 12 (2026).
+ SAIL (Dec 2026) uses traded value up to early Nov 2026, the end of our file. Most offers are in tiny companies. At about 5-12 liquid events a year, 2022-26 cannot be expected to reach 100.
+ No data for 26 events: mostly BSE-only or trusts, some may be symbol-name mismatches (not resolved).
+Not done: check against exchange notices, real publication time, intraday-selling proof, controls. Not needed once item 3 fails.
+Outside support for 'few events': a published study of floor-price leakage used 39 OFS cases for Mar 2012-Jul 2023.
+Restart only if the event window is widened (before 2022) by a new, separately written rule. The pass mark is NOT lowered.
