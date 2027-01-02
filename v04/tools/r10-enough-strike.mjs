@@ -22,4 +22,5 @@ for (const jf of files) {
   const ref = J.res.all.filter((x) => x.status === 'trade'); console.log(d, 'live report', ref.length, ref.reduce((a, b) => a + b.net, 0), '| REF here', tot['our rule'].all.d.at(-1))
 }
 for (const k of ['5+5', 'all']) { console.log(k); for (const [n, t] of Object.entries(tot)) console.log(`  ${n.padEnd(10)} ${t[k].n} trades ${t[k].w} won ${t[k].s} | per day ${t[k].d.join(' ')}`) }
+for(const [n,t] of Object.entries(tot)) if(['our rule','6 buyers','7 buyers','8 buyers'].includes(n)) for(const ty of ['PE','CE']){const l=t.all.tr.map(x=>x.split(' ')).filter(x=>x[1].endsWith(ty)).map(x=>+x[3]);console.log(n,ty,l.length,l.filter(x=>x>0).length,l.reduce((a,b)=>a+b,0))}
 console.log('5+5 our rule:', tot['our rule']['5+5'].tr.join(' ; ')); console.log('5+5 MOST:', tot.MOST['5+5'].tr.join(' ; ')); console.log('5+5 6+6:', tot['6+6']['5+5'].tr.join(' ; '))
